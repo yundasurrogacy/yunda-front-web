@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
@@ -63,31 +63,41 @@ const translations = {
         label: 'Step 1',
         title: 'Define the family-building plan',
         body: 'Start with your family goals, existing embryos or records, preferred clinic, donor needs, timeline, location, and questions about future family size. This gives the clinic and coordination team the same starting point.',
-        img: '/images/pages/egg-donation/positive-pregnancy-tests.jpg',
-        avif: '/images/pages/egg-donation/positive-pregnancy-tests.avif',
-        alt: 'Two positive pregnancy tests after fertility treatment',
-        width: 1080,
-        height: 948,
+        img: '/images/pages/surrogacy-process/step-01.png',
+        avif: '/images/pages/surrogacy-process/step-01.avif',
+        alt: 'Intended parents discussing their family-building plan',
+        width: 1536,
+        height: 1024,
       },
       {
         label: 'Step 2',
         title: 'Choose a donor path and complete screening',
         body: 'Compare a known donor, fresh donor cycle, or frozen donor eggs with your clinic. The clinic and donor program confirm required medical records, infectious-disease testing, genetic review, counseling, and other case-specific steps.',
+        img: '/images/pages/surrogacy-process/step-02.png',
+        avif: '/images/pages/surrogacy-process/step-02.avif',
+        alt: 'Fertility clinician explaining embryo and treatment planning',
+        width: 1536,
+        height: 1024,
       },
       {
         label: 'Step 3',
         title: 'Create and review embryos with your IVF clinic',
         body: 'The IVF clinic manages fertilization, embryo culture, freezing, and any discussion of PGT-A or other testing. Outcomes vary by donor, sperm source, laboratory, and treatment plan, so the clinic—not an agency—should explain expected ranges and next decisions.',
-        img: '/images/pages/egg-donation/early-ultrasound.jpg',
-        avif: '/images/pages/egg-donation/early-ultrasound.avif',
-        alt: 'Early ultrasound images from a pregnancy journey',
-        width: 1080,
-        height: 1920,
+        img: '/images/pages/surrogacy-process/step-03.png',
+        avif: '/images/pages/surrogacy-process/step-03.avif',
+        alt: 'Intended parents meeting with a surrogacy coordinator',
+        width: 1536,
+        height: 1024,
       },
       {
         label: 'Step 4',
         title: 'Align embryos, surrogate matching, and transfer readiness',
         body: 'Once the clinic confirms the embryo plan, Yunda coordinates the handoff to gestational-carrier matching and the wider process. Medical clearance, legal agreements, insurance review, escrow planning, and transfer scheduling must be completed in the order required for your case.',
+        img: '/images/pages/surrogacy-process/step-05.png',
+        avif: '/images/pages/surrogacy-process/step-05.avif',
+        alt: 'Intended parents reviewing legal and surrogacy documents',
+        width: 1536,
+        height: 1024,
       },
     ],
     selectionTitle: 'How Intended Parents Can Compare Egg Donor Options',
@@ -283,31 +293,41 @@ const translations = {
         label: '步骤 1',
         title: '明确家庭建立方案',
         body: '先梳理家庭目标、现有胚胎或记录、首选诊所、供卵需求、时间、所在地和未来子女数量规划，让诊所与协调团队从同一信息起点开始。',
-        img: '/images/pages/egg-donation/positive-pregnancy-tests.jpg',
-        avif: '/images/pages/egg-donation/positive-pregnancy-tests.avif',
-        alt: '辅助生殖治疗后的两支阳性验孕棒',
-        width: 1080,
-        height: 948,
+        img: '/images/pages/surrogacy-process/step-01.png',
+        avif: '/images/pages/surrogacy-process/step-01.avif',
+        alt: '准父母讨论家庭建立方案',
+        width: 1536,
+        height: 1024,
       },
       {
         label: '步骤 2',
         title: '选择供卵路径并完成筛查',
         body: '与诊所比较已知供体、新鲜供卵周期或冷冻卵子。诊所与供卵项目确认所需病历、传染病检测、遗传审核、咨询及其他个案步骤。',
+        img: '/images/pages/surrogacy-process/step-02.png',
+        avif: '/images/pages/surrogacy-process/step-02.avif',
+        alt: '生殖医生向准父母解释胚胎和治疗规划',
+        width: 1536,
+        height: 1024,
       },
       {
         label: '步骤 3',
         title: '由 IVF 诊所建立并评估胚胎',
         body: 'IVF 诊所负责受精、胚胎培养、冷冻，以及 PGT-A 或其他检测的讨论。结果会受到供体、精子来源、实验室和治疗方案影响，应由诊所而非机构说明预期范围和下一步。',
-        img: '/images/pages/egg-donation/early-ultrasound.jpg',
-        avif: '/images/pages/egg-donation/early-ultrasound.avif',
-        alt: '妊娠早期超声影像',
-        width: 1080,
-        height: 1920,
+        img: '/images/pages/surrogacy-process/step-03.png',
+        avif: '/images/pages/surrogacy-process/step-03.avif',
+        alt: '准父母与代孕协调人员沟通',
+        width: 1536,
+        height: 1024,
       },
       {
         label: '步骤 4',
         title: '衔接胚胎、匹配与移植准备',
         body: '诊所确认胚胎方案后，孕达协调进入妊娠代孕妈妈匹配和后续流程。医疗清关、法律协议、保险审查、托管规划与移植排期须按个案要求完成。',
+        img: '/images/pages/surrogacy-process/step-05.png',
+        avif: '/images/pages/surrogacy-process/step-05.avif',
+        alt: '准父母查看法律和代孕流程文件',
+        width: 1536,
+        height: 1024,
       },
     ],
     selectionTitle: '准父母如何比较卵子捐赠方案',
@@ -398,6 +418,28 @@ const translations = {
 }
 
 const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
+const pageRoot = ref<HTMLElement | null>(null)
+let revealObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!pageRoot.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        revealObserver?.unobserve(entry.target)
+      }
+    })
+  }, { threshold: 0.12 })
+
+  pageRoot.value.querySelectorAll('[data-reveal]').forEach(element => revealObserver?.observe(element))
+})
+
+onBeforeUnmount(() => {
+  revealObserver?.disconnect()
+})
 
 const breadcrumbItems = computed(() => [
   { label: c.value.breadcrumbParent, to: '/intended-parents' },
@@ -455,18 +497,20 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
+  <div ref="pageRoot" class="egg-donation-page min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
     <BreadcrumbNav :items="breadcrumbItems" />
 
     <main>
-      <section class="relative overflow-hidden from-[var(--yunda-petal)] via-[#fff7ef] to-white bg-gradient-to-br">
+      <section class="egg-hero relative overflow-hidden from-[var(--yunda-petal)] via-[#fff7ef] to-white bg-gradient-to-br">
         <div class="pointer-events-none absolute inset-0">
           <div class="absolute left-[-12%] top-[-25%] h-100 w-100 rounded-full bg-white/75 blur-3xl" />
           <div class="absolute right-[-12%] top-[-10%] h-120 w-120 rounded-full bg-[var(--yunda-sky)]/18 blur-3xl" />
+          <span class="egg-hero-orbit egg-hero-orbit--one" />
+          <span class="egg-hero-orbit egg-hero-orbit--two" />
         </div>
         <div class="relative grid mx-auto max-w-320 gap-10 px-6 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:px-10 lg:py-20">
-          <div>
+          <div data-reveal class="egg-reveal egg-reveal--hero">
             <p class="text-xs text-[var(--yunda-maple)] font-extrabold tracking-[0.18em] uppercase">
               {{ c.heroEyebrow }}
             </p>
@@ -495,7 +539,7 @@ useHead(() => ({
             </div>
           </div>
 
-          <div class="relative overflow-hidden border border-[var(--yunda-maple)]/20 rounded-7 bg-white shadow-[0_28px_70px_rgba(61,42,31,0.16)]">
+          <div data-reveal class="egg-reveal egg-reveal--hero egg-hero-media relative overflow-hidden border border-[var(--yunda-maple)]/20 rounded-7 bg-white shadow-[0_28px_70px_rgba(61,42,31,0.16)]">
             <OptimizedPicture
               src="/images/pages/egg-donation/hero-surrogate-clinic.jpg"
               avif-src="/images/pages/egg-donation/hero-surrogate-clinic.jpg"
@@ -509,13 +553,17 @@ useHead(() => ({
               picture-class="contents"
               img-class="aspect-[1600/1142] h-full w-full object-cover"
             />
+            <div class="egg-hero-caption" aria-hidden="true">
+              <span>01</span>
+              <span>Plan with clarity</span>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="px-6 py-16 lg:px-10 lg:py-22">
         <div class="grid mx-auto max-w-320 gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-          <div>
+          <div data-reveal class="egg-reveal">
             <h2 class="text-8 font-semibold leading-tight font-display lg:text-11">
               {{ c.roleTitle }}
             </h2>
@@ -526,7 +574,7 @@ useHead(() => ({
               {{ c.roleBody2 }}
             </p>
           </div>
-          <div class="border border-[var(--yunda-maple)]/20 rounded-6 bg-white/88 p-6 shadow-[0_18px_50px_rgba(61,42,31,0.08)] lg:p-8">
+          <div data-reveal class="egg-reveal egg-role-panel border border-[var(--yunda-maple)]/20 rounded-6 bg-white/88 p-6 shadow-[0_18px_50px_rgba(61,42,31,0.08)] lg:p-8">
             <h3 class="text-xl font-bold">
               {{ c.roleCardTitle }}
             </h3>
@@ -554,11 +602,12 @@ useHead(() => ({
               {{ c.processIntro }}
             </p>
           </div>
-          <div class="grid mt-10 gap-5 lg:grid-cols-2">
+          <div class="egg-process-grid grid mt-10 gap-5 lg:grid-cols-2">
             <article
               v-for="step in c.processSteps"
               :key="step.title"
-              class="overflow-hidden border border-[var(--yunda-bark)]/10 rounded-6 bg-white shadow-[0_14px_40px_rgba(61,42,31,0.06)]"
+              data-reveal
+              class="egg-reveal egg-process-card overflow-hidden border border-[var(--yunda-bark)]/10 rounded-6 bg-white shadow-[0_14px_40px_rgba(61,42,31,0.06)]"
             >
               <OptimizedPicture
                 v-if="step.img"
@@ -573,7 +622,7 @@ useHead(() => ({
                 picture-class="contents"
                 img-class="aspect-[16/9] w-full object-cover"
               />
-              <div class="p-6 lg:p-7">
+              <div class="relative p-6 lg:p-7">
                 <p class="text-xs text-[var(--yunda-maple)] font-extrabold tracking-[0.16em] uppercase">
                   {{ step.label }}
                 </p>
@@ -609,7 +658,8 @@ useHead(() => ({
             <article
               v-for="card in c.selectionCards"
               :key="card.title"
-              class="overflow-hidden border border-[var(--yunda-maple)]/18 rounded-6 bg-white shadow-[0_18px_50px_rgba(61,42,31,0.07)]"
+              data-reveal
+              class="egg-reveal egg-selection-card overflow-hidden border border-[var(--yunda-maple)]/18 rounded-6 bg-white shadow-[0_18px_50px_rgba(61,42,31,0.07)]"
             >
               <OptimizedPicture
                 :src="card.img"
@@ -652,7 +702,7 @@ useHead(() => ({
               {{ c.comparisonIntro }}
             </p>
           </div>
-          <div class="mt-10 overflow-x-auto rounded-5 bg-white text-[var(--yunda-bark)] shadow-[0_22px_60px_rgba(0,0,0,0.22)]">
+          <div data-reveal class="egg-reveal mt-10 overflow-x-auto rounded-5 bg-white text-[var(--yunda-bark)] shadow-[0_22px_60px_rgba(0,0,0,0.22)]">
             <table class="min-w-205 w-full border-collapse text-left">
               <thead class="bg-[var(--yunda-petal)]">
                 <tr>
@@ -707,7 +757,8 @@ useHead(() => ({
             <article
               v-for="card in c.planningCards"
               :key="card.title"
-              class="border border-[var(--yunda-bark)]/10 rounded-5 bg-white/78 p-6"
+              data-reveal
+              class="egg-reveal egg-planning-card border border-[var(--yunda-bark)]/10 rounded-5 bg-white/78 p-6"
             >
               <h3 class="text-lg font-bold">
                 {{ card.title }}
@@ -728,7 +779,7 @@ useHead(() => ({
 
       <section class="bg-white/70 px-6 py-16 lg:px-10 lg:py-22">
         <div class="grid mx-auto max-w-320 gap-8 lg:grid-cols-[1fr_0.82fr]">
-          <div>
+          <div data-reveal class="egg-reveal">
             <h2 class="text-8 font-semibold leading-tight font-display lg:text-11">
               {{ c.checklistTitle }}
             </h2>
@@ -742,7 +793,7 @@ useHead(() => ({
               </li>
             </ul>
           </div>
-          <aside class="self-start border border-[var(--yunda-maple)]/20 rounded-6 bg-[var(--yunda-petal)] p-7 shadow-[0_18px_50px_rgba(61,42,31,0.08)] lg:sticky lg:top-24">
+          <aside data-reveal class="egg-reveal egg-checklist-aside self-start border border-[var(--yunda-maple)]/20 rounded-6 bg-[var(--yunda-petal)] p-7 shadow-[0_18px_50px_rgba(61,42,31,0.08)] lg:sticky lg:top-24">
             <p class="text-lg font-bold leading-relaxed">
               {{ c.checklistCta }}
             </p>
@@ -785,7 +836,8 @@ useHead(() => ({
             <details
               v-for="faq in c.faqs"
               :key="faq.q"
-              class="group border border-[var(--yunda-bark)]/10 rounded-4 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(61,42,31,0.05)]"
+              data-reveal
+              class="egg-reveal egg-faq group border border-[var(--yunda-bark)]/10 rounded-4 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(61,42,31,0.05)]"
             >
               <summary class="cursor-pointer list-none text-base font-bold leading-7">
                 <span class="flex items-start justify-between gap-4">
@@ -822,3 +874,215 @@ useHead(() => ({
     <AppFooter />
   </div>
 </template>
+
+<style scoped>
+.egg-donation-page {
+  --egg-shadow: 0 24px 70px rgba(61, 42, 31, 0.12);
+}
+
+.egg-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.egg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.egg-reveal:nth-child(2) {
+  transition-delay: 90ms;
+}
+.egg-reveal:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.egg-hero {
+  isolation: isolate;
+}
+
+.egg-hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(190, 116, 55, 0.24);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: egg-orbit-drift 12s ease-in-out infinite alternate;
+}
+
+.egg-hero-orbit--one {
+  width: 27rem;
+  height: 27rem;
+  right: 12%;
+  top: 12%;
+}
+
+.egg-hero-orbit--two {
+  width: 12rem;
+  height: 12rem;
+  right: 28%;
+  top: 35%;
+  border-color: rgba(117, 157, 174, 0.32);
+  animation-delay: -4s;
+}
+
+.egg-hero-media {
+  transform: rotate(1.2deg);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms ease;
+}
+
+.egg-hero-media:hover {
+  transform: rotate(0deg) translateY(-8px);
+  box-shadow: var(--egg-shadow);
+}
+
+.egg-hero-media :deep(img) {
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
+}
+
+.egg-hero-media:hover :deep(img) {
+  transform: scale(1.035);
+  filter: saturate(1.06);
+}
+
+.egg-hero-caption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(61, 42, 31, 0.68);
+  color: white;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+
+.egg-hero-caption span:first-child {
+  color: #f6d7b8;
+  font-family: var(--font-display, serif);
+  font-size: 1.3rem;
+  letter-spacing: 0;
+}
+
+.egg-role-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.egg-role-panel::before {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  right: -3rem;
+  top: -3rem;
+  border: 1px solid rgba(190, 116, 55, 0.22);
+  border-radius: 999px;
+  content: '';
+}
+
+.egg-process-card,
+.egg-selection-card,
+.egg-planning-card,
+.egg-faq {
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.egg-process-card:hover,
+.egg-selection-card:hover,
+.egg-planning-card:hover,
+.egg-faq:hover {
+  border-color: rgba(190, 116, 55, 0.36);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 46px rgba(61, 42, 31, 0.11);
+}
+
+.egg-process-card :deep(img),
+.egg-selection-card :deep(img) {
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.egg-process-card:hover :deep(img),
+.egg-selection-card:hover :deep(img) {
+  transform: scale(1.045);
+  filter: saturate(1.05);
+}
+
+.egg-checklist-aside {
+  box-shadow: 0 22px 60px rgba(61, 42, 31, 0.1);
+}
+
+@keyframes egg-orbit-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(12px, -10px, 0) rotate(8deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .egg-hero-orbit--one {
+    width: 15rem;
+    height: 15rem;
+    right: -2rem;
+    top: 7rem;
+  }
+  .egg-hero-orbit--two {
+    width: 7rem;
+    height: 7rem;
+    right: 28%;
+    top: 14rem;
+  }
+  .egg-hero-media {
+    transform: rotate(0.5deg);
+  }
+  .egg-hero-caption {
+    right: 0.7rem;
+    bottom: 0.7rem;
+    font-size: 0.64rem;
+  }
+  .egg-process-grid {
+    gap: 1.25rem;
+  }
+  .egg-checklist-aside {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-reveal,
+  .egg-hero-media,
+  .egg-process-card,
+  .egg-selection-card,
+  .egg-planning-card,
+  .egg-faq,
+  .egg-hero-media :deep(img),
+  .egg-process-card :deep(img),
+  .egg-selection-card :deep(img),
+  .egg-hero-orbit {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+  .egg-reveal {
+    opacity: 1;
+  }
+}
+</style>
