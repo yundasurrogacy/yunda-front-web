@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-28T03:56:40.033Z",
+  "generatedAt": "2026-11-29T15:00:26.373Z",
   "signalReliable": true,
-  "signal": "reviewed data/zh-missing-blogs.json manifest",
-  "totalBlogPosts": 94,
+  "signal": "Chinese detail content field from /api/blog?route_id=...&lang=zh (authoritative)",
+  "totalBlogPosts": 101,
   "blogSlugs": [
     "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
     "2026-Surrogate-Mother-Cost-Shock-What-Agencies-Don-t-Tell-You",
@@ -83,27 +83,41 @@
     "breastfeeding-after-surrogacy",
     "choosing-trust-along-the-way",
     "egg-donation-and-surrogacy",
+    "embryo-transfer-and-success-factors",
     "how-to-afford-surrogacy",
     "how-to-find-a-surrogate-in-california",
     "independent-vs-agency-surrogacy",
+    "insurance-and-art-risk-guide-2026",
     "international-intended-parents-us-surrogacy-checklist-2026",
     "known-vs-anonymous-egg-donor-gay-men",
     "los-angeles-vs-san-diego-vs-san-jose-vs-san-francisco-surrogacy-cos",
     "mhb-new-york-2026-guide-gay-intended-parents",
+    "new-york-surrogacy-guide",
     "orange-county-surrogate-costs-surrogate-mother-pay-2025-guide",
     "postpartum-support-after-surrogacy",
     "surrogacy-and-dna-does-a-surrogate-share-dna-with-the-baby",
     "surrogacy-birth-plan",
+    "surrogacy-experience-and-success-stories",
+    "surrogacy-financing-2026",
     "surrogacy-vs-adoption",
+    "surrogate-application-and-family-member-surrogacy",
     "surrogate-medical-screening-process",
     "surrogate-mother-health-insurance-questions-2026",
-    "the-7-most-asked-questions-about-becoming-an-egg-donor"
+    "the-7-most-asked-questions-about-becoming-an-egg-donor",
+    "working-while-being-a-surrogate"
   ],
-  "zhMissingCount": 4,
+  "zhMissingCount": 11,
   "routes": [
     "/zh/blog/a-gift-that-goes-beyond-one-moment",
     "/zh/blog/a-meaningful-step-toward-another-familys-dream",
     "/zh/blog/a-new-beginning-with-experience-behind-her",
-    "/zh/blog/choosing-trust-along-the-way"
+    "/zh/blog/choosing-trust-along-the-way",
+    "/zh/blog/embryo-transfer-and-success-factors",
+    "/zh/blog/insurance-and-art-risk-guide-2026",
+    "/zh/blog/new-york-surrogacy-guide",
+    "/zh/blog/surrogacy-experience-and-success-stories",
+    "/zh/blog/surrogacy-financing-2026",
+    "/zh/blog/surrogate-application-and-family-member-surrogacy",
+    "/zh/blog/working-while-being-a-surrogate"
   ]
 }

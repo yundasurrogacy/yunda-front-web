@@ -1168,9 +1168,7 @@ useHead(() => ({
 
 .sperm-timeline-item {
   position: relative;
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1.5rem;
+  display: block;
   padding: 0 0 2.5rem 2rem;
 }
 

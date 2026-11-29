@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T03:56:40.195Z",
+  "generatedAt": "2026-11-29T15:00:26.599Z",
   "sections": {
     "en": [
       {
@@ -175,6 +175,34 @@
             "label": "Blog Index"
           },
           {
+            "href": "/blog/working-while-being-a-surrogate",
+            "label": "Working While Being a Surrogate: Appointments, Leave, and Recovery Planning"
+          },
+          {
+            "href": "/blog/surrogacy-financing-2026",
+            "label": "How to Finance Surrogacy Costs in 2026"
+          },
+          {
+            "href": "/blog/surrogate-application-and-family-member-surrogacy",
+            "label": "How to Become a Surrogate Mother: Application and Family Member Surrogacy"
+          },
+          {
+            "href": "/blog/surrogacy-experience-and-success-stories",
+            "label": "Surrogacy Experiences and Success Stories: What to Know"
+          },
+          {
+            "href": "/blog/insurance-and-art-risk-guide-2026",
+            "label": "Surrogacy Insurance and ART Risk Guide for 2026"
+          },
+          {
+            "href": "/blog/embryo-transfer-and-success-factors",
+            "label": "Embryo Transfer and Surrogacy Success Factors"
+          },
+          {
+            "href": "/blog/new-york-surrogacy-guide",
+            "label": "New York Surrogacy Guide for Intended Parents"
+          },
+          {
             "href": "/blog/a-meaningful-step-toward-another-familys-dream",
             "label": "A Meaningful Step Toward Another Family’s Dream"
           },
@@ -284,7 +312,7 @@
           },
           {
             "href": "/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
-            "label": "2026 Surrogacy Law Map: States That Protect Intended Parents"
+            "label": "California, Michigan, and Connecticut Surrogacy Laws: What to Compare"
           },
           {
             "href": "/blog/2026-Surrogate-Mother-Cost-Shock-What-Agencies-Don-t-Tell-You",
@@ -368,7 +396,7 @@
           },
           {
             "href": "/blog/How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
-            "label": "How to Verify Surrogacy Agency Credentials Before You Sign"
+            "label": "How to Choose a Surrogacy Agency and Avoid Scams"
           },
           {
             "href": "/blog/What-Is-a-Surrogacy-Father--Understanding-the-Role-and-Meaning",
@@ -551,7 +579,7 @@
             "label": "Surrogate Salary vs. Compensation and Benefits"
           }
         ],
-        "note": "Posts fetched from API: 94 items.",
+        "note": "Posts fetched from API: 101 items.",
         "className": "section-blog"
       }
     ],
