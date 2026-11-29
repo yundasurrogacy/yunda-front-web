@@ -34,7 +34,7 @@ const surrogateLinks = [
   { to: '/referral', label: 'menu.referralProgram' },
 ]
 
-const donorLinks = [
+const eggDonorLinks = [
   { to: '/egg-donors', label: 'menu.eggDonorProgram', emphasized: true },
   { to: '/egg-donor-requirements', label: 'menu.eggDonorRequirements' },
   { to: '/egg-donor-process', label: 'menu.eggDonorProcess' },
@@ -147,27 +147,41 @@ function toggleMenu() {
                 >
                   {{ $t("menu.donorPrograms") }}
                 </NuxtLink>
-                <div class="space-y-3">
-                  <NuxtLink
-                    v-for="link in donorLinks"
-                    :key="link.to"
-                    :to="localePath(link.to)"
-                    class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                    :class="link.emphasized ? 'underline' : ''"
-                    @click="toggleMenu"
-                  >
-                    {{ $t(link.label) }}
-                  </NuxtLink>
-                  <NuxtLink
-                    v-for="link in spermDonorLinks"
-                    :key="link.to"
-                    :to="localePath(link.to)"
-                    class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                    :class="link.emphasized ? 'underline' : ''"
-                    @click="toggleMenu"
-                  >
-                    {{ $t(link.label) }}
-                  </NuxtLink>
+                <div class="space-y-5">
+                  <div>
+                    <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
+                      {{ $t("menu.eggDonationGroup") }}
+                    </p>
+                    <div class="space-y-3">
+                      <NuxtLink
+                        v-for="link in eggDonorLinks"
+                        :key="link.to"
+                        :to="localePath(link.to)"
+                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
+                        :class="link.emphasized ? 'underline' : ''"
+                        @click="toggleMenu"
+                      >
+                        {{ $t(link.label) }}
+                      </NuxtLink>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
+                      {{ $t("menu.spermDonationGroup") }}
+                    </p>
+                    <div class="space-y-3">
+                      <NuxtLink
+                        v-for="link in spermDonorLinks"
+                        :key="link.to"
+                        :to="localePath(link.to)"
+                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
+                        :class="link.emphasized ? 'underline' : ''"
+                        @click="toggleMenu"
+                      >
+                        {{ $t(link.label) }}
+                      </NuxtLink>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -324,27 +338,41 @@ function toggleMenu() {
                         {{ $t("menu.donorPrograms") }}
                       </NuxtLink>
                     </div>
-                    <div class="space-y-2">
-                      <NuxtLink
-                        v-for="link in donorLinks"
-                        :key="link.to"
-                        :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
-                      >
-                        {{ $t(link.label) }}
-                      </NuxtLink>
-                      <NuxtLink
-                        v-for="link in spermDonorLinks"
-                        :key="link.to"
-                        :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
-                      >
-                        {{ $t(link.label) }}
-                      </NuxtLink>
+                    <div class="space-y-5">
+                      <div>
+                        <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
+                          {{ $t("menu.eggDonationGroup") }}
+                        </p>
+                        <div class="space-y-2">
+                          <NuxtLink
+                            v-for="link in eggDonorLinks"
+                            :key="link.to"
+                            :to="localePath(link.to)"
+                            class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
+                            :class="link.emphasized ? 'underline' : ''"
+                            @click="toggleMenu"
+                          >
+                            {{ $t(link.label) }}
+                          </NuxtLink>
+                        </div>
+                      </div>
+                      <div>
+                        <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
+                          {{ $t("menu.spermDonationGroup") }}
+                        </p>
+                        <div class="space-y-2">
+                          <NuxtLink
+                            v-for="link in spermDonorLinks"
+                            :key="link.to"
+                            :to="localePath(link.to)"
+                            class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
+                            :class="link.emphasized ? 'underline' : ''"
+                            @click="toggleMenu"
+                          >
+                            {{ $t(link.label) }}
+                          </NuxtLink>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
