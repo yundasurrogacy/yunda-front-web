@@ -1,0 +1,101 @@
+{
+  "publication_type": "stage10-clean-review-final",
+  "completed_at": "2026-11-28T16:43:56.751Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "deployment": false,
+  "index_submission": false,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 139,
+      "content_length": 31917
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "author": "Yunda Surrogacy",
+      "faq_count": 0,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 150,
+      "content_length": 27523
+    },
+    {
+      "route_id": "insurance-and-art-risk-guide-2026",
+      "id": 193,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 125,
+      "content_length": 17245
+    },
+    {
+      "route_id": "surrogacy-financing-2026",
+      "id": 196,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 133,
+      "content_length": 19699
+    },
+    {
+      "route_id": "surrogate-application-and-family-member-surrogacy",
+      "id": 195,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 145,
+      "content_length": 26590
+    },
+    {
+      "route_id": "surrogacy-experience-and-success-stories",
+      "id": 194,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 144,
+      "content_length": 7339
+    },
+    {
+      "route_id": "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "id": 162,
+      "author": "Yunda Surrogacy",
+      "faq_count": 0,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 153,
+      "content_length": 8119
+    },
+    {
+      "route_id": "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
+      "id": 138,
+      "author": "Yunda Surrogacy",
+      "faq_count": 1,
+      "internal_review_remaining": false,
+      "markdown_residue": false,
+      "cover": true,
+      "description_length": 131,
+      "content_length": 27490
+    }
+  ],
+  "templateChecks": {
+    "detail_has_reviewer": false,
+    "index_has_reviewer": false
+  }
+}

@@ -16,9 +16,9 @@ const pagePath = '/egg-donation'
 
 const translations = {
   en: {
-    seoTitle: 'Egg Donor Surrogacy Guide for Intended Parents | Yunda',
+    seoTitle: 'Egg Donor Surrogacy Costs in California | Yunda Surrogacy',
     seoDescription:
-      'Understand egg donor surrogacy, screening, fresh vs. frozen eggs, IVF coordination, costs, timelines, and next steps for intended parents across the U.S.',
+      'Understand California egg donor surrogacy costs, donor and IVF fees, screening, fresh vs. frozen eggs, timelines, and next steps for intended parents.',
     breadcrumbParent: 'For Intended Parents',
     breadcrumbCurrent: 'Egg Donor Surrogacy',
     heroEyebrow: 'Donor egg planning + gestational surrogacy',
@@ -177,7 +177,7 @@ const translations = {
     costLink: 'See the surrogacy cost guide',
     planningTitle: 'What Can Change the Timeline and Budget',
     planningBody:
-      'There is no single donor egg surrogacy timeline or fixed total price. The plan changes with donor availability, screening, clinic schedules, embryo creation, legal work, insurance review, escrow funding, surrogate matching, transfer readiness, travel, and whether another cycle is needed.',
+      'California egg donor surrogacy costs are best planned by separating donor-program or egg-bank fees, IVF clinic and laboratory fees, legal work, insurance review, escrow, surrogate-related costs, and case-dependent travel or newborn expenses. The current 2026 Yunda Surrogacy figure of $142,750 is an intended-parent project-planning reference for the broader surrogacy program. It is not surrogate income, a final quote, or proof of insurance coverage. Donor and IVF clinic fees may be separate and should be itemized by the clinic or donor program. There is no single donor egg surrogacy timeline or fixed total price. The plan also changes with donor availability, screening, clinic schedules, embryo creation, legal work, insurance review, escrow funding, surrogate matching, transfer readiness, travel, and whether another cycle is needed.',
     planningCards: [
       {
         title: 'Embryo status',
@@ -243,7 +243,7 @@ const translations = {
       },
       {
         q: 'How much does donor egg surrogacy cost?',
-        a: 'The total may include donor-program or egg-bank fees, donor compensation where applicable, medication, monitoring, retrieval, laboratory work, shipping or storage, legal work, IVF treatment, surrogate-related costs, insurance review, escrow, travel, and agency coordination. Request an itemized plan that separates donor and IVF costs from the broader surrogacy budget.',
+        a: 'California donor egg surrogacy costs may include donor-program or egg-bank fees, donor compensation where applicable, medication, monitoring, retrieval, laboratory work, shipping or storage, legal work, IVF treatment, surrogate-related costs, insurance review, escrow, travel, and agency coordination. The current 2026 Yunda Surrogacy figure of $142,750 is an intended-parent planning reference for the broader surrogacy program, not a donor-egg quote, surrogate income, final quote, or proof of insurance coverage. Request an itemized plan that separates donor and IVF costs from the broader surrogacy budget.',
       },
       {
         q: 'Can international intended parents complete parts of the process remotely?',
@@ -260,8 +260,8 @@ const translations = {
     finalCta: 'Discuss Your Donor Egg Plan',
   },
   zh: {
-    seoTitle: '捐卵代孕指南：准父母的供卵与 IVF 规划｜孕达',
-    seoDescription: '了解捐卵代孕、供体筛查、新鲜与冷冻卵子、IVF 协调、费用、时间线及美国准父母的下一步规划。',
+    seoTitle: '加州捐卵代孕费用与规划指南｜Yunda Surrogacy',
+    seoDescription: '了解加州捐卵代孕费用、供卵与 IVF 费用边界、供体筛查、新鲜与冷冻卵子、时间线及准父母下一步规划。',
     breadcrumbParent: '准父母',
     breadcrumbCurrent: '捐卵代孕',
     heroEyebrow: '供卵规划 + 妊娠代孕',
@@ -372,7 +372,7 @@ const translations = {
     costLink: '查看代孕费用指南',
     planningTitle: '哪些因素会改变时间线与预算',
     planningBody:
-      '捐卵代孕没有统一时间线或固定总价。供体可用性、筛查、诊所排期、胚胎建立、法律工作、保险审查、托管入金、代孕妈妈匹配、移植准备、旅行以及是否需要额外周期都会影响计划。',
+      '加州捐卵代孕费用应分开规划供卵项目或卵子库费用、IVF 诊所与实验室费用、法律工作、保险审查、托管、代孕相关费用，以及个案所需的旅行或新生儿费用。当前 2026 年 Yunda Surrogacy 的 $142,750 是更完整代孕项目的准父母规划预估，不是代孕妈妈收入、供卵最终报价或保险承保依据。供卵与 IVF 费用可能另计，应由诊所或供卵项目提供明细。捐卵代孕没有统一时间线或固定总价，供体可用性、筛查、诊所排期、胚胎建立、法律工作、保险审查、托管入金、代孕妈妈匹配、移植准备、旅行以及是否需要额外周期都会影响计划。',
     planningCards: [
       { title: '胚胎状态', body: '已有胚胎的起点，与仍需寻找供体和 IVF 诊所的家庭不同。' },
       { title: '供卵路径', body: '已知供体、新鲜周期或冷冻批次各有不同的筛查、排期、文件和费用依赖。' },
@@ -407,7 +407,7 @@ const translations = {
       { q: '谁负责筛查卵子捐赠者？', a: '负责的诊所、供卵项目、卵子库、实验室及其他合格专业人士完成个案所需的筛查与供体资格步骤。FDA 规则涵盖捐赠生殖组织的传染病筛查与检测，诊所还可能要求额外医疗、遗传及心理社会评估。' },
       { q: '新鲜供卵一定比冷冻卵子好吗？', a: '并非对所有家庭如此。两种路径在可用性、协调、批次数量、费用结构和诊所流程上不同，应让诊所结合其实验室经验和你的家庭目标进行比较。' },
       { q: '捐赠卵子能建立多少胚胎？', a: '任何机构都不能保证胚胎数量。结果会受卵子、精子来源、实验室、受精、胚胎发育和检测影响。IVF 诊所应说明个案预期范围及其局限。' },
-      { q: '捐卵代孕需要多少费用？', a: '总费用可能包括供卵项目或卵子库、适用的供体补偿、药物、监测、取卵、实验室、运输或储存、法律、IVF、代孕相关费用、保险审查、托管、旅行和机构协调。建议把供卵/IVF 与更完整代孕预算分开列项。' },
+      { q: '捐卵代孕需要多少费用？', a: '加州捐卵代孕总费用可能包括供卵项目或卵子库、适用的供体补偿、药物、监测、取卵、实验室、运输或储存、法律、IVF、代孕相关费用、保险审查、托管、旅行和机构协调。当前 2026 年 Yunda Surrogacy 的 $142,750 是更完整代孕项目的准父母规划参考，不是供卵报价、代孕妈妈收入、最终报价或保险承保依据。建议把供卵/IVF 与更完整代孕预算分开列项。' },
       { q: '国际准父母可以远程完成部分流程吗？', a: '很多规划和协调可以远程进行，但旅行、诊所、运输、法律和文件要求取决于涉及的国家、州、专业方与治疗方案。移动生殖组织前应由诊所、律师和合格运输专业方确认路线。' },
       { q: '应该先选供体还是先匹配代孕妈妈？', a: '很多家庭会在最终匹配前建立胚胎，部分协调也可能重叠。正确顺序取决于诊所要求、胚胎状态、机构流程、法律准备和时间。孕达可帮助衔接，但不能替代专业批准。' },
     ],

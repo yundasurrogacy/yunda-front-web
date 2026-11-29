@@ -1,0 +1,31 @@
+{
+  "publication_type": "stage10-professional-review-cms-content-cleanup",
+  "completed_at": "2026-11-28T14:39:15.767Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 2,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "changes": [
+        "removed visible internal linking suggestions table"
+      ],
+      "before_content_length": 33343,
+      "after_content_length": 31917,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T22:39:08.419126+08:00"
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "changes": [
+        "replaced outcome-definition lead with direct answer",
+        "clarified singleton live-birth delivery as a separate reporting distinction"
+      ],
+      "before_content_length": 27013,
+      "after_content_length": 27548,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T22:39:14.15218+08:00"
+    }
+  ]
+}

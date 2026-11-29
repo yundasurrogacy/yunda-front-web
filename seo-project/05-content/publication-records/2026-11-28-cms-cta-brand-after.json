@@ -1,0 +1,41 @@
+{
+  "publication_type": "cms-cta-brand-patch",
+  "completed_at": "2026-11-28T15:23:39.828Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 3,
+  "records": [
+    {
+      "route_id": "insurance-and-art-risk-guide-2026",
+      "id": 193,
+      "changes": [
+        "added intended-parent consultation CTA"
+      ],
+      "before_content_length": 17159,
+      "after_content_length": 17516,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:23:33.344511+08:00"
+    },
+    {
+      "route_id": "surrogacy-financing-2026",
+      "id": 196,
+      "changes": [
+        "added intended-parent consultation CTA"
+      ],
+      "before_content_length": 19632,
+      "after_content_length": 19989,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:23:36.163534+08:00"
+    },
+    {
+      "route_id": "surrogacy-experience-and-success-stories",
+      "id": 194,
+      "changes": [
+        "normalized standalone Yunda brand mentions"
+      ],
+      "before_content_length": 6746,
+      "after_content_length": 6776,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:23:38.782839+08:00"
+    }
+  ]
+}

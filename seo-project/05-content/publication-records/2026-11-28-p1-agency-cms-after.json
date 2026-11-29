@@ -1,0 +1,23 @@
+{
+  "publication_type": "p1-agency-comparison-cms-update",
+  "completed_at": "2026-11-28T11:28:49.347Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "route_id": "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
+  "cms_id": 138,
+  "changed_fields": [
+    "en_title",
+    "en_seo_title",
+    "en_seo_description",
+    "en_content"
+  ],
+  "read_back_fields_verified": true,
+  "read_back": {
+    "id": 138,
+    "route_id": "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
+    "en_title": "How to Choose a Surrogacy Agency and Avoid Scams",
+    "en_seo_title": "How to Choose a Surrogacy Agency | Yunda Surrogacy",
+    "en_seo_description": "Compare surrogacy agencies, costs, escrow, matching, and scam red flags with a neutral checklist before you sign or fund a journey.",
+    "en_content_length": 26360,
+    "updated_at": "2026-11-28T19:28:47.66762+08:00"
+  }
+}

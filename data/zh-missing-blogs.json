@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-11T03:12:44.412Z",
+  "generatedAt": "2026-11-28T03:56:40.033Z",
   "signalReliable": true,
   "signal": "reviewed data/zh-missing-blogs.json manifest",
-  "totalBlogPosts": 89,
+  "totalBlogPosts": 94,
   "blogSlugs": [
     "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
     "2026-Surrogate-Mother-Cost-Shock-What-Agencies-Don-t-Tell-You",
@@ -75,9 +75,13 @@
     "What-Is-a-Surrogacy-Father--Understanding-the-Role-and-Meaning",
     "What-States-Is-Surrogacy-Illegal-A-Clear-Guide-to-US-Surrogacy-Laws",
     "When-Did-Surrogacy-Start--A-Brief-History-of-Surrogacy",
+    "a-gift-that-goes-beyond-one-moment",
+    "a-meaningful-step-toward-another-familys-dream",
+    "a-new-beginning-with-experience-behind-her",
     "already-have-embryos-before-surrogate-matching",
     "altruistic-vs-compensated-surrogacy",
     "breastfeeding-after-surrogacy",
+    "choosing-trust-along-the-way",
     "egg-donation-and-surrogacy",
     "how-to-afford-surrogacy",
     "how-to-find-a-surrogate-in-california",
@@ -87,6 +91,7 @@
     "los-angeles-vs-san-diego-vs-san-jose-vs-san-francisco-surrogacy-cos",
     "mhb-new-york-2026-guide-gay-intended-parents",
     "orange-county-surrogate-costs-surrogate-mother-pay-2025-guide",
+    "postpartum-support-after-surrogacy",
     "surrogacy-and-dna-does-a-surrogate-share-dna-with-the-baby",
     "surrogacy-birth-plan",
     "surrogacy-vs-adoption",
@@ -94,6 +99,11 @@
     "surrogate-mother-health-insurance-questions-2026",
     "the-7-most-asked-questions-about-becoming-an-egg-donor"
   ],
-  "zhMissingCount": 0,
-  "routes": []
+  "zhMissingCount": 4,
+  "routes": [
+    "/zh/blog/a-gift-that-goes-beyond-one-moment",
+    "/zh/blog/a-meaningful-step-toward-another-familys-dream",
+    "/zh/blog/a-new-beginning-with-experience-behind-her",
+    "/zh/blog/choosing-trust-along-the-way"
+  ]
 }

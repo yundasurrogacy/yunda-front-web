@@ -46,7 +46,6 @@ const blogCopyEn = {
   authorDefault: 'Yunda Team',
   tagsTitle: 'Related Tags',
   quickAnswersTitle: 'Quick answers',
-  reviewedByLabel: 'Reviewed by',
   lastUpdatedLabel: 'Updated',
   relatedPostsEyebrow: 'Keep reading',
   relatedPostsTitle: 'Related Posts',
@@ -79,7 +78,6 @@ const blogCopyZh = {
   authorDefault: '孕达团队',
   tagsTitle: '相关标签',
   quickAnswersTitle: '快速答案',
-  reviewedByLabel: '审阅人',
   lastUpdatedLabel: '更新于',
   relatedPostsEyebrow: '继续阅读',
   relatedPostsTitle: '相关文章',
@@ -781,8 +779,6 @@ const conversionCopy = computed(() => ({
   trustTitle: 'Why readers contact Yunda',
   finalCtaTitle: 'Ready to send your inquiry?',
   finalCtaBody: 'Use this guide to prepare better questions, then submit the intended parent or surrogate candidate inquiry form so Yunda can understand your situation and follow up with the right next step.',
-  reviewedTitle: 'Reviewed for Yunda readers',
-  reviewedBody: 'Yunda reviews educational content so intended parents and surrogate candidates can prepare clearer consultation questions.',
   noToc: 'Sections will appear when the article uses headings.',
 }))
 
@@ -908,16 +904,6 @@ watch(
   { flush: 'post' },
 )
 
-const blogReviewer = computed(() => ({
-  '@type': 'Person',
-  '@id': `${resolvedSiteUrl.value}/about#kayla-luo`,
-  'name': 'Kayla Luo',
-  'url': `${resolvedSiteUrl.value}${localePath('/about')}`,
-  'worksFor': {
-    '@id': `${resolvedSiteUrl.value}/#organization`,
-  },
-}))
-
 // 鎻愬彇绾枃鏈憳瑕侊紙鍘婚櫎HTML鏍囩锛?
 function getBlogExcerpt(blogData: Blog | null, maxLength: number = 155): string {
   const content = blogData === blog.value
@@ -1013,7 +999,6 @@ const blogPostingSchema = computed(() => {
     authorType: storyCoverAlt.value || authorName === blogCopy.value.authorDefault ? 'Organization' : 'Person',
     datePublished: blog.value.created_at,
     dateModified: blog.value.updated_at,
-    reviewedBy: storyCoverAlt.value ? undefined : blogReviewer.value,
     citation: structuredBlogContent.value.citations,
     keywords: uniqueValues([
       ...(blog.value.tags ? blog.value.tags.split('|').map(tag => tag.trim()).filter(Boolean) : []),
@@ -1087,7 +1072,6 @@ const blogStructuredData = computed(() => {
       '@id': `${pageUrl}#article`,
     },
     dateModified: blog.value.updated_at,
-    reviewedBy: storyCoverAlt.value ? undefined : blogReviewer.value,
     locale: locale.value,
   })
   const { '@context': _webpageContext, ...webpageNode } = webpageSchema
@@ -1294,10 +1278,6 @@ useHead(() => (blogStructuredData.value
                 <Icon name="lucide:calendar-days" class="h-4 w-4 text-[var(--yunda-maple)]" />
                 {{ formatDate(blog.created_at) }}
               </span>
-              <span v-if="!storyCoverAlt" class="inline-flex items-center gap-2">
-                <Icon name="lucide:shield-check" class="h-4 w-4 text-[var(--yunda-maple)]" />
-                {{ blogCopy.reviewedByLabel }} Kayla Luo
-              </span>
             </div>
           </div>
         </header>
@@ -1410,26 +1390,6 @@ useHead(() => (blogStructuredData.value
                   </NuxtLink>
                 </div>
               </section>
-
-              <section v-if="!storyCoverAlt" class="reviewed-card mt-8 border rounded-[8px] p-5">
-                <div class="flex gap-4">
-                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--yunda-petal)] text-[var(--yunda-maple)] shadow-sm">
-                    <Icon name="lucide:badge-check" class="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 class="text-lg text-[var(--yunda-bark)] font-semibold leading-tight">
-                      {{ conversionCopy.reviewedTitle }}
-                    </h2>
-                    <p class="mt-2 text-sm text-[var(--yunda-bark)]/75 leading-7">
-                      {{ conversionCopy.reviewedBody }}
-                    </p>
-                    <p class="mt-3 text-sm text-[var(--yunda-bark)] font-semibold">
-                      Kayla Luo · {{ blogCopy.reviewedByLabel }}
-                    </p>
-                  </div>
-                </div>
-              </section>
-
             </div>
 
             <section
@@ -1667,7 +1627,6 @@ useHead(() => (blogStructuredData.value
   font-weight: 600;
 }
 
-
 /* 鏂囩珷鍐呭鏍峰紡浼樺寲 */
 .prose {
   max-width: none;
@@ -1687,8 +1646,7 @@ useHead(() => (blogStructuredData.value
 }
 
 .brand-card,
-.side-card,
-.reviewed-card {
+.side-card {
   position: relative;
   overflow: hidden;
   border-color: color-mix(in srgb, var(--yunda-maple) 26%, transparent);
@@ -1710,7 +1668,6 @@ useHead(() => (blogStructuredData.value
 }
 
 .key-questions-card,
-.reviewed-card,
 .trust-side-card {
   background: color-mix(in srgb, var(--yunda-petal) 34%, white);
 }

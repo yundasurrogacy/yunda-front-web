@@ -1,0 +1,62 @@
+{
+  "publication_type": "cms-cover-image-update",
+  "completed_at": "2026-11-28T15:18:53.362Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 6,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "before_cover_img_url": "",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/surrogacy-cost/surrogacy-agreement.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:33.987028+08:00"
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "before_cover_img_url": "",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/partner-ivf-clinics/hero-clinic-visit.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:38.879973+08:00"
+    },
+    {
+      "route_id": "insurance-and-art-risk-guide-2026",
+      "id": 193,
+      "before_cover_img_url": "",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/surrogacy-cost/surrogacy-agreement.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:42.216796+08:00"
+    },
+    {
+      "route_id": "surrogate-application-and-family-member-surrogacy",
+      "id": 195,
+      "before_cover_img_url": "",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/be-surrogate/process-flowchart.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:46.204927+08:00"
+    },
+    {
+      "route_id": "surrogacy-financing-2026",
+      "id": 196,
+      "before_cover_img_url": "",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/surrogacy-cost/hero-conference.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:49.464475+08:00"
+    },
+    {
+      "route_id": "surrogacy-experience-and-success-stories",
+      "id": 194,
+      "before_cover_img_url": "https://www.yundasurrogacy.com/images/pages/journey/hero.jpg",
+      "after_cover_img_url": "https://www.yundasurrogacy.com/images/pages/journey/hero.jpg",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:18:52.257643+08:00"
+    }
+  ]
+}

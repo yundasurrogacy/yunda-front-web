@@ -1,0 +1,51 @@
+{
+  "publication_type": "cms-create",
+  "action": "created",
+  "completed_at": "2026-11-28T15:09:20.045Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "route_id": "surrogate-application-and-family-member-surrogacy",
+  "cms_id": 195,
+  "path": "/blog/surrogate-application-and-family-member-surrogacy",
+  "prewrite_snapshot": "seo-project/05-content/source-snapshots/2026-11-28-surrogate-application-family-member-cms-before.json",
+  "created_response_fields": [
+    "id",
+    "route_id"
+  ],
+  "changed_fields": [
+    "en_title",
+    "en_seo_title",
+    "en_seo_description",
+    "en_content"
+  ],
+  "content_checks": {
+    "h1_count": 0,
+    "h2_count": 13,
+    "h3_count": 4,
+    "contains_application_form": true,
+    "contains_eligibility": true,
+    "contains_family_member_friend_boundaries": true,
+    "contains_independent_legal_medical_psychological_review": true,
+    "contains_be_surrogate_cta": true,
+    "contains_non_guarantee_language": true
+  },
+  "read_back_verified": true,
+  "read_back": {
+    "id": 195,
+    "route_id": "surrogate-application-and-family-member-surrogacy",
+    "en_title": "How to Become a Surrogate Mother: Application and Family Member Surrogacy",
+    "en_seo_title": "Surrogate Application & Family Member Surrogacy",
+    "en_seo_description": "Learn about surrogate applications, eligibility screening, and family-member or friend surrogacy, with independent legal, medical, and psychological review.",
+    "en_content_length": 25739,
+    "updated_at": "2026-11-28T23:09:18.478087+08:00"
+  },
+  "professional_review_pending": [
+    "Fertility medicine and obstetric review",
+    "Qualified mental-health review for third-party reproduction",
+    "Independent ART legal review for intended jurisdictions",
+    "Insurance wording review",
+    "Editorial review of Yunda Surrogacy service description and CTA"
+  ],
+  "deployment_performed": false,
+  "indexing_performed": false,
+  "ai_image_generated": false
+}

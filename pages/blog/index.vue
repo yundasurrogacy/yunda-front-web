@@ -14,7 +14,6 @@ const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 const apiBase = computed(() => (runtimeConfig.public.apiBase || 'https://yunda-admin-system.yundasurrogacy.com').replace(/\/$/, ''))
 const dateModified = '2026-06-30'
-const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 const blogCopyEn = {
   meta: {
     title: 'Surrogacy Blog | Yunda Surrogacy Knowledge Center',
@@ -30,7 +29,7 @@ const blogCopyEn = {
     },
     {
       title: 'Check freshness',
-      body: 'For fast-changing legal, insurance, and medical topics, read the post date and look for reviewed-by and source context inside the article.',
+      body: 'For fast-changing legal, insurance, and medical topics, read the post date and source context inside the article.',
     },
     {
       title: 'Move from article to action',
@@ -642,7 +641,6 @@ const blogPageSchema = computed(() => buildWebPageSchema({
     ? ['准父母', '代孕妈妈', '代孕资讯读者']
     : ['Intended parents', 'Surrogate candidates', 'Surrogacy information readers'],
   dateModified,
-  reviewedBy: { '@id': reviewerId.value },
   locale: locale.value,
 }))
 
@@ -777,7 +775,6 @@ function formatDateShort(dateString: string) {
         <div class="mt-8">
           <SeoTrustNote
             :updated="locale === 'zh' ? '最后更新：2026年6月30日' : 'Last updated: June 30, 2026'"
-            :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
             :note="locale === 'zh' ? '博客内容用于教育和准备咨询问题。涉及法律、医疗、保险、托管或 IVF 决定时，请阅读对应专题页并咨询合格专业人士。' : 'Blog content is for education and consultation preparation. For legal, medical, insurance, escrow, or IVF decisions, read the relevant topic guide and consult qualified professionals.'"
             :sources="[
               { label: locale === 'zh' ? '准父母指南' : 'Intended parent hub', href: localePath('/intended-parents') },

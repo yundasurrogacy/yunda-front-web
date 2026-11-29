@@ -171,6 +171,26 @@
       "source": "/zh/surrogacy-price",
       "destination": "/zh/surrogacy-cost",
       "permanent": true
+    },
+    {
+      "source": "/zh/blog/a-gift-that-goes-beyond-one-moment",
+      "destination": "/blog/a-gift-that-goes-beyond-one-moment",
+      "permanent": false
+    },
+    {
+      "source": "/zh/blog/a-meaningful-step-toward-another-familys-dream",
+      "destination": "/blog/a-meaningful-step-toward-another-familys-dream",
+      "permanent": false
+    },
+    {
+      "source": "/zh/blog/a-new-beginning-with-experience-behind-her",
+      "destination": "/blog/a-new-beginning-with-experience-behind-her",
+      "permanent": false
+    },
+    {
+      "source": "/zh/blog/choosing-trust-along-the-way",
+      "destination": "/blog/choosing-trust-along-the-way",
+      "permanent": false
     }
   ],
   "headers": [

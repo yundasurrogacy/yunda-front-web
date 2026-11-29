@@ -97,6 +97,7 @@ const translations = {
       { id: 'cost-breakdown', label: 'Cost Breakdown' },
       { id: 'payments', label: 'Payment Timeline' },
       { id: 'whats-not-included', label: 'What\'s Not Included' },
+      { id: 'financing', label: 'Financing & Budget' },
       { id: 'faq', label: 'FAQ' },
     ],
     ca: {
@@ -445,6 +446,35 @@ const translations = {
         },
       ],
     },
+    financing: {
+      title: 'How to Finance Surrogacy Costs: Loans, Grants & Budget Planning',
+      intro:
+        'Build a dated cash-flow plan before comparing financial help. The current 2026 program estimate of $142,750 is for planning. Add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical budgets before deciding how much funding may be needed. Yunda Surrogacy does not recommend a specific loan, lender, grant, financial product, or partner.',
+      items: [
+        {
+          title: 'Compare the full funding mix',
+          text:
+            'Compare savings, employer family-building benefits, grants or scholarships, crowdfunding, personal installment loans, and secured borrowing by eligibility, timing, liquidity, total cost, and risk. Verify each benefit or award directly and do not count unconfirmed funds in the budget.',
+        },
+        {
+          title: 'Review every loan term',
+          text:
+            'Compare APR and interest rate, origination or documentation fees, optional insurance, late fees, fixed or variable rate, term, monthly payment, total scheduled repayment, first payment date, prepayment terms, net amount received, and any co-borrower responsibility.',
+        },
+        {
+          title: 'Understand collateral and repayment risk',
+          text:
+            'A home-equity loan or line of credit uses the home as collateral, so missed repayment can put the home at risk. A longer term may reduce the monthly payment while increasing total repayment. Model delays, higher case costs, and the timing of any unused-fund reconciliation.',
+        },
+        {
+          title: 'Keep each budget layer separate',
+          text:
+            'Keep the program estimate and the $42,400, $66,850, and $33,500 planning stages separate from IVF clinic fees, egg retrieval, donor egg services, embryo creation or testing, storage, transfer, newborn medical care, and case-dependent medical, travel, or insurance expenses.',
+        },
+      ],
+      note:
+        'The $12,600 insurance review and premium planning budget is also a planning estimate. Financing approval, insurance coverage, clinic charges, medical events, fees, and final accounting can change the amount a family needs. Consider independent financial, tax, and legal review when the decision involves substantial debt, collateral, or agreement obligations.',
+    },
     faq: {
       title: 'Surrogacy Cost FAQ (California, U.S., Insurance, IVF, Payments)',
       intro: 'Use the search to find the exact question you are looking for, then expand any answer for the full explanation.',
@@ -477,6 +507,7 @@ const translations = {
       { id: 'cost-breakdown', label: '费用拆分' },
       { id: 'payments', label: '付款时间线' },
       { id: 'whats-not-included', label: '不包含项目' },
+      { id: 'financing', label: '融资与预算' },
       { id: 'faq', label: '常见问题' },
     ],
     ca: {
@@ -582,12 +613,12 @@ const translations = {
         },
         {
           title: '3）保险审查与保险范围设置',
-          amount: '$12,600美元',
+          amount: '$12,600',
           description: '为了让保险相关成本清晰且易于追踪，我将其分为三项：',
           subItems: [
-            '健康保险专业审核与管理：2000美元',
-            '替代人寿保险（可报销）：600美元0',
-            '替代健康保险费（可报销）：10,000美元',
+            '健康保险专业审核与管理：$2,000',
+            '代孕人寿保险（可报销）：$600',
+            '代孕健康保险费（可报销）：$10,000',
           ],
         },
         {
@@ -788,6 +819,35 @@ const translations = {
         },
       ],
     },
+    financing: {
+      title: '代孕融资与预算：贷款、补助和现金流规划',
+      intro:
+        '在比较资金帮助前，先建立按日期和里程碑列示的现金流计划。当前 2026 年项目预估总额 $142,750 仅供规划。应把 IVF/ART、供卵、胚胎、新生儿和个案医疗预算单独列出。Yunda Surrogacy 不推荐具体贷款、金融机构、grant、金融产品或合作方。',
+      items: [
+        {
+          title: '比较完整的资金组合',
+          text:
+            '可将储蓄、雇主家庭建设福利、grant 或奖学金、众筹、个人分期贷款和抵押借款按资格、时间、流动性、总成本与风险比较。每项福利或补助都应直接核实，未确认的资金不应计入预算。',
+        },
+        {
+          title: '逐项查看贷款条件',
+          text:
+            '比较 APR 与利率、发起费或文件费、可选保险、逾期费用、固定或浮动利率、期限、月付款、总还款、首次付款日期、提前还款条件、扣费后的实际到账金额，以及共同借款人责任。',
+        },
+        {
+          title: '理解抵押和还款风险',
+          text:
+            '房屋净值贷款或信用额度以房屋作为抵押，未能还款可能使房屋面临风险。较长期限可能降低月付款，却增加总还款。预算应模拟旅程延迟、个案费用增加以及未使用资金结算的时间。',
+        },
+        {
+          title: '分开估算每一层费用',
+          text:
+            '将项目预估和 $42,400、$66,850、$33,500 三个规划阶段，与 IVF 诊所费用、取卵、供卵、胚胎创建或检测、储存、移植、新生儿医疗，以及个案医疗、差旅或保险费用分开记录。',
+        },
+      ],
+      note:
+        '$12,600 保险审查与保费规划预算同样只是规划估算。融资批准、保险覆盖、诊所收费、医疗事件、手续费和最终结算都可能改变家庭所需金额。涉及大额债务、抵押或协议义务时，可考虑由独立的财务、税务和法律专业人士审查。',
+    },
     faq: {
       title: '代孕费用常见问题（加州、美国、保险、IVF、付款）',
       intro: '用搜索快速定位，然后展开查看答案。',
@@ -881,6 +941,26 @@ const faqItems = computed(() =>
           answer:
             '有保险并不代表没有代孕相关医疗费用。费用会因保险资格、排除条款、免赔额、自付上限、等待期和是否需要额外保单而变化。保险审查越早完成，越容易避免后期预算意外。',
         },
+        {
+          question: '代孕有哪些融资方式？',
+          answer:
+            '可以比较储蓄、雇主家庭建设福利、grant 或奖学金、众筹、个人分期贷款和抵押借款。比较时应看资格、资金到账时间、流动性、总成本、还款风险和未使用资金结算，不应把尚未确认的福利或补助直接从预算中扣除。',
+        },
+        {
+          question: '选择代孕贷款需要看什么？',
+          answer:
+            '应查看 APR、利率、发起费或文件费、逾期费、期限、月付款、总还款、扣费后的实际到账金额、固定或浮动利率、提前还款条件、抵押物、共同借款人责任、资金到账时间，以及旅程延迟或未使用资金结算时的还款安排。',
+        },
+        {
+          question: '如何估算代孕和相关程序的总费用？',
+          answer:
+            '先用当前 $142,750 项目预估作为规划起点，再分别加入 IVF/ART、供卵、胚胎创建或检测、储存、移植、新生儿医疗和个案医疗或差旅预算。只有已确认的福利或 grant 才能从资金需求中扣除，并把每笔金额对应到付款日期和现金储备。',
+        },
+        {
+          question: '$142,750 是融资报价吗？',
+          answer:
+            '不是。$142,750 是当前 2026 年费用页显示的项目规划估算，不是最终报价、保险承保、融资批准或最终结算金额。融资利息与手续费、诊所收费、保险覆盖、医疗事件和协议条款都可能改变家庭实际需要的金额。',
+        },
       ]
     : [
         {
@@ -932,6 +1012,31 @@ const faqItems = computed(() =>
           question: 'How much is surrogacy cost with insurance?',
           answer:
             'Surrogacy cost with insurance varies because insurance plans differ in eligibility, exclusions, deductibles, waiting periods, and out-of-pocket maximums. Having insurance does not remove all costs; early review helps determine whether extra coverage or budget reserves may be needed.',
+        },
+        {
+          question: 'Are there specific loans or grants available for surrogacy?',
+          answer:
+            'Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees, and funding timing vary. Verify current terms directly and compare each option with the dated cash-flow plan before counting it as available funding.',
+        },
+        {
+          question: 'What are the best options for financing surrogacy costs?',
+          answer:
+            'The suitable funding mix depends on household liquidity, income, existing debt, risk tolerance, timing, and confirmed benefits or grants. Compare savings, employer benefits, grants, crowdfunding, unsecured loans, and secured borrowing by total cost, repayment risk, funding timing, and flexibility.',
+        },
+        {
+          question: 'What should I consider when choosing a surrogacy loan or financial help?',
+          answer:
+            'Review APR, interest rate, origination or documentation fees, late fees, term, monthly payment, total repayment, net amount received, fixed or variable rate, prepayment terms, collateral, co-borrower responsibility, eligibility, funding timing, privacy, refund timing, and what happens if the journey is delayed or costs more.',
+        },
+        {
+          question: 'How can I estimate the total expenses for surrogacy and related procedures?',
+          answer:
+            'Start with the current $142,750 program planning estimate, then add separate IVF/ART, donor egg, embryo creation or testing, storage, transfer, newborn, and case-dependent medical or travel budgets. Subtract only confirmed benefits or grants, and map each amount to its payment date and required reserve.',
+        },
+        {
+          question: 'Is the $142,750 amount a financing quote?',
+          answer:
+            'No. It is the current 2026 planning estimate shown on the cost page, not a final quote, insurance commitment, financing approval, or final accounting. Financing interest and fees, clinic charges, insurance coverage, medical events, and agreement terms can change the amount a family needs.',
         },
       ],
 )
@@ -1602,6 +1707,38 @@ onUnmounted(() => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="financing" class="section-pad cost-financing-section">
+        <div class="content-container section-stack">
+          <div class="scroll-animate space-y-4">
+            <h2 class="h2-text">
+              {{ t.financing.title }}
+            </h2>
+            <p class="body-text max-w-4xl">
+              {{ t.financing.intro }}
+            </p>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <article
+              v-for="item in t.financing.items"
+              :key="item.title"
+              class="card outline-card scroll-animate"
+            >
+              <h3 class="h3-text font-semibold">
+                {{ item.title }}
+              </h3>
+              <p class="body-text mt-3 text-[var(--yunda-bark)]/84">
+                {{ item.text }}
+              </p>
+            </article>
+          </div>
+
+          <p class="small-text max-w-4xl text-[var(--yunda-bark)]/72">
+            {{ t.financing.note }}
+          </p>
         </div>
       </section>
 

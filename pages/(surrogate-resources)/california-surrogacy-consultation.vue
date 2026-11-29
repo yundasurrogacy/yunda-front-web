@@ -20,8 +20,8 @@ const pageTitle = computed(() => tt(
 ))
 
 const pageDescription = computed(() => tt(
-  'California surrogacy consultation for Chinese families: matching, transparent fees, timeline planning, and PBO parentage support.',
-  '面向华人家庭的加州代孕咨询：代母筛选匹配、费用明细与时间线透明；协同律师办理PBO亲权。提交表单获取报价清单。',
+  'California surrogacy consultation for Chinese-speaking and international intended parents covering agency scope, cost planning, matching questions, professional handoffs, and case coordination.',
+  '面向中文与国际准父母的加州代孕咨询，说明机构范围、费用规划、匹配问题、专业方衔接与个案协调。',
 ))
 
 useHead(() => ({
@@ -38,8 +38,8 @@ const localePath = useLocalePath()
 const qualificationUrl = computed(() => localePath('/be-parents'))
 
 const heroPoints = computed(() => [
-  tt('Transparent costs: clear cost structure and budgeting, managed by milestones via escrow.', '费用透明：提供清晰的费用构成与预算规划，按里程碑节点管理资金（Escrow）。'),
-  tt('California resources coordinated: IVF clinics, counseling, and insurance partners reduce information gaps.', '加州资源协同：对接生殖诊所、心理支持与保险等第三方团队，减少信息差。'),
+  tt('Cost planning: separate agency coordination, surrogate compensation, medical, legal, insurance, escrow, donor, and newborn cost categories.', '费用规划：区分机构协调、代孕补偿、医疗、法律、保险、托管、供卵和新生儿费用类别。'),
+  tt('California handoffs coordinated: organize questions and communication with IVF clinics, counseling resources, insurance professionals, and other providers.', '加州专业方衔接：协助整理问题，并协调与生殖诊所、心理支持资源、保险专业人士及其他服务方的沟通。'),
   tt('Chinese support: Mandarin communication and translation support (including with the surrogate).', '中文沟通更省心：支持普通话沟通与翻译协助（含与代母沟通）。'),
 ])
 
@@ -54,9 +54,9 @@ const offering = computed(() => [
   tt('Surrogate screening & matching management: background, health screening, communication style, and match pace.', '代母筛选与匹配管理：围绕背景、健康筛查、沟通风格与匹配节奏做项目管理。'),
   tt('Cost breakdown & budget control: split total cost into clear modules and manage by milestones.', '费用明细与预算控制：把总费用拆成可理解的模块，并用里程碑节点推进与提醒。'),
   tt('Process timeline planning: from evaluation to matching, medical milestones to post-birth documents.', '代孕流程时间线规划：从评估到匹配、医疗节点到分娩后文件处理，给到清晰路径。'),
-  tt('Legal coordination (PBO/parentage): move legal steps and documents with attorney guidance.', '合作律师协同（PBO/亲权）：在律师专业指导下，推进亲权相关法律步骤与文件准备。'),
+  tt('Legal handoffs: organize questions and documents for independent counsel reviewing agreements and parentage steps.', '法律专业方衔接：协助整理问题和文件，由独立律师审核协议与亲权步骤。'),
   tt('Cross-language support: Chinese advisor/translation to reduce communication costs with surrogates and clinics.', '跨语言沟通支持：中文顾问/翻译协助，减少与代母、诊所沟通成本。'),
-  tt('Third-party coordination: clinics, counseling, insurance partners to reduce last-minute risks.', '第三方资源对接：诊所、心理支持与保险等协同，降低“临时找人”的风险。'),
+  tt('Professional handoffs: clarify which clinic, counseling, insurance, legal, and escrow questions each provider should answer.', '专业方衔接：明确诊所、心理支持、保险、法律和托管问题分别由哪类专业人士回答。'),
 ])
 
 const processSteps = computed(() => [
@@ -126,7 +126,7 @@ const whyYunda = computed(() => [
   },
   {
     title: tt('Dedicated project manager (ideal for cross-border families)', '全流程项目经理跟进（更适合跨境家庭）'),
-    detail: tt('Each client gets a PM, key milestone reminders, cycle updates, and bilingual support.', '每位客户配备项目经理、关键节点提醒、周期汇报，并提供中英文支持'),
+    detail: tt('The agreed scope may include a project contact, milestone reminders, coordination updates, and bilingual communication.', '约定范围可能包括项目联系人、节点提醒、协调更新和双语沟通。'),
   },
   {
     title: tt('Transparent costs + escrow management (budget control)', '费用透明 + 信托账户管理（更符合“预算可控”诉求）'),
@@ -145,7 +145,7 @@ const timelineSteps = computed(() => [
   tt('Surrogate screening & matching (background, health, psych)', '代母筛选与匹配（按标准筛查背景、健康与心理评估）'),
   tt('Legal & escrow start (contracts + escrow funding by milestones)', '法律与资金托管启动（合同与信托账户托管，按节点付款更可控）'),
   tt('Frozen transfer & pregnancy confirmation (per clinic schedule)', '冻胚移植/验孕确认（按诊所安排推进）'),
-  tt('Pregnancy management & updates (weekly/monthly reports, coordination)', '孕期管理 & 周期汇报（项目经理周报/月报、关键节点提醒、代母沟通协调）'),
+  tt('Pregnancy coordination and agreed updates (milestones, scheduling, and communication)', '孕期协调与约定更新（节点、排期和沟通）'),
   tt('Delivery & newborn handoff (incl. birth certificate support)', '分娩 & 新生儿交接（含出生证明协助等行政支持）'),
 ])
 
@@ -153,6 +153,10 @@ const faqItems = computed(() => [
   {
     q: tt('Is surrogacy legal in the U.S.? Why choose California?', '美国代孕合法吗？加州为什么被很多家庭选择？'),
     a: tt('U.S. rules vary by state. Qualified counsel reviews the legal path and helps identify a fit for your case.', '美国各州规则不同。我们会结合家庭情况协助整理信息，并由合格律师评估适合的法律路径。'),
+  },
+  {
+    q: tt('What should I consider when choosing a surrogacy agency in California?', '选择加州代孕机构时应考虑什么？'),
+    a: tt('Compare written scope, screening and matching processes, professional handoffs, communication, cost categories, escrow responsibilities, and what happens when case facts change. Yunda Surrogacy coordinates education and case management, while clinics, attorneys, insurance professionals, and escrow providers confirm their own decisions.', '应比较书面服务范围、筛查与匹配流程、专业方衔接、沟通方式、费用类别、托管职责，以及个案情况变化时如何处理。Yunda Surrogacy 负责教育与个案管理协调，诊所、律师、保险专业人士和托管机构分别确认自己的专业决定。'),
   },
   {
     q: tt('Where is your team based? Do you support Los Angeles locally?', '你们是哪里团队？是否有洛杉矶本地支持？'),
@@ -164,7 +168,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('How much does California surrogacy cost? What’s included?', '加州代孕多少钱？费用一般怎么构成？'),
-    a: tt('The 2026 customer estimate lists an estimated program total of $142,750, including $50,000 in base surrogate compensation and an estimated $11,000 benefits/support package. It is a planning estimate; actual costs, reserves, reimbursements, and agreement terms may vary.', '2026 年客户费用说明列出的项目预估总额为 $142,750，其中包括 $50,000 基础补偿和预估 $11,000 福利支持方案。这是用于规划的预估金额，实际费用、预存金、报销项目及协议条款可能因个案而调整。'),
+    a: tt('The current 2026 Yunda Surrogacy cost page lists a $142,750 intended-parent project-planning estimate. It is a budgeting reference for the intended-parent program and is not surrogate income, a final quote, or evidence that insurance will cover a cost. IVF clinic fees and newborn medical care may be separate, and case details can change the estimate.', '当前 2026 年 Yunda Surrogacy 费用页面列出 $142,750 的准父母项目规划预估。这是准父母项目的预算参考，不是代孕妈妈收入、最终报价，也不代表保险会承保某项费用。IVF 诊所费用和新生儿医疗费用可能另计，个案情况也可能改变预估。'),
   },
   {
     q: tt('How do payments work? Why use escrow?', '费用怎么支付？为什么要用信托账户（Escrow）？'),
@@ -184,11 +188,11 @@ const faqItems = computed(() => [
   },
   {
     q: tt('How do you keep us updated if we’re abroad?', '你们怎么跟进？我人在国内也能随时掌握进度吗？'),
-    a: tt('Each client gets a PM for scheduling, milestones, surrogate coordination, and weekly/monthly updates plus 24/7 bilingual support.', '每位客户配备项目经理，负责行程安排、关键节点提醒、代母沟通协调；并提供每周/每月周期汇报与7×24小时中英文双语在线服务。'),
+    a: tt('The program can coordinate scheduling, milestones, surrogate communication, and agreed update channels. The frequency, response time, and language support should be confirmed for the individual scope.', '项目可以协调排期、关键节点、代孕妈妈沟通和约定的更新渠道。沟通频率、响应时间和语言支持应结合个案范围确认。'),
   },
   {
     q: tt('If the surrogate fails medical screening, do we rematch?', '如果代母医学筛查不合格，是否需要重新匹配？'),
-    a: tt('Pricing includes rematch support if medical screening fails.', '服务价格目录中明确包含：如因医学筛查不合格导致代母需要重配，也在服务支持范围内。'),
+    a: tt('Current program materials describe rematch support when a medical screening issue prevents a match. Confirm the applicable scope, eligibility, costs, and timing in the written terms.', '当前项目材料说明，因医学筛查问题无法匹配时可能提供重配支持。具体范围、资格、费用和时间以书面条款为准。'),
   },
   {
     q: tt('How do parentage/legal steps work? Any fees?', '亲权/法律部分怎么做？是否有对应费用？'),
@@ -196,7 +200,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('What support is provided after birth?', '宝宝出生后有哪些支持？（证件/行政协助）'),
-    a: tt('Admin fee includes birth certificate assistance, translation, and administrative support to organize key documents.', '行政服务费条目包含“新生儿出生证明协助、文件翻译与行政支持”等，帮助你把出生后的关键材料整理到位。'),
+    a: tt('Program materials may include administrative help with birth-certificate documents, translation, and post-birth file organization. Confirm the scope and any third-party fees for the individual case.', '项目材料可能包含出生证明文件、翻译和产后文件整理方面的行政协助。具体范围和第三方费用应结合个案确认。'),
   },
 ])
 
@@ -228,8 +232,8 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   service: {
     name: tt('California Surrogacy Consultation', '加州代孕咨询'),
     description: tt(
-      'Yunda provides consultation for surrogate screening and matching, transparent cost planning, process timeline guidance, legal coordination, escrow planning, insurance questions, and bilingual support.',
-      '孕达提供代母筛选与匹配、透明费用规划、流程时间线指导、法律协调、托管规划、保险问题和双语支持相关咨询。',
+      'Yunda provides education, coordination, bilingual communication, and case-management support for surrogate screening and matching, cost planning, professional handoffs, and process timelines. Clinics, attorneys, insurance professionals, and escrow providers make or confirm decisions within their own fields.',
+      'Yunda Surrogacy围绕代孕妈妈筛查与匹配、费用规划、专业方衔接和流程时间线提供教育、协调、双语沟通与个案管理支持。诊所、律师、保险专业人士和托管机构分别在各自领域作出或确认专业决定。',
     ),
     serviceType: tt('California surrogacy consultation services', '加州代孕咨询服务'),
     areaServed: ['California', 'United States', 'International intended parents'],
@@ -253,7 +257,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
     })),
   },
   locale: locale.value,
-  dateModified: '2026-06-29',
+  dateModified: '2026-11-28',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
 }))
 
@@ -292,7 +296,7 @@ useHead(() => ({
               {{ tt('California Surrogacy Consultation | U.S. Agency (Chinese Support)', '加州代孕咨询｜美国代孕机构（中文顾问）') }}
             </h1>
             <p class="text-4.5 leading-relaxed">
-              {{ tt('Surrogacy consultation for Chinese families: surrogate screening & matching, cost breakdown, and process timeline, with California PBO parentage steps guided by partner attorneys—clear and controllable at every stage.', '面向华人家庭的美国代孕咨询服务：围绕代母筛选与匹配、代孕费用明细、代孕流程时间线，并在合作律师指导下推进加州 PBO 亲权流程，让每一步更清晰、更可控。') }}
+              {{ tt('Choosing a California surrogacy agency starts with written scope, screening standards, professional handoffs, communication, cost categories, and a plan for changes. Yunda Surrogacy provides education, bilingual communication, case management, and coordination across surrogate screening, IVF-clinic handoffs, independent legal review, insurance questions, escrow planning, and parentage timelines. Clinics, attorneys, insurance professionals, and escrow providers make their own professional decisions.', '选择加州代孕机构时，应先确认书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和个案变化时的处理方式。Yunda Surrogacy 提供教育、双语沟通、个案管理，并协调代孕妈妈筛查、IVF 诊所衔接、独立法律审阅、保险问题、托管规划和亲权时间线。诊所、律师、保险专业人士和托管机构分别作出各自的专业决定。') }}
             </p>
             <div class="grid gap-3 sm:grid-cols-3">
               <div
@@ -401,6 +405,9 @@ useHead(() => ({
         </div>
         <p class="mt-4 text-4 leading-relaxed">
           {{ tt('We break U.S. surrogacy costs into a clear, controllable structure and manage funds in stages via escrow to avoid information gaps and budget surprises.', '我们把美国代孕费用拆成“可读、可控”的结构，并通过信托账户（Escrow）分阶段管理资金，避免信息差与预算失控。') }}
+        </p>
+        <p class="mt-3 text-4 leading-relaxed text-[var(--primary-brown)]/85">
+          {{ tt('The current 2026 estimate is intended-parent project-planning background. It is not surrogate income, a final quote, or proof of insurance coverage. IVF clinic fees and newborn medical care may be separate.', '当前 2026 年预估仅用于准父母项目规划背景，不是代孕妈妈收入、最终报价或保险承保依据。IVF 诊所费用和新生儿医疗费用可能另计。') }}
         </p>
         <div class="mt-6 border border-[var(--olive-green)]/40 rounded-6 bg-white p-6 shadow-lg">
           <p class="mt-3 text-3.5 text-[var(--primary-brown)]/80">

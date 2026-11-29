@@ -1,0 +1,38 @@
+{
+  "publication_type": "all-content-cms-update-main-group",
+  "completed_at": "2026-11-28T15:08:52.148Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 3,
+  "records": [
+    {
+      "route_id": "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "action": "update",
+      "id": 162,
+      "content_length": 8119,
+      "cover_img_url": "https://qiniu-resources.weweknow.com/yundasurrogacy-1/1779093074410-vy6xe3.jpeg",
+      "reference_author": "yunda",
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:08:44.907951+08:00"
+    },
+    {
+      "route_id": "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
+      "action": "update",
+      "id": 138,
+      "content_length": 26397,
+      "cover_img_url": "https://qiniu-resources.weweknow.com/yundasurrogacy-1/1770792386574-maaft8.webp",
+      "reference_author": " yunda",
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:08:47.498391+08:00"
+    },
+    {
+      "route_id": "surrogacy-experience-and-success-stories",
+      "action": "create",
+      "id": 194,
+      "content_length": 6746,
+      "cover_img_url": "https://www.yundasurrogacy.com/images/pages/journey/hero.jpg",
+      "reference_author": "Yunda Team",
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:08:51.069007+08:00"
+    }
+  ]
+}

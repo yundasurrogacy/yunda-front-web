@@ -1,0 +1,34 @@
+{
+  "publication_type": "p0-law-cms-update",
+  "completed_at": "2026-11-28T06:30:19.888Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "route_id": "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+  "cms_id": 162,
+  "path": "/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+  "snapshot": "seo-project/05-content/source-snapshots/2026-11-28-p0-law-cms-before/cms-record.json",
+  "changed_fields": [
+    "en_title",
+    "en_seo_title",
+    "en_seo_description",
+    "en_content"
+  ],
+  "requested_sources": [
+    "California Courts",
+    "Michigan Legislature",
+    "Connecticut General Assembly"
+  ],
+  "legal_review_field_preserved": true,
+  "yunda_positioning_preserved": true,
+  "fixed_fee_or_outcome_promises_added": false,
+  "put_response_fields_verified": true,
+  "read_back_fields_verified": true,
+  "read_back": {
+    "id": 162,
+    "route_id": "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+    "en_title": "California, Michigan, and Connecticut Surrogacy Laws: What to Compare",
+    "en_seo_title": "California, Michigan & CT Surrogacy Laws | Yunda Surrogacy",
+    "en_seo_description": "Compare California, Michigan, and Connecticut surrogacy laws, parentage steps, counsel, insurance, and Connecticut attorney-fee planning. Education only.",
+    "en_content_length": 13133,
+    "updated_at": "2026-11-28T14:30:18.871933+08:00"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "publication_type": "insurance-financing-cms-create",
+  "completed_at": "2026-11-28T15:14:35.628Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "snapshot": "seo-project/05-content/source-snapshots/2026-11-28-insurance-financing-cms-before.json",
+  "count": 2,
+  "deployment_performed": false,
+  "index_submission_performed": false,
+  "image_generation_performed": false,
+  "records": [
+    {
+      "route_id": "insurance-and-art-risk-guide-2026",
+      "cms_id": 193,
+      "path": "/blog/insurance-and-art-risk-guide-2026",
+      "source_markdown": "seo-project/05-content/drafts/2026-11-28-ai-content-optimization/insurance-and-art-risk-guide-2026.en.md",
+      "write_method": "POST create, then PUT formal HTML correction",
+      "changed_fields": [
+        "route_id",
+        "en_title",
+        "en_seo_title",
+        "en_seo_description",
+        "en_content"
+      ],
+      "read_back_fields_verified": true,
+      "read_back": {
+        "id": 193,
+        "route_id": "insurance-and-art-risk-guide-2026",
+        "en_title": "Surrogacy Insurance and ART Risk Guide for 2026",
+        "en_seo_title": "Surrogacy Insurance and ART Risk Guide 2026 | Yunda Surrogacy",
+        "en_seo_description": "Learn how surrogacy insurance, ART risks, maternity coverage, newborn care, and life-insurance planning fit together in 2026.",
+        "en_content_length": 17159,
+        "has_planning_estimate": true,
+        "has_142750": true,
+        "has_payment_1": true,
+        "has_payment_2": true,
+        "has_payment_3": true,
+        "has_insurance_budget": true,
+        "updated_at": "2026-11-28T23:12:50.122526+08:00"
+      },
+      "professional_review_boundary_preserved": true,
+      "initial_post_cms_id": 193,
+      "initial_post_created_route": true,
+      "note": "The route was created by POST. A follow-up PUT replaced the temporary test body with the formal Markdown-derived HTML before read-back verification."
+    },
+    {
+      "route_id": "surrogacy-financing-2026",
+      "cms_id": 196,
+      "path": "/blog/surrogacy-financing-2026",
+      "source_markdown": "seo-project/05-content/drafts/2026-11-28-ai-content-optimization/surrogacy-financing-2026.en.md",
+      "write_method": "POST",
+      "changed_fields": [
+        "route_id",
+        "en_title",
+        "en_seo_title",
+        "en_seo_description",
+        "en_content"
+      ],
+      "read_back_fields_verified": true,
+      "read_back": {
+        "id": 196,
+        "route_id": "surrogacy-financing-2026",
+        "en_title": "How to Finance Surrogacy Costs in 2026",
+        "en_seo_title": "How to Finance Surrogacy Costs in 2026 | Yunda Surrogacy",
+        "en_seo_description": "Compare savings, grants, benefits, fundraising, loans, APR, fees, repayment risk, and cash-flow planning for surrogacy costs in 2026.",
+        "en_content_length": 19632,
+        "has_planning_estimate": true,
+        "has_142750": true,
+        "has_payment_1": true,
+        "has_payment_2": true,
+        "has_payment_3": true,
+        "has_insurance_budget": true,
+        "updated_at": "2026-11-28T23:13:37.113109+08:00"
+      },
+      "professional_review_boundary_preserved": true
+    }
+  ]
+}
