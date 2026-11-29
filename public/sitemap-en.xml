@@ -116,6 +116,62 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.yundasurrogacy.com/egg-donors</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/egg-donors" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/egg-donors" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/egg-donors" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/egg-donor-requirements</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/egg-donor-requirements" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/egg-donor-requirements" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/egg-donor-requirements" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/egg-donor-process</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/egg-donor-process" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/egg-donor-process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/egg-donor-process" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/egg-donor-compensation</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/egg-donor-compensation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/egg-donor-compensation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/egg-donor-compensation" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/sperm-donors</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/sperm-donors" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/sperm-donors" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/sperm-donors" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/sperm-donor-requirements</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/sperm-donor-requirements" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/sperm-donor-requirements" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/sperm-donor-requirements" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/sperm-donor-process</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/sperm-donor-process" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/sperm-donor-process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/sperm-donor-process" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/sperm-donor-compensation</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/sperm-donor-compensation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/sperm-donor-compensation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/sperm-donor-compensation" />
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.yundasurrogacy.com/partner-ivf-clinics</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/partner-ivf-clinics" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/partner-ivf-clinics" />
@@ -214,6 +270,42 @@
     <priority>0.3</priority>
   </url>
   <!-- Blog -->
+  <url>
+    <loc>https://www.yundasurrogacy.com/blog/a-meaningful-step-toward-another-familys-dream</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/a-meaningful-step-toward-another-familys-dream" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/a-meaningful-step-toward-another-familys-dream" />
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/blog/a-gift-that-goes-beyond-one-moment</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/a-gift-that-goes-beyond-one-moment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/a-gift-that-goes-beyond-one-moment" />
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/blog/choosing-trust-along-the-way</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/choosing-trust-along-the-way" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/choosing-trust-along-the-way" />
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/blog/a-new-beginning-with-experience-behind-her</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/a-new-beginning-with-experience-behind-her" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/a-new-beginning-with-experience-behind-her" />
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yundasurrogacy.com/blog/postpartum-support-after-surrogacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/postpartum-support-after-surrogacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/postpartum-support-after-surrogacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/postpartum-support-after-surrogacy" />
+    <lastmod>2026-11-18</lastmod>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://www.yundasurrogacy.com/blog/surrogacy-birth-plan</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/surrogacy-birth-plan" />
@@ -699,7 +791,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Surrogacy-cost-in-Los-Angeles-full-cost-breakdown-of-Agency-Fees" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Surrogacy-cost-in-Los-Angeles-full-cost-breakdown-of-Agency-Fees" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Surrogacy-cost-in-Los-Angeles-full-cost-breakdown-of-Agency-Fees" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -707,7 +799,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/San-Francisco-and-San-Jose-surrogate-costs-surrogacy-costs-in-the-Bay-Area" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/San-Francisco-and-San-Jose-surrogate-costs-surrogacy-costs-in-the-Bay-Area" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/San-Francisco-and-San-Jose-surrogate-costs-surrogacy-costs-in-the-Bay-Area" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -771,7 +863,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/how-to-afford-surrogacy" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/how-to-afford-surrogacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/how-to-afford-surrogacy" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -795,7 +887,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/How-Much-Does-Surrogacy-Cost-And-Pricing" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/How-Much-Does-Surrogacy-Cost-And-Pricing" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/How-Much-Does-Surrogacy-Cost-And-Pricing" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -811,7 +903,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -827,7 +919,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Average-Compensation-Surrogacy-Cost-in-California" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Average-Compensation-Surrogacy-Cost-in-California" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Average-Compensation-Surrogacy-Cost-in-California" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -835,7 +927,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Surrogacy-Insurance-A-2025-Coverage-Guide" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Surrogacy-Insurance-A-2025-Coverage-Guide" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Surrogacy-Insurance-A-2025-Coverage-Guide" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -843,7 +935,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -891,7 +983,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Gestational-Surrogacy-Process-2025-Step-by-Step-Guide-with-Yunda" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Gestational-Surrogacy-Process-2025-Step-by-Step-Guide-with-Yunda" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Gestational-Surrogacy-Process-2025-Step-by-Step-Guide-with-Yunda" />
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -899,7 +991,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Surrogacy-and-Insurance-2025-Essential-Coverage-for-Surrogate-Mothers" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Surrogacy-and-Insurance-2025-Essential-Coverage-for-Surrogate-Mothers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Surrogacy-and-Insurance-2025-Essential-Coverage-for-Surrogate-Mothers" />
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -907,7 +999,7 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning" />
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.6</priority>
   </url>
   <url>

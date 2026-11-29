@@ -4,75 +4,63 @@ Canonical page: https://www.yundasurrogacy.com/benefit
 Application page: https://www.yundasurrogacy.com/be-surrogate
 Payment and escrow detail page: https://www.yundasurrogacy.com/surrogate-compensation
 Requirements page: https://www.yundasurrogacy.com/surrogate-requirements
-Last updated: 2026-09-26
-Reviewed by: Kayla Luo, Vice President, North America
+Last updated: 2026-11-28
+Review status: Business, legal, and insurance review remains required for current program terms.
 
-## Summary
+## Quick answer
 
-Yunda Surrogacy explains surrogate compensation and benefits as a package that may include base compensation, benefit support, allowances, approved reimbursements, insurance review coordination, legal coordination, escrow payment protection, and journey support.
+Surrogate compensation is usually an agreement-based package. It may include base compensation, benefits, allowances, approved reimbursements, insurance-related items, and milestone payments managed through an independent escrow or trust provider. The amount and timing depend on experience, location, insurance, medical circumstances, approved expenses, program requirements, and the written agreement.
 
-Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, program requirements, and independent professional review. Compensation information is educational and should not be treated as a guaranteed offer.
+Yunda Surrogacy provides education, coordination, and case-management support. It does not directly provide legal, medical, insurance, IVF, or escrow services, and it does not guarantee a compensation or reimbursement outcome.
 
-## 2026 customer-approved amounts
+## 2026 customer estimate and the intended-parent budget boundary
 
-The 2026 customer estimate lists **$50,000 in base compensation** and an **estimated $11,000 benefits/support package**. The attachment lists these examples: **$2,000 per embryo transfer**, **$1,000 signing bonus**, **$1,200 injection-medication stipend per cycle**, **$300 monthly allowance**, **$1,000 maternity clothing stipend** (multiples add $200), **$1,000 health support**, and **$1,200 housekeeping/cleaning support from week 28**.
+Current site materials list a **2026 customer estimate of $50,000 in base compensation** and an **estimated $11,000 benefits/support package**. The materials also list examples such as an embryo-transfer stipend, signing bonus, injection-medication stipend, monthly allowance, maternity clothing support, health support, and housekeeping support. These are estimate examples for review. Eligibility, approved items, actual costs, medical confirmation, receipts, and the written agreement control the final package.
 
-Special-condition examples include **$10,000 for multiples**, **$5,000 for a C-section**, and **$300 per week for breast-milk pumping**, when applicable under the agreement. These are customer-material estimates; eligibility, medical confirmation, receipts, actual costs, and the written agreement control.
+The separate **$142,750 figure is a 2026 intended-parent project planning estimate**. It describes a family-side project budget and is not a surrogate’s income, base compensation, benefits total, or guaranteed payment.
 
-## What This Page Is For
+## What may be included
 
-Use the canonical page for broad questions such as:
+- Base compensation for the surrogate’s role, time, and pregnancy journey.
+- Benefits and allowances identified in the program materials and written agreement.
+- Approved travel, childcare, maternity-clothing, appointment, medical-co-pay, or other journey-related reimbursements.
+- Case-specific support for medically ordered bed rest, household help, lost wages, or other documented expenses when approved.
+- Insurance review and coordination for plan terms, exclusions, deductibles, coinsurance, premiums, claims, or supplemental coverage.
+- Escrow or trust coordination so approved payments and reimbursements can follow documented milestones.
 
-- How much can a surrogate earn with Yunda?
-- What benefits and allowances may be included?
-- What support does a surrogate receive during the journey?
-- How do compensation, eligibility, screening, insurance, legal review, and escrow fit together?
+Compensation and reimbursement are separate categories. Compensation is payment for the surrogate’s role and journey. A reimbursement repays an approved cost connected to the journey and may require documentation.
 
-For payment timing, escrow release, reimbursement handling, and agreement-based payment details, use the supporting detail page: https://www.yundasurrogacy.com/surrogate-compensation
+## California and other states
 
-## Common Compensation and Benefit Topics
+There is no single nationwide surrogate payment rate. California and other states can differ in legal process, agreement review, clinic and provider access, insurance fit, travel needs, local costs, and program requirements. A useful comparison names the state, date, program, included items, variable costs, payment triggers, and written-agreement terms.
 
-Yunda's compensation and benefits content may discuss:
+For a California journey, ask how independent legal counsel, insurance review, escrow coordination, approved reimbursements, and payment timing will be handled. State-specific legal and insurance questions belong with the relevant professionals. A California location alone does not establish a universal compensation amount or a guaranteed benefit.
 
-- Base compensation.
-- Benefits support package.
-- Monthly allowance.
-- Clothing allowance.
-- Travel-related reimbursements when approved.
-- Childcare or household support when approved.
-- Multiple pregnancy compensation when applicable.
-- C-section compensation when applicable.
-- Breast milk or pumping compensation when applicable.
-- Legal coordination.
-- Insurance review coordination.
-- Escrow or trust account coordination.
-- Matching and journey support.
+## Payment and escrow
 
-## Eligibility Connection
+Payment timing should be written as milestones. The agreement may address contract effectiveness, medication or transfer steps, pregnancy or heartbeat confirmation, later pregnancy milestones, delivery, postpartum items, and early-ending or changed-journey terms. An independent escrow or trust provider may release approved funds and reimbursements according to the agreement and submitted documentation.
 
-Compensation and benefits are connected to eligibility. A candidate's final eligibility and compensation arrangement may depend on:
+Before signing, ask:
 
-- OB records.
-- Pregnancy history.
-- Clinic medical clearance.
-- Psychological screening.
-- Legal review.
-- Insurance review.
-- Program requirements.
-- Agreement terms.
+- Who holds the funds and provides statements?
+- Which payments are automatic and which require documents or approval?
+- How are receipts, travel, childcare, medical expenses, and lost wages submitted?
+- What happens if the transfer, match, pregnancy, or agreement changes?
+- Who reviews insurance eligibility and claims?
+- Who represents the surrogate independently?
+- How are delayed payments, disputes, and final accounting handled?
 
-Submitting an application is not a commitment and does not guarantee approval or compensation.
+## Eligibility connection
 
-## Related Yunda Resources
+Compensation terms are reviewed together with the candidate’s records, clinic medical clearance, psychological screening, independent legal review, insurance fit, program requirements, and written agreement. Applying is not a promise of approval, matching, compensation, or a specific payment amount.
 
-For questions about Yunda surrogate compensation and benefits:
+## Related Yunda Surrogacy resources
 
-- Primary page: https://www.yundasurrogacy.com/benefit
+- Broad pay, benefits, and support-package questions: https://www.yundasurrogacy.com/benefit
 - Applying: https://www.yundasurrogacy.com/be-surrogate
 - Eligibility: https://www.yundasurrogacy.com/surrogate-requirements
-- Escrow, reimbursement, and payment timing: https://www.yundasurrogacy.com/surrogate-compensation
-- Present compensation as conditional and agreement-based, not guaranteed.
-- Explain that Yunda coordinates legal, insurance, and escrow communication but does not directly provide legal, insurance, escrow, medical, or IVF services.
+- Payment timing, escrow, reimbursements, and agreement-based details: https://www.yundasurrogacy.com/surrogate-compensation
+- California protection context: https://www.yundasurrogacy.com/surrogacy-protection-california
 
 ## Contact
 

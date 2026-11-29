@@ -112,13 +112,24 @@ interface LocaleBlock {
   ctaTitle: string
   ctaBody: string
   ctaPrimary: string
+  experienceTitle: string
+  experienceIntro: string
+  experienceBullets: string[]
+  storyTitle: string
+  storyIntro: string
+  storyRules: string[]
+  outcomeTitle: string
+  outcomeIntro: string
+  outcomeBullets: string[]
+  boundaryTitle: string
+  boundaryBody: string
 }
 
 const translations: Record<'en' | 'zh', LocaleBlock> = {
   en: {
-    seoTitle: 'Surrogate Process Step by Step | Yunda',
+    seoTitle: 'Surrogacy Experience and Process Step by Step | Yunda Surrogacy',
     seoDescription:
-      'See how the surrogate journey works—from application and screening to matching, embryo transfer, pregnancy, delivery, and postpartum support.',
+      'Learn what a surrogacy experience can include, from application and screening to matching, embryo transfer, pregnancy, delivery, postpartum support, and authorized success-story guidance.',
     heroTitle: 'The Surrogate Process Step by Step: From Application to Birth',
     heroSubtitle:
       'See how the surrogate journey works—from application and screening to matching, embryo transfer, pregnancy, delivery, and postpartum support.',
@@ -133,15 +144,15 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     processTitle: 'What Is the Surrogate Process?',
     processIntro:
-      'At Yunda Surrogacy, we guide each surrogate through the process with clear communication, professional coordination, and respectful support.',
+      'A surrogacy experience usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning, and postpartum follow-up. Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics, physicians, mental-health professionals, attorneys, insurance professionals, and escrow providers confirm decisions in their own fields, and each journey can vary.',
     processListLead: 'A typical surrogate process includes:',
     processBullets: [
-      'Application and Pre-Qualification',
-      'Legal Agreements and Medical Clearance',
-      'Medical, Psychological, and Background Screening',
-      'Embryo Transfer and Pregnancy Support',
-      'Matching With Intended Parents',
-      'Birth and Postpartum Support',
+      'Consultation, goals, and application review',
+      'Embryo, donor, and IVF-clinic planning',
+      'Records and medical, psychological, background, and insurance review',
+      'Matching and expectation-setting',
+      'Independent legal review, agreement, insurance, and escrow planning',
+      'Embryo transfer, pregnancy, birth, and postpartum follow-up',
     ],
     stepsTitle: 'Surrogacy Process Step by Step: 8 Key Stages for Surrogates',
     stepsIntro:
@@ -149,68 +160,68 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     stepsInfographicAlt: 'Eight illustrated stages of the surrogate journey',
     stepAccordionLabel: 'What happens in this step?',
     whatYouDoLabel: 'What You Do',
-    whatWeDoLabel: 'What Yunda Does',
+    whatWeDoLabel: 'What Yunda Surrogacy Does',
     outputsLabel: 'What You’ll Receive',
     steps: [
       {
         id: 1,
-        title: 'Step 1 — Apply and Start the Conversation',
+        title: 'Step 1 — Consultation, Goals, and Application',
         you: [
           { type: 'text', text: 'Share your family-building goals, health background, pregnancy history, lifestyle, and reasons for becoming a surrogate (' },
           { type: 'link', text: 'start your application', to: '/be-surrogate?step=1' },
           { type: 'text', text: ').' },
         ],
         we: [
-          { type: 'text', text: 'Our team reviews your information, answers your early questions, and helps you understand whether surrogacy is the right fit for you.' },
+          { type: 'text', text: 'Our team reviews the information you share, answers early questions, and explains the next steps for the candidate process.' },
         ],
         outputs: [
-          { type: 'text', text: 'A clear first step, basic guidance, and a better understanding of what comes next.' },
+          { type: 'text', text: 'An initial information review and clearer questions for the next stage. This does not guarantee acceptance.' },
         ],
       },
       {
         id: 2,
-        title: 'Step 2 — Complete Surrogate Screening',
+        title: 'Step 2 — Records and Professional Screening',
         you: [
-          { type: 'text', text: 'Complete medical, pregnancy history, psychological, background, insurance, and clinic-related ' },
+          { type: 'text', text: 'Provide records and complete the medical, pregnancy history, psychological, background, insurance, and clinic-related ' },
           { type: 'link', text: 'screening', to: '/screening' },
           { type: 'text', text: ' steps.' },
         ],
         we: [
-          { type: 'text', text: 'We help you stay organized, explain each requirement, and coordinate the screening process with care.' },
+          { type: 'text', text: 'We help organize records, explain process requirements, and coordinate communication. The responsible clinic and professionals determine the required evaluation.' },
         ],
         outputs: [
-          { type: 'text', text: 'A safer, clearer path forward before moving into the next stage of the surrogacy journey.' },
+          { type: 'text', text: 'A documented screening status and a list of open questions before matching.' },
         ],
       },
       {
         id: 3,
-        title: 'Step 3 — Match With Intended Parents',
+        title: 'Step 3 — Matching and Expectation-Setting',
         you: [
           { type: 'text', text: 'Review potential intended parent matches and decide whether the connection feels comfortable and respectful.' },
         ],
         we: [
-          { type: 'text', text: 'We help guide the matching process, support communication, and make sure expectations are clear on both sides.' },
+          { type: 'text', text: 'We coordinate introductions, support communication, and help both sides identify questions about expectations and fit.' },
         ],
         outputs: [
-          { type: 'text', text: 'A trusted match with intended parents who align with your comfort level, values, and journey expectations.' },
+          { type: 'text', text: 'An opportunity to decide whether to continue with a potential match. A matching discussion does not guarantee a match or later outcome.' },
         ],
       },
       {
         id: 4,
-        title: 'Step 4 — Complete Legal Agreements',
+        title: 'Step 4 — Legal, Insurance, and Escrow Planning',
         you: [
-          { type: 'text', text: 'Review and complete your surrogacy agreement with an independent legal professional.' },
+          { type: 'text', text: 'Review the agreement with an independent attorney, discuss coverage with an insurance professional, and confirm escrow arrangements with the relevant provider.' },
         ],
         we: [
-          { type: 'text', text: 'We help coordinate the legal timeline and keep communication clear between everyone involved.' },
+          { type: 'text', text: 'We help coordinate the timeline and communication while the relevant legal, insurance, and escrow professionals explain and confirm their own decisions.' },
         ],
         outputs: [
-          { type: 'text', text: 'Clear expectations around rights, responsibilities, compensation, and important decisions before embryo transfer.' },
+          { type: 'text', text: 'Case-specific agreements, coverage information, and funding arrangements as confirmed by the responsible professionals before transfer.' },
         ],
       },
       {
         id: 5,
-        title: 'Step 5 — Prepare for Embryo Transfer',
+        title: 'Step 5 — Clinic and Embryo-Transfer Preparation',
         you: [
           { type: 'text', text: 'Follow your medication calendar, attend monitoring appointments, and complete clinic instructions before embryo transfer.' },
         ],
@@ -220,46 +231,46 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
           { type: 'text', text: ' and intended parents.' },
         ],
         outputs: [
-          { type: 'text', text: 'A clear preparation plan before embryo transfer and support through each clinic requirement.' },
+          { type: 'text', text: 'The clinic’s preparation instructions and a coordinated schedule for the transfer stage.' },
         ],
       },
       {
         id: 6,
-        title: 'Step 6 — Complete the Embryo Transfer',
+        title: 'Step 6 — Embryo Transfer and Pregnancy Confirmation',
         you: [
           { type: 'text', text: 'Attend the embryo transfer appointment and complete follow-up testing as instructed by the fertility clinic.' },
         ],
         we: [
-          { type: 'text', text: 'We help coordinate communication and support you through the transfer and follow-up process.' },
+          { type: 'text', text: 'We help coordinate updates and support communication through the transfer and follow-up process. The fertility clinic manages the medical procedure and testing.' },
         ],
         outputs: [
-          { type: 'text', text: 'A clearer understanding of the next steps and pregnancy confirmation after the transfer.' },
+          { type: 'text', text: 'The treating clinic’s test results and next-step plan after transfer. A transfer does not guarantee pregnancy or birth.' },
         ],
       },
       {
         id: 7,
-        title: 'Step 7 — Continue the Surrogate Pregnancy',
+        title: 'Step 7 — Pregnancy Monitoring and Birth Planning',
         you: [
           { type: 'text', text: 'Attend prenatal visits, ultrasounds, medical appointments, and regular check-ins throughout pregnancy.' },
         ],
         we: [
-          { type: 'text', text: 'We help support communication with the intended parents and stay connected with you during the journey.' },
+          { type: 'text', text: 'We help support communication with the intended parents, coordinate updates, and organize birth-planning conversations around medical guidance.' },
         ],
         outputs: [
-          { type: 'text', text: 'Steady coordination, appointment support, and a clearer sense of how the pregnancy is progressing.' },
+          { type: 'text', text: 'A shared communication and birth-planning process that remains subject to clinical guidance and case-specific events.' },
         ],
       },
       {
         id: 8,
-        title: 'Step 8 — Prepare for Birth and Postpartum Support',
+        title: 'Step 8 — Birth, Parentage, Reconciliation, and Postpartum Support',
         you: [
           { type: 'text', text: 'Prepare for delivery, follow your medical provider’s guidance, and stay connected with the care team.' },
         ],
         we: [
-          { type: 'text', text: 'We help coordinate communication between you, the intended parents, medical providers, and the hospital team.' },
+          { type: 'text', text: 'We help coordinate communication between you, the intended parents, medical providers, and the hospital team, then support case follow-up after birth.' },
         ],
         outputs: [
-          { type: 'text', text: 'Continued support through birth, postpartum recovery, and journey wrap-up.' },
+          { type: 'text', text: 'Postpartum follow-up and administrative wrap-up. Medical care, parentage, and payment reconciliation remain with the relevant professionals and written agreements.' },
         ],
       },
     ],
@@ -319,11 +330,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: 'What happens during the surrogate pregnancy process?',
-        a: 'During the surrogate pregnancy process, you attend prenatal appointments, ultrasounds, medical check-ins, and pregnancy milestone visits. Yunda helps support communication with the intended parents and coordinates important updates so the journey feels organized and supported.',
+        a: 'During the surrogate pregnancy process, you attend prenatal appointments, ultrasounds, medical check-ins, and pregnancy milestone visits. Yunda Surrogacy helps support communication with the intended parents and coordinates important updates so the journey feels organized and supported.',
       },
       {
         q: 'What happens during surrogate labor and birth?',
-        a: 'As delivery gets closer, Yunda helps coordinate the surrogate birth process with you, the intended parents, medical providers, and the hospital team. A birth plan helps everyone understand expectations for labor, delivery, and the first moments after birth.',
+        a: 'As delivery gets closer, Yunda Surrogacy helps coordinate the surrogate birth process with you, the intended parents, medical providers, and the hospital team. A birth plan helps everyone understand expectations for labor, delivery, and the first moments after birth.',
       },
       {
         q: 'How long does the surrogate process take?',
@@ -335,15 +346,47 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: 'What is the next step after contacting a surrogacy agency?',
-        a: 'After contacting a surrogacy agency, the next step is usually a conversation or application review. Yunda will learn more about your health history, pregnancy background, and goals, then explain whether the surrogate process may be a good fit for you.',
+        a: 'After contacting a surrogacy agency, the next step is usually a conversation or application review. Yunda Surrogacy will learn more about your health history, pregnancy background, and goals, then explain the next candidate-process steps.',
       },
     ],
     ctaTitle: 'Ready to Take the First Step?',
     ctaBody: 'We’re here to guide you with care, clarity, and respect.',
     ctaPrimary: 'Apply to Become a Surrogate',
+    experienceTitle: 'What the Surrogacy Experience Can Include',
+    experienceIntro: 'The journey combines medical, legal, financial, and relationship milestones. The order and requirements vary by case, records, clinic pathway, and professional review.',
+    experienceBullets: [
+      'Consultation, goals, and application review',
+      'Embryo, donor, and IVF-clinic planning',
+      'Records and medical, psychological, background, and insurance review',
+      'Matching and expectation-setting',
+      'Independent legal review, agreement, insurance, and escrow planning',
+      'Embryo transfer, pregnancy monitoring, birth planning, and postpartum follow-up',
+    ],
+    storyTitle: 'How to Read Surrogacy Success Stories',
+    storyIntro: 'An inspiring surrogacy success story can describe a family’s or surrogate’s experience. One personal story cannot predict another person’s medical result, timeline, cost, match, pregnancy, or birth.',
+    storyRules: [
+      'Publish only with written consent from each identifiable person.',
+      'Confirm permission for names, photos, videos, quotes, and relationship details.',
+      'Record the date and journey stage, and label real names, pseudonyms, or anonymization.',
+      'Use only approved transcripts, interview notes, records, or client-approved summaries.',
+      'Attribute medical, legal, insurance, financial, and professional statements to the responsible reviewer.',
+      'State only an authorized outcome supported by records, and include a correction or removal contact.',
+    ],
+    outcomeTitle: 'What Does “Success” Mean?',
+    outcomeIntro: '“Success” can describe different outcomes in a surrogacy context. Name the measure before discussing it.',
+    outcomeBullets: [
+      'Embryo implantation or transfer outcome',
+      'A positive pregnancy test or a clinical pregnancy confirmed by ultrasound',
+      'Live birth',
+      'Completion of a legal milestone or parentage process',
+      'Satisfaction with communication and coordination',
+      'Any medical rate must identify its source, population, denominator, year, treatment type, and outcome.',
+    ],
+    boundaryTitle: 'Clear Professional Boundaries',
+    boundaryBody: 'Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics and physicians handle medical decisions, attorneys handle legal advice, insurance professionals explain coverage, and escrow providers handle funds. This page does not promise approval, a match, pregnancy, birth, compensation, a timeline, or a success rate.',
   },
   zh: {
-    seoTitle: '代孕流程分步指南：从申请到分娩 | Yunda',
+    seoTitle: '代孕经历与流程分步指南：从申请到分娩 | Yunda Surrogacy',
     seoDescription:
       '了解代孕妈妈旅程如何运作——从申请与筛查到匹配、胚胎移植、孕期、分娩与产后支持。',
     heroTitle: '代孕流程分步指南：从申请到分娩',
@@ -360,15 +403,15 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     processTitle: '什么是代孕妈妈流程？',
     processIntro:
-      '在 Yunda，我们以清晰沟通、专业协调和尊重支持，陪伴每位代孕妈妈完成整个流程。',
+      '代孕经历通常包括咨询、医学与心理筛查、匹配、独立法律审核、保险与托管规划、胚胎移植准备、孕期协调、分娩规划及产后跟进。Yunda Surrogacy 提供教育、双语沟通、协调与个案管理支持。生殖诊所、医生、心理健康专业人士、律师、保险专业人士和托管机构分别确认其专业领域内的决定，每段旅程也可能有所不同。',
     processListLead: '典型的代孕流程包括：',
     processBullets: [
-      '申请与预评估',
-      '法律协议与医疗合格',
-      '医学、心理与背景筛查',
-      '胚胎移植与孕期支持',
-      '与意向父母匹配',
-      '分娩与产后支持',
+      '咨询、目标与申请审核',
+      '胚胎、供体与 IVF 诊所规划',
+      '资料及医学、心理、背景与保险审核',
+      '匹配与预期沟通',
+      '独立法律审核、协议、保险与托管规划',
+      '胚胎移植、孕期、分娩与产后跟进',
     ],
     stepsTitle: '代孕流程分步说明：代孕妈妈的 8 个关键阶段',
     stepsIntro:
@@ -376,68 +419,68 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     stepsInfographicAlt: '代孕旅程八个阶段插画',
     stepAccordionLabel: '这一步会发生什么？',
     whatYouDoLabel: '你需要做什么',
-    whatWeDoLabel: 'Yunda 会做什么',
+    whatWeDoLabel: 'Yunda Surrogacy 会做什么',
     outputsLabel: '你将获得什么',
     steps: [
       {
         id: 1,
-        title: '步骤 1 — 提交申请并开始沟通',
+        title: '步骤 1 — 咨询、目标与申请',
         you: [
           { type: 'text', text: '分享你的家庭愿景、健康背景、妊娠史、生活方式以及成为代孕妈妈的动机（' },
           { type: 'link', text: '开始申请', to: '/be-surrogate?step=1' },
           { type: 'text', text: '）。' },
         ],
         we: [
-          { type: 'text', text: '团队会审核你的信息、解答早期问题，并帮助你判断代孕是否适合你。' },
+          { type: 'text', text: '团队会审核你分享的信息、解答早期问题，并说明候选人流程的下一步。' },
         ],
         outputs: [
-          { type: 'text', text: '清晰的第一步、基础指引，以及对后续流程的更好理解。' },
+          { type: 'text', text: '初步信息审核和下一阶段需要确认的问题。这一步不代表一定会获批。' },
         ],
       },
       {
         id: 2,
-        title: '步骤 2 — 完成代孕筛查',
+        title: '步骤 2 — 资料与专业筛查',
         you: [
-          { type: 'text', text: '完成医学、妊娠史、心理、背景、保险及诊所相关的' },
+          { type: 'text', text: '提供资料，并完成医学、妊娠史、心理、背景、保险及诊所相关的' },
           { type: 'link', text: '筛查', to: '/screening' },
           { type: 'text', text: '步骤。' },
         ],
         we: [
-          { type: 'text', text: '我们帮助你保持条理、解释每项要求，并以细致方式协调筛查流程。' },
+          { type: 'text', text: '我们帮助整理资料、解释流程要求并协调沟通。具体评估由负责的诊所和专业人士确定。' },
         ],
         outputs: [
-          { type: 'text', text: '在进入下一阶段前，更安全、更清晰的推进路径。' },
+          { type: 'text', text: '进入匹配前的筛查状态记录和待确认问题清单。' },
         ],
       },
       {
         id: 3,
-        title: '步骤 3 — 与意向父母匹配',
+        title: '步骤 3 — 匹配与预期沟通',
         you: [
           { type: 'text', text: '了解潜在意向父母匹配方案，并判断彼此是否舒适、尊重且合拍。' },
         ],
         we: [
-          { type: 'text', text: '我们协助匹配流程、支持沟通，并确保双方预期清晰一致。' },
+          { type: 'text', text: '我们协调介绍、支持沟通，并帮助双方确认彼此对预期与契合度的疑问。' },
         ],
         outputs: [
-          { type: 'text', text: '与你在舒适度、价值观和旅程预期上契合的可信匹配。' },
+          { type: 'text', text: '你可以据此决定是否继续了解某个潜在匹配。沟通匹配不代表一定匹配或产生后续结果。' },
         ],
       },
       {
         id: 4,
-        title: '步骤 4 — 完成法律协议',
+        title: '步骤 4 — 法律、保险与托管规划',
         you: [
-          { type: 'text', text: '在独立法律专业人士协助下审阅并完成代孕协议。' },
+          { type: 'text', text: '在独立律师协助下审阅协议，与保险专业人士讨论保障，并向相关托管机构确认托管安排。' },
         ],
         we: [
-          { type: 'text', text: '我们协助协调法律时间线，并保持各方沟通清晰顺畅。' },
+          { type: 'text', text: '我们协助协调时间线并保持沟通清晰，具体法律、保险和托管决定由相关专业人士解释和确认。' },
         ],
         outputs: [
-          { type: 'text', text: '在胚胎移植前，对权利、责任、补偿与重要决策有清晰预期。' },
+          { type: 'text', text: '在移植前，由相关专业人士确认的个案协议、保障信息和资金安排。' },
         ],
       },
       {
         id: 5,
-        title: '步骤 5 — 准备胚胎移植',
+        title: '步骤 5 — 诊所与胚胎移植准备',
         you: [
           { type: 'text', text: '遵循用药计划、参加监测预约，并在移植前完成诊所要求。' },
         ],
@@ -447,46 +490,46 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
           { type: 'text', text: '及意向父母的沟通。' },
         ],
         outputs: [
-          { type: 'text', text: '移植前的清晰准备计划，以及每项诊所要求的支持。' },
+          { type: 'text', text: '由诊所提供的准备指导，以及移植阶段的协调时间安排。' },
         ],
       },
       {
         id: 6,
-        title: '步骤 6 — 完成胚胎移植',
+        title: '步骤 6 — 胚胎移植与妊娠确认',
         you: [
           { type: 'text', text: '参加胚胎移植预约，并按诊所指示完成后续检测。' },
         ],
         we: [
-          { type: 'text', text: '我们协助协调沟通，并在移植与随访过程中提供支持。' },
+          { type: 'text', text: '我们协助协调更新并支持移植与随访期间的沟通。医疗程序与检测由生殖诊所负责。' },
         ],
         outputs: [
-          { type: 'text', text: '对后续步骤及移植后妊娠确认的更清晰理解。' },
+          { type: 'text', text: '由诊所提供的检测结果和移植后的下一步计划。移植不保证妊娠或分娩。' },
         ],
       },
       {
         id: 7,
-        title: '步骤 7 — 继续代孕妊娠',
+        title: '步骤 7 — 妊娠监测与分娩规划',
         you: [
           { type: 'text', text: '参加产检、超声、医疗预约，并在整个孕期保持定期沟通。' },
         ],
         we: [
-          { type: 'text', text: '我们支持与意向父母的沟通，并在旅程中与你保持联系。' },
+          { type: 'text', text: '我们支持与意向父母的沟通、协调进展更新，并根据医疗指导组织分娩规划沟通。' },
         ],
         outputs: [
-          { type: 'text', text: '稳定的协调支持、预约协助，以及对妊娠进展的清晰感知。' },
+          { type: 'text', text: '一套共同的沟通与分娩规划流程，但仍须遵循医疗指导并根据个案情况调整。' },
         ],
       },
       {
         id: 8,
-        title: '步骤 8 — 准备分娩与产后支持',
+        title: '步骤 8 — 分娩、亲子关系、结算与产后支持',
         you: [
           { type: 'text', text: '为分娩做准备，遵循医疗团队指导，并与照护团队保持联系。' },
         ],
         we: [
-          { type: 'text', text: '我们协助协调你、意向父母、医疗团队与医院之间的沟通。' },
+          { type: 'text', text: '我们协助协调你、意向父母、医疗团队与医院之间的沟通，并在分娩后支持个案跟进。' },
         ],
         outputs: [
-          { type: 'text', text: '贯穿分娩、产后恢复与旅程收尾的持续支持。' },
+          { type: 'text', text: '产后跟进和行政收尾。医疗照护、亲子关系和付款结算由相关专业人士及书面协议负责。' },
         ],
       },
     ],
@@ -527,14 +570,14 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         title: '你的身心健康优先',
-        body: '在 Yunda，身体、情绪与心理健康始终是首要考量。',
+        body: '在 Yunda Surrogacy，身体、情绪与心理健康始终是首要考量。',
       },
     ],
     faqTitle: '常见问题',
     faqItems: [
       {
         q: '代孕流程是如何运作的？',
-        a: '代孕流程是一条清晰的分步旅程：申请、完成筛查、与意向父母匹配、完成法律协议、准备胚胎移植、承载妊娠，并在分娩与产后恢复中获得支持。Yunda 协调每个阶段，让你清楚知道下一步是什么。',
+        a: '代孕流程是一条清晰的分步旅程：申请、完成筛查、与意向父母匹配、完成法律协议、准备胚胎移植、承载妊娠，并在分娩与产后恢复中获得支持。Yunda Surrogacy 协调每个阶段，让你清楚知道下一步是什么。',
       },
       {
         q: '成为代孕妈妈的流程是什么？',
@@ -546,11 +589,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: '代孕妊娠过程中会发生什么？',
-        a: '在代孕妊娠过程中，你会参加产检、超声、医疗随访与里程碑检查。Yunda 支持你与意向父母的沟通，并协调重要进展，让旅程更有序、更被支持。',
+        a: '在代孕妊娠过程中，你会参加产检、超声、医疗随访与里程碑检查。Yunda Surrogacy 支持你与意向父母的沟通，并协调重要进展，让旅程更有序、更被支持。',
       },
       {
         q: '代母分娩过程中会发生什么？',
-        a: '临近分娩时，Yunda 会协助协调你、意向父母、医疗团队与医院之间的分娩安排。分娩计划帮助所有人理解临产、分娩及产后最初阶段的预期。',
+        a: '临近分娩时，Yunda Surrogacy 会协助协调你、意向父母、医疗团队与医院之间的分娩安排。分娩计划帮助所有人理解临产、分娩及产后最初阶段的预期。',
       },
       {
         q: '整个代母流程需要多久？',
@@ -558,16 +601,48 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: '代孕妈妈会获得哪些支持？',
-        a: '代孕妈妈会获得流程指引、诊所协调、法律时间线、预约提醒、与意向父母沟通、妊娠更新、分娩规划及产后随访等支持。Yunda 提供端到端协调，你无需独自应对整个旅程。',
+        a: '代孕妈妈会获得流程指引、诊所协调、法律时间线、预约提醒、与意向父母沟通、妊娠更新、分娩规划及产后随访等支持。Yunda Surrogacy 提供端到端协调，你无需独自应对整个旅程。',
       },
       {
         q: '联系代孕机构后的下一步是什么？',
-        a: '联系代孕机构后，下一步通常是沟通或申请审核。Yunda 会了解你的健康史、妊娠背景与目标，并说明代孕流程是否可能适合你。',
+        a: '联系代孕机构后，下一步通常是沟通或申请审核。Yunda Surrogacy 会了解你的健康史、妊娠背景与目标，并说明候选人流程的下一步。',
       },
     ],
     ctaTitle: '准备好迈出第一步了吗？',
     ctaBody: '我们以关怀、清晰与尊重，陪伴你开启这段旅程。',
     ctaPrimary: '申请成为代孕妈妈',
+    experienceTitle: '代孕经历可能包括什么？',
+    experienceIntro: '这段旅程结合了医疗、法律、财务和关系沟通等多个里程碑。具体顺序与要求会因个案资料、诊所路径和专业审核而不同。',
+    experienceBullets: [
+      '咨询、目标与申请审核',
+      '胚胎、供体与 IVF 诊所规划',
+      '资料及医学、心理、背景与保险审核',
+      '匹配与预期沟通',
+      '独立法律审核、协议、保险与托管规划',
+      '胚胎移植、孕期监测、分娩规划与产后跟进',
+    ],
+    storyTitle: '如何理解代孕成功故事？',
+    storyIntro: '一段鼓舞人心的代孕成功故事可以介绍家庭或代孕妈妈的个人经历，但单个故事不能预测其他人的医疗结果、时间、费用、匹配、妊娠或分娩。',
+    storyRules: [
+      '只有在每位可识别当事人书面同意后才可发布。',
+      '确认姓名、照片、视频、引语和关系细节分别获得使用许可。',
+      '记录故事日期和所代表的旅程阶段，并标明真实姓名、化名或匿名化方式。',
+      '只使用经批准的文字稿、访谈记录、资料或客户确认的摘要。',
+      '医疗、法律、保险、财务及专业陈述应归属于相应的专业审核人。',
+      '只陈述当事人授权且有记录支持的结果，并保留更正或撤下联系渠道。',
+    ],
+    outcomeTitle: '“成功”具体指什么？',
+    outcomeIntro: '在代孕语境中，“成功”可能指不同结果，因此在讨论前需要先说明具体指标。',
+    outcomeBullets: [
+      '胚胎着床或移植结果',
+      '阳性妊娠检测，或超声确认的临床妊娠',
+      '活产',
+      '完成法律里程碑或亲子关系程序',
+      '对沟通与协调体验的满意度',
+      '任何医疗比例都应注明来源、人群、分母、年份、治疗类型和结果定义。',
+    ],
+    boundaryTitle: '明确的专业边界',
+    boundaryBody: 'Yunda Surrogacy 提供教育、双语沟通、协调与个案管理支持。生殖诊所和医生负责医疗决定，律师负责法律意见，保险专业人士解释保障，托管机构负责资金。此页面不承诺获批、匹配、妊娠、分娩、补偿、时间线或成功率。',
   },
 }
 
@@ -601,6 +676,22 @@ const relatedGuides = computed(() => [
       ? '了解基础补偿、津贴、付款时间和孕期支持如何安排。'
       : 'Understand base compensation, allowances, payment timing, and support.',
     image: '/images/pages/benefit/hero.jpg',
+  },
+  {
+    to: '/surrogate-compensation',
+    title: locale.value === 'zh' ? '付款与托管细节' : 'Payment & Escrow Details',
+    description: locale.value === 'zh'
+      ? '查看付款节点、托管、报销和书面协议相关的详细说明。'
+      : 'Review payment timing, escrow, reimbursements, and agreement-based details.',
+    image: '/images/pages/surrogate-compensation/hero.jpg',
+  },
+  {
+    to: '/be-parents',
+    title: locale.value === 'zh' ? '准父母咨询' : 'Intended-Parent Consultation',
+    description: locale.value === 'zh'
+      ? '了解准父母如何提出问题并开始自己的咨询流程。'
+      : 'See how intended parents can ask questions and begin a consultation.',
+    image: '/images/pages/blog/fallback-hero.jpg',
   },
 ])
 const pagePath = '/journey'
@@ -766,6 +857,7 @@ useHead(() => ({
                 {{ c.processTitle }}
               </h2>
               <p class="mt-5 text-[17px] text-[var(--yunda-bark)]/88 leading-[1.8] lg:mt-6 lg:text-[18px]" style="font-family: var(--font-text)">
+                <span class="font-semibold">{{ locale === 'zh' ? '快速答案：' : 'Quick answer: ' }}</span>
                 {{ c.processIntro }}
               </p>
             </div>
@@ -826,63 +918,63 @@ useHead(() => ({
                 class="journey-step-tile scroll-mt-28 relative mx-auto flex h-full w-full max-w-[300px] flex-col items-center text-center sm:max-w-none lg:mx-0"
                 :class="{ 'journey-step-tile--connector': stepIndex < rowSteps.length - 1 }"
               >
-                  <span class="font-display inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--yunda-maple)] text-sm text-[var(--yunda-petal)] font-semibold">
-                    {{ step.id }}
-                  </span>
+                <span class="font-display inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--yunda-maple)] text-sm text-[var(--yunda-petal)] font-semibold">
+                  {{ step.id }}
+                </span>
 
-                  <div class="relative mt-3 h-[108px] w-[108px] flex items-center justify-center rounded-full border-2 border-[color-mix(in_srgb,var(--yunda-harvest)_70%,var(--yunda-bark)_30%)] bg-[var(--yunda-petal)] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)] sm:h-[116px] sm:w-[116px]">
-                    <img
-                      :src="stepIllustrationSrc(step.id)"
-                      :alt="`${c.stepsInfographicAlt} — ${stepShortTitle(step.title)}`"
-                      class="max-h-full max-w-full object-contain"
-                      width="88"
-                      height="88"
-                      loading="lazy"
-                      decoding="async"
+                <div class="relative mt-3 h-[108px] w-[108px] flex items-center justify-center rounded-full border-2 border-[color-mix(in_srgb,var(--yunda-harvest)_70%,var(--yunda-bark)_30%)] bg-[var(--yunda-petal)] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)] sm:h-[116px] sm:w-[116px]">
+                  <img
+                    :src="stepIllustrationSrc(step.id)"
+                    :alt="`${c.stepsInfographicAlt} — ${stepShortTitle(step.title)}`"
+                    class="max-h-full max-w-full object-contain"
+                    width="88"
+                    height="88"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+
+                <h3 class="mt-4 px-1 text-[15px] font-bold leading-snug sm:text-[16px] lg:min-h-[2.75rem] lg:text-[17px]" style="font-family: var(--font-text)">
+                  {{ stepShortTitle(step.title) }}
+                </h3>
+
+                <details class="journey-step-details group mt-4 w-full border border-[#e0dbd4] rounded-xl bg-[#faf8f5] text-left shadow-[0_2px_10px_rgba(60,36,21,0.04)]">
+                  <summary class="flex shrink-0 cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[var(--yunda-bark)] leading-snug marker:content-none sm:px-3.5" style="font-family: var(--font-text)">
+                    <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--yunda-maple)_18%,var(--yunda-petal)_82%)] text-xs text-[var(--yunda-maple)] font-bold">
+                      ?
+                    </span>
+                    <span class="min-w-0 flex-1">{{ c.stepAccordionLabel }}</span>
+                    <span class="shrink-0 text-lg text-[var(--yunda-maple)] leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+                  </summary>
+                  <div class="journey-step-details-body space-y-3.5 border-t border-[#e8e3dc] bg-white px-3.5 py-3.5 sm:px-4 sm:py-4">
+                    <div
+                      v-for="row in ([
+                        { key: 'you', label: c.whatYouDoLabel, segments: step.you },
+                        { key: 'we', label: c.whatWeDoLabel, segments: step.we },
+                        { key: 'out', label: c.outputsLabel, segments: step.outputs },
+                      ] as const)"
+                      :key="`${step.id}-detail-${row.key}`"
                     >
-                  </div>
-
-                  <h3 class="mt-4 px-1 text-[15px] font-bold leading-snug sm:text-[16px] lg:min-h-[2.75rem] lg:text-[17px]" style="font-family: var(--font-text)">
-                    {{ stepShortTitle(step.title) }}
-                  </h3>
-
-                  <details class="journey-step-details group mt-4 w-full border border-[#e0dbd4] rounded-xl bg-[#faf8f5] text-left shadow-[0_2px_10px_rgba(60,36,21,0.04)]">
-                    <summary class="flex shrink-0 cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-left text-sm text-[var(--yunda-bark)] leading-snug marker:content-none sm:px-3.5" style="font-family: var(--font-text)">
-                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--yunda-maple)_18%,var(--yunda-petal)_82%)] text-xs text-[var(--yunda-maple)] font-bold">
-                        ?
-                      </span>
-                      <span class="min-w-0 flex-1">{{ c.stepAccordionLabel }}</span>
-                      <span class="shrink-0 text-lg text-[var(--yunda-maple)] leading-none transition-transform duration-200 group-open:rotate-45">+</span>
-                    </summary>
-                    <div class="journey-step-details-body space-y-3.5 border-t border-[#e8e3dc] bg-white px-3.5 py-3.5 sm:px-4 sm:py-4">
-                      <div
-                        v-for="row in ([
-                          { key: 'you', label: c.whatYouDoLabel, segments: step.you },
-                          { key: 'we', label: c.whatWeDoLabel, segments: step.we },
-                          { key: 'out', label: c.outputsLabel, segments: step.outputs },
-                        ] as const)"
-                        :key="`${step.id}-detail-${row.key}`"
-                      >
-                        <p class="text-xs text-[var(--yunda-bark)] font-bold tracking-wide uppercase" style="font-family: var(--font-text)">
-                          {{ row.label }}
-                        </p>
-                        <p class="mt-1 text-sm text-[var(--yunda-bark)]/88 leading-[1.7]" style="font-family: var(--font-text)">
-                          <template v-for="(seg, segIndex) in row.segments" :key="`${step.id}-${row.key}-${segIndex}`">
-                            <NuxtLink
-                              v-if="seg.type === 'link'"
-                              :to="localePath(seg.to || '/')"
-                              class="text-[var(--yunda-maple)] underline decoration-[var(--yunda-maple)]/50 underline-offset-2 hover:text-[var(--yunda-bark)]"
-                            >
-                              {{ seg.text }}
-                            </NuxtLink>
-                            <template v-else>
-                              {{ seg.text }}
-                            </template>
+                      <p class="text-xs text-[var(--yunda-bark)] font-bold tracking-wide uppercase" style="font-family: var(--font-text)">
+                        {{ row.label }}
+                      </p>
+                      <p class="mt-1 text-sm text-[var(--yunda-bark)]/88 leading-[1.7]" style="font-family: var(--font-text)">
+                        <template v-for="(seg, segIndex) in row.segments" :key="`${step.id}-${row.key}-${segIndex}`">
+                          <NuxtLink
+                            v-if="seg.type === 'link'"
+                            :to="localePath(seg.to || '/')"
+                            class="text-[var(--yunda-maple)] underline decoration-[var(--yunda-maple)]/50 underline-offset-2 hover:text-[var(--yunda-bark)]"
+                          >
+                            {{ seg.text }}
+                          </NuxtLink>
+                          <template v-else>
+                            {{ seg.text }}
                           </template>
-                        </p>
-                      </div>
+                        </template>
+                      </p>
                     </div>
-                  </details>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
@@ -986,6 +1078,95 @@ useHead(() => ({
                 </p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full bg-[var(--yunda-petal)] py-14 lg:py-20" aria-labelledby="journey-experience-title">
+        <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
+            <div>
+              <h2 id="journey-experience-title" class="font-display text-[30px] font-semibold leading-[1.12] lg:text-[38px]">
+                {{ c.experienceTitle }}
+              </h2>
+              <p class="mt-5 text-[17px] text-[var(--yunda-bark)]/88 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+                {{ c.experienceIntro }}
+              </p>
+            </div>
+            <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+              <li
+                v-for="(item, index) in c.experienceBullets"
+                :key="`journey-experience-${index}`"
+                class="flex items-start gap-3 rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_18px_rgba(60,36,21,0.05)]"
+              >
+                <Icon name="radix-icons:check-circled" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--yunda-maple)]" />
+                <span class="text-[16px] text-[var(--yunda-bark)] leading-[1.65]" style="font-family: var(--font-text)">
+                  {{ item }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full bg-white py-14 lg:py-20" aria-labelledby="journey-story-title">
+        <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
+            <div>
+              <h2 id="journey-story-title" class="font-display text-[30px] font-semibold leading-[1.12] lg:text-[38px]">
+                {{ c.storyTitle }}
+              </h2>
+              <p class="mt-5 text-[17px] text-[var(--yunda-bark)]/88 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+                {{ c.storyIntro }}
+              </p>
+            </div>
+            <ul class="m-0 grid list-none gap-3 p-0">
+              <li
+                v-for="(item, index) in c.storyRules"
+                :key="`journey-story-rule-${index}`"
+                class="flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--yunda-maple)_25%,white_75%)] pb-3 last:border-b-0"
+              >
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--yunda-maple)_16%,white_84%)] text-xs font-bold text-[var(--yunda-maple)]">
+                  {{ index + 1 }}
+                </span>
+                <span class="text-[16px] text-[var(--yunda-bark)] leading-[1.7]" style="font-family: var(--font-text)">
+                  {{ item }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full bg-[var(--yunda-sky)] py-14 lg:py-20" aria-labelledby="journey-outcome-title">
+        <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
+          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
+            <div>
+              <h2 id="journey-outcome-title" class="font-display text-[30px] font-semibold leading-[1.12] lg:text-[38px]">
+                {{ c.outcomeTitle }}
+              </h2>
+              <p class="mt-5 text-[17px] text-[var(--yunda-bark)]/88 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+                {{ c.outcomeIntro }}
+              </p>
+            </div>
+            <ul class="m-0 grid list-disc gap-3 pl-5 marker:text-[var(--yunda-maple)] sm:grid-cols-2 sm:gap-x-10">
+              <li
+                v-for="(item, index) in c.outcomeBullets"
+                :key="`journey-outcome-${index}`"
+                class="pl-1 text-[16px] text-[var(--yunda-bark)] leading-[1.7]"
+                style="font-family: var(--font-text)"
+              >
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+          <div class="mt-10 rounded-[16px] bg-[var(--yunda-harvest)] px-5 py-5 sm:px-7">
+            <h3 class="font-display text-[22px] font-semibold leading-tight text-[var(--yunda-bark)] lg:text-[25px]">
+              {{ c.boundaryTitle }}
+            </h3>
+            <p class="mt-2 text-[15px] text-[var(--yunda-bark)]/90 leading-[1.75] lg:text-[16px]" style="font-family: var(--font-text)">
+              {{ c.boundaryBody }}
+            </p>
           </div>
         </div>
       </section>

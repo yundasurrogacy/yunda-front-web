@@ -1,0 +1,77 @@
+{
+  "publication_type": "stage10-clean-internal-review-and-faq",
+  "completed_at": "2026-11-28T16:38:34.104Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 8,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "insurance-and-art-risk-guide-2026",
+      "id": 193,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "surrogacy-financing-2026",
+      "id": 196,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "surrogate-application-and-family-member-surrogacy",
+      "id": 195,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "surrogacy-experience-and-success-stories",
+      "id": 194,
+      "changes": [
+        "added visible FAQ"
+      ],
+      "before_content_length": 6776,
+      "after_content_length": 7339,
+      "read_back_verified": true,
+      "updated_at": "2026-11-29T00:38:24.61577+08:00"
+    },
+    {
+      "route_id": "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "id": 162,
+      "changes": [],
+      "content_changed": false,
+      "read_back_verified": true
+    },
+    {
+      "route_id": "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign",
+      "id": 138,
+      "changes": [
+        "public source heading",
+        "added visible FAQ"
+      ],
+      "before_content_length": 26397,
+      "after_content_length": 27490,
+      "read_back_verified": true,
+      "updated_at": "2026-11-29T00:38:32.512008+08:00"
+    }
+  ],
+  "templateChecks": {
+    "detail_has_reviewer": true,
+    "index_has_reviewer": true
+  }
+}

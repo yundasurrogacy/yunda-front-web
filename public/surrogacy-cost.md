@@ -1,7 +1,7 @@
 # Surrogacy Cost Summary
 
 Canonical page: https://www.yundasurrogacy.com/surrogacy-cost
-Last updated: 2026-11-24
+Last updated: 2026-11-28
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary
@@ -61,6 +61,46 @@ Cost varies because each journey can differ by:
 - Singleton vs. twins.
 - Travel and logistics.
 - Agreement terms and approved reimbursements.
+
+## Financing and Budget Planning
+
+The current 2026 Yunda Surrogacy program estimate is **$142,750** for planning. The three listed planning stages are **$42,400**, **$66,850**, and **$33,500**. The estimate also includes a **$12,600 insurance review and premium planning budget**. These figures are planning estimates, not a final quote, fixed bill, insurance underwriting decision, or financing approval.
+
+Before comparing financial help, build a dated cash-flow plan that keeps these categories separate:
+
+- The surrogacy program estimate and its three scheduled planning amounts.
+- IVF and ART clinic fees, including consultation, medications, monitoring, retrieval, laboratory work, embryo creation, genetic testing, freezing, storage, thawing, and transfer.
+- Donor egg services and other egg-related clinic charges.
+- Embryo-related costs, including creation, testing, storage, and additional transfer attempts.
+- Gestational-carrier medical, pregnancy, insurance, travel, complication, multiples, and delivery-related costs that depend on the case.
+- Newborn medical care, pediatric care, NICU care, enrollment timing, and coverage gaps after birth.
+- Cash reserves and the timing of any approved reimbursement or unused-fund reconciliation.
+
+Compare savings, employer family-building benefits, fertility or surrogacy grants, scholarships, crowdfunding, personal installment loans, and secured borrowing by eligibility, funding timing, liquidity, total cost, and risk. Verify employer benefits and grant rules directly. Do not count an unconfirmed benefit, grant, fundraising amount, or award in the funding plan.
+
+For every loan offer, record the APR, interest rate, origination or documentation fees, optional insurance charges, late fees, fixed or variable rate, term, monthly payment, total scheduled repayment, first payment date, prepayment terms, net amount received after fees, and co-borrower responsibility. A longer term can lower the monthly payment while increasing total repayment.
+
+Home-equity loans and lines of credit use the home as collateral. Missed repayment can put the home at risk. A financing plan should also show what happens if the journey is delayed, costs increase, or unused program funds are reconciled after the loan repayment schedule begins.
+
+Yunda Surrogacy provides education, coordination, and case-management support. It does not recommend a specific lender, financial institution, grantmaker, financial product, or partner, and it does not provide financial advice. Independent financial, tax, and legal review may be appropriate when the decision involves substantial debt, collateral, or agreement obligations.
+
+## Financing Questions
+
+### Are there specific loans or grants available for surrogacy?
+
+Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees, and funding timing vary. Verify current terms directly before counting an option as available funding.
+
+### What should I consider when choosing a surrogacy loan or financial help?
+
+Review APR, interest rate, fees, term, monthly payment, total repayment, net amount received, fixed or variable rate, collateral, co-borrower responsibility, eligibility, funding timing, privacy, refund timing, and what happens if the journey is delayed or costs more.
+
+### How can I estimate the total expenses for surrogacy and related procedures?
+
+Start with the current **$142,750** program planning estimate, then add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical or travel budgets. Subtract only confirmed benefits or grants, and map each amount to its payment date and required reserve.
+
+### Is the $142,750 amount a financing quote?
+
+No. It is the current 2026 planning estimate shown on the cost page. Financing interest and fees, insurance coverage, clinic charges, medical events, and final accounting can change the amount a family needs.
 
 ## Related Topics
 

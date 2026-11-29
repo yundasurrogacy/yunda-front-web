@@ -46,13 +46,13 @@ const pagePath = '/single-parents-lgbtq'
 
 const translations = {
   en: {
-    seoTitle: 'California LGBTQ+ & Gay Surrogacy Agency | Yunda',
+    seoTitle: 'California LGBTQ+ & Gay Surrogacy Agency | Yunda Surrogacy',
     seoDescription:
       'LGBTQ-friendly California surrogacy agency support for gay couples, same-sex parents, lesbian couples, and single intended parents, including donor planning, surrogate matching, insurance review, and parentage coordination.',
     heroEyebrow: 'California LGBTQ+ surrogacy agency · Gay, same-sex and single parent support',
     heroTitle: 'California LGBTQ+, Gay & Same-Sex Surrogacy Support',
     heroBody:
-      'Yunda supports gay couples, lesbian couples, same-sex parents, LGBTQ+ intended parents, and single intended parents with inclusive surrogate matching, donor egg or donor sperm planning, IVF clinic coordination, parentage planning, insurance review, escrow planning, and bilingual case management. If you are comparing California gay surrogacy, a LGBTQ+ surrogacy agency in Los Angeles, or single parent surrogacy in the U.S., this page explains what changes for your path and what to plan before matching begins.',
+      'Yunda Surrogacy supports gay couples, lesbian couples, same-sex parents, LGBTQ+ intended parents, and single intended parents with inclusive surrogate matching, donor egg or donor sperm planning, IVF clinic coordination, parentage planning, insurance review, escrow planning, and bilingual case management. If you are comparing California gay surrogacy, an LGBTQ+ surrogacy agency in Los Angeles, or single parent surrogacy in the U.S., this page explains what changes for your path and what to plan before matching begins.',
     heroBullets: [
       'LGBTQ-friendly surrogate matching for gay, lesbian, same-sex and single intended parents',
       'Donor egg, donor sperm, embryo and IVF clinic coordination',
@@ -291,7 +291,7 @@ const translations = {
     faqs: [
       {
         q: 'Can LGBTQ+ couples pursue surrogacy in California?',
-        a: 'Yes. California is widely chosen by LGBTQ+ intended parents because it has supportive parentage pathways and experienced professionals in third-party reproduction. The exact legal steps depend on your family structure, embryos, residence and timing, so Yunda coordinates with qualified legal professionals rather than treating website content as legal advice.',
+        a: 'California has a legal framework for gestational surrogacy that many LGBTQ+ intended parents explore. The exact parentage steps depend on your family structure, embryos, residence, birth location, and timing. Yunda Surrogacy coordinates information with qualified legal professionals, and this page is educational rather than legal advice.',
       },
       {
         q: 'Can a single parent pursue surrogacy?',

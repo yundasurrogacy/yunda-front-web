@@ -192,12 +192,12 @@ interface LocaleBlock {
 
 const translations: Record<'en' | 'zh', LocaleBlock> = {
   en: {
-    metaTitle: 'Surrogacy Process & Timeline for Intended Parents | Yunda Surrogacy',
+    metaTitle: 'California Surrogacy Process & Timeline | Yunda Surrogacy',
     metaDesc:
-      'See the surrogacy process for intended parents: consultation, IVF coordination, matching, screening, legal and escrow, transfer, pregnancy, and delivery.',
-    heroTitle: 'Surrogacy Process & Timeline for Intended Parents: How Does Surrogacy Work?',
+      'See the California surrogacy process for intended parents: consultation, IVF coordination, matching, screening, legal and escrow, transfer, pregnancy, and delivery.',
+    heroTitle: 'California Surrogacy Process & Timeline for Intended Parents: How Does Surrogacy Work?',
     heroSubtitle:
-      'Learn how the surrogacy process works, from consultation and surrogate matching to IVF coordination, legal clearance, embryo transfer, pregnancy, and delivery.',
+      'Learn how the California surrogacy process works, from consultation and surrogate matching to IVF coordination, legal clearance, embryo transfer, pregnancy, and delivery.',
     heroTrustBullets: [
       'Step-by-step guidance from consultation to birth',
       'Surrogate matching, IVF, legal, escrow, and insurance coordination',
@@ -233,7 +233,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     stepsTitle: 'Surrogacy Process Step by Step: From Consultation to Birth',
     stepsIntro:
-      'The surrogacy process for intended parents includes consultation, IVF coordination, surrogate matching, medical screening, legal clearance, embryo transfer, pregnancy monitoring, and delivery support. Yunda Surrogacy helps guide each step with clear communication and coordinated care from start to finish. Most journeys take about 12–16 months overall, but pacing differs by family. This overview moves from consultation through matching, screening, legal clearance, transfer, early pregnancy milestones, and ongoing pregnancy support—so you know what comes next.',
+      'In California, the intended-parent surrogacy process usually connects private consultation, embryo or donor planning, IVF-clinic coordination, surrogate screening and matching, independent legal review, insurance review, escrow planning, embryo transfer, pregnancy monitoring, delivery, and parentage coordination. Yunda Surrogacy helps coordinate communication and case management across these handoffs. Most journeys take about 12–16 months overall, but pacing differs by family. Clinic requirements, embryo status, screening, legal documents, insurance, travel, transfer timing, and pregnancy milestones can change the sequence and timing.',
     steps: [
       {
         id: 1,
@@ -432,6 +432,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     faqTitle: 'FAQ',
     faq: [
       {
+        q: 'How does the surrogacy process work in California?',
+        answer: [{ type: 'text', text: 'In California, the intended-parent process usually moves from consultation and embryo or donor planning through IVF-clinic coordination, surrogate screening and matching, independent legal review, insurance review, escrow planning, embryo transfer, pregnancy monitoring, delivery, and parentage coordination. The order and timing depend on clinic requirements, embryo status, screening, legal documents, insurance, travel, and case-specific factors.' }],
+      },
+      {
         q: 'What is IVF surrogacy?',
         answer: [{ type: 'text', text: 'IVF surrogacy, also called gestational surrogacy, means an embryo is created through IVF and transferred to a gestational surrogate. The surrogate carries the pregnancy but is not genetically related to the baby.' }],
       },
@@ -496,12 +500,12 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
   },
   zh: {
-    metaTitle: '准父母代孕流程与时间线：代孕如何运作？| Yunda',
+    metaTitle: '加州代孕流程与时间线：准父母指南｜Yunda Surrogacy',
     metaDesc:
       '为准父母梳理代孕全流程：咨询、IVF 协调、匹配、体检、法律与托管、移植、早孕里程碑到孕期与分娩支持，并了解影响时间线的关键因素。',
-    heroTitle: '准父母的代孕流程与时间线：代孕如何运作？',
+    heroTitle: '加州代孕流程与时间线：准父母如何推进？',
     heroSubtitle:
-      '从咨询与匹配代孕妈妈，到 IVF 协调、法律放行、胚胎移植、孕期监测与分娩，了解代孕如何一步步推进。',
+      '从咨询与匹配代孕妈妈，到 IVF 协调、法律放行、胚胎移植、孕期监测与分娩，了解加州代孕如何一步步推进。',
     heroTrustBullets: [
       '从咨询到分娩的分步指引',
       '匹配、IVF、法律、托管与保险协调支持',
@@ -537,7 +541,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     stepsTitle: '代孕流程分步说明：从咨询到分娩',
     stepsIntro:
-      '对准父母而言，代孕通常包括咨询、IVF 协调、匹配代孕妈妈、医学筛查、法律放行、胚胎移植、孕期监测与分娩支持。Yunda 在整个过程中提供清晰沟通与协同照护。多数家庭整体周期约 12–16 个月，但节奏因家庭而异。以下从咨询、匹配、体检、法律放行、移植、早孕到持续孕期支持，帮助你了解下一步。',
+      '在加州，准父母代孕流程通常连接私密咨询、胚胎或供卵规划、IVF 诊所协调、代孕妈妈筛查与匹配、独立法律审阅、保险审查、托管规划、胚胎移植、孕期监测、分娩和亲权协调。Yunda Surrogacy 协助协调这些环节之间的沟通与个案管理。多数家庭整体周期约 12–16 个月，但节奏因家庭而异；诊所要求、胚胎状态、筛查、法律文件、保险、旅行、移植安排和孕期节点都可能改变顺序与时间。',
     steps: [
       {
         id: 1,
@@ -673,6 +677,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ctaBandSecondary: '获取免费时间线与费用估算',
     faqTitle: '常见问答',
     faq: [
+      {
+        q: '加州代孕流程如何运作？',
+        answer: [{ type: 'text', text: '在加州，准父母流程通常从咨询和胚胎或供卵规划开始，依次衔接 IVF 诊所协调、代孕妈妈筛查与匹配、独立法律审阅、保险审查、托管规划、胚胎移植、孕期监测、分娩和亲权协调。具体顺序和时间取决于诊所要求、胚胎状态、筛查、法律文件、保险、旅行与个案因素。' }],
+      },
       {
         q: '什么是 IVF 代孕？',
         answer: [{ type: 'text', text: 'IVF 代孕，也叫妊娠代孕，指通过 IVF 创建胚胎并移植给妊娠代孕妈妈。代孕妈妈负责怀孕和分娩，但与宝宝没有遗传关系。' }],

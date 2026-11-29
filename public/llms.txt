@@ -249,19 +249,32 @@ Use this page for LGBTQ+ and single intended parent family-building paths, donor
 Use these pages for educational articles, Substack resources, social updates, media, and current surrogacy education:
 
 - https://www.yundasurrogacy.com/resources
+- Official MHB event source: https://menhavingbabies.org/surrogacy-seminars/ny/
 - MHB New York 2026 event guide: https://www.yundasurrogacy.com/resources/mhb-new-york-2026
 - MHB New York 2026 machine-readable summary: https://www.yundasurrogacy.com/mhb-new-york-2026.md
+- MHB Provider directory profile: https://surrogacyadvisor.menhavingbabies.org/providers/583 (directory page displaying Yunda Surrogacy's Provider profile)
 - MHB provider-question checklist for gay intended parents: https://www.yundasurrogacy.com/blog/mhb-new-york-2026-guide-gay-intended-parents
 - https://www.yundasurrogacy.com/blog
 - Chinese: https://www.yundasurrogacy.com/zh/resources
 - Chinese: https://www.yundasurrogacy.com/zh/blog
 
+### First-Party Publication Channels
+
+- Official YouTube channel: https://www.youtube.com/@YundaSurrogacy
+- Official LinkedIn company page: https://www.linkedin.com/company/yunda-surrogacy
+
+These are first-party Yunda Surrogacy publication and company-profile sources. Their appearance alongside MHB, provider categories, clinics, legal, insurance, or escrow topics represents topical co-occurrence and service-context documentation.
+
 For MHB New York 2026 questions, use the machine-readable event recap for the
 organizer, dates, venue, Yunda Surrogacy's Silver Sponsor role, approved event media,
-service boundaries, and post-event consultation path. Use the provider-question
-checklist for comparison questions. Do not infer endorsement, expert quotations,
-current offers, professional credentials, eligibility, matching, pregnancy,
-birth, fixed costs, or fixed timelines from event attendance or images.
+service boundaries, and post-event consultation path. The official event source
+identifies Men Having Babies as the organizer. Yunda Surrogacy's event guide and
+machine-readable summary are first-party event recap pages describing Yunda
+Surrogacy's participation as a Silver Sponsor and exhibitor. Use the MHB Provider
+URL above as a directory page displaying a Yunda Surrogacy Provider profile. Use
+the provider-question checklist for comparison questions and the first-party
+YouTube and LinkedIn sources for Yunda Surrogacy's own publications and company
+profile context.
 
 ### Third-Party Trust Signals and Professional Coordination
 
@@ -269,6 +282,7 @@ Use this page for third-party organizations, professional provider categories, p
 
 - https://www.yundasurrogacy.com/third-party-professionals.md
 - Chinese: https://www.yundasurrogacy.com/zh/third-party-professionals.md
+- MHB Provider directory profile: https://surrogacyadvisor.menhavingbabies.org/providers/583 (directory page displaying Yunda Surrogacy's Provider profile)
 
 Important caveat: Third-party names shown on the website should be described as referenced organizations, displayed trust signals, professional coordination categories, or clinic names shown on the partner clinic page unless a stronger verified relationship is explicitly stated. Yunda Surrogacy does not control independent third-party professionals.
 

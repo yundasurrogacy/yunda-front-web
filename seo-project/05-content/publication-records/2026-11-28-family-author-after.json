@@ -1,0 +1,16 @@
+{
+  "publication_type": "family-author-normalization",
+  "completed_at": "2026-11-28T15:26:44.960Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "records": [
+    {
+      "route_id": "surrogate-application-and-family-member-surrogacy",
+      "id": 195,
+      "before_reference_author": "yunda",
+      "after_reference_author": "Yunda Surrogacy",
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T23:26:21.407619+08:00"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ const pageTitle = computed(() =>
 )
 const pageDescription = computed(() =>
   tt(
-    'Learn how much surrogates get paid in the U.S., what benefits are included, and how the surrogate payment schedule works, plus key surrogacy costs for families.',
+    'Understand how surrogate compensation is structured, which benefits and reimbursements may apply, how payment milestones are documented, and which family-side costs remain separate.',
     '了解美国代孕妈妈的补偿金额、包含的福利，以及代孕付款时间表的运作方式，同时说明家庭的主要代孕成本。',
   ),
 )
@@ -86,8 +86,8 @@ const payAccordions = computed(() => [
     title: tt('Bonuses and medical add-ons', '奖金与医疗附加项'),
     paragraphs: [
       tt(
-        'Your plan may include add-ons based on medical needs. If a doctor confirms multiples, I add a $10,000 multiples bonus. If you need a C-section, I add $5,000. Bed rest, household help, and childcare follow doctor notes and receipts. If you choose to pump milk, the stipend is $300/week. We also consider wage loss and, in very rare cases, organ-loss amounts ($3,000 partial hysterectomy, $6,000 total hysterectomy) after medical confirmation. These items keep paid surrogacy fair and safe.',
-        '补偿方案可能包含医疗需求相关的附加项。若医生确认多胎，可增加 $10,000 多胎奖金；如需剖宫产，可增加 $5,000。卧床、家务协助与托育依据医生证明和票据报销。若选择泵奶，津贴为 $300/周。我们也考虑误工补偿，极少数情况下按医疗确认设置器官损失补偿（半子宫切除 $3,000，全子宫切除 $6,000）。这些条目让代孕补偿更公平、更安全。',
+        'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
+        '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
       ),
     ],
   },
@@ -96,8 +96,8 @@ const payAccordions = computed(() => [
     title: tt('How and when you receive payment', '如何与何时收到补偿'),
     paragraphs: [
       tt(
-        'I use a clear surrogate payment schedule with independent escrow. Intended parents fund the trust in three stages under the 2026 customer estimate: $42,400 after medical-record pre-review approval, $66,850 after the legal documents become effective and are notarized, and $33,500 after pregnancy or heartbeat confirmation. The source separately describes a $20,000 reserve in two $10,000 deposits; use and reconciliation follow the estimate and written agreement. This structure supports on-time releases during pregnancy and at delivery. Unused funds settle after final accounting.',
-        '我们采用清晰的代孕付款时间表与独立托管。意向父母按照 2026 年客户费用说明分三笔入账：医疗记录预审通过后 $42,400，法律文件生效并完成公证后 $66,850，妊娠或心跳确认后 $33,500。来源文件另行说明总计 $20,000、分两期各 $10,000 的预存金；具体使用与结算以费用说明和书面协议为准。该结构支持孕期与分娩的准时发放，未使用资金在最终结算后处理。',
+        'A surrogate payment schedule should be written as milestones. It may address contract effectiveness, medication or transfer steps, pregnancy or heartbeat confirmation, later pregnancy milestones, delivery, postpartum items, and final accounting. An independent escrow or trust provider may release approved payments and reimbursements according to the agreement and submitted documentation. This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
+        '代孕付款时间表应以里程碑写入协议，可能涉及合同生效、用药或移植、确认妊娠或胎心、孕期后续节点、分娩、产后项目和最终结算。独立托管或信托机构可依据协议和提交材料发放获批补偿与报销。本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
       ),
       tt(
         'For trust administration, independent third-party providers manage the account according to the written agreement so approved payments and reimbursements remain documented.',
@@ -119,10 +119,10 @@ function togglePay(id: string) {
 }
 
 const compensationCards = computed(() => [
-  { label: tt('Clothing Allowance', '服装补贴'), value: '$1,000', icon: 'lucide:shirt' },
-  { label: tt('Monthly Allowance', '月度津贴'), value: tt('$300 (Total $5,500)', '$300（合计 $5,500）'), icon: 'radix-icons:calendar' },
-  { label: tt('Childcare Support', '托育支持'), value: tt('$250 / month (Total $4,500)', '$250/月（合计 $4,500）'), icon: 'radix-icons:heart-filled' },
-  { label: tt('Early Pregnancy / Transfer Bundle', '早期妊娠/移植补贴'), value: '$2,500', icon: 'radix-icons:star-filled' },
+  { label: tt('Clothing Allowance', '服装补贴'), value: tt('Estimate example', '预估示例'), icon: 'lucide:shirt' },
+  { label: tt('Monthly Allowance', '月度津贴'), value: tt('Agreement-based', '以协议为准'), icon: 'radix-icons:calendar' },
+  { label: tt('Childcare Support', '托育支持'), value: tt('Approved, case-specific', '获批后按个案确定'), icon: 'radix-icons:heart-filled' },
+  { label: tt('Early Pregnancy / Transfer Bundle', '早期妊娠/移植补贴'), value: tt('Agreement-based', '以协议为准'), icon: 'radix-icons:star-filled' },
 ])
 
 const compensationFactors = computed(() => [
@@ -131,8 +131,8 @@ const compensationFactors = computed(() => [
     title: tt('First-Time vs Repeat Surrogate Compensation', '首次与重复代孕补偿'),
     content: [
       tt(
-        'Repeat journeys often raise surrogate pay. A smooth prior pregnancy and a successful journey signal reliability.Agencies factor in medical history, delivery type, and communication style. Strong references and complete records help you get paid to be a surrogate at a higher level. This is how many “best paying surrogacy agencies” evaluate surrogate income in a fair, transparent way.',
-        '重复代孕通常带来更高补偿。顺利的既往妊娠与成功旅程代表可靠性。机构会参考病史、分娩方式与沟通表现。良好推荐与完整记录有助于提升补偿水平。这也是高口碑机构公平、透明评估补偿的方式。',
+        'First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. Medical history, clinic clearance, location, insurance, matching circumstances, agreement terms, and case-specific events also matter. Compare the complete written package instead of one headline rate.',
+        '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个 headline 金额。',
       ),
     ],
   },
@@ -141,8 +141,8 @@ const compensationFactors = computed(() => [
     title: tt('Location, insurance, and legal setup', '地区、保险与法律配置'),
     content: [
       tt(
-        'State rules and local clinic access matter. Surrogate-friendly states streamline approvals and reduce friction. A surrogate-friendly insurance plan lowers risk and protects the package. Counsel on both sides adds clarity. These factors influence surrogacy cost for the family and shape your final surrogate compensation without cutting corners. Solid coverage and clean contracts keep surrogate fees and reimbursements simple to manage.',
-        '州法律与诊所资源会影响流程。代孕友好州可简化审批、减少阻力。合适的保险方案可降低风险并保护补偿方案。双方律师能提升透明度。这些因素影响家庭的代孕成本，也决定你的最终补偿。完善的保险与合同让费用和报销更易管理。',
+        'California and other states can differ in legal process, agreement review, clinic access, insurance fit, travel, local costs, and program requirements. Insurance professionals should review exclusions, deductibles, coinsurance, premiums, claims handling, and any supplemental or cash-pay plan. Independent counsel should explain the agreement and state-specific legal questions. A state label alone does not establish a universal compensation rate.',
+        '加州与其他州可能在法律流程、协议审核、诊所资源、保险适配、出行、当地费用和项目要求上存在差异。保险专业人士应审查除外责任、自付额、共保、保费、理赔和补充或现金支付方案。独立律师应说明协议和州别法律问题。州别本身不能确定统一补偿标准。',
       ),
     ],
   },
@@ -151,8 +151,8 @@ const compensationFactors = computed(() => [
     title: tt('Pregnancy details and medical factors', '妊娠细节与医疗因素'),
     content: [
       tt(
-        'Singleton or twins makes a difference. Doctors may order extra monitoring, procedures, or a surgical delivery. Bed rest can change work plans and home care. Approved travel, childcare, and lactation choices also play a role. These items sit inside the package as line items, not surprises. Clear guidelines let you plan surrogate expenses and protect your surrogate income from start to finish.',
-        '单胎或多胎会影响补偿。医生可能安排额外监测、手术或剖宫产。卧床可能改变工作与家庭安排。批准的出行、托育与泌乳选择也会影响补偿。所有条目会明确列出而非临时增加，清晰的规则让你从开始到结束都能规划支出与收入。',
+        'Pregnancy details and medical events can change which support or reimbursement items are relevant. Extra monitoring, procedures, surgical delivery, bed rest, approved travel, childcare, or lactation choices should be tied to the agreement and documented when required. Ask which items are compensation, which are reimbursements, and what approval or receipt rules apply.',
+        '妊娠情况和医疗事件可能影响哪些支持或报销项目适用。额外监测、医疗操作、手术分娩、卧床、获批出行、托育或泌乳选择，应与协议对应，并在需要时留存材料。应确认哪些属于补偿、哪些属于报销，以及适用什么审批或票据规则。',
       ),
     ],
   },
@@ -161,8 +161,8 @@ const compensationFactors = computed(() => [
     title: tt('Agency support vs. going independent', '机构支持 vs 独立进行'),
     content: [
       tt(
-        'Agencies coordinate the match, the calendar, and the money flow. An independent trust account releases installments on time and documents every reimbursement. Families fund milestones; you receive the installments per the surrogate payment schedule. Searchers often ask for the “highest paying surrogacy agency,” but the real win comes from a complete package: fair surrogate pay, strong benefits, and consistent support.',
-        '机构负责匹配、时间线与资金流程。独立托管账户按时发放分期，并记录每笔报销。家庭按里程碑入账，你按时间表收款。很多人寻找“最高补偿机构”，但真正重要的是完整方案：公平补偿、完善福利与持续支持。',
+        'An agency can coordinate matching, scheduling, communication, and documentation. An independent escrow or trust provider may release installments and approved reimbursements according to the written agreement. Compare the complete package, professional roles, payment controls, support scope, and review process rather than choosing a program from a highest-paying headline.',
+        '机构可以协调匹配、时间线、沟通与文件。独立托管或信托机构可依据书面协议发放分期补偿和获批报销。应比较完整方案、专业人员职责、支付控制、支持范围和审核流程，不要只根据“最高补偿”标题选择项目。',
       ),
     ],
   },
@@ -172,7 +172,7 @@ const scheduleHighlights = computed(() => [
   {
     title: tt('How agencies manage surrogate payment schedules', '机构如何管理代孕付款时间表'),
     body: tt(
-      'Agencies manage surrogate payment schedules through a funded third-party trust. The trust tracks each milestone, releases surrogate compensation on time, and records reimbursements, so surrogacy payments and reimbursements stay organized and easy to audit.',
+      'A funded third-party escrow or trust provider may track milestones, release approved payments, and record reimbursements under the written agreement. Yunda Surrogacy can coordinate communication and documentation, while the provider controls its own account administration.',
       '机构通过第三方托管账户管理付款时间表。托管记录每个里程碑、按时发放补偿并记录报销，使支付清晰、便于核对。',
     ),
     icon: 'lucide:calendar-check',
@@ -180,7 +180,7 @@ const scheduleHighlights = computed(() => [
   {
     title: tt('Funding milestones', '入账里程碑'),
     body: tt(
-      'Families fund the trust in stages. They deposit after contract signing, again after medical clearance, and again after heartbeat confirmation. The account keeps a minimum balance for upcoming milestones. This schedule supports timely installments and avoids delays.',
+      'A family-side funding plan may use stages such as contract effectiveness, medical clearance, and pregnancy or heartbeat confirmation. The exact triggers, reserve requirements, and reconciliation rules come from the written agreement and the independent provider’s scope.',
       '家庭分阶段向托管账户入账：签约后、医疗清关后、心跳确认后。账户保留最低余额用于后续里程碑，确保分期及时发放。',
     ),
     icon: 'lucide:coins',
@@ -188,7 +188,7 @@ const scheduleHighlights = computed(() => [
   {
     title: tt('Installments during pregnancy', '孕期分期发放'),
     body: tt(
-      'The trust releases installments as you progress through the journey. Doctors confirm key points like transfer, pregnancy labs, and heartbeat. The trust pays each milestone according to the agreed plan, so you don’t chase payments or worry about timing.',
+      'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.',
       '随着流程推进，托管按里程碑发放补偿。医生确认移植、血检、心跳等关键节点后，托管按计划支付，无需追款。',
     ),
     icon: 'lucide:receipt',
@@ -196,7 +196,7 @@ const scheduleHighlights = computed(() => [
   {
     title: tt('Reimbursements and everyday expenses', '报销与日常费用'),
     body: tt(
-      'Approved surrogacy expenses—like childcare during required visits, doctor-ordered bed rest support, or travel tied to monitoring—go through the trust with receipts. Clear rules, simple documentation, and tracked disbursements keep reimbursements smooth.',
+      'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.',
       '获批的代孕费用（如就诊托育、医生要求的卧床支持、监测出行）通过托管报销并附票据。规则清晰、材料简单、发放可追踪。',
     ),
     icon: 'lucide:shield-check',
@@ -221,8 +221,8 @@ const scheduleHighlights = computed(() => [
 
 const packageCoverage = computed(() => [
   tt(
-    'Your plan includes agency coordination (surrogacy agency fees), surrogate compensation, trust administration, legal counsel for both sides, surrogate medical insurance, and life insurance. We also list everyday surrogacy expenses like allowances, childcare during required visits, and an early transfer/pregnancy bundle. You see each part before you fund the account, so the surrogacy price stays predictable.',
-    '方案包含机构协调（机构费用）、代孕补偿、托管管理、双方律师、代孕医疗保险与人身保险。同时列出日常费用，如津贴、就诊托育与早期移植/妊娠补贴。资金入账前即可看到全部项目，价格可预期。',
+    'The planning package may identify agency coordination, surrogate compensation, trust administration, independent legal counsel, insurance review, and case-specific benefits or reimbursements. It should also identify which items are estimates, which are paid as incurred, which require approval, and which are administered by an independent provider. Yunda Surrogacy coordinates information within its support role.',
+    '规划方案可能列出机构协调、代孕补偿、托管管理、独立律师、保险审查以及个案福利或报销，也应说明哪些是预估、哪些按实际发生支付、哪些需要审批，以及哪些由独立机构管理。Yunda Surrogacy在支持范围内协调信息。',
   ),
 ])
 
@@ -235,16 +235,16 @@ const packageExclusions = computed(() => [
 
 const insurancePoints = computed(() => [
   tt(
-    'We screen for surrogate-friendly insurance during Open Enrollment and present options that fit your needs and budget. If no suitable policy exists, we coordinate cash-pay with the local OB/hospital and align receipts in the trust. Employer plans often need a secondary policy, and no plan covers 100% of medical bills, so the family remains responsible for deductibles and coinsurance. This is how we keep the surrogacy cost plan realistic—and avoid surprises.',
-    '我们在开放投保期筛选代孕友好保险并提供选项。如无合适保单，将协调本地产科/医院的现金支付方案并在托管中对账。雇主计划通常需要第二保单，且没有任何计划覆盖 100% 医疗费用，家庭仍需承担自付额与共保。这可让成本规划更现实、避免意外。',
+    'An insurance professional should review whether an existing plan can be used for the specific gestational-surrogacy journey. Review exclusions, deductibles, coinsurance, premiums, claims handling, supplemental coverage, and cash-pay contingencies before relying on a plan. Yunda Surrogacy can coordinate information and communication, but the plan terms and professional review control.',
+    '保险专业人士应审查现有计划是否适用于具体妊娠代孕旅程，并在依赖保单前确认除外责任、自付额、共保、保费、理赔、补充保障和现金支付预案。Yunda Surrogacy可以协调信息和沟通，但最终以保单条款和专业审核为准。',
   ),
   tt(
-    'Families fund a third-party trust (escrow). Families deposit in milestones—at contract, after medical clearance, and after heartbeat—then maintain a small balance for upcoming items. The trust releases installments and approved reimbursements on schedule, which keeps surrogacy payment timing clean and protects your surrogate cost plan end-to-end.',
-    '家庭向第三方托管账户分阶段入账：签约、医疗清关、心跳确认后，并保留小额余额用于后续项目。托管按计划发放分期与报销，保证支付时间清晰，保护整体费用规划。',
+    'An independent escrow or trust provider may hold funds and release approved installments or reimbursements after the milestones and documentation stated in the agreement. Ask who provides statements, which releases require approval or receipts, how changes are handled, and how final accounting is completed.',
+    '独立托管或信托机构可依据协议规定的里程碑和材料要求保管资金并发放获批分期或报销。应确认谁提供账单、哪些发放需要审批或票据、流程变化如何处理，以及如何完成最终结算。',
   ),
   tt(
-    'An experienced escrow partner manages the trust with online tracking, and specialized counsel supports contracts and parentage. Our team runs weekly reports, bilingual support, and transparent accounting, so the surrogacy price and disbursements stay visible from day one. If you need staged funding, we can map surrogacy financing options to each milestone.',
-    '经验丰富的托管方提供在线追踪，专业律师支持合同与亲权。团队每周报表、双语支持与透明对账，让费用与发放从第一天起清晰可见。如需分期融资，可按里程碑制定方案。',
+    'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
+    '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy在支持范围内协调沟通和个案文件。',
   ),
 ])
 
@@ -253,8 +253,8 @@ const protectionSections = computed(() => [
     title: tt('Insurance: design it to fit gestational surrogacy', '保险：为妊娠代孕量身设计'),
     content: [
       tt(
-        'We screen for surrogate-friendly plans during Open Enrollment. If a plan works, we recommend options and the family chooses based on needs and budget. If a plan does not fit, we coordinate with the local OB and hospital and set a clear cash-pay path. Employer plans often need a secondary policy. No policy covers 100%, so families remain responsible for deductibles and coinsurance. This keeps surrogacy cost realistic and avoids surprises.',
-        '我们在开放投保期筛选代孕友好保单，推荐可选方案供家庭根据需求与预算选择。如无合适保单，将协调本地产科/医院现金支付路径。雇主计划常需第二保单，且无保单能覆盖 100%。家庭需承担自付额与共保，从而保持成本现实并避免意外。',
+        'Insurance fit is case-specific. An insurance professional should review the plan’s exclusions, deductibles, coinsurance, premiums, claims process, supplemental options, and cash-pay contingencies for the journey. A plan label or state location alone does not establish coverage.',
+        '保险适配取决于个案。保险专业人士应针对旅程审查保单除外责任、自付额、共保、保费、理赔流程、补充方案和现金支付预案。保单名称或所在州本身不能证明已获得覆盖。',
       ),
     ],
   },
@@ -262,8 +262,8 @@ const protectionSections = computed(() => [
     title: tt('Escrow: fund once, pay on schedule', '托管：一次入账，按时发放'),
     content: [
       tt(
-        'Families fund a third-party trust at key milestones like contract signing, medical clearance, and heartbeat confirmation. The trust then releases installments and approved reimbursements on time. Independent escrow can provide transaction tracking and documented disbursements, with controls defined by the provider and written agreement.',
-        '家庭在签约、医疗清关与心跳确认等关键节点向第三方托管入账，托管按时发放分期与报销。独立托管可提供交易追踪与发放记录，具体控制方式以托管机构和书面协议为准。',
+        'A third-party escrow or trust provider may release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, which releases require documents, how changes or delays are handled, and when final accounting is provided.',
+        '第三方托管或信托机构可按协议规定的里程碑发放分期和获批报销。应确认谁持有资金、哪些发放需要材料、变化或延迟如何处理，以及何时提供最终结算。',
       ),
     ],
   },
@@ -271,7 +271,7 @@ const protectionSections = computed(() => [
     title: tt('Legal: independent counsel and parentage orders', '法律：独立律师与亲权裁定'),
     content: [
       tt(
-        'Both sides use dedicated counsel. Lawyers draft and review the surrogacy agreement, insurance terms, and risk language. Before birth, counsel completes the pre-birth parentage process, so the hospital lists the intended parents on the birth certificate. Clear contracts protect surrogate pay, define surrogacy expenses, and support compliant compensated surrogacy.',
+        'Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.',
         '双方均有专属律师，负责合同、保险条款与风险条款的起草与审核。产前完成亲权裁定，使医院可在出生证明上列示意向父母。清晰合同保护补偿、明确费用并确保合规。',
       ),
     ],
@@ -280,8 +280,8 @@ const protectionSections = computed(() => [
     title: tt('Reimbursements and documentation', '报销与文件管理'),
     content: [
       tt(
-        'The trust pays approved items tied to medical need and the agreement. Bed rest, childcare, and household help require physician notes and receipts. The team records every disbursement, which keeps surrogacy payment transparent and ties each item back to the contract.',
-        '托管支付与医疗需求及合同相关的获批项目。卧床、托育与家务协助需医生证明与票据。团队记录每笔发放，保证支付透明并与合同对应。',
+        'Approved reimbursements should be tied to the written agreement and may require receipts, physician notes, travel records, or other documentation. The payment record should show the item, approval path, release date, and relationship to the agreement.',
+        '获批报销应与书面协议对应，并可能需要票据、医生证明、出行记录或其他材料。支付记录应显示项目、审批路径、发放日期及其与协议的关系。',
       ),
     ],
   },
@@ -289,8 +289,8 @@ const protectionSections = computed(() => [
     title: tt('Why this structure builds trust', '为什么这种结构能建立信任'),
     content: [
       tt(
-        'A specialist escrow partner manages funds for the whole journey, and an insurance expert helps design coverage for gestational surrogacy. The service framework combines medical, legal, and trust management to protect each step. This reduces risk, supports on-time surrogate compensation, and keeps the total cost of surrogacy under control.',
-        '专业托管伙伴管理全程资金，保险专家设计妊娠代孕覆盖。该服务框架整合医疗、法律与托管管理，减少风险、确保补偿准时并控制总体成本。',
+        'A clear protection process identifies the roles of the escrow provider, independent counsel, insurance professional, clinic, and agency. Each role has its own scope. Written payment and reimbursement rules make the journey easier to track without turning coordination into a guarantee of coverage or payment.',
+        '清晰的保障流程应明确托管机构、独立律师、保险专业人士、诊所和机构各自的职责范围。书面的付款和报销规则有助于追踪旅程，但协调服务不等于保障或付款承诺。',
       ),
     ],
   },
@@ -307,14 +307,14 @@ const processSteps = computed(() => [
   {
     title: tt('Step 2 — Matching & Trust Setup', '步骤 2 — 匹配与托管设置'),
     description: tt(
-      'We present qualified profiles and arrange a meet call. After you confirm the match, the family opens a third-party trust and funds the first milestone. This trust later pays the surrogate payment schedule and approved surrogacy expenses.',
+      'After eligibility and matching reviews, the parties can discuss a potential match. If the match proceeds, the written agreement identifies funding, escrow, payment milestones, and approved expenses. Yunda Surrogacy coordinates communication and case records within its agreed scope.',
       '我们提供合格资料并安排沟通。确认匹配后，家庭开设第三方托管并入账首个里程碑，后续用于分期补偿与报销。',
     ),
   },
   {
     title: tt('Step 3 — Legal & Contracts', '步骤 3 — 法律与合同'),
     description: tt(
-      'Independent lawyers draft and review the agreement. Counsel also plans the pre-birth parentage (PBO) so the hospital lists the intended parents at delivery. Clear contracts protect surrogate compensation and keep paid surrogacy compliant.',
+      'Independent lawyers draft and review the agreement and address any applicable pre-birth parentage process. Counsel confirms the legal documents and timing for the individual case. Yunda Surrogacy supports coordination and document flow without giving legal advice.',
       '独立律师起草并审核合同，同时规划产前亲权裁定，确保医院在分娩时列示意向父母。清晰合同保护补偿并确保合规。',
     ),
   },
@@ -328,15 +328,15 @@ const processSteps = computed(() => [
   {
     title: tt('Step 5 — Pregnancy Milestones & Installments', '步骤 5 — 孕期里程碑与分期发放'),
     description: tt(
-      'The clinic confirms pregnancy with labs and a heartbeat scan. Each milestone triggers the next installment from escrow per the surrogate payment schedule. Our team checks in weekly, helps with appointments, and documents reimbursements.',
-      '诊所通过化验与心跳确认妊娠，每个里程碑触发托管发放下一笔。团队每周跟进，协助就诊并记录报销。',
+      'The clinic confirms medical milestones such as pregnancy labs and a heartbeat scan. Approved payment or reimbursement steps then follow the written agreement and escrow process. Communication frequency, appointment coordination, and document support depend on the agreed case scope.',
+      '诊所通过化验与心跳确认妊娠，后续付款或报销步骤以书面协议和托管流程为准。沟通频率、就诊协调和文件支持取决于约定范围。',
     ),
   },
   {
     title: tt('Step 6 — Birth, Parentage, and Postpartum Support', '步骤 6 — 分娩、亲权与产后支持'),
     description: tt(
-      'Legal finishes parentage steps before birth. The birth certificate lists the intended parents at the hospital. We help with discharge, newborn paperwork, and final accounting. This closes the flow of surrogate pay and keeps the surrogacy cost record clear.',
-      '法律在分娩前完成亲权步骤，出生证明列示意向父母。我们协助出院、新生儿文件与最终对账，完成补偿闭环并保持费用记录清晰。',
+      'Legal counsel handles applicable parentage steps and confirms the documents and timing for the individual case. The clinic, hospital, attorneys, and family coordinate the required records. Yunda Surrogacy can help organize communication and administrative follow-up within the agreed scope.',
+      '独立律师负责适用的亲权步骤，并确认个案所需文件和时间。诊所、医院、律师与家庭协调所需记录，Yunda Surrogacy可在约定范围内协助沟通和行政跟进。',
     ),
   },
 ])
@@ -352,7 +352,7 @@ const faqQuestions = computed(() => [
   {
     question: tt('How much do surrogates get paid in the U.S.?', '美国代孕妈妈一般能获得多少补偿？'),
     answer: tt(
-      'Surrogate pay in the U.S. varies by agency, state, experience, insurance, agreement terms, and pregnancy-related events. Yunda explains a $50,000 base compensation amount plus an estimated $11,000 benefits/support package for qualified surrogate candidates, but final compensation depends on eligibility, agreement review, and approved items.',
+      'Surrogate pay in the U.S. varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Current site materials use a $50,000 base compensation estimate plus an estimated $11,000 benefits/support package as review inputs for qualified candidates. Final terms depend on eligibility, independent review, the written agreement, and approved items.',
       '美国代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而变化。孕达为符合条件的代孕妈妈候选人说明 $50,000 基础补偿与预估 $11,000 福利支持方案，但最终金额取决于资格、协议审核和获批项目。',
     ),
   },
@@ -405,7 +405,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational carrier compensation, benefits, escrow, and payment schedule',
   audience: 'Potential gestational carriers and intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-06-29',
+  dateModified: '2026-11-28',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Compensation Guidance',
@@ -754,7 +754,7 @@ useHead(() => ({
           </h2>
           <div class="mx-auto mt-4 h-1 w-32 animate-fade-in-up rounded-full bg-[var(--primary-brown)]" style="animation-delay: 200ms;" />
           <p class="mx-auto mt-6 max-w-200 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 300ms;">
-            {{ tt('Paid surrogacy follows a clear surrogate payment schedule. Intended parents fund a third-party trust. The trust then handles surrogacy payment installments and approved reimbursements on time. This structure protects surrogate pay and keeps every surrogate compensation step transparent.', '有偿代孕遵循清晰的付款时间表。意向父母向第三方托管入账，由托管按时发放补偿与报销。该结构保护补偿并保持每一步透明。') }}
+            {{ tt('Paid surrogacy should follow a written payment schedule. Intended parents may fund an independent third-party trust, which can release approved installments and reimbursements under the agreement. The provider’s release process and the case documents determine timing.', '有偿代孕遵循清晰的付款时间表。意向父母向第三方托管入账，由托管按时发放补偿与报销。该结构保护补偿并保持每一步透明。') }}
           </p>
         </div>
 

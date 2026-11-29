@@ -1,0 +1,66 @@
+{
+  "publication_type": "p2-new-york-and-embryo-transfer-cms-create",
+  "completed_at": "2026-11-28T12:36:26.833Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 2,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "changed_fields": [
+        "route_id",
+        "title",
+        "content",
+        "en_title",
+        "en_content",
+        "seo_title",
+        "seo_description",
+        "en_seo_title",
+        "en_seo_description",
+        "category",
+        "cover_img_url",
+        "tags",
+        "reference_author"
+      ],
+      "read_back_fields_verified": true,
+      "read_back": {
+        "id": 191,
+        "route_id": "new-york-surrogacy-guide",
+        "en_title": "New York Surrogacy Guide for Intended Parents",
+        "en_seo_title": "New York Surrogacy Guide | Contracts & Parentage",
+        "en_seo_description": "Learn how New York surrogacy agreements, parentage orders, independent lawyers, insurance, escrow, agency screening, clinic handoffs, and international cases fit together.",
+        "en_content_length": 34107,
+        "updated_at": "2026-11-28T20:36:18.432703+08:00"
+      }
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "changed_fields": [
+        "route_id",
+        "title",
+        "content",
+        "en_title",
+        "en_content",
+        "seo_title",
+        "seo_description",
+        "en_seo_title",
+        "en_seo_description",
+        "category",
+        "cover_img_url",
+        "tags",
+        "reference_author"
+      ],
+      "read_back_fields_verified": true,
+      "read_back": {
+        "id": 192,
+        "route_id": "embryo-transfer-and-success-factors",
+        "en_title": "Embryo Transfer and Surrogacy Success Factors",
+        "en_seo_title": "Embryo Transfer Success Factors | Yunda Surrogacy",
+        "en_seo_description": "Learn how embryo transfer works in surrogacy, how frozen embryos and clinic data are assessed, and why implantation, pregnancy, and live birth differ.",
+        "en_content_length": 27366,
+        "updated_at": "2026-11-28T20:36:25.494533+08:00"
+      }
+    }
+  ]
+}

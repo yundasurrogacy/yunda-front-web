@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T03:14:03.991Z",
+  "generatedAt": "2026-11-28T03:56:40.195Z",
   "sections": {
     "en": [
       {
@@ -65,6 +65,22 @@
           {
             "href": "/egg-donation",
             "label": "Egg Donation Guide"
+          },
+          {
+            "href": "/sperm-donors",
+            "label": "Sperm Donor Guide"
+          },
+          {
+            "href": "/sperm-donor-requirements",
+            "label": "Sperm Donor Requirements"
+          },
+          {
+            "href": "/sperm-donor-process",
+            "label": "Sperm Donation Process"
+          },
+          {
+            "href": "/sperm-donor-compensation",
+            "label": "Sperm Donor Compensation"
           },
           {
             "href": "/partner-ivf-clinics",
@@ -157,6 +173,26 @@
           {
             "href": "/blog",
             "label": "Blog Index"
+          },
+          {
+            "href": "/blog/a-meaningful-step-toward-another-familys-dream",
+            "label": "A Meaningful Step Toward Another Family’s Dream"
+          },
+          {
+            "href": "/blog/a-gift-that-goes-beyond-one-moment",
+            "label": "A Gift That Goes Beyond One Moment"
+          },
+          {
+            "href": "/blog/choosing-trust-along-the-way",
+            "label": "Choosing Trust Along the Way"
+          },
+          {
+            "href": "/blog/a-new-beginning-with-experience-behind-her",
+            "label": "A New Beginning, With Experience Behind Her"
+          },
+          {
+            "href": "/blog/postpartum-support-after-surrogacy",
+            "label": "Postpartum Support After Surrogacy: Recovery Planning and Follow-Up Questions"
           },
           {
             "href": "/blog/surrogacy-birth-plan",
@@ -436,7 +472,7 @@
           },
           {
             "href": "/blog/how-to-afford-surrogacy",
-            "label": "How to Afford Surrogacy"
+            "label": "How to Afford Surrogacy: 2026 Cost Planning and Financing"
           },
           {
             "href": "/blog/the-7-most-asked-questions-about-becoming-an-egg-donor",
@@ -468,11 +504,11 @@
           },
           {
             "href": "/blog/Surrogacy-Insurance-A-2025-Coverage-Guide",
-            "label": "Surrogacy & Insurance: A Coverage Guide"
+            "label": "Surrogacy Insurance: A Coverage Guide for Intended Parents"
           },
           {
             "href": "/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California",
-            "label": "Surrogacy Cost With Insurance in California"
+            "label": "Surrogacy Cost With Insurance in California: 2026 Planning Guide"
           },
           {
             "href": "/blog/The-Gay-Surrogacy-Journey-Plan-Match-Welcome-Baby",
@@ -504,7 +540,7 @@
           },
           {
             "href": "/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning",
-            "label": "Surrogacy Cost Breakdown: Six Budget Categories"
+            "label": "Surrogacy Cost Breakdown: 2026 Planning Reference"
           },
           {
             "href": "/blog/Surrogate-Mother-Requirements-2025-Qualifications-Key-Criteria",
@@ -515,7 +551,7 @@
             "label": "Surrogate Salary vs. Compensation and Benefits"
           }
         ],
-        "note": "Posts fetched from API: 89 items.",
+        "note": "Posts fetched from API: 94 items.",
         "className": "section-blog"
       }
     ],
@@ -583,6 +619,22 @@
           {
             "href": "/zh/egg-donation",
             "label": "卵子捐赠指南"
+          },
+          {
+            "href": "/zh/sperm-donors",
+            "label": "捐精指南"
+          },
+          {
+            "href": "/zh/sperm-donor-requirements",
+            "label": "捐精资格要求"
+          },
+          {
+            "href": "/zh/sperm-donor-process",
+            "label": "捐精流程"
+          },
+          {
+            "href": "/zh/sperm-donor-compensation",
+            "label": "捐精补偿"
           },
           {
             "href": "/zh/partner-ivf-clinics",
@@ -675,6 +727,10 @@
           {
             "href": "/zh/blog",
             "label": "博客列表"
+          },
+          {
+            "href": "/zh/blog/postpartum-support-after-surrogacy",
+            "label": "代孕产妇产后支持：恢复计划和后续问题"
           },
           {
             "href": "/zh/blog/surrogacy-birth-plan",
@@ -954,7 +1010,7 @@
           },
           {
             "href": "/zh/blog/how-to-afford-surrogacy",
-            "label": "如何承担代孕费用"
+            "label": "如何负担代孕费用：2026 年预算与融资规划"
           },
           {
             "href": "/zh/blog/the-7-most-asked-questions-about-becoming-an-egg-donor",
@@ -986,11 +1042,11 @@
           },
           {
             "href": "/zh/blog/Surrogacy-Insurance-A-2025-Coverage-Guide",
-            "label": "代孕与保险：保障范围指南"
+            "label": "代孕保险：准父母保障范围指南"
           },
           {
             "href": "/zh/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California",
-            "label": "加州有保险情况下的代孕费用"
+            "label": "加州代孕保险费用：2026 年规划指南"
           },
           {
             "href": "/zh/blog/The-Gay-Surrogacy-Journey-Plan-Match-Welcome-Baby",
@@ -1022,7 +1078,7 @@
           },
           {
             "href": "/zh/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning",
-            "label": "代孕费用明细：美国家庭代孕费用透明化"
+            "label": "代孕费用拆分：2026 年规划参考"
           },
           {
             "href": "/zh/blog/Surrogate-Mother-Requirements-2025-Qualifications-Key-Criteria",
@@ -1033,7 +1089,7 @@
             "label": "代孕妈妈的补偿与福利：需要了解的关键信息"
           }
         ],
-        "note": "从接口获取文章：89篇。",
+        "note": "从接口获取文章：90篇。",
         "className": "section-blog"
       }
     ]

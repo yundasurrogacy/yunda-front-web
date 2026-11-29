@@ -1,0 +1,19 @@
+{
+  "publication_type": "p2-tighten-ny-seo-description",
+  "completed_at": "2026-11-28T12:49:38.753Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 1,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "before_description": "Learn how New York surrogacy agreements, parentage orders, independent lawyers, insurance, escrow, agency screening, clinic handoffs, and international cases fit together.",
+      "after_description": "Learn New York surrogacy agreement, parentage, counsel, insurance, escrow, agency screening, clinic handoff, and international case basics.",
+      "before_length": 171,
+      "after_length": 139,
+      "content_preserved": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T20:48:53.53992+08:00"
+    }
+  ]
+}

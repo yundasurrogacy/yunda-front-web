@@ -18,8 +18,8 @@ const pageTitle = computed(() =>
 )
 const pageDescription = computed(() =>
   tt(
-    'Become a surrogate in California with Yunda Surrogacy. Enjoy safe, legal, and rewarding gestational surrogacy, full support.',
-    '在 Yunda 成为加州代孕妈妈，享受安全、合法、值得信赖的妊娠代孕与全程支持。',
+    'Explore gestational surrogacy requirements, program steps, and coordination support in California. Eligibility, medical, and legal decisions are reviewed case by case.',
+    '了解加州妊娠代孕要求、项目步骤与协调支持。资格、医疗和法律决定需要结合个案审核。',
   ),
 )
 
@@ -37,8 +37,8 @@ useHead(() => ({
     {
       property: 'og:description',
       content: tt(
-        'Learn California surrogate requirements, surrogate pay ranges and application steps. Yunda Surrogacy supports Southern California surrogates with full legal and medical guidance..',
-        '了解加州代孕妈妈要求、补偿区间与申请步骤。Yunda 为南加州代孕妈妈提供完整的法律与医疗支持。',
+        'Learn about California surrogate requirements, program steps, compensation questions, and coordination support. Eligibility and professional decisions are reviewed case by case.',
+        '了解加州代孕妈妈要求、项目步骤、补偿问题与协调支持。资格及专业决定需要结合个案审核。',
       ),
     },
     {
@@ -69,22 +69,29 @@ const faqs = computed(() => [
   {
     question: tt('Is surrogacy legal in California?', '在加州代孕合法吗？'),
     answer: tt(
-      'Yes, surrogacy in California is completely legal and highly protected by state law. California is known as one of the most surrogate-friendly states in the U.S. Both gestational surrogacy and compensated surrogacy are recognized and supported here. The law ensures that every surrogate\'s rights are clear and respected, and that intended parents become the baby\'s legal parents through a court order before birth. This legal foundation makes California one of the safest places in the world to become a surrogate.',
-      '是的，加州代孕完全合法，并且受到州法律强有力的保护。加州被认为是美国最友好的代孕州之一，妊娠代孕与有偿代孕均被认可并受到支持。法律确保代孕妈妈的权利清晰、受尊重，并通过产前法院裁定确认意向父母的法定亲权，使加州成为全球最安全的代孕地区之一。',
+      'California has a legal framework that recognizes gestational surrogacy, but the legal path, agreement, and parentage steps depend on current law and individual facts. An independent attorney should explain the applicable process and your rights before you proceed.',
+      '加州有承认妊娠代孕的法律框架，但具体法律路径、协议和亲权步骤取决于现行法律与个案情况。开始前应由独立律师解释适用流程和你的权利。',
     ),
   },
   {
     question: tt('How much do surrogates get paid in California?', '加州代孕妈妈能获得多少补偿？'),
     answer: tt(
-      'Compensation for surrogates in California depends on experience, location, and personal circumstances. Most surrogates receive total compensation in the range of $60,000 to $80,000, with additional allowances for maternity needs, travel, and childcare. Yunda Surrogacy ensures that every surrogate\'s pay is transparent, fair, and protected by legal contracts and secure trust accounts. The financial side is handled carefully, so you can focus on your health and the joy of the journey.',
-      '补偿金额取决于经验、地区和个人情况。大多数代孕妈妈的总补偿在 $60,000–$80,000 区间，并另有孕期需求、出行与托育补贴。Yunda 确保每位代孕妈妈的补偿透明、公平，并由法律合同与托管账户保障，让你可以专注健康和旅程中的喜悦。',
+      'Surrogate compensation, reimbursements, and benefits vary with current program terms, experience, location, personal circumstances, and the written agreement. Review the payment schedule and related terms with your independent attorney before signing.',
+      '代孕妈妈的补偿、报销和福利会因当前项目条款、经验、地区、个人情况和书面协议而不同。签署前应与独立律师审核付款安排及相关条款。',
     ),
   },
   {
     question: tt('How do I apply to be a surrogate in California?', '如何在加州申请成为代孕妈妈？'),
     answer: tt(
-      'To apply to become a surrogate in California with Yunda Surrogacy, start by filling out our online application form. After submitting your application, our team will review it and reach out to schedule an initial phone consultation. If you meet the basic requirements, we will guide you through the next steps, including medical and psychological screenings, legal consultations, and matching with intended parents. Throughout the process, we provide full support and clear communication to ensure you feel confident and cared for every step of the way.',
-      '在 Yunda 申请成为加州代孕妈妈，从线上申请表开始。提交后，我们会审核并安排电话初访。如果符合基本条件，将进入后续流程，包括医疗与心理筛查、法律咨询及匹配意向父母。全程提供清晰沟通与支持，让你每一步都安心、有保障。',
+      'To apply to become a surrogate in California with Yunda Surrogacy, start with the online application form. The team can review the information and discuss an initial call. If the initial information fits the program criteria, the next stages may include medical and psychological screening, independent legal review, and intended-parent matching. Eligibility, screening, matching, and timing remain case-specific.',
+      '在 Yunda 申请成为加州代孕妈妈，可以先填写线上申请表。团队会审核资料并沟通初步电话安排。如果初步资料符合项目条件，后续可能包括医疗与心理筛查、独立法律审阅和意向父母匹配。资格、筛查、匹配和时间安排都取决于个案。',
+    ),
+  },
+  {
+    question: tt('Can I find a surrogate mother near me in California?', '我能在加州附近找到代孕妈妈吗？'),
+    answer: tt(
+      'A “surrogate mother near me in California” search does not establish that a suitable candidate is available nearby. Location can affect clinic access, travel, communication, screening, legal coordination, and timing. Yunda Surrogacy can review the case and current program intake, but matching, pregnancy, legal, and medical outcomes remain case-specific and are not guaranteed.',
+      '搜索“加州附近的代孕妈妈”并不代表附近一定有合适候选人。地区可能影响诊所就诊、出行、沟通、筛查、法律协调和时间安排。Yunda Surrogacy 可以了解个案与当前项目受理情况，但匹配、妊娠、法律和医疗结果都取决于个案，无法预先保证。',
     ),
   },
 ])
@@ -111,20 +118,6 @@ function scrollToSection(sectionId: string) {
   }
 }
 
-const targetNumbers = {
-  compensation: 70000,
-  years: 15,
-  families: 1000,
-}
-
-type AnimatedKey = keyof typeof targetNumbers
-
-// 數字計數器動畫
-const animatedNumbers = ref<Record<AnimatedKey, number>>({
-  compensation: 0,
-  years: 0,
-  families: 0,
-})
 const applicationSteps = computed(() => [
   {
     title: tt('Complete a short surrogate application', '完成简短申请'),
@@ -157,8 +150,8 @@ const applicationSteps = computed(() => [
   {
     title: tt('Begin your IVF cycle and pregnancy', '开始 IVF 周期与妊娠'),
     description: tt(
-      'Once everything is approved, you start medications, embryo transfer and prenatal care with full support from the Yunda team.',
-      '一切批准后，你将开始用药、胚胎移植及孕期照护，Yunda 全程支持。',
+      'After the required approvals, the clinic directs medications, embryo transfer, and prenatal care. Yunda coordinates communication, scheduling, and case updates within the agreed program scope.',
+      '完成所需审核后，由诊所指导用药、胚胎移植和孕期照护。Yunda 在约定的项目范围内协调沟通、排期和个案更新。',
     ),
   },
 ])
@@ -176,7 +169,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
     serviceType: 'Gestational carrier recruitment and support in California',
     areaServed: ['California', 'United States'],
     audience: 'Potential gestational carriers / surrogate applicants',
-    description: 'Support for women who want to become gestational carriers in California, including eligibility review, surrogate requirements, compensation guidance, legal protection, medical and psychological screening coordination, matching, IVF preparation, and pregnancy support.',
+    description: 'Coordination for women who want to become gestational carriers in California, including eligibility review, surrogate requirements, compensation guidance, independent legal review, medical and psychological screening coordination, matching discussions, IVF preparation, and pregnancy updates.',
   },
   breadcrumbs: [
     { name: 'Home', url: '/' },
@@ -229,40 +222,6 @@ const activeCity = computed(
 function setActiveCity(city: CoverageCity) {
   activeCityId.value = city.id
 }
-// 滾動動畫觀察器
-const observerOptions = {
-  threshold: 0.5,
-  rootMargin: '0px 0px -100px 0px',
-}
-
-function animateNumbers() {
-  const duration = 2000 // 2 seconds
-  const steps = 60
-  const stepDuration = duration / steps
-
-  const keys = Object.keys(targetNumbers) as AnimatedKey[]
-
-  keys.forEach((key) => {
-    const target = targetNumbers[key]
-    const increment = target / steps
-    let current = 0
-
-    const timer = setInterval(() => {
-      current += increment
-      if (current >= target) {
-        animatedNumbers.value[key] = target
-        clearInterval(timer)
-      }
-      else {
-        animatedNumbers.value[key] = Math.floor(current)
-      }
-    }, stepDuration)
-  })
-}
-
-// 滾動觀察器
-let observer: IntersectionObserver | null = null
-
 // 滾動進度條
 const scrollProgress = ref(0)
 
@@ -275,31 +234,11 @@ function updateScrollProgress() {
 }
 
 onMounted(() => {
-  // 創建滾動觀察器
-  observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        if (entry.target.id === 'stats-section') {
-          animateNumbers()
-        }
-      }
-    })
-  }, observerOptions)
-
-  // 觀察統計區域
-  const statsSection = document.getElementById('stats-section')
-  if (statsSection) {
-    observer.observe(statsSection)
-  }
-
   // 添加滾動監聽器
   window.addEventListener('scroll', updateScrollProgress)
 })
 
 onUnmounted(() => {
-  if (observer) {
-    observer.disconnect()
-  }
   window.removeEventListener('scroll', updateScrollProgress)
 })
 </script>
@@ -342,7 +281,7 @@ onUnmounted(() => {
               {{ tt('Becoming a surrogate in California is more than a journey — it\'s a gift of love and compassion. Many women choose this path because they want to help others build families while reaching new goals for themselves.', '在加州成为代孕妈妈不仅是一段旅程，更是一份爱与善意的礼物。许多女性选择这条路，是为了帮助他人建立家庭，也为自己实现新的目标。') }}
             </p>
             <p class="mb-8 text-lg text-[var(--primary-brown)] leading-relaxed md:text-xl">
-              {{ tt('Most surrogates are women 21–39 who have had at least one healthy full-term birth and live a stable, healthy lifestyle. In California, total surrogate pay is typically in the mid–five figures with additional benefits for maternity needs, travel and childcare. With Yunda, you get clear requirements, transparent compensation and full legal and medical support from day one.', '大多数代孕妈妈为 21–39 岁，至少有一次健康足月分娩经历，并保持稳定、健康的生活方式。在加州，总补偿通常为五位数中段，并额外覆盖孕期需求、出行与托育补贴。选择 Yunda，从第一天起即可获得清晰要求、透明补偿与完整的法律医疗支持。') }}
+              {{ tt('Programs commonly review prior pregnancy and delivery history, health information, lifestyle, and support circumstances. Requirements and compensation terms vary by program and case. Yunda helps explain the information to prepare and coordinates next steps, while medical and legal decisions stay with the responsible professionals.', '项目通常会审核既往妊娠与分娩经历、健康资料、生活方式和支持环境。要求与补偿条款会因项目和个案而不同。Yunda 协助说明需要准备的资料并协调下一步，医疗和法律决定由相应专业人士负责。') }}
             </p>
             <div class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
               <NuxtLink
@@ -382,7 +321,7 @@ onUnmounted(() => {
             {{ tt('As a surrogate, you open the door to someone\'s dream of parenthood. You bring hope, joy, and life into a story that might not exist without you.', '作为代孕妈妈，你为他人打开成为父母的梦想之门。你带来希望、喜悦与生命，让原本可能不存在的故事得以发生。') }}
           </p>
           <p class="mb-8 text-lg text-[var(--primary-brown)] leading-relaxed">
-            {{ tt('At Yunda Surrogacy, we make sure every surrogate feels respected, supported, and protected. California is one of the most surrogate-friendly states in the U.S., offering strong legal protection and excellent medical care. Here, you can safely begin your surrogacy journey with confidence.', '在 Yunda，我们确保每位代孕妈妈都被尊重、支持与保护。加州是美国最友好的代孕州之一，拥有强大的法律保障与优质医疗。你可以在这里安心开启代孕旅程。') }}
+            {{ tt('At Yunda Surrogacy, we explain the program steps, coordinate communication, and help keep records and appointments organized. California cases involve independent legal counsel and medical professionals who review the applicable requirements and care plan.', '在 Yunda，我们说明项目步骤、协调沟通，并帮助整理记录和预约。加州个案会由独立律师和医疗专业人士审核适用要求与照护计划。') }}
           </p>
           <p class="mb-8 text-lg text-[var(--primary-brown)] leading-relaxed">
             {{ tt('Our team walks beside every woman who decides to become a surrogate in California. From the first call to the moment a baby arrives, we make sure you feel valued and cared for. Many surrogates say the experience changes their lives — not only because of the financial rewards but also because of the deep emotional fulfillment that comes from helping another family grow.', '我们陪伴每一位选择在加州成为代孕妈妈的女性。从第一通电话到宝宝出生，我们确保你被珍视与关怀。许多代孕妈妈表示，这段经历改变了她们的人生——不仅因为经济回报，更因为帮助他人家庭成长带来的深层情感满足。') }}
@@ -416,20 +355,20 @@ onUnmounted(() => {
               {{ tt('California is known for leading the way in gestational surrogacy. The process is well-supported by experienced fertility specialists, legal experts, and caring surrogacy agencies. This makes the entire journey smoother and safer for every surrogate.', '加州在妊娠代孕领域处于领先地位，流程由经验丰富的生育专家、法律顾问和专业机构共同支持，让每位代孕妈妈的旅程更顺畅、更安全。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('When you become a surrogate in California, you can expect clear communication, medical guidance, and emotional support every step of the way. Many surrogates describe this as one of the most meaningful experiences of their lives — a chance to help another family while doing something they genuinely love.', '在加州成为代孕妈妈，你会获得清晰沟通、医疗指导与情感支持。许多代孕妈妈形容这是一生中最有意义的经历之一——既帮助他人，也做自己真正愿意做的事。') }}
+              {{ tt('When you become a surrogate in California, the program can coordinate communication and updates across the agreed steps. Medical guidance comes from the responsible clinic and emotional-support resources depend on the program and case. The experience and timing are different for every person.', '在加州成为代孕妈妈后，项目可以在约定步骤中协调沟通与进度更新。医疗指导由相应诊所提供，情感支持资源取决于项目和个案。每个人的经历和时间安排都不同。') }}
             </p>
           </div>
 
-          <!-- Why California Is the Best State -->
+          <!-- California legal and program context -->
           <div class="rounded-xl bg-white p-8 shadow-lg">
             <h3 class="mb-6 text-2xl text-[var(--yunda-bark)] font-bold" >
-              {{ tt('Why California Is the Best State for Surrogacy', '为什么加州是代孕首选州') }}
+              {{ tt('California Surrogacy Legal and Program Context', '加州代孕法律与项目环境') }}
             </h3>
             <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Surrogacy in California is fully legal and highly protected by state law, which is why many women choose to become surrogates here. There\'s a reason California is often called the heart of surrogacy in the United States. The state offers some of the most surrogate-friendly laws in the world, ensuring that both surrogates and intended parents are fully protected. Legal agreements are clear, compensation is transparent, and every surrogate\'s rights are respected.', '加州代孕完全合法，并受州法律高度保护，这也是许多女性选择在此成为代孕妈妈的原因。加州常被称为美国代孕的核心州，拥有全球最友好的代孕法律之一，确保代孕妈妈与意向父母都获得充分保护。法律协议清晰、补偿透明、代孕妈妈权利受到尊重。') }}
+              {{ tt('California has a legal framework for gestational surrogacy. The agreement, independent legal representation, parentage steps, and payment terms should be reviewed for the individual case. Yunda can coordinate information and communication, while an independent attorney explains rights and legal obligations.', '加州有适用于妊娠代孕的法律框架。协议、独立法律代表、亲权步骤和付款条款都应结合个案审核。Yunda 可以协调资料与沟通，独立律师负责解释权利和法律义务。') }}
             </p>
             <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Beyond the laws, California also provides outstanding fertility care. With advanced medical centers, supportive surrogacy professionals, and a diverse community of experienced surrogates, the environment here is ideal for this life-changing journey.', '除了法律保障，加州还拥有卓越的生殖医疗体系。先进的医疗中心、专业的代孕团队与经验丰富的代孕社区，共同营造出最适合这段人生旅程的环境。') }}
+              {{ tt('Clinic access, professional availability, travel, and support resources vary by case. Ask the relevant clinic and professionals which services, requirements, and costs apply to your journey.', '诊所资源、专业方可用性、出行和支持资源会因个案而不同。应向相关诊所和专业人士确认你的旅程适用哪些服务、要求与费用。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
               {{ tt('For many women, becoming a surrogate in California means joining a warm, supportive network — one that values compassion, respect, and trust. You\'re not just helping others have a child; you\'re becoming part of a community that celebrates the beauty of giving life.', '对许多女性来说，在加州成为代孕妈妈意味着加入一个温暖、互相支持的群体——这里重视善意、尊重与信任。你不仅是在帮助他人拥有孩子，更是在加入一个珍视生命与奉献的社区。') }}
@@ -550,7 +489,7 @@ onUnmounted(() => {
             {{ tt('Why California Surrogates Choose Yunda', '为什么加州代孕妈妈选择 Yunda') }}
           </h2>
           <p class="mx-auto max-w-4xl text-xl text-white leading-relaxed opacity-90">
-            {{ tt('Join thousands of women who have found fulfillment and financial security through our California surrogacy program', '加入成千上万位通过加州代孕项目获得成就感与经济保障的女性行列。') }}
+            {{ tt('Review the California program steps, requirements, and compensation terms before deciding whether to apply.', '决定是否申请前，先了解加州项目步骤、要求与补偿条款。') }}
           </p>
         </div>
 
@@ -563,13 +502,13 @@ onUnmounted(() => {
               </svg>
             </div>
             <div class="mb-2 text-5xl text-white font-bold" >
-              ${{ animatedNumbers.compensation.toLocaleString() }}+
+              {{ tt('Case-specific', '按个案确定') }}
             </div>
             <h3 class="mb-2 text-xl text-white font-semibold">
-              {{ tt('Average Compensation', '平均补偿') }}
+              {{ tt('Compensation Terms', '补偿条款') }}
             </h3>
             <p class="text-white opacity-90">
-              {{ tt('Total compensation package including base pay and allowances', '总补偿包含基础补偿与各类补贴') }}
+              {{ tt('Review base compensation, benefits, reimbursements, and triggers in the written agreement', '在书面协议中确认基础补偿、福利、报销与触发条件') }}
             </p>
           </div>
 
@@ -581,13 +520,13 @@ onUnmounted(() => {
               </svg>
             </div>
             <div class="mb-2 text-5xl text-white font-bold" >
-              {{ animatedNumbers.years }}+
+              {{ tt('Written', '书面') }}
             </div>
             <h3 class="mb-2 text-xl text-white font-semibold">
-              {{ tt('Years of Experience', '多年经验') }}
+              {{ tt('Program Scope', '项目范围') }}
             </h3>
             <p class="text-white opacity-90">
-              {{ tt('Helping families achieve their dreams through surrogacy', '帮助家庭实现生育梦想') }}
+              {{ tt('Confirm which coordination, communication, and handoffs are included', '确认包含哪些协调、沟通与专业方衔接') }}
             </p>
           </div>
 
@@ -599,13 +538,13 @@ onUnmounted(() => {
               </svg>
             </div>
             <div class="mb-2 text-5xl text-white font-bold" >
-              {{ animatedNumbers.families.toLocaleString() }}+
+              {{ tt('Individual', '个案') }}
             </div>
             <h3 class="mb-2 text-xl text-white font-semibold">
-              {{ tt('Families Helped', '帮助的家庭') }}
+              {{ tt('Journey Factors', '旅程因素') }}
             </h3>
             <p class="text-white opacity-90">
-              {{ tt('Successful surrogacy journeys completed', '顺利完成的代孕旅程') }}
+              {{ tt('Screening, matching, timing, and outcomes depend on the individual case', '筛查、匹配、时间与结果取决于具体个案') }}
             </p>
           </div>
         </div>
@@ -620,7 +559,7 @@ onUnmounted(() => {
             {{ tt('Surrogate Compensation and Benefits in California', '加州代孕补偿与福利') }}
           </h2>
           <p class="mx-auto max-w-4xl text-lg text-[var(--primary-brown)] leading-relaxed">
-            {{ tt('California has long been the gold standard for surrogate compensation. Clear surrogacy laws and secured trust accounts mean your surrogate pay is guaranteed, paid on time and fully outlined in your contract from the start.', '加州长期以来是代孕补偿的黄金标准。清晰的代孕法律与安全的托管账户确保补偿有保障、按时支付，并在合同中明确列出。') }}
+            {{ tt('Surrogate compensation in California should be reviewed as a written package of base compensation, allowances, reimbursements, and case-dependent items. Payment timing and conditions depend on the agreement and the escrow arrangements used for the case.', '加州代孕妈妈补偿应作为由基础补偿、补贴、报销和个案项目组成的书面方案审核。付款时间和条件取决于协议及个案采用的托管安排。') }}
             <br>
             {{ tt('At Yunda Surrogacy, we make sure every woman understands what her dedication and care are truly worth. California’s legal and medical environment allows us to offer compensation packages that recognize your time, effort, and heart. You can feel confident knowing your work is honored with fairness and respect from the very start.', '在 Yunda，我们确保每位女性都清楚自己的付出与关怀真正价值。加州完善的法律与医疗环境让我们能够提供认可你时间、努力与爱心的补偿方案，让你从一开始就感到公平与尊重。') }}
           </p>
@@ -639,7 +578,7 @@ onUnmounted(() => {
               {{ tt('While each journey is unique, most surrogates earn a range that reflects California\'s leadership in fair and ethical compensation. The total value typically falls within the high five figures, depending on experience, location, and personal circumstances.', '虽然每段旅程都不同，大多数代孕妈妈的补偿区间体现了加州在公平合规方面的领先地位。总补偿通常为五位数高段，取决于经验、地区和个人情况。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Unlike many other states, California ensures that surrogates are paid through secured trust accounts, managed by licensed professionals. This means your compensation is guaranteed and handled with complete transparency.', '不同于许多州，加州确保代孕补偿通过受监管的托管账户发放，由专业机构管理。这意味着你的补偿有保障且过程透明。') }}
+              {{ tt('When escrow is used, the written agreement and escrow provider’s process should explain how approved payments and reimbursements are documented and released. Yunda can help coordinate the related information but does not replace the escrow provider or independent legal counsel.', '如果个案使用托管，书面协议和托管机构流程应说明获批付款与报销如何记录和发放。Yunda 可以协助协调相关资料，但不替代托管机构或独立法律顾问。') }}
             </p>
           </div>
 
@@ -649,10 +588,10 @@ onUnmounted(() => {
               {{ tt('Benefits Beyond Surrogate Pay', '超越补偿的福利') }}
             </h3>
             <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Being a surrogate in California comes with much more than just pay. You gain access to top-tier medical care from some of the country\'s most experienced fertility specialists.', '在加州成为代孕妈妈，收获远不止补偿。你将获得顶尖生殖专家提供的高水平医疗照护。') }}
+              {{ tt('A California surrogacy plan may involve fertility, obstetric, mental-health, legal, and escrow professionals. The responsible providers explain their services, requirements, availability, and costs for the individual case.', '加州代孕计划可能涉及生殖、产科、心理健康、法律和托管专业人士。相应服务方会结合个案说明服务、要求、可用性和费用。') }}
             </p>
             <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('At Yunda Surrogacy, every surrogate also enjoys personalized care — regular wellness check-ins, flexible scheduling, and 24/7 communication with your coordinator.', '在 Yunda，每位代孕妈妈都能享受个性化关怀——定期健康关怀、灵活排期与 24/7 协调员沟通。') }}
+              {{ tt('Yunda can coordinate agreed check-ins, scheduling updates, and communication with the relevant parties. The frequency and channel of updates depend on the program scope and individual case.', 'Yunda 可以协调约定的跟进、排期更新以及与相关方的沟通。更新频率和沟通渠道取决于项目范围与个案情况。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
               {{ tt('You\'ll also join a network of strong women across California who share the same purpose: helping families grow. Many of them stay connected long after their surrogacy experience.', '你还将加入遍布加州的代孕妈妈支持网络，大家共同的目标是帮助家庭成长。许多人在旅程结束后仍保持联系。') }}
@@ -660,26 +599,26 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- Why California Offers Best Conditions -->
+        <!-- California program context -->
         <div class="mb-16 rounded-xl bg-white p-8 shadow-lg">
           <h3 class="mb-6 text-2xl text-[var(--yunda-bark)] font-bold" >
-            {{ tt('Why California Offers the Best Conditions for Surrogates', '为什么加州拥有最佳代孕环境') }}
+            {{ tt('California surrogacy program context', '加州代孕项目环境') }}
           </h3>
           <div class="grid gap-8 md:grid-cols-2">
             <div>
               <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-                {{ tt('California leads the nation in surrogacy for good reason. The state\'s family laws fully recognize gestational surrogacy, making the process legal, protected, and emotionally safe for all parties.', '加州在代孕领域领先全国并非偶然。州家庭法充分认可妊娠代孕，让流程合法、受保护且更安心。') }}
+                {{ tt('California family law includes provisions relevant to gestational surrogacy. The applicable legal process and protections depend on the agreement, the parties, and current law, so independent counsel should review the case.', '加州家庭法包含与妊娠代孕相关的规定。适用的法律流程与保护取决于协议、相关方和现行法律，应由独立律师审核个案。') }}
               </p>
               <p class="text-[var(--primary-brown)] leading-relaxed">
-                {{ tt('Courts issue pre-birth parentage orders, which means everyone\'s rights — including yours — are clearly defined before delivery.', '法院会在分娩前签发亲权裁定，确保包括你在内的各方权利提前明确。') }}
+                {{ tt('Parentage steps may include a pre-birth order or other documents, depending on the case. Your attorney should explain the required filings, timing, and limits before any commitment.', '亲权步骤可能包括产前裁定或其他文件，具体取决于个案。你的律师应在作出承诺前解释所需申请、时间和适用边界。') }}
               </p>
             </div>
             <div>
               <p class="mb-6 text-[var(--primary-brown)] leading-relaxed">
-                {{ tt('The culture in California is also uniquely supportive. People here understand and respect surrogates, seeing them as heroes who help bring love into the world.', '加州文化对代孕也格外友好。这里的人理解并尊重代孕妈妈，视其为将爱带入世界的英雄。') }}
+                {{ tt('Local support, clinic access, travel, communication, and community resources can differ by location. Discuss practical needs and available resources with the program and relevant professionals.', '当地支持、诊所可达性、出行、沟通和社区资源会因地区而不同。应与项目和相关专业人士讨论实际需求与可用资源。') }}
               </p>
               <p class="text-[var(--primary-brown)] leading-relaxed">
-                {{ tt('With open-minded communities, professional medical infrastructure, and world-class mental health resources, California truly stands apart as the safest and most rewarding place to be a surrogate.', '开明的社区氛围、专业的医疗体系和一流的心理健康资源，让加州成为最安全、最有回报的代孕目的地。') }}
+                {{ tt('Medical, mental-health, legal, and payment resources should be assessed for the individual case. The program can help coordinate questions and handoffs without predicting a medical, legal, pregnancy, or payment outcome.', '医疗、心理健康、法律和付款资源都应结合个案评估。项目可以协助整理问题和衔接专业方，但不能预判医疗、法律、妊娠或付款结果。') }}
               </p>
             </div>
           </div>
@@ -707,7 +646,7 @@ onUnmounted(() => {
             {{ tt('Becoming a surrogate in California is a special calling — one that takes love, strength, and a deep sense of purpose. California welcomes women who want to help others grow their families while building something meaningful for themselves.', '在加州成为代孕妈妈是一种特别的召唤，需要爱、力量与明确的目标感。加州欢迎那些希望帮助他人家庭成长、同时为自己创造意义的女性。') }}
           </p>
           <p class="mx-auto max-w-4xl text-lg text-[var(--primary-brown)] leading-relaxed">
-            {{ tt('We welcome surrogates from across Southern California and Northern California, including Los Angeles, Orange County, surrounding areas. If you’re unsure whether your city is covered, our team can confirm it in a short call.', '我们欢迎来自南加州与北加州的代孕妈妈，包括洛杉矶、橙县及周边地区。如不确定所在城市是否覆盖，我们可在简短电话中确认。') }}
+            {{ tt('We welcome surrogates from across Southern California and Northern California, including Los Angeles, Orange County, and surrounding areas. If you are searching for a “surrogate mother near me in California” opportunity, share your location and current availability so the team can review whether the program currently serves your area. Location alone does not determine eligibility, intended-parent fit, or timing, and an inquiry does not guarantee a nearby candidate, a match, pregnancy, or a legal or medical outcome.', '我们欢迎来自南加州与北加州的代孕妈妈，包括洛杉矶、橙县及周边地区。如果你正在寻找“加州附近成为代孕妈妈”的机会，可以提供所在地区和当前时间安排，让团队了解项目目前是否覆盖你的地区。地区本身不能决定资格、意向父母匹配或时间安排，提交咨询也不代表一定有附近候选人、匹配、妊娠或法律、医疗结果。') }}
           </p>
         </div>
 
@@ -720,7 +659,7 @@ onUnmounted(() => {
             <ul class="text-[var(--primary-brown)] space-y-4">
               <li class="flex items-start">
                 <span class="mr-3 mt-1 text-[var(--yunda-bark)]">✓</span>
-                <span>{{ tt('Between 21 and 39 years old', '年龄在 21–39 岁之间') }}</span>
+                <span>{{ tt('Meets the program and clinic age criteria for the case', '符合项目与诊所针对个案设定的年龄条件') }}</span>
               </li>
               <li class="flex items-start">
                 <span class="mr-3 mt-1 text-[var(--yunda-bark)]">✓</span>
@@ -751,10 +690,10 @@ onUnmounted(() => {
               {{ tt('Health and Emotional Screening', '健康与心理筛查') }}
             </h3>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Every surrogate deserves full support — medically and emotionally. California requires thorough health evaluations before the surrogacy journey begins. This includes physical exams, OB/GYN records review, and sometimes additional fertility tests.', '每位代孕妈妈都应得到医疗与情感的完整支持。加州在代孕开始前要求全面健康评估，包括体检、产科记录审核，以及必要时的生育检查。') }}
+              {{ tt('The clinic and other qualified professionals determine which health evaluations are required before a journey begins. These may include physical exams, OB/GYN records review, and additional tests based on the case.', '诊所和其他合格专业人士会确定旅程开始前需要哪些健康评估，可能包括体检、产科记录审核和根据个案安排的额外检查。') }}
             </p>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Equally important is emotional readiness. We work with licensed counselors who talk with you about your motivation, expectations, and support network. This isn’t a test — it’s a conversation to make sure you feel confident and supported from the very first step.', '同样重要的是心理准备。我们与持证咨询师合作，与你沟通动机、期望与支持系统。这不是考试，而是一场帮助你从第一步就感到安心与被支持的交流。') }}
+              {{ tt('Emotional-readiness discussions may be part of the program or clinic review. Ask which qualified professional conducts the discussion, what it covers, and how related information is used.', '心理准备沟通可能属于项目或诊所审核的一部分。应询问由哪位合格专业人士进行、涵盖哪些内容，以及相关资料如何使用。') }}
             </p>
           </div>
 
@@ -764,15 +703,15 @@ onUnmounted(() => {
               {{ tt('Legal and Financial Security for California Surrogates', '加州代孕妈妈的法律与财务保障') }}
             </h3>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('One of the reasons so many women choose surrogacy in California is because the state protects surrogates better than anywhere else. From clear legal contracts to guaranteed compensation, every part of the process is designed with your safety in mind.', '许多女性选择在加州代孕，是因为这里对代孕妈妈的保护最为充分。从清晰的法律合同到补偿保障，流程的每一步都以你的安全为核心。') }}
+              {{ tt('A California surrogacy agreement should set out the parties’ responsibilities, payment terms, reimbursements, and other case-specific conditions. Independent legal counsel should review the agreement and explain the available protections and limits.', '加州代孕协议应载明相关方责任、付款条款、报销及其他个案条件。独立法律顾问应审核协议，并解释适用的保护与边界。') }}
             </p>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('Before you start your journey, you\'ll meet with an independent attorney who represents you — at no cost. Your lawyer will review your agreement, explain your rights, and make sure every payment and condition is fair and transparent.', '在旅程开始前，你将与独立律师会面，费用由对方承担。律师会审阅协议、解释你的权利，并确保每一项付款与条款公平透明。') }}
+              {{ tt('Before you start your journey, ask how independent legal representation is arranged, who pays the legal fee, and which agreement terms your attorney will review. Your attorney should explain your rights and obligations.', '开始旅程前，应确认独立法律代表如何安排、律师费用由谁承担，以及律师会审核哪些协议条款。律师应解释你的权利与义务。') }}
             </p>
           </div>
         </div>
 
-        <!-- Why California Surrogates Stand Out -->
+        <!-- Program and professional review -->
         <div class="border-2 border-[var(--yunda-bark)] rounded-xl bg-white p-8 shadow-lg">
           <h3 class="mb-6 text-2xl text-[var(--yunda-bark)] font-bold" >
             {{ tt('Why California Surrogates Stand Out', '加州代孕妈妈为何与众不同') }}
@@ -817,7 +756,7 @@ onUnmounted(() => {
               {{ tt('Legal Protection You Can Count On in California', '加州可靠的法律保障') }}
             </h3>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('California is the most surrogate-friendly state in the U.S., and its laws are clear and protective. From the start, every surrogate works with her own independent attorney, paid for by the intended parents.', '加州是美国最友好的代孕州，法律清晰且保护充分。从一开始，每位代孕妈妈都有独立律师代表，费用由意向父母承担。') }}
+              {{ tt('California law includes a framework for gestational surrogacy. Each surrogate should have independent legal counsel to review the agreement, explain rights and obligations, and clarify who pays legal fees under the case terms.', '加州法律包含妊娠代孕相关框架。每位代孕妈妈都应由独立法律顾问审核协议、解释权利义务，并根据个案条款确认法律费用由谁承担。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
               {{ tt('California\'s surrogacy laws allow for pre-birth orders, meaning legal parentage is established before the baby is born. This gives both you and the intended parents full clarity and protection.', '加州允许产前亲权裁定，这意味着宝宝出生前法律亲权已确定，让你和意向父母都清晰安心。') }}
@@ -832,7 +771,7 @@ onUnmounted(() => {
               </svg>
             </div>
             <h3 class="mb-4 text-xl text-[var(--yunda-bark)] font-bold" >
-              {{ tt('Medical Care from California\'s Best Specialists', '来自加州顶级专家的医疗照护') }}
+              {{ tt('Medical care from the responsible clinic and providers', '由相应诊所与专业方提供医疗照护') }}
             </h3>
             <p class="mb-4 text-[var(--primary-brown)] leading-relaxed">
               {{ tt('California has some of the world\'s most advanced fertility and maternity care. As a gestational surrogate, you\'ll receive personalized medical attention from top fertility doctors and OB/GYNs.', '加州拥有全球领先的生殖与产科医疗资源。作为妊娠代孕妈妈，你将获得顶级生殖医生与产科医生的个性化照护。') }}
@@ -856,7 +795,7 @@ onUnmounted(() => {
               {{ tt('The surrogacy journey is emotional — filled with joy, hope, and sometimes a few nerves. That\'s why emotional support is just as important as medical care.', '代孕旅程充满情感——有喜悦、有希望，也难免紧张。这就是为什么情感支持与医疗照护同样重要。') }}
             </p>
             <p class="text-[var(--primary-brown)] leading-relaxed">
-              {{ tt('At Yunda Surrogacy, every surrogate in California has access to licensed counselors and peer mentors throughout the process.', '在 Yunda，每位加州代孕妈妈都可在全程获得持证咨询师与同伴导师的支持。') }}
+              {{ tt('Emotional-support resources and peer programs depend on the program and individual case. Ask which providers are available, when support begins, and how to contact them.', '情感支持资源和同伴项目取决于项目与个案。应询问有哪些服务方、何时开始以及如何联系。') }}
             </p>
           </div>
         </div>
@@ -890,7 +829,7 @@ onUnmounted(() => {
                   </li>
                   <li class="flex items-center">
                     <span class="mr-2 text-[var(--yunda-bark)]">✓</span>
-                    <span>{{ tt('24/7 support and communication', '全天候支持与沟通') }}</span>
+                    <span>{{ tt('Agreed communication channels and update schedule', '约定的沟通渠道与更新频率') }}</span>
                   </li>
                   <li class="flex items-center">
                     <span class="mr-2 text-[var(--yunda-bark)]">✓</span>
@@ -898,7 +837,7 @@ onUnmounted(() => {
                   </li>
                   <li class="flex items-center">
                     <span class="mr-2 text-[var(--yunda-bark)]">✓</span>
-                    <span>{{ tt('Complete legal protection', '完整的法律保障') }}</span>
+                    <span>{{ tt('Independent legal review and case-specific terms', '独立法律审阅与个案条款') }}</span>
                   </li>
                 </ul>
               </div>
@@ -1056,7 +995,7 @@ onUnmounted(() => {
             {{ tt('How to Apply to Become a Surrogate in California', '如何在加州申请成为代孕妈妈') }}
           </h2>
           <p class="mt-4 text-lg text-[var(--primary-brown)] leading-relaxed">
-            {{ tt('Follow these five simple steps to move from application to embryo transfer with confidence and full support.', '按照以下五个简单步骤，从申请到胚胎移植，信心十足且全程支持。') }}
+            {{ tt('These five steps outline a typical path from application to embryo transfer. Requirements, approvals, timing, and available coordination vary by case.', '以下五步概述从申请到胚胎移植的常见路径。要求、审核、时间和协调内容会因个案而不同。') }}
           </p>
         </div>
 
@@ -1084,13 +1023,13 @@ onUnmounted(() => {
         <!-- Final Message -->
         <div class="rounded-xl bg-[var(--yunda-bark)] p-12 text-center">
           <h3 class="mb-6 text-3xl text-white font-bold" >
-            {{ tt('Join the Most Trusted Surrogacy Program in California', '加入加州最值得信赖的代孕项目') }}
+            {{ tt('Review the California Surrogacy Program', '了解加州代孕项目') }}
           </h3>
           <p class="mb-8 text-lg text-white leading-relaxed">
             {{ tt('Every life-changing story begins with one decision — to act with courage and compassion. By choosing to become a surrogate in California, you open the door to hope for another family while creating a new chapter for yourself.', '每个改变人生的故事都源于一个决定——以勇气与善意行动。选择在加州成为代孕妈妈，你为另一个家庭打开希望之门，也为自己开启新的篇章。') }}
           </p>
           <p class="mb-8 text-lg text-white leading-relaxed">
-            {{ tt('At Yunda Surrogacy, we combine California\'s strong legal protection, excellent medical care, and heartfelt emotional support into one safe and rewarding experience. Our surrogates are heroes — ordinary women doing something extraordinary.', '在 Yunda，我们将加州强大的法律保护、优质的医疗照护与真诚的情感支持融合为一个安全且值得的体验。我们的代孕妈妈是英雄——平凡的女性做着非凡的事。') }}
+            {{ tt('Yunda Surrogacy provides education, communication, coordination, and case-management support. Independent attorneys, clinics, mental-health professionals, insurance professionals, and escrow providers confirm decisions within their own fields.', 'Yunda Surrogacy 提供教育、沟通、协调与个案管理支持。独立律师、诊所、心理健康专业人士、保险专业人士和托管机构分别确认其专业领域内的决定。') }}
           </p>
           <p class="mb-8 text-lg text-white leading-relaxed">
             {{ tt('If your heart tells you this is your time, don\'t wait. 💬 Apply today, and let\'s start this journey together. Because every miracle starts with one brave woman — and that woman could be you.', '如果你的内心告诉你现在就是时候，就别再等待。💬 现在申请，让我们一起开始这段旅程。每一个奇迹都始于一位勇敢的女性——而那个人可能就是你。') }}

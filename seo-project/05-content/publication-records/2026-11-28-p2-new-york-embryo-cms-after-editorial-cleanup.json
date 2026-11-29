@@ -1,0 +1,26 @@
+{
+  "publication_type": "p2-remove-internal-editorial-notes",
+  "completed_at": "2026-11-28T12:43:36.916Z",
+  "source": "https://yunda-admin-system.yundasurrogacy.com/api/blog",
+  "count": 2,
+  "records": [
+    {
+      "route_id": "new-york-surrogacy-guide",
+      "id": 191,
+      "before_content_length": 34107,
+      "after_content_length": 33343,
+      "removed_internal_note": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T20:43:30.834327+08:00"
+    },
+    {
+      "route_id": "embryo-transfer-and-success-factors",
+      "id": 192,
+      "before_content_length": 27366,
+      "after_content_length": 27013,
+      "removed_internal_note": true,
+      "read_back_verified": true,
+      "updated_at": "2026-11-28T20:43:35.539335+08:00"
+    }
+  ]
+}

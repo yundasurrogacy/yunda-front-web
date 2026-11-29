@@ -30,7 +30,7 @@ const translations = {
   zh: {
     meta: {
       title: '加州代孕保护指南 | 法律、托管和保险 | 孕达代孕',
-      description: '了解加州代孕中的法律协调、ART/IVF、保险审查与托管付款。内容基于 2026 费用规划口径，实际承保和费用以保单、协议、账单及专业审核为准。',
+      description: '了解加州代孕中的法律协调、ART/IVF、代孕妈妈保险、保险审查与托管付款。内容基于 2026 费用规划口径，实际承保和费用以保单、协议、账单及专业审核为准。',
     },
     hero: {
       title: '代孕保护详解',
@@ -45,7 +45,7 @@ const translations = {
       items: [
         {
           title: '保障范围',
-          body: '区分代孕者孕产医疗、ART/IVF 相关服务、住院和新生儿保障、补充保险、预授权、免赔额、共同保险和自付上限。仅凭计划名称不能判断代孕或 ART 是否承保。',
+          body: '区分代孕妈妈的孕产医疗、ART/IVF 相关服务、住院、产后与新生儿保障、国内或国际保单、寿险和补充保险，并核对预授权、免赔额、共同保险、自付上限和除外责任。仅凭计划名称不能判断代孕或 ART 是否承保。',
         },
         {
           title: '向谁确认',
@@ -53,11 +53,11 @@ const translations = {
         },
         {
           title: '查看什么',
-          body: '查看完整保单或保障摘要、代孕和 ART 除外条款、网络、理赔流程、托管说明、释放条件、收据要求、协议中的报销范围，以及费用页列出的 2026 规划项目。',
+          body: '查看 Summary of Benefits and Coverage、完整保单或 Evidence of Coverage、代孕和 ART 除外条款、网络、理赔流程、免赔额、等待期、新生儿投保条件、寿险文件、托管说明、释放条件、收据要求、协议中的报销范围，以及费用页列出的 2026 规划项目。',
         },
         {
           title: '何时确认',
-          body: '在匹配、签约、胚胎移植、重要医疗步骤、住院和新生儿投保前分别确认。保险计划、诊所、州、账单或个案事实发生变化时，应重新核对。',
+          body: '在匹配、签约、胚胎移植、重要医疗步骤、住院、分娩和新生儿投保前分别确认。保险计划、诊所、州、工作或居住状态、账单或个案事实发生变化时，应重新核对并保存书面回复。',
         },
       ],
     },
@@ -71,11 +71,11 @@ const translations = {
     },
     module3: {
       title: '托管协调 — 付款和费用如何核对？',
-      content: '托管或信托账户通常按照书面协议和获批里程碑记录、管理并支付代孕补偿、报销、保险保费及其他获批支出。2026 年费用页列出 $142,750 的项目预估总额，其中包含 $12,600 的保险审核与保费预算，并将机构服务、信托账户管理、保险审查与设置、法律费用列为主要规划项目；部分保险保费和必要差旅按个案实际发生支付。IVF 诊所费用和新生儿医疗通常单独计算，最终金额以协议、账单、收据和实际结算为准。',
+      content: '托管或信托账户通常按照书面协议和获批里程碑记录、管理并支付代孕补偿、报销、保险保费及其他获批支出。2026 年费用页列出 $142,750 的规划估算，三期付款为 $42,400（医疗记录预审通过后）、$66,850（适用法律文件里程碑后）和 $33,500（确认胎心后）。其中包含 $12,600 的保险审核与保费规划预算，分为健康保险专业审核与管理 $2,000、代孕医疗保险估算保费 $10,000 和代孕人寿保险估算保费 $600。以上是规划估算，不是保单、实际保费、固定账单或承保承诺。IVF 诊所费用和新生儿医疗通常单独计算，最终金额以协议、账单、收据和实际结算为准。',
     },
     module4: {
-      title: '保险问题 — ART 与代孕保障如何审查？',
-      content: 'ART 保险审查要区分 IVF/辅助生殖服务、代孕者孕产医疗、住院账单、新生儿投保时间、补充保单和不承保项目。DMHC 2026 年修订的 APL 25-021 对符合条件的全服务商业计划涉及代孕者医学筛查和部分生育服务；胚胎移植后的代孕者孕产医疗仍需根据代孕者自己的健康计划条款确认。2026 费用页将保险审查与保险范围设置列为 $12,600 的规划类别，并列出健康保险专业审核与管理 $2,000、代孕人寿保险 $600、代孕医疗保险保费 $10,000。这些是费用估算中的预算线，不代表承保或固定账单。实际保障范围取决于具体保单、适用计划、除外条款、免赔额、自付上限、网络和专业保险审核。',
+      title: '保险问题 — 代孕、ART 风险和新生儿保障如何审查？',
+      content: '代孕是否由保险覆盖没有统一答案。保险审查要分别核对 IVF/辅助生殖服务、代孕妈妈的孕产医疗、住院与产后护理、新生儿投保、国内或国际生育保险、寿险和补充保单。ART 风险和并发症可包括药物反应、卵巢过度刺激、取卵并发症、移植周期取消、流产、异位妊娠、住院、剖宫产、早产、NICU 和产后治疗，列入风险清单不等于获得承保。DMHC 2026 年修订的 APL 25-021 对符合条件的全服务商业计划涉及代孕者医学筛查和部分生育服务；胚胎移植后的代孕者孕产医疗仍需根据代孕妈妈自己的健康计划条款确认。HealthCare.gov 的保障摘要可用于比较免赔额、共同保险和保障示例，但不能替代完整保单或个案书面确认。2026 费用页列出 $142,750 的规划估算和 $12,600 的保险审核与保费规划预算，其中包括健康保险专业审核与管理 $2,000、代孕医疗保险估算保费 $10,000 和代孕人寿保险估算保费 $600。这些是规划估算，不是保单、实际保费、固定账单或承保承诺。实际保障范围取决于具体保单、适用计划、除外条款、免赔额、自付上限、网络、等待期、预授权、理赔规则和专业保险审核。',
     },
     cities: {
       losAngeles: '洛杉矶',
@@ -104,8 +104,20 @@ const translations = {
           answer: '托管通常由第三方根据书面协议、批准条件和付款里程碑管理资金，并记录代孕补偿、报销、保险保费及其他获批支出。具体释放条件、收据要求和结算方式，应向托管服务方和协议中的相关方确认。',
         },
         {
+          question: '代孕费用是否由保险覆盖？',
+          answer: '部分 IVF、ART、孕产、住院、产后、新生儿或寿险相关费用可能涉及保险，但完整代孕项目费用不会因为存在保险就自动获得覆盖。应把 IVF/ART、代孕妈妈孕产医疗、产后与新生儿保障、寿险和补充保单分开审查。实际结果取决于具体保单、除外责任、免赔额、自付上限、网络、等待期、理赔规则和保险专业人士的书面确认。',
+        },
+        {
+          question: '代孕妈妈需要确认哪些保险？',
+          answer: '应审查代孕妈妈现有健康计划对产前检查、分娩、住院、急诊、高风险妊娠、剖宫产、产后护理和胚胎移植后的并发症如何处理，并核对代孕或辅助生殖除外责任、网络、免赔额、共同保险和自付上限。个案还可能需要补充保险、ART 保障或寿险规划，具体责任由保单、协议和相关专业人士确认。',
+        },
+        {
+          question: '国内与国际生育保险有什么区别？',
+          answer: '美国国内计划通常按美国的资格、网络、理赔和监管框架运行。国际或跨境生育保险还要核对居住地、国籍、承保地区、货币、翻译材料、跨境报销、美国医疗是否在网络内，以及新生儿文件和投保时限。国际保单不当然替代代孕妈妈的美国健康计划，应针对实际被保险人和就医地点取得完整保单及书面回复。',
+        },
+        {
           question: '什么是 ART 保险，如何确认承保？',
-          answer: 'ART 保险规划会审查辅助生殖和代孕相关项目，包括 IVF 服务、代孕者孕产医疗、排除条款、医院账单、新生儿投保时间和补充保单需求。实际承保取决于具体保单、承保方解释和专业保险审核，不能仅凭计划名称判断。',
+          answer: 'ART 保险规划会审查 IVF 服务、药物、胚胎移植、取卵及其并发症、代孕妈妈孕产医疗、医院账单、新生儿投保时间和补充保单需求。可以要求保险专业人士以书面形式说明每项风险由哪一项保障处理、适用的免赔额和除外责任、预授权与理赔流程。实际承保取决于具体保单和承保方解释，不能仅凭计划名称判断。',
         },
       ],
     },
@@ -113,7 +125,7 @@ const translations = {
   en: {
     meta: {
       title: 'Surrogacy Protection in California | Legal, Escrow & Insurance | Yunda Surrogacy',
-      description: 'Learn how California surrogacy planning coordinates legal steps, ART/IVF, insurance review, and escrow. The 2026 cost framework is for planning, while actual coverage and costs depend on the policy, agreement, bills, and professional review.',
+      description: 'Learn how California surrogacy planning coordinates legal steps, ART/IVF, gestational-carrier insurance, insurance review, and escrow. The 2026 cost framework is for planning, while actual coverage and costs depend on the policy, agreement, bills, and professional review.',
     },
     hero: {
       title: 'Surrogacy Protection Explained',
@@ -128,7 +140,7 @@ const translations = {
       items: [
         {
           title: 'Coverage',
-          body: 'Separate surrogate maternity care, ART/IVF-related services, hospital and newborn care, supplemental coverage, preauthorization, deductibles, coinsurance, and out-of-pocket maximums. A plan name alone does not establish coverage for surrogacy or ART.',
+          body: 'Separate gestational-carrier maternity care, ART/IVF-related services, hospital, postpartum and newborn care, domestic or international plans, life insurance, and supplemental coverage. Check preauthorization, deductibles, coinsurance, out-of-pocket maximums, and exclusions. A plan name alone does not establish coverage for surrogacy or ART.',
         },
         {
           title: 'Confirm With',
@@ -136,11 +148,11 @@ const translations = {
         },
         {
           title: 'Review',
-          body: 'Review the full policy or Summary of Benefits and Coverage, surrogacy and ART exclusions, network rules, claims process, escrow instructions, release conditions, receipt requirements, agreement reimbursements, and the 2026 planning items shown on the cost page.',
+          body: 'Review the Summary of Benefits and Coverage, full policy or Evidence of Coverage, surrogacy and ART exclusions, network rules, claims process, deductibles, waiting periods, newborn enrollment terms, life-insurance documents, escrow instructions, release conditions, receipt requirements, agreement reimbursements, and the 2026 planning items shown on the cost page.',
         },
         {
           title: 'Timing',
-          body: 'Confirm before matching, signing, embryo transfer, major medical steps, hospital admission, and newborn enrollment. Recheck when the plan, clinic, state, billing details, or case facts change.',
+          body: 'Confirm before matching, signing, embryo transfer, major medical steps, hospital admission, delivery, and newborn enrollment. Recheck when the plan, clinic, state, employment or residence, billing details, or case facts change, and save the written response.',
         },
       ],
     },
@@ -154,11 +166,11 @@ const translations = {
     },
     module3: {
       title: 'Escrow Coordination — How Should Payments and Costs Be Reviewed?',
-      content: 'An escrow or trust account generally records, administers, and pays surrogate compensation, reimbursements, insurance premiums, and other approved expenses according to the written agreement and approved milestones. The 2026 cost page lists an estimated program total of $142,750, including a $12,600 insurance review and premium budget. It separates agency services, trust account management, insurance review and coverage setup, and legal fees as planning categories, while some insurance premiums and necessary travel are case-dependent and paid as incurred. IVF clinic fees and newborn medical care are typically separate, and final amounts depend on the agreement, bills, receipts, and final accounting.',
+      content: 'An escrow or trust account generally records, administers, and pays surrogate compensation, reimbursements, insurance premiums, and other approved expenses according to the written agreement and approved milestones. The 2026 cost page lists a $142,750 planning estimate with three scheduled payments of $42,400 after medical-record pre-review approval, $66,850 after the applicable legal-document milestone, and $33,500 after heartbeat confirmation. It includes a $12,600 insurance review and premium planning budget, described as $2,000 for professional health-insurance review and management, $10,000 for estimated surrogate medical-insurance premiums, and $600 for estimated surrogate life-insurance premiums. These are planning estimates, not a policy, actual premium, fixed bill, or underwriting commitment. IVF clinic fees and newborn medical care are typically separate, and final amounts depend on the agreement, bills, receipts, and final accounting.',
     },
     module4: {
-      title: 'Insurance Review — How Should ART and Surrogacy Coverage Be Checked?',
-      content: 'ART insurance review should separate IVF and assisted reproduction services, surrogate maternity care, hospital billing, newborn enrollment timing, supplemental policies, and excluded items. DMHC’s revised 2026 APL 25-021 addresses surrogate medical screening and certain fertility services for eligible full-service commercial plans. After embryo transfer, surrogate maternity care still depends on the surrogate’s own health plan contract. The 2026 cost page lists insurance review and coverage setup as a $12,600 planning category, with $2,000 for professional health insurance review and management, $600 for surrogate life insurance, and $10,000 for surrogate medical insurance premiums. These are budget lines in an estimate, not proof of coverage or a fixed bill. Actual coverage depends on the policy, applicable plan, exclusions, deductibles, out-of-pocket maximums, network rules, timing, and professional insurance review.',
+      title: 'Insurance Review — How Should Surrogacy, ART Risks, and Newborn Coverage Be Checked?',
+      content: 'There is no universal answer to whether insurance covers surrogacy. Review IVF and assisted reproduction services, gestational-carrier maternity care, hospital and postpartum care, newborn enrollment, domestic or international fertility insurance, life insurance, supplemental policies, and exclusions as separate questions. ART risks and complications may include medication reactions, ovarian hyperstimulation, retrieval complications, canceled transfer cycles, miscarriage, ectopic pregnancy, hospitalization, cesarean delivery, premature delivery, NICU care, and postpartum treatment. Listing an event for review does not mean it is covered. DMHC’s revised 2026 APL 25-021 addresses surrogate medical screening and certain fertility services for eligible full-service commercial plans. After embryo transfer, surrogate maternity care still depends on the surrogate’s own health plan contract. HealthCare.gov’s Summary of Benefits and Coverage can help compare deductibles, coinsurance, and coverage examples, but it does not replace the full policy or case-specific written confirmation. The 2026 cost page lists a $142,750 planning estimate and a $12,600 insurance review and premium planning budget, described as $2,000 for professional health-insurance review and management, $10,000 for estimated surrogate medical-insurance premiums, and $600 for estimated surrogate life-insurance premiums. These are planning estimates, not a policy, actual premium, fixed bill, or underwriting commitment. Actual coverage depends on the policy, applicable plan, exclusions, deductibles, out-of-pocket maximums, network rules, waiting periods, prior authorization, claims rules, timing, and professional insurance review.',
     },
     cities: {
       losAngeles: 'Los Angeles',
@@ -187,8 +199,20 @@ const translations = {
           answer: 'Escrow generally places funds with a third party and administers approved payments according to the written agreement and its milestones. It can create records for surrogate compensation, reimbursements, insurance premiums, and other approved expenses. Confirm release conditions, documentation, and final accounting with the escrow provider and the relevant agreement.',
         },
         {
+          question: 'Are surrogacy costs covered by insurance?',
+          answer: 'Some IVF, ART, maternity, hospital, postpartum, newborn, or life-insurance costs may involve coverage, but the full surrogacy program cost is not automatically covered. Review IVF and ART, gestational-carrier maternity care, postpartum and newborn care, life insurance, and supplemental policies separately. The result depends on the policy, exclusions, deductibles, out-of-pocket maximums, network rules, waiting periods, claims process, and written professional confirmation.',
+        },
+        {
+          question: 'What insurance does a gestational carrier need to review?',
+          answer: 'Review the carrier’s health plan for prenatal care, delivery, hospital and emergency care, high-risk pregnancy, cesarean delivery, postpartum care, and complications after embryo transfer. Check surrogacy or assisted-reproduction exclusions, network access, deductibles, coinsurance, and out-of-pocket maximums. The case may also need supplemental ART coverage or life-insurance planning, depending on the policy, agreement, and professional review.',
+        },
+        {
+          question: 'How do domestic and international fertility insurance plans differ?',
+          answer: 'U.S. domestic plans generally use U.S. eligibility, network, claims, and regulatory rules. International or cross-border plans require review of residence, citizenship, territory, currency, translated records, reimbursement, U.S. provider status, and newborn enrollment documents and deadlines. An international policy does not automatically replace the gestational carrier’s domestic health plan. Obtain the full policy and written response for the actual insured person and care location.',
+        },
+        {
           question: 'What is ART insurance, and how is coverage confirmed?',
-          answer: 'ART insurance planning reviews assisted reproduction and surrogacy-related services, including IVF, surrogate maternity care, exclusions, hospital billing, newborn enrollment timing, and supplemental policy needs. Actual coverage depends on the specific policy, carrier interpretation, and professional insurance review, so the plan name alone is not enough.',
+          answer: 'ART insurance planning reviews IVF, medications, embryo transfer, retrieval and related complications, gestational-carrier maternity care, hospital billing, newborn enrollment timing, and supplemental policy needs. Ask the insurance professional to identify in writing which benefit applies to each risk, the deductible and exclusions, and the prior-authorization and claims process. Actual coverage depends on the specific policy and carrier interpretation, so the plan name alone is not enough.',
         },
       ],
     },
@@ -286,7 +310,7 @@ const coreServicePageSchemas = computed(() => {
     about: isZh ? '加州妊娠代孕法律、托管、流程与保险说明' : 'California gestational surrogacy protection, escrow, legal process, and insurance guidance',
     audience: isZh ? '准父母和代孕妈妈' : 'Intended parents and gestational carriers',
     inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-    dateModified: '2026-11-27',
+    dateModified: '2026-11-28',
     reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
     service: {
       name: isZh ? '加州妊娠代孕保护说明' : 'California Gestational Surrogacy Protection Guidance',
@@ -375,13 +399,16 @@ useHead(() => ({
     </section>
 
     <SeoTrustNote
-      :updated="locale === 'zh' ? '最后更新：2026年11月27日' : 'Last updated: November 27, 2026'"
+      :updated="locale === 'zh' ? '最后更新：2026年11月28日' : 'Last updated: November 28, 2026'"
       :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
       :note="locale === 'zh' ? '本页由 Yunda Surrogacy（孕达代孕）提供加州代孕法律、ART、托管和保险协调的教育说明。Yunda Surrogacy 不是律师事务所、保险公司、医疗机构、IVF 诊所或托管公司，具体法律、医疗、保险和付款安排应由相应专业人士依据个案确认。' : 'This page provides Yunda Surrogacy educational guidance on California surrogacy legal, ART, escrow, and insurance coordination. Yunda Surrogacy is not a law firm, insurance company, medical provider, IVF clinic, or escrow company. Specific legal, medical, insurance, and payment arrangements should be confirmed by the relevant professionals for each case.'"
       :sources="[
         { label: locale === 'zh' ? '代孕流程' : 'Surrogacy process', href: localePath('/surrogacy-process') },
         { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
         { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
+        { label: locale === 'zh' ? '加州 DMHC APL 25-021' : 'California DMHC APL 25-021', href: 'https://www.dmhc.ca.gov/Portals/0/Docs/OPL/APL25-021ImplementationofSenateBill729%282024%29-REVISED%2810_5_2026%29.pdf' },
+        { label: 'HealthCare.gov', href: 'https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/' },
+        { label: 'ASRM', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
         { label: locale === 'zh' ? '免责声明' : 'Disclaimer', href: localePath('/disclaimer') },
       ]"
     />
