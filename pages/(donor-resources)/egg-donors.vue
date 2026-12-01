@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
-import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -168,10 +167,6 @@ const translations = {
 
 const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
 const selectedStage = computed(() => c.value.stages[activeStage.value] || c.value.stages[0])
-const breadcrumbItems = computed(() => [
-  { label: c.value.breadcrumbParent, to: '/surrogates' },
-  { label: c.value.breadcrumbCurrent },
-])
 
 const pageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
@@ -244,7 +239,6 @@ onBeforeUnmount(() => revealObserver?.disconnect())
 <template>
   <div ref="revealRoot" class="egg-donors-page min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
-    <BreadcrumbNav :items="breadcrumbItems" />
 
     <main>
       <section class="donor-overview-hero relative overflow-hidden">

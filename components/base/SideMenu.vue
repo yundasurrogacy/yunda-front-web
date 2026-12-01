@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 
 const props = defineProps<{
   isOpen: boolean
@@ -9,6 +9,7 @@ const emit = defineEmits(['update:isOpen'])
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
 
 const internalIsOpen = computed({
   get: () => props.isOpen,
@@ -48,9 +49,24 @@ const spermDonorLinks = [
   { to: '/sperm-donor-compensation', label: 'menu.spermDonorCompensation' },
 ]
 
-// 切换菜单显示状态
-function toggleMenu() {
-  internalIsOpen.value = !internalIsOpen.value
+const audienceGroups = [
+  { to: '/intended-parents', label: 'menu.forIntendedParents', links: intendedParentLinks },
+  { to: '/surrogates', label: 'menu.forSurrogates', links: surrogateLinks },
+]
+
+function closeMenu() {
+  internalIsOpen.value = false
+}
+
+watch(
+  () => route.path,
+  () => {
+    closeMenu()
+  },
+)
+
+function isCurrentRoute(path: string) {
+  return route.path.replace(/\/$/, '') === localePath(path).replace(/\/$/, '')
 }
 </script>
 
@@ -62,7 +78,7 @@ function toggleMenu() {
         <!-- 背景遮罩 -->
         <div
           class="absolute inset-0 bg-black/10 transition-opacity duration-300"
-          @click="toggleMenu"
+          @click="closeMenu"
         />
 
         <!-- 菜单内容 -->
@@ -72,7 +88,7 @@ function toggleMenu() {
             class="site-chrome-theme side-menu-panel fixed inset-y-0 left-0 w-full overflow-y-auto bg-[color-mix(in_srgb,var(--yunda-petal)_92%,var(--yunda-sky)_8%)] pb-[calc(8rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:max-w-4xl md:max-w-2xl sm:max-w-2xl"
           >
             <!-- 关闭按钮 -->
-            <button class="absolute left-6 top-6 z-10 p-0" @click="toggleMenu">
+            <button class="absolute left-6 top-6 z-10 p-0" @click="closeMenu">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -90,100 +106,99 @@ function toggleMenu() {
               </svg>
             </button>
 
+            <div class="audience-menu px-7 pt-16 md:px-8">
+              <section v-for="group in audienceGroups" :key="group.to" class="audience-group">
+                <h2 class="audience-group__heading">
+                  <NuxtLink
+                    :to="localePath(group.to)"
+                    :aria-current="isCurrentRoute(group.to) ? 'page' : undefined"
+                    @click="closeMenu"
+                  >
+                    {{ $t(group.label) }} <span aria-hidden="true">↗</span>
+                  </NuxtLink>
+                </h2>
+                <ul class="audience-group__links">
+                  <li v-for="link in group.links" :key="link.to">
+                    <NuxtLink
+                      :to="localePath(link.to)"
+                      :class="{ 'audience-group__link--featured': link.emphasized }"
+                      :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
+                      @click="closeMenu"
+                    >
+                      {{ $t(link.label) }}
+                    </NuxtLink>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
             <!-- 小屏幕单列布局 -->
-            <div class="px-7 py-6 pt-16 md:hidden">
-              <!-- FOR INTENDED PARENTS 分组 -->
-              <div class="mb-8">
-                <NuxtLink
-                  :to="localePath('/intended-parents')"
-                  class="mb-3 block border-b border-[var(--yunda-bark)] pb-2 text-base text-[var(--yunda-bark)] font-normal"
-                  @click="toggleMenu"
-                >
-                  {{ $t("menu.forIntendedParents") }}
-                </NuxtLink>
-                <div class="space-y-3">
-                  <NuxtLink
-                    v-for="link in intendedParentLinks"
-                    :key="link.to"
-                    :to="localePath(link.to)"
-                    class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                    :class="link.emphasized ? 'underline' : ''"
-                    @click="toggleMenu"
-                  >
-                    {{ $t(link.label) }}
-                  </NuxtLink>
-                </div>
-              </div>
-
-              <!-- FOR SURROGATES 分组 -->
-              <div class="mb-8">
-                <NuxtLink
-                  :to="localePath('/surrogates')"
-                  class="mb-3 block border-b border-[var(--yunda-bark)] pb-2 text-base text-[var(--yunda-bark)] font-normal"
-                  @click="toggleMenu"
-                >
-                  {{ $t("menu.forSurrogates") }}
-                </NuxtLink>
-                <div class="space-y-3">
-                  <NuxtLink
-                    v-for="link in surrogateLinks"
-                    :key="link.to"
-                    :to="localePath(link.to)"
-                    class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                    :class="link.emphasized ? 'underline' : ''"
-                    @click="toggleMenu"
-                  >
-                    {{ $t(link.label) }}
-                  </NuxtLink>
-                </div>
-              </div>
-
+            <div class="px-7 py-6 md:hidden">
               <!-- DONOR PROGRAMS 分组 -->
-              <div class="mb-8">
-                <NuxtLink
-                  :to="localePath('/egg-donors')"
-                  class="mb-3 block border-b border-[var(--yunda-bark)] pb-2 text-base text-[var(--yunda-bark)] font-normal"
-                  @click="toggleMenu"
-                >
-                  {{ $t("menu.donorPrograms") }}
-                </NuxtLink>
-                <div class="space-y-5">
-                  <div>
-                    <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
-                      {{ $t("menu.eggDonationGroup") }}
-                    </p>
-                    <div class="space-y-3">
+              <section class="donor-menu-section donor-menu-section--mobile mb-10" aria-labelledby="mobile-donor-menu-title">
+                <div class="mb-5 border-t border-[var(--yunda-bark)]/25 pt-4">
+                  <p id="mobile-donor-menu-title" class="donor-menu-kicker">
+                    {{ $t("menu.donorPrograms") }}
+                  </p>
+                  <p class="mt-2 max-w-[34rem] text-sm text-[var(--yunda-bark)]/62 leading-6">
+                    {{ $t("menu.donorProgramsIntro") }}
+                  </p>
+                </div>
+                <div class="space-y-4">
+                  <article class="donor-topic">
+                    <div class="donor-topic-heading">
+                      <div>
+                        <p class="donor-topic-title">
+                          {{ $t("menu.eggDonationGroup") }}
+                        </p>
+                        <p class="donor-topic-description">
+                          {{ $t("menu.eggDonationIntro") }}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="donor-topic-links">
                       <NuxtLink
                         v-for="link in eggDonorLinks"
                         :key="link.to"
                         :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
+                        class="donor-topic-link"
+                        :class="{ 'donor-topic-link--featured': link.emphasized, 'donor-topic-link--current': isCurrentRoute(link.to) }"
+                        :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
+                        @click="closeMenu"
                       >
-                        {{ $t(link.label) }}
+                        <span>{{ $t(link.label) }}</span>
+                        <span class="donor-topic-arrow" aria-hidden="true">↗</span>
                       </NuxtLink>
                     </div>
-                  </div>
-                  <div>
-                    <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
-                      {{ $t("menu.spermDonationGroup") }}
-                    </p>
-                    <div class="space-y-3">
+                  </article>
+                  <article class="donor-topic">
+                    <div class="donor-topic-heading">
+                      <div>
+                        <p class="donor-topic-title">
+                          {{ $t("menu.spermDonationGroup") }}
+                        </p>
+                        <p class="donor-topic-description">
+                          {{ $t("menu.spermDonationIntro") }}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="donor-topic-links">
                       <NuxtLink
                         v-for="link in spermDonorLinks"
                         :key="link.to"
                         :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
+                        class="donor-topic-link"
+                        :class="{ 'donor-topic-link--featured': link.emphasized, 'donor-topic-link--current': isCurrentRoute(link.to) }"
+                        :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
+                        @click="closeMenu"
                       >
-                        {{ $t(link.label) }}
+                        <span>{{ $t(link.label) }}</span>
+                        <span class="donor-topic-arrow" aria-hidden="true">↗</span>
                       </NuxtLink>
                     </div>
-                  </div>
+                  </article>
                 </div>
-              </div>
+              </section>
 
               <!-- 其他菜单项 -->
               <div
@@ -196,14 +211,14 @@ function toggleMenu() {
                   :to="localePath('/resources')"
                   prefetch
                   class="mb-3 block border-b border-[var(--yunda-bark)] pb-2 text-base text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.resources") }}
                 </NuxtLink>
                 <NuxtLink
                   :to="localePath('/about')"
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.aboutUs") }}
                 </NuxtLink>
@@ -223,7 +238,7 @@ function toggleMenu() {
                   :to="localePath('/blog')"
                   prefetch
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.blog") }}
                 </NuxtLink>
@@ -262,121 +277,74 @@ function toggleMenu() {
             </div>
 
             <!-- 中屏幕和大屏幕双列布局 -->
-            <div class="hidden px-8 py-6 pt-16 md:block">
-              <!-- FOR INTENDED PARENTS 分组 - 双列布局 -->
-              <div class="mb-8">
-                <div class="mb-4 border-t border-[var(--yunda-bark)] pt-4">
-                  <div class="grid grid-cols-2 gap-8">
-                    <!-- 左列：分组标题 -->
-                    <div>
-                      <NuxtLink
-                        :to="localePath('/intended-parents')"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        @click="toggleMenu"
-                      >
-                        {{ $t("menu.forIntendedParents") }}
-                      </NuxtLink>
-                    </div>
-                    <!-- 右列：菜单项 -->
-                    <div class="space-y-2">
-                      <NuxtLink
-                        v-for="link in intendedParentLinks"
-                        :key="link.to"
-                        :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
-                      >
-                        {{ $t(link.label) }}
-                      </NuxtLink>
-                    </div>
+            <div class="hidden px-8 py-6 md:block">
+              <!-- DONOR PROGRAMS 分组 - 两个主题面板 -->
+              <section class="donor-menu-section donor-menu-section--desktop mb-12" aria-labelledby="desktop-donor-menu-title">
+                <div class="mb-5 flex items-end justify-between gap-8 border-t border-[var(--yunda-bark)]/25 pt-4">
+                  <div>
+                    <p id="desktop-donor-menu-title" class="donor-menu-kicker">
+                      {{ $t("menu.donorPrograms") }}
+                    </p>
+                    <p class="mt-2 max-w-[34rem] text-sm text-[var(--yunda-bark)]/62 leading-6">
+                      {{ $t("menu.donorProgramsIntro") }}
+                    </p>
                   </div>
                 </div>
-              </div>
-
-              <!-- FOR SURROGATES 分组 - 双列布局 -->
-              <div class="mb-8">
-                <div class="mb-4 border-t border-[var(--yunda-bark)] pt-4">
-                  <div class="grid grid-cols-2 gap-8">
-                    <!-- 左列：分组标题 -->
-                    <div>
-                      <NuxtLink
-                        :to="localePath('/surrogates')"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        @click="toggleMenu"
-                      >
-                        {{ $t("menu.forSurrogates") }}
-                      </NuxtLink>
-                    </div>
-                    <!-- 右列：菜单项 -->
-                    <div class="space-y-2">
-                      <NuxtLink
-                        v-for="link in surrogateLinks"
-                        :key="link.to"
-                        :to="localePath(link.to)"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        :class="link.emphasized ? 'underline' : ''"
-                        @click="toggleMenu"
-                      >
-                        {{ $t(link.label) }}
-                      </NuxtLink>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- DONOR PROGRAMS 分组 - 双列布局 -->
-              <div class="mb-8">
-                <div class="mb-4 border-t border-[var(--yunda-bark)] pt-4">
-                  <div class="grid grid-cols-2 gap-8">
-                    <div>
-                      <NuxtLink
-                        :to="localePath('/egg-donors')"
-                        class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                        @click="toggleMenu"
-                      >
-                        {{ $t("menu.donorPrograms") }}
-                      </NuxtLink>
-                    </div>
-                    <div class="space-y-5">
+                <div class="donor-topic-grid">
+                  <article class="donor-topic">
+                    <div class="donor-topic-heading">
                       <div>
-                        <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
+                        <p class="donor-topic-title">
                           {{ $t("menu.eggDonationGroup") }}
                         </p>
-                        <div class="space-y-2">
-                          <NuxtLink
-                            v-for="link in eggDonorLinks"
-                            :key="link.to"
-                            :to="localePath(link.to)"
-                            class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                            :class="link.emphasized ? 'underline' : ''"
-                            @click="toggleMenu"
-                          >
-                            {{ $t(link.label) }}
-                          </NuxtLink>
-                        </div>
-                      </div>
-                      <div>
-                        <p class="mb-2 text-xs text-[var(--yunda-bark)]/60 font-semibold tracking-[0.14em] uppercase">
-                          {{ $t("menu.spermDonationGroup") }}
+                        <p class="donor-topic-description">
+                          {{ $t("menu.eggDonationIntro") }}
                         </p>
-                        <div class="space-y-2">
-                          <NuxtLink
-                            v-for="link in spermDonorLinks"
-                            :key="link.to"
-                            :to="localePath(link.to)"
-                            class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                            :class="link.emphasized ? 'underline' : ''"
-                            @click="toggleMenu"
-                          >
-                            {{ $t(link.label) }}
-                          </NuxtLink>
-                        </div>
                       </div>
                     </div>
-                  </div>
+                    <div class="donor-topic-links">
+                      <NuxtLink
+                        v-for="link in eggDonorLinks"
+                        :key="link.to"
+                        :to="localePath(link.to)"
+                        class="donor-topic-link"
+                        :class="{ 'donor-topic-link--featured': link.emphasized, 'donor-topic-link--current': isCurrentRoute(link.to) }"
+                        :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
+                        @click="closeMenu"
+                      >
+                        <span>{{ $t(link.label) }}</span>
+                        <span class="donor-topic-arrow" aria-hidden="true">↗</span>
+                      </NuxtLink>
+                    </div>
+                  </article>
+                  <article class="donor-topic">
+                    <div class="donor-topic-heading">
+                      <div>
+                        <p class="donor-topic-title">
+                          {{ $t("menu.spermDonationGroup") }}
+                        </p>
+                        <p class="donor-topic-description">
+                          {{ $t("menu.spermDonationIntro") }}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="donor-topic-links">
+                      <NuxtLink
+                        v-for="link in spermDonorLinks"
+                        :key="link.to"
+                        :to="localePath(link.to)"
+                        class="donor-topic-link"
+                        :class="{ 'donor-topic-link--featured': link.emphasized, 'donor-topic-link--current': isCurrentRoute(link.to) }"
+                        :aria-current="isCurrentRoute(link.to) ? 'page' : undefined"
+                        @click="closeMenu"
+                      >
+                        <span>{{ $t(link.label) }}</span>
+                        <span class="donor-topic-arrow" aria-hidden="true">↗</span>
+                      </NuxtLink>
+                    </div>
+                  </article>
                 </div>
-              </div>
+              </section>
 
               <!-- 其他菜单项 - 单列布局 -->
               <div
@@ -389,14 +357,14 @@ function toggleMenu() {
                   :to="localePath('/resources')"
                   prefetch
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.resources") }}
                 </NuxtLink>
                 <NuxtLink
                   :to="localePath('/about')"
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.aboutUs") }}
                 </NuxtLink>
@@ -416,7 +384,7 @@ function toggleMenu() {
                   :to="localePath('/blog')"
                   prefetch
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
-                  @click="toggleMenu"
+                  @click="closeMenu"
                 >
                   {{ $t("menu.blog") }}
                 </NuxtLink>
@@ -462,12 +430,228 @@ function toggleMenu() {
 
 <style scoped>
 .side-menu-panel {
+  --menu-column-gap: 1rem;
+  --menu-group-inset: 1rem;
+  --menu-title-size: 1.25rem;
+  --menu-link-size: 0.875rem;
+  --menu-link-height: 2.75rem;
+  --menu-rule: color-mix(in srgb, var(--yunda-bark) 15%, transparent);
   font-family: var(--font-text);
   color: var(--yunda-bark);
 }
 
 .side-menu-panel h3 {
   font-weight: 600;
+}
+
+.audience-menu {
+  display: grid;
+  gap: 1.25rem var(--menu-column-gap);
+}
+
+.audience-group {
+  min-width: 0;
+  padding: 0 var(--menu-group-inset) 0.65rem;
+  border: 1px solid var(--menu-rule);
+  border-top: 2px solid var(--yunda-maple);
+  background: color-mix(in srgb, var(--yunda-petal) 75%, white);
+}
+
+.side-menu-panel .audience-group__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--menu-title-size);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.audience-group__heading a,
+.audience-group__links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--menu-link-height);
+  padding: 0.38rem 0;
+  transition: background-color 180ms ease;
+}
+
+.audience-group__heading a {
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3.1rem;
+}
+
+.audience-group__heading a span {
+  flex: none;
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+}
+
+.audience-group__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--menu-rule);
+  font-size: var(--menu-link-size);
+  line-height: 1.35;
+}
+
+.audience-group__links a {
+  border-bottom: 1px solid var(--menu-rule);
+}
+
+.audience-group__links li:last-child a {
+  border-bottom: 0;
+}
+
+.audience-group__links .audience-group__link--featured {
+  font-weight: 700;
+}
+
+.audience-group a:hover,
+.audience-group a[aria-current='page'] {
+  background: color-mix(in srgb, var(--yunda-maple) 12%, transparent);
+}
+
+.audience-group a[aria-current='page'] {
+  box-shadow: inset 2px 0 var(--yunda-maple);
+  font-weight: 700;
+}
+
+.audience-group a:focus-visible {
+  outline: 2px solid var(--yunda-bark);
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  .audience-menu,
+  .donor-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience-group__heading a,
+  .audience-group__links a {
+    transition: none;
+  }
+}
+
+.donor-menu-kicker {
+  color: var(--yunda-bark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.donor-topic-grid {
+  display: grid;
+  gap: var(--menu-column-gap);
+}
+
+.donor-topic {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--yunda-bark) 15%, transparent);
+  border-top: 2px solid var(--yunda-maple);
+  background: color-mix(in srgb, var(--yunda-petal) 75%, white);
+  padding: 1rem var(--menu-group-inset) 0.65rem;
+}
+
+.donor-topic-title {
+  color: var(--yunda-bark);
+  font-family: var(--font-display);
+  font-size: var(--menu-title-size);
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.donor-topic-description {
+  max-width: 28rem;
+  margin-top: 0.35rem;
+  color: color-mix(in srgb, var(--yunda-bark) 64%, transparent);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.donor-topic-links {
+  margin-top: 1rem;
+  border-top: 1px solid var(--menu-rule);
+}
+
+.donor-topic-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--menu-link-height);
+  padding-block: 0.38rem;
+  border-bottom: 1px solid var(--menu-rule);
+  color: var(--yunda-bark);
+  font-size: var(--menu-link-size);
+  line-height: 1.35;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    padding 180ms ease;
+}
+
+.donor-topic-link:last-child {
+  border-bottom: 0;
+}
+
+.donor-topic-link:hover,
+.donor-topic-link:focus-visible,
+.donor-topic-link--current {
+  color: var(--yunda-maple);
+}
+
+.donor-topic-link:hover,
+.donor-topic-link:focus-visible {
+  padding-inline: 0.45rem;
+  background: color-mix(in srgb, var(--yunda-maple) 7%, transparent);
+}
+
+.donor-topic-link--featured {
+  font-weight: 700;
+}
+
+.donor-topic-link--current {
+  padding-inline: 0.45rem;
+  background: color-mix(in srgb, var(--yunda-maple) 9%, transparent);
+  box-shadow: inset 2px 0 var(--yunda-maple);
+}
+
+.donor-topic-arrow {
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--yunda-bark) 38%, transparent);
+  font-size: 1rem;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.donor-topic-link:hover .donor-topic-arrow,
+.donor-topic-link:focus-visible .donor-topic-arrow,
+.donor-topic-link--current .donor-topic-arrow {
+  color: var(--yunda-maple);
+  transform: translate(2px, -2px);
+}
+
+.donor-topic-link:focus-visible,
+.side-menu-panel button:focus-visible {
+  outline: 2px solid var(--yunda-maple);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donor-topic-link,
+  .donor-topic-arrow {
+    transition: none;
+  }
 }
 
 /* 遮罩层淡入淡出动画 */

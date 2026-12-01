@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import SpermDonorGuidePage from '@/components/donor/SpermDonorGuidePage.vue'
+import SpermDonorCompensationPage from '@/components/donor/SpermDonorCompensationPage.vue'
 </script>
 
 <template>
-  <SpermDonorGuidePage page="compensation" />
+  <SpermDonorCompensationPage />
 </template>
