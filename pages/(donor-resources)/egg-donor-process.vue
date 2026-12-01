@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
-import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -166,52 +165,58 @@ const translations = {
 const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
 const activeStep = ref(0)
 const processRoot = ref<HTMLElement | null>(null)
-const motionReady = ref(false)
 const allQuestionsOpen = ref(false)
-let stepObserver: IntersectionObserver | null = null
+let stopTrackingSteps: (() => void) | undefined
 let revealObserver: IntersectionObserver | null = null
 
 onMounted(() => {
-  if (!processRoot.value)
+  const root = processRoot.value
+  if (!root)
     return
 
-  const revealItems = Array.from(processRoot.value.querySelectorAll<HTMLElement>('.reveal'))
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    revealItems.forEach(item => item.classList.add('is-visible'))
-    return
+  if (typeof IntersectionObserver !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting)
+          continue
+        entry.target.classList.add('reveal-entered')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.08 })
+
+    root.querySelectorAll('.reveal').forEach((item) => {
+      const rect = item.getBoundingClientRect()
+      if (rect.top >= window.innerHeight)
+        revealObserver?.observe(item)
+    })
   }
 
-  motionReady.value = true
-  revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting)
-        return
-      entry.target.classList.add('is-visible')
-      observer.unobserve(entry.target)
-    })
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 })
-  revealItems.forEach(item => revealObserver?.observe(item))
-  requestAnimationFrame(() => {
-    revealItems.forEach((item) => {
-      const rect = item.getBoundingClientRect()
-      if (rect.top < window.innerHeight && rect.bottom > 0)
-        item.classList.add('is-visible')
-    })
-  })
+  const steps = Array.from(root.querySelectorAll<HTMLElement>('.process-step'))
+  const firstStep = steps[0]
+  if (!firstStep)
+    return
 
-  const steps = Array.from(processRoot.value.querySelectorAll<HTMLElement>('[data-process-step]'))
-  stepObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting)
-        activeStep.value = Number(entry.target.getAttribute('data-process-step'))
-    })
-  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 })
+  let activationTop = 0
+  const updateActiveStep = () => {
+    const nextStep = steps.findLastIndex(step => step.getBoundingClientRect().top <= activationTop)
+    activeStep.value = Math.max(0, nextStep)
+  }
+  const updateStepOffset = () => {
+    activationTop = Number.parseFloat(window.getComputedStyle(firstStep).scrollMarginTop) + 1
+    updateActiveStep()
+  }
 
-  steps.forEach(step => stepObserver?.observe(step))
+  updateStepOffset()
+  window.addEventListener('scroll', updateActiveStep, { passive: true })
+  window.addEventListener('resize', updateStepOffset)
+  stopTrackingSteps = () => {
+    window.removeEventListener('scroll', updateActiveStep)
+    window.removeEventListener('resize', updateStepOffset)
+  }
 })
 
 onBeforeUnmount(() => {
-  stepObserver?.disconnect()
+  stopTrackingSteps?.()
   revealObserver?.disconnect()
 })
 
@@ -231,11 +236,6 @@ function toggleAllQuestions() {
   })
   allQuestionsOpen.value = nextState
 }
-const breadcrumbItems = computed(() => [
-  { label: c.value.breadcrumbParent, to: '/surrogates' },
-  { label: c.value.breadcrumbCurrent },
-])
-
 const pageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
   path: pagePath,
@@ -288,9 +288,8 @@ useHead(() => ({
 </script>
 
 <template>
-  <div ref="processRoot" class="process-page min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]" :class="{ 'motion-ready': motionReady }">
+  <div ref="processRoot" class="process-page min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
-    <BreadcrumbNav :items="breadcrumbItems" />
 
     <main>
       <section class="process-hero relative overflow-hidden bg-[var(--yunda-bark)] text-white">
@@ -344,7 +343,7 @@ useHead(() => ({
 
       <section class="process-track-section bg-[var(--yunda-bark)] px-6 py-18 text-white lg:px-10 lg:py-28">
         <div class="mx-auto max-w-320">
-          <div class="reveal max-w-3xl">
+          <div class="max-w-3xl">
             <span class="section-kicker section-kicker-light">02 / {{ c.stepsTitle }}</span>
             <h2 class="mt-4 text-8 font-semibold leading-tight font-display lg:text-12">
               {{ c.stepsTitle }}
@@ -365,7 +364,7 @@ useHead(() => ({
             </nav>
 
             <div class="process-steps">
-              <article v-for="(step, index) in c.steps" :id="`process-step-${index}`" :key="step.title" :data-process-step="index" class="process-step reveal" :class="{ 'is-active': activeStep === index }" :style="{ '--step-delay': `${index * 80}ms` }">
+              <article v-for="(step, index) in c.steps" :id="`process-step-${index}`" :key="step.title" class="process-step" :class="{ 'is-active': activeStep === index }">
                 <div class="process-step-number">
                   {{ step.label }}
                 </div>
@@ -654,9 +653,8 @@ useHead(() => ({
   gap: 1.5rem;
   border-top: 1px solid var(--process-line);
   padding: 2.8rem 0 3.2rem;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 8rem;
   transition:
-    opacity 0.45s ease,
     transform 0.45s ease,
     border-color 0.35s ease,
     background-color 0.35s ease;
@@ -926,26 +924,25 @@ useHead(() => ({
   border-radius: 50%;
   animation: drift 10s ease-in-out infinite alternate;
 }
-.motion-ready .reveal {
-  opacity: 0;
-  transform: translateY(2rem);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: var(--step-delay, 0ms);
+.reveal-entered {
+  animation: reveal-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--step-delay, 0ms);
 }
 .reveal-left {
-  transform: translateX(-2rem);
+  --reveal-x: -1rem;
+  --reveal-y: 0px;
 }
 .reveal-right {
-  transform: translateX(2rem);
+  --reveal-x: 1rem;
+  --reveal-y: 0px;
 }
 .reveal-delay-1 {
-  transition-delay: 120ms;
+  --step-delay: 120ms;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate(0);
+@keyframes reveal-in {
+  from {
+    opacity: 0.85;
+    transform: translate(var(--reveal-x, 0px), var(--reveal-y, 1rem));
+  }
 }
 @keyframes answer-in {
   from {
@@ -1032,13 +1029,7 @@ useHead(() => ({
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal-left,
-  .reveal-right {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .reveal-entered,
   .hero-image-frame,
   .pathway,
   .final-orb,

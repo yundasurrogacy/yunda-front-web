@@ -1,0 +1,85 @@
+/*
+ * YUNDA 字体与颜色规范 v1, §6.3 专题落地页.
+ * Keep the global font families and weights, with the topic-page type scale.
+ * H4 retains the global §3.2–3.3 scale.
+ */
+@font-face {
+  font-family: 'SourceSerif4Donor';
+  src: url('/fonts/SourceSerif4[opsz,wght].woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SourceSerif4Donor';
+  src: url('/fonts/SourceSerif4-Italic[opsz,wght].woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Use the existing font file with its full weight range, scoped to these pages. */
+.sperm-donor-content {
+  --font-text: 'SourceSerif4Donor', serif;
+  font-family: var(--font-text);
+}
+
+:root.lang-zh .sperm-donor-content {
+  --font-text: 'SourceHanSerifCN', 'SourceSerif4Donor', serif;
+}
+
+.sperm-donor-content .yunda-type-h1 {
+  font-size: 2.375rem;
+}
+
+.sperm-donor-content .yunda-type-h2 {
+  font-size: 1.875rem;
+}
+
+.sperm-donor-content .yunda-type-h3 {
+  font-size: 1.25rem;
+}
+
+.sperm-donor-content .yunda-type-body {
+  line-height: 1.7;
+}
+
+.sperm-donor-content :is(.sperm-faq__question, .requirements-faq__items summary) {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .sperm-donor-content .yunda-type-h1 {
+    font-size: 3.125rem;
+  }
+
+  .sperm-donor-content .yunda-type-h2 {
+    font-size: 2.25rem;
+  }
+
+  .sperm-donor-content .yunda-type-h3 {
+    font-size: 1.5rem;
+  }
+
+  .sperm-donor-content .yunda-type-body {
+    line-height: 1.75;
+  }
+
+  .sperm-donor-content :is(.sperm-overview__lead, .requirements-hero__lead, .sperm-hero__lead, .sperm-comp-hero__lead) {
+    font-size: 1.125rem;
+  }
+
+  .sperm-donor-content
+    :is(
+      .sperm-faq__question,
+      .sperm-faq__answer,
+      .requirements-faq__items summary,
+      .requirements-faq__items .yunda-type-body,
+      .sperm-comp-worksheet .yunda-type-body
+    ) {
+    font-size: 1.0625rem;
+  }
+}

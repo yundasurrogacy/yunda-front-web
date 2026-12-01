@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
-import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -193,11 +192,6 @@ function togglePreparation(index: number) {
   completedPreparation.value[index] = !completedPreparation.value[index]
 }
 
-const breadcrumbItems = computed(() => [
-  { label: c.value.breadcrumbParent, to: '/surrogates' },
-  { label: c.value.breadcrumbCurrent },
-])
-
 const pageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
   path: pagePath,
@@ -242,7 +236,6 @@ useHead(() => ({
 <template>
   <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
-    <BreadcrumbNav :items="breadcrumbItems" />
 
     <main>
       <section class="relative overflow-hidden from-[var(--yunda-petal)] via-[#fff7ef] to-white bg-gradient-to-br">

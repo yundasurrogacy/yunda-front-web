@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
-import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -194,10 +193,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => visualObserver?.disconnect())
-const breadcrumbItems = computed(() => [
-  { label: c.value.breadcrumbParent, to: '/surrogates' },
-  { label: c.value.breadcrumbCurrent },
-])
 const pageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
   path: pagePath,
@@ -241,7 +236,6 @@ useHead(() => ({
 <template>
   <div ref="visualRoot" class="comp-page min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]" :class="{ 'motion-ready': motionReady }">
     <AppHeader />
-    <BreadcrumbNav :items="breadcrumbItems" />
     <main>
       <section class="comp-hero relative overflow-hidden">
         <img src="/images/pages/egg-donor-compensation/hero.png" :alt="c.eyebrow" class="comp-hero-image" width="1600" height="900" fetchpriority="high">
