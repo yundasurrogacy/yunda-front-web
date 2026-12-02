@@ -5,6 +5,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -52,15 +53,13 @@ const translations = {
     fresh: { title: 'Fresh donation cycle', body: 'A fresh cycle may require coordination between the donor, clinic, and recipient-side treatment plan. Ask how synchronization, monitoring, retrieval scheduling, and a possible delay would be handled.' },
     frozen: { title: 'Frozen donor eggs', body: 'Frozen donor eggs have already been retrieved and stored according to the donor program or clinic process. If you are considering donating eggs that were previously frozen, ask the receiving clinic to review the specific source and documentation.' },
     questionsTitle: 'Questions to ask before you start',
-    questionsExpandAll: 'Expand all',
-    questionsCollapseAll: 'Collapse all',
     questions: [
-      'Who makes the medical decision about whether I can enter a donation cycle?',
-      'Which screening visits, tests, and counseling sessions are required?',
-      'How many monitoring appointments may be needed, and where will they take place?',
-      'What happens if the cycle is delayed, cancelled, or stopped before retrieval?',
-      'What should I arrange for transportation, work, travel, and recovery?',
-      'How are privacy, identity, genetic records, and future contact handled?',
+      { topic: 'Medical approval', question: 'Who makes the medical decision about whether I can enter a donation cycle?' },
+      { topic: 'Screening and counseling', question: 'Which screening visits, tests, and counseling sessions are required?' },
+      { topic: 'Monitoring appointments', question: 'How many monitoring appointments may be needed, and where will they take place?' },
+      { topic: 'Delays and cancellations', question: 'What happens if the cycle is delayed, cancelled, or stopped before retrieval?' },
+      { topic: 'Work, travel, and recovery', question: 'What should I arrange for transportation, work, travel, and recovery?' },
+      { topic: 'Privacy and future contact', question: 'How are privacy, identity, genetic records, and future contact handled?' },
     ],
     faqTitle: 'Egg donation process FAQ',
     faqs: [
@@ -125,15 +124,13 @@ const translations = {
     fresh: { title: '新鲜卵子周期', body: '新鲜周期可能需要供体、诊所和接受方治疗计划之间进行协调。应询问周期同步、监测、取卵排期和周期延迟时如何处理。' },
     frozen: { title: '冷冻供卵', body: '冷冻卵子已经按照供卵项目或诊所流程完成取卵和保存。如果你考虑捐赠此前冷冻的卵子，应由接收诊所审核具体来源和相关记录。' },
     questionsTitle: '开始前可以向项目方询问什么',
-    questionsExpandAll: '展开全部',
-    questionsCollapseAll: '收起全部',
     questions: [
-      '谁负责判断我是否可以进入捐赠周期？',
-      '需要完成哪些筛查、检测和咨询？',
-      '可能需要多少次监测，就诊地点在哪里？',
-      '周期延迟、取消或取卵前停止时如何处理？',
-      '交通、工作、旅行和恢复需要提前安排什么？',
-      '隐私、身份、遗传记录和未来联系如何处理？',
+      { topic: '医疗审核', question: '谁负责判断我是否可以进入捐赠周期？' },
+      { topic: '筛查与咨询', question: '需要完成哪些筛查、检测和咨询？' },
+      { topic: '监测预约', question: '可能需要多少次监测，就诊地点在哪里？' },
+      { topic: '延期与取消', question: '周期延迟、取消或取卵前停止时如何处理？' },
+      { topic: '工作、出行与恢复', question: '交通、工作、旅行和恢复需要提前安排什么？' },
+      { topic: '隐私与未来联系', question: '隐私、身份、遗传记录和未来联系如何处理？' },
     ],
     faqTitle: '捐卵流程常见问题',
     faqs: [
@@ -165,7 +162,6 @@ const translations = {
 const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
 const activeStep = ref(0)
 const processRoot = ref<HTMLElement | null>(null)
-const allQuestionsOpen = ref(false)
 let stopTrackingSteps: (() => void) | undefined
 let revealObserver: IntersectionObserver | null = null
 
@@ -220,22 +216,6 @@ onBeforeUnmount(() => {
   revealObserver?.disconnect()
 })
 
-function syncQuestionsState() {
-  if (!processRoot.value)
-    return
-  const questions = Array.from(processRoot.value.querySelectorAll<HTMLDetailsElement>('.question-item'))
-  allQuestionsOpen.value = questions.length > 0 && questions.every(question => question.open)
-}
-
-function toggleAllQuestions() {
-  if (!processRoot.value)
-    return
-  const nextState = !allQuestionsOpen.value
-  processRoot.value.querySelectorAll<HTMLDetailsElement>('.question-item').forEach((question) => {
-    question.open = nextState
-  })
-  allQuestionsOpen.value = nextState
-}
 const pageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
   path: pagePath,
@@ -295,7 +275,7 @@ useHead(() => ({
       <section class="process-hero relative overflow-hidden bg-[var(--yunda-bark)] text-white">
         <div class="process-hero-glow process-hero-glow-one" />
         <div class="process-hero-glow process-hero-glow-two" />
-        <div class="relative grid mx-auto max-w-320 gap-10 px-6 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-20 lg:px-10 lg:py-24">
+        <div class="relative grid mx-auto max-w-320 gap-10 px-6 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-20 lg:px-10 lg:py-24">
           <div class="reveal reveal-left">
             <p class="text-xs text-[var(--yunda-maple)] font-extrabold tracking-[0.18em] uppercase">
               {{ c.eyebrow }}
@@ -313,11 +293,11 @@ useHead(() => ({
               <a :href="localePath('/egg-donors')" class="basis-full text-sm text-white/65 underline underline-offset-4 transition hover:text-white">{{ locale === 'zh' ? '返回捐卵项目总览' : 'Back to the egg donor program' }} →</a>
             </div>
           </div>
-          <div class="reveal reveal-right relative min-h-0 self-end">
+          <div class="reveal reveal-right relative min-h-0">
             <div class="hero-number" aria-hidden="true">
               01
             </div>
-            <div class="hero-image-frame relative aspect-[16/10] overflow-hidden border border-white/25 rounded-b-4 rounded-t-[4rem] bg-white/10 lg:aspect-[16/9] lg:rounded-t-[6rem]">
+            <div class="hero-image-frame relative aspect-[16/10] overflow-hidden border border-white/25 rounded-b-4 rounded-t-[4rem] bg-white/10 lg:aspect-[4/3] lg:rounded-t-[6rem]">
               <OptimizedPicture src="/images/pages/egg-donor-process/hero.jpg" :alt="c.heroAlt" width="1672" height="941" sizes="(max-width: 1024px) 100vw, 42vw" loading="eager" decoding="async" fetchpriority="high" picture-class="contents" img-class="h-full w-full object-cover" />
             </div>
             <span class="hero-caption absolute bottom-5 left-0 rounded-full bg-white px-4 py-2 text-xs text-[var(--yunda-bark)] font-bold tracking-wide">{{ c.eyebrow }}</span>
@@ -440,22 +420,17 @@ useHead(() => ({
       </section>
 
       <section class="questions-section px-6 py-18 lg:px-10 lg:py-28">
-        <div class="grid mx-auto max-w-320 gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
+        <div class="mx-auto max-w-256">
           <div class="reveal reveal-left">
             <span class="section-kicker">05 / {{ c.questionsTitle }}</span><h2 class="mt-4 text-8 font-semibold leading-tight font-display lg:text-12">
               {{ c.questionsTitle }}
             </h2>
           </div>
-          <div class="question-list border-t border-[var(--yunda-bark)]/20">
-            <div class="question-toolbar reveal">
-              <button type="button" class="question-toggle" :aria-expanded="allQuestionsOpen" @click="toggleAllQuestions">
-                <span>{{ allQuestionsOpen ? c.questionsCollapseAll : c.questionsExpandAll }}</span><span class="question-toggle-icon" :class="{ 'is-open': allQuestionsOpen }" aria-hidden="true">+</span>
-              </button>
-            </div>
-            <details v-for="(item, index) in c.questions" :key="item" class="question-item reveal" :style="{ '--step-delay': `${index * 70}ms` }" @toggle="syncQuestionsState">
-              <summary><span class="question-index">{{ String(index + 1).padStart(2, '0') }}</span><span class="question-text">{{ item }}</span><span class="question-plus" aria-hidden="true">+</span></summary><p>{{ item }}</p>
+          <DonorDisclosureGroup class="mt-6" items-class="border-t border-[var(--yunda-bark)]/20" :is-chinese="locale === 'zh'">
+            <details v-for="(item, index) in c.questions" :key="item.question" class="question-item">
+              <summary><span class="question-index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span><span class="question-text">{{ item.topic }}</span><span class="question-plus" aria-hidden="true">+</span></summary><p>{{ item.question }}</p>
             </details>
-          </div>
+          </DonorDisclosureGroup>
         </div>
       </section>
 
@@ -465,11 +440,12 @@ useHead(() => ({
             <span class="section-kicker">06 / {{ c.faqTitle }}</span><h2 class="mt-4 text-8 font-semibold leading-tight font-display lg:text-12">
               {{ c.faqTitle }}
             </h2>
-          </div><div class="faq-list grid mt-12 gap-x-12 lg:grid-cols-2 lg:mt-18">
+          </div>
+          <DonorDisclosureGroup class="mt-6" items-class="grid items-start gap-x-12 lg:grid-cols-2" :is-chinese="locale === 'zh'">
             <details v-for="faq in c.faqs" :key="faq.q" class="faq-item reveal">
               <summary><span>{{ faq.q }}</span><span class="faq-plus" aria-hidden="true">+</span></summary><p>{{ faq.a }}</p>
             </details>
-          </div>
+          </DonorDisclosureGroup>
         </div>
       </section>
 
@@ -819,48 +795,6 @@ useHead(() => ({
 .faq-item summary:hover {
   padding-left: 0.7rem;
   color: var(--yunda-maple);
-}
-.question-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0.75rem 0;
-}
-.question-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  border: 1px solid rgba(61, 42, 31, 0.24);
-  border-radius: 999px;
-  padding: 0.6rem 0.85rem 0.6rem 1rem;
-  color: var(--yunda-bark);
-  font-size: 0.78rem;
-  font-weight: 800;
-  transition:
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    transform 0.3s ease;
-}
-.question-toggle:hover,
-.question-toggle:focus-visible {
-  border-color: var(--yunda-maple);
-  background: rgba(255, 255, 255, 0.65);
-  transform: translateY(-2px);
-}
-.question-toggle-icon {
-  display: grid;
-  width: 1.6rem;
-  height: 1.6rem;
-  place-items: center;
-  border: 1px solid var(--yunda-maple);
-  border-radius: 999px;
-  color: var(--yunda-maple);
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1;
-  transition: transform 0.35s ease;
-}
-.question-toggle-icon.is-open {
-  transform: rotate(45deg);
 }
 .question-item summary,
 .faq-item summary {

@@ -309,7 +309,7 @@ useHead(() => ({
         </div>
       </section>
 
-      <section id="donor-faq" class="requirements-section requirements-shell requirements-faq" aria-labelledby="requirements-faq-title">
+      <section id="donor-faq" class="requirements-section requirements-shell sperm-donor-faq-layout" aria-labelledby="requirements-faq-title">
         <h2 id="requirements-faq-title" class="yunda-type-h2">
           {{ requirements.faqTitle }}
         </h2>
@@ -390,8 +390,7 @@ useHead(() => ({
 
 .requirements-hero__layout,
 .requirements-screening,
-.requirements-privacy,
-.requirements-faq {
+.requirements-privacy {
   display: grid;
   gap: clamp(1.5rem, 5vw, 4.5rem);
 }
@@ -716,8 +715,7 @@ useHead(() => ({
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 
-  .requirements-privacy,
-  .requirements-faq {
+  .requirements-privacy {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 }

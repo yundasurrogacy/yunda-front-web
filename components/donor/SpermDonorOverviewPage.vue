@@ -337,7 +337,7 @@ useHead(() => ({
         class="sperm-overview__section sperm-overview__faq"
         aria-labelledby="sperm-overview-faq-title"
       >
-        <div class="sperm-overview__shell sperm-overview__faq-layout">
+        <div class="sperm-overview__shell sperm-donor-faq-layout">
           <div class="sperm-overview__section-heading">
             <p class="sperm-overview__eyebrow">
               {{ isChinese ? '更多解答' : 'More answers' }}
@@ -792,13 +792,6 @@ useHead(() => ({
   background: var(--light-cream);
 }
 
-.sperm-overview__faq-layout {
-  display: grid;
-  grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.28fr);
-  align-items: start;
-  gap: clamp(2rem, 6vw, 6rem);
-}
-
 .sperm-overview__related {
   padding-block: clamp(3.5rem, 7vw, 6rem);
   background: var(--white);
@@ -873,8 +866,7 @@ useHead(() => ({
 @media (max-width: 56rem) {
   .sperm-overview__hero-inner,
   .sperm-overview__contact-heading,
-  .sperm-overview__email-layout,
-  .sperm-overview__faq-layout {
+  .sperm-overview__email-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -885,10 +877,6 @@ useHead(() => ({
   .sperm-overview__hero-image {
     aspect-ratio: 16 / 9;
     object-position: 50% 32%;
-  }
-
-  .sperm-overview__faq-layout {
-    gap: 2rem;
   }
 
   .sperm-overview__section-heading {
