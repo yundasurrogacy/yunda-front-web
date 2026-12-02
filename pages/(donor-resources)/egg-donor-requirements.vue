@@ -5,6 +5,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -353,7 +354,7 @@ useHead(() => ({
             </p>
           </div>
           <div class="grid mt-12 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-14">
-            <div class="border-t border-white/25">
+            <DonorDisclosureGroup items-class="border-t border-white/25" :is-chinese="locale === 'zh'">
               <details v-for="(item, index) in c.questions" :key="item.q" class="group border-b border-white/25 py-6 lg:py-7">
                 <summary class="flex cursor-pointer list-none gap-5">
                   <span class="pt-1 text-sm text-[var(--yunda-maple)] font-bold tracking-[0.12em]" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -366,7 +367,7 @@ useHead(() => ({
                   {{ item.a }}
                 </p>
               </details>
-            </div>
+            </DonorDisclosureGroup>
             <div class="lg:sticky lg:top-24">
               <div class="relative overflow-hidden rounded-5 bg-white/8 p-3">
                 <span class="pointer-events-none absolute left-0 top-0 z-1 h-12 w-12 border-l-4 border-t-4 border-[var(--yunda-maple)]" aria-hidden="true" />
@@ -428,7 +429,7 @@ useHead(() => ({
           <h2 class="text-8 font-semibold leading-tight font-display lg:text-11">
             {{ c.faqTitle }}
           </h2>
-          <div class="grid mt-9 gap-4 lg:grid-cols-2">
+          <DonorDisclosureGroup class="mt-6" items-class="grid items-start gap-4 lg:grid-cols-2" :is-chinese="locale === 'zh'">
             <details v-for="faq in c.faqs" :key="faq.q" class="group border border-[var(--yunda-bark)]/10 rounded-4 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(61,42,31,0.05)]">
               <summary class="cursor-pointer list-none text-base font-bold leading-7">
                 <span class="flex items-start justify-between gap-4"><span>{{ faq.q }}</span><span class="text-[var(--yunda-maple)] transition group-open:rotate-45" aria-hidden="true">+</span></span>
@@ -437,7 +438,7 @@ useHead(() => ({
                 {{ faq.a }}
               </p>
             </details>
-          </div>
+          </DonorDisclosureGroup>
         </div>
       </section>
 

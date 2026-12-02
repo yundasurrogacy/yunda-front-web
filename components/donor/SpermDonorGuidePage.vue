@@ -551,7 +551,7 @@ useHead(() => ({
       </template>
 
       <section id="donor-faq" class="sperm-section sperm-faq-section" aria-labelledby="sperm-faq-title">
-        <div class="sperm-shell sperm-reading-layout">
+        <div class="sperm-shell sperm-donor-faq-layout">
           <h2 id="sperm-faq-title" class="yunda-type-h2">
             {{ c.faqTitle }}
           </h2>

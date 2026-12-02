@@ -317,7 +317,7 @@ useHead(() => ({
       </section>
 
       <section id="donor-faq" class="sperm-comp-section sperm-comp-faq" aria-labelledby="sperm-comp-faq-title">
-        <div class="sperm-comp-shell sperm-comp-faq__layout">
+        <div class="sperm-comp-shell sperm-donor-faq-layout">
           <h2 id="sperm-comp-faq-title" class="yunda-type-h2">
             {{ copy.faqTitle }}
           </h2>
@@ -656,13 +656,6 @@ useHead(() => ({
   resize: vertical;
 }
 
-.sperm-comp-faq__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5vw, 5rem);
-}
-
 .sperm-comp-related {
   padding-block: clamp(1rem, 2vw, 1.75rem);
   border-block-start: 1px solid var(--donor-line);
@@ -698,8 +691,7 @@ useHead(() => ({
 }
 
 @media (max-width: 54rem) {
-  .sperm-comp-hero__layout,
-  .sperm-comp-faq__layout {
+  .sperm-comp-hero__layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }

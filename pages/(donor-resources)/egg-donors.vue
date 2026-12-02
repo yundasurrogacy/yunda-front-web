@@ -5,6 +5,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -248,10 +249,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
             <p class="text-xs text-[var(--yunda-maple)] font-extrabold tracking-[0.18em] uppercase">
               {{ c.eyebrow }}
             </p>
-            <p class="hero-kicker mt-6">
-              01 / 05
-            </p>
-            <h1 class="mt-3 max-w-4xl text-10.5 text-[var(--yunda-bark)] font-semibold leading-[1.02] font-display lg:text-15">
+            <h1 class="mt-5 max-w-4xl text-10.5 text-[var(--yunda-bark)] font-semibold leading-[1.02] font-display lg:text-15">
               {{ c.title }}
             </h1>
             <p class="mt-6 text-lg text-[var(--yunda-bark)]/88 font-medium leading-[1.75]">
@@ -421,7 +419,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
           <h2 class="text-8 font-semibold leading-tight font-display lg:text-11">
             {{ c.faqTitle }}
           </h2>
-          <div class="grid mt-9 gap-4 lg:grid-cols-2">
+          <DonorDisclosureGroup class="mt-6" items-class="grid items-start gap-4 lg:grid-cols-2" :is-chinese="locale === 'zh'">
             <details v-for="faq in c.faqs" :key="faq.q" class="group border border-[var(--yunda-bark)]/10 rounded-4 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(61,42,31,0.05)]">
               <summary class="cursor-pointer list-none text-base font-bold leading-7">
                 <span class="flex items-start justify-between gap-4"><span>{{ faq.q }}</span><span class="text-[var(--yunda-maple)] transition group-open:rotate-45" aria-hidden="true">+</span></span>
@@ -430,7 +428,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
                 {{ faq.a }}
               </p>
             </details>
-          </div>
+          </DonorDisclosureGroup>
         </div>
       </section>
 
@@ -464,7 +462,6 @@ onBeforeUnmount(() => revealObserver?.disconnect())
   background-size: 5rem 5rem;
   mask-image: linear-gradient(90deg, black, transparent 80%);
 }
-.hero-kicker,
 .section-number {
   color: var(--yunda-maple);
   font-size: 0.75rem;

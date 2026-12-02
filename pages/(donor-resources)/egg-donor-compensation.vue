@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -54,14 +55,14 @@ const translations = {
     ],
     questionsTitle: 'Questions to ask before you accept an offer',
     questions: [
-      'What is the current compensation amount, and what does it cover?',
-      'Is the amount compensation, expense reimbursement, or a combination of both?',
-      'When is payment issued, and are there conditions tied to each payment step?',
-      'Which screening, medication, monitoring, retrieval, travel, and recovery expenses are covered?',
-      'Do I need receipts or prior approval for reimbursement?',
-      'What happens to payment and expenses if the cycle is delayed, cancelled, or stopped?',
-      'Who should I contact about tax questions, legal terms, or medical questions?',
-      'Can I review the current written agreement before deciding whether to continue?',
+      { topic: 'Current amount', question: 'What is the current compensation amount, and what does it cover?' },
+      { topic: 'Compensation and reimbursement', question: 'Is the amount compensation, expense reimbursement, or a combination of both?' },
+      { topic: 'Payment timing', question: 'When is payment issued, and are there conditions tied to each payment step?' },
+      { topic: 'Covered expenses', question: 'Which screening, medication, monitoring, retrieval, travel, and recovery expenses are covered?' },
+      { topic: 'Receipts and approval', question: 'Do I need receipts or prior approval for reimbursement?' },
+      { topic: 'Delays and cancellations', question: 'What happens to payment and expenses if the cycle is delayed, cancelled, or stopped?' },
+      { topic: 'Who to contact', question: 'Who should I contact about tax questions, legal terms, or medical questions?' },
+      { topic: 'Written agreement', question: 'Can I review the current written agreement before deciding whether to continue?' },
     ],
     faqTitle: 'Egg donor compensation FAQ',
     faqs: [
@@ -129,14 +130,14 @@ const translations = {
     ],
     questionsTitle: '接受项目安排前可以问什么',
     questions: [
-      '当前补偿金额是多少，具体覆盖什么？',
-      '这笔金额属于补偿、费用报销，还是两者的组合？',
-      '什么时候支付，是否与每个流程节点相关？',
-      '筛查、用药、监测、取卵、旅行和恢复费用由谁承担？',
-      '费用报销是否需要凭证或提前审批？',
-      '周期延迟、取消或停止时，补偿和费用如何处理？',
-      '税务、法律条款和医疗问题分别应该联系谁？',
-      '决定继续前，是否可以查看当前书面协议？',
+      { topic: '当前补偿金额', question: '当前补偿金额是多少，具体覆盖什么？' },
+      { topic: '补偿与费用报销', question: '这笔金额属于补偿、费用报销，还是两者的组合？' },
+      { topic: '付款时间', question: '什么时候支付，是否与每个流程节点相关？' },
+      { topic: '涵盖的费用', question: '筛查、用药、监测、取卵、旅行和恢复费用由谁承担？' },
+      { topic: '凭证与审批', question: '费用报销是否需要凭证或提前审批？' },
+      { topic: '延期与取消', question: '周期延迟、取消或停止时，补偿和费用如何处理？' },
+      { topic: '联系谁', question: '税务、法律条款和医疗问题分别应该联系谁？' },
+      { topic: '书面协议', question: '决定继续前，是否可以查看当前书面协议？' },
     ],
     faqTitle: '捐卵补偿常见问题',
     faqs: [
@@ -345,11 +346,12 @@ useHead(() => ({
             </h2><p class="mt-5 text-base text-[var(--yunda-bark)]/68 leading-7">
               {{ c.body }}
             </p>
-          </div><div class="question-list" data-reveal>
-            <details v-for="(item, index) in c.questions" :key="item" class="question-row">
-              <summary><span>{{ String(index + 1).padStart(2, '0') }}</span><b>{{ item }}</b><i>+</i></summary><p>{{ item }}</p>
-            </details>
           </div>
+          <DonorDisclosureGroup data-reveal :is-chinese="locale === 'zh'">
+            <details v-for="(item, index) in c.questions" :key="item.question" class="question-row">
+              <summary><span aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span><b>{{ item.topic }}</b><i aria-hidden="true">+</i></summary><p>{{ item.question }}</p>
+            </details>
+          </DonorDisclosureGroup>
         </div>
       </section>
 
@@ -361,11 +363,12 @@ useHead(() => ({
             </p><h2 class="mt-4 text-8 font-semibold leading-tight font-display lg:text-12">
               {{ c.faqTitle }}
             </h2>
-          </div><div class="faq-grid mt-12" data-reveal>
-            <details v-for="faq in c.faqs" :key="faq.q" class="faq-row">
-              <summary><span>{{ faq.q }}</span><i>+</i></summary><p>{{ faq.a }}</p>
-            </details>
           </div>
+          <DonorDisclosureGroup class="mt-6" items-class="faq-grid" data-reveal :is-chinese="locale === 'zh'">
+            <details v-for="faq in c.faqs" :key="faq.q" class="faq-row">
+              <summary><span>{{ faq.q }}</span><i aria-hidden="true">+</i></summary><p>{{ faq.a }}</p>
+            </details>
+          </DonorDisclosureGroup>
         </div>
       </section>
 
@@ -674,8 +677,8 @@ useHead(() => ({
   color: rgba(61, 42, 31, 0.7);
   line-height: 1.7;
 }
-.question-list,
-.faq-grid {
+.question-row:first-child,
+:deep(.faq-grid) {
   border-top: 1px solid var(--line);
 }
 .question-row,
@@ -731,9 +734,10 @@ useHead(() => ({
   line-height: 1.8;
   animation: expand-in 0.35s ease both;
 }
-.faq-grid {
+:deep(.faq-grid) {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   column-gap: 3rem;
 }
 .related-list {
@@ -854,7 +858,7 @@ useHead(() => ({
   .distinction-item:last-child {
     border-bottom: 0;
   }
-  .faq-grid {
+  :deep(.faq-grid) {
     grid-template-columns: 1fr;
   }
 }
