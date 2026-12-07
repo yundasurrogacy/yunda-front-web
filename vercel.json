@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "node scripts/generate-xml-sitemaps.cjs && pnpm install --frozen-lockfile",
+  "trailingSlash": false,
   "routes": [
     {
       "src": "/be-surrogate/success",
@@ -200,6 +201,16 @@
     {
       "source": "/zh/surrogacy-vs-adoption",
       "destination": "/zh/blog/surrogacy-vs-adoption",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/index.html",
+      "destination": "/zh",
       "statusCode": 301
     },
     {
