@@ -11,10 +11,10 @@ const BLOG_CACHE_PATH = path.join(process.cwd(), 'data', 'blog-sitemap-cache.jso
 
 const STATIC_SECTIONS_EN = [
   {
-    title: 'Core Paths',
+    title: 'Main Pages',
     links: [
       { href: '/', label: 'Home' },
-      { href: '/about', label: 'About Yunda' },
+      { href: '/about', label: 'About Yunda Surrogacy' },
       { href: '/be-parents', label: 'Start Consultation' },
       { href: '/be-surrogate', label: 'Apply as a Surrogate' },
       { href: '/privacy-policy', label: 'Privacy Policy' },
@@ -74,10 +74,10 @@ const STATIC_SECTIONS_EN = [
 
 const STATIC_SECTIONS_ZH = [
   {
-    title: '核心路径',
+    title: '主要页面',
     links: [
       { href: '/', label: '首页' },
-      { href: '/about', label: '关于孕达' },
+      { href: '/about', label: '关于孕达代孕' },
       { href: '/be-parents', label: '预约咨询' },
       { href: '/be-surrogate', label: '申请成为代孕妈妈' },
       { href: '/privacy-policy', label: '隐私政策' },
@@ -256,13 +256,11 @@ async function run() {
   const blogSectionEn = {
     title: 'Blog Articles',
     links: [{ href: '/blog', label: 'Blog Index' }, ...blogLinksEn],
-    note: `Posts fetched from API: ${blogLinksEn.length} items.`,
     className: 'section-blog',
   }
   const blogSectionZh = {
     title: '博客文章',
     links: [{ href: '/blog', label: '博客列表' }, ...blogLinksZh],
-    note: `从接口获取文章：${blogLinksZh.length}篇。`,
     className: 'section-blog',
   }
 
