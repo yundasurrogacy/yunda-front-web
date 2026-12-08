@@ -793,7 +793,7 @@ const relatedPerformanceLinks = computed(() => [
     date: locale.value === 'zh' ? '2026年2月3日' : 'February 3, 2026',
   },
   {
-    to: '/blog/Gestational-Surrogacy-Process-2025:-Step-by-Step-Guide-with-Yunda',
+    to: '/blog/Gestational-Surrogacy-Process-2025-Step-by-Step-Guide-with-Yunda',
     title: locale.value === 'zh' ? '妊娠代孕流程分步指南' : 'Gestational Surrogacy Process Step by Step',
     description: locale.value === 'zh'
       ? '适合继续了解妊娠代孕如何从计划推进到孕期支持。'

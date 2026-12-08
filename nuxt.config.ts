@@ -159,6 +159,13 @@ const legacyRedirectPaths = new Set([
   '/parents.html',
   '/services',
   '/zh/services',
+  // Real 308s live in vercel.json; never prerender HTML (or meta refresh) for these.
+  '/surrogacy-vs-adoption',
+  '/zh/surrogacy-vs-adoption',
+  '/our-screening-process',
+  '/zh/our-screening-process',
+  '/eligibility-to-become-a-surrogate',
+  '/zh/eligibility-to-become-a-surrogate',
 ])
 
 // 生成英文路由（默认语言，无前缀）
@@ -234,6 +241,12 @@ export default defineNuxtConfig({
     },
     '/zh/services': {
       redirect: { to: '/zh/intended-parents', statusCode: 301 },
+    },
+    '/surrogacy-vs-adoption': {
+      redirect: { to: '/blog/surrogacy-vs-adoption', statusCode: 301 },
+    },
+    '/zh/surrogacy-vs-adoption': {
+      redirect: { to: '/zh/blog/surrogacy-vs-adoption', statusCode: 301 },
     },
     '/success': {
       redirect: { to: '/be-surrogate/success', statusCode: 301 },

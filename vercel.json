@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "node scripts/generate-xml-sitemaps.cjs && pnpm install --frozen-lockfile",
+  "trailingSlash": false,
   "routes": [
     {
       "src": "/be-surrogate/success",
@@ -171,6 +172,46 @@
       "source": "/zh/surrogacy-price",
       "destination": "/zh/surrogacy-cost",
       "permanent": true
+    },
+    {
+      "source": "/our-screening-process",
+      "destination": "/screening",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/our-screening-process",
+      "destination": "/zh/screening",
+      "statusCode": 301
+    },
+    {
+      "source": "/eligibility-to-become-a-surrogate",
+      "destination": "/surrogate-requirements",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/eligibility-to-become-a-surrogate",
+      "destination": "/zh/surrogate-requirements",
+      "statusCode": 301
+    },
+    {
+      "source": "/surrogacy-vs-adoption",
+      "destination": "/blog/surrogacy-vs-adoption",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/surrogacy-vs-adoption",
+      "destination": "/zh/blog/surrogacy-vs-adoption",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/index.html",
+      "destination": "/zh",
+      "statusCode": 301
     },
     {
       "source": "/zh/blog/a-gift-that-goes-beyond-one-moment",

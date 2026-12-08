@@ -8,6 +8,8 @@ const sections = computed(() => {
   const data = sitemapData?.sections || { en: [], zh: [] }
   return locale.value === 'zh' ? data.zh : data.en
 })
+const topSections = computed(() => sections.value.filter((section: any) => section.className !== 'section-blog'))
+const blogSections = computed(() => sections.value.filter((section: any) => section.className === 'section-blog'))
 
 const pageTitle = computed(() => (locale.value === 'zh' ? '网站地图' : 'Sitemap'))
 const pageSubtitle = computed(() =>
@@ -31,11 +33,11 @@ useHead(() => ({
           <p>{{ pageSubtitle }}</p>
         </header>
 
-        <div class="grid">
+        <div class="sitemap-sections">
           <section
-            v-for="section in sections"
+            v-for="section in topSections"
             :key="section.title"
-            :class="section.className"
+            class="sitemap-section"
           >
             <h2>{{ section.title }}</h2>
             <ul>
@@ -45,11 +47,23 @@ useHead(() => ({
                 </NuxtLink>
               </li>
             </ul>
-            <p v-if="section.note" class="note">
-              {{ section.note }}
-            </p>
           </section>
         </div>
+
+        <section
+          v-for="section in blogSections"
+          :key="section.title"
+          class="sitemap-section sitemap-blog"
+        >
+          <h2>{{ section.title }}</h2>
+          <ul>
+            <li v-for="link in section.links" :key="link.href">
+              <NuxtLink :to="link.href">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </section>
       </div>
     </main>
     <AppFooter />
@@ -63,102 +77,143 @@ useHead(() => ({
 }
 
 .sitemap-main {
-  padding: 24px 0 48px;
+  padding: 48px 0 72px;
 }
 
 .sitemap-container {
-  max-width: 980px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  padding: 0 24px;
+  font-family: var(--font-text);
 }
 
 .sitemap-header {
-  padding: 12px 0 16px;
+  margin-bottom: 48px;
   text-align: center;
 }
 
 .sitemap-header h1 {
-  margin: 0 0 6px;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.15;
 }
 
 .sitemap-header p {
   margin: 0;
-  font-size: 14px;
-  color: rgba(39, 31, 24, 0.6);
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(60, 36, 21, 0.7);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 80px;
-  row-gap: 24px;
+/* Masonry-style columns: each section keeps its natural height, so short
+   sections no longer leave blank rows next to long ones. */
+.sitemap-sections {
+  columns: 3;
+  column-gap: 56px;
 }
 
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.sitemap-section {
+  margin: 0 0 40px;
+  break-inside: avoid;
 }
 
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-section {
-  margin: 0;
-}
-
-h2 {
-  margin: 0 0 10px;
-  font-size: 18px;
+.sitemap-section h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(60, 36, 21, 0.15);
+  font-family: var(--font-display);
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1.25;
 }
 
-ul {
+.sitemap-section ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-li + li {
-  margin-top: 12px;
+.sitemap-section li {
+  font-size: 16px;
+  line-height: 1.5;
+  break-inside: avoid;
 }
 
-li {
-  padding-right: 12px;
-  font-size: 18px;
-  line-height: 1.7;
+.sitemap-section li + li {
+  margin-top: 8px;
 }
 
-.section-blog {
-  grid-column: 1 / -1;
+.sitemap-section a {
+  color: var(--yunda-bark);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
-.section-blog ul {
-  columns: 2;
-  column-gap: 80px;
+.sitemap-section a:hover,
+.sitemap-section a:focus-visible {
+  color: var(--yunda-maple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-@media (max-width: 600px) {
-  .section-blog ul {
-    columns: 1;
+.sitemap-section a:focus-visible {
+  outline: 2px solid var(--yunda-maple);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sitemap-blog {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.sitemap-blog ul {
+  columns: 3;
+  column-gap: 56px;
+}
+
+@media (max-width: 900px) {
+  .sitemap-sections,
+  .sitemap-blog ul {
+    columns: 2;
+    column-gap: 40px;
   }
 }
 
-.note {
-  margin-top: 18px;
-  font-size: 12px;
-  color: rgba(39, 31, 24, 0.6);
-}
+@media (max-width: 600px) {
+  .sitemap-main {
+    padding: 32px 0 56px;
+  }
 
-a {
-  color: #0066cc;
-  text-decoration: underline;
+  .sitemap-container {
+    padding: 0 20px;
+  }
+
+  .sitemap-header {
+    margin-bottom: 32px;
+  }
+
+  .sitemap-header h1 {
+    font-size: 34px;
+  }
+
+  .sitemap-sections,
+  .sitemap-blog ul {
+    columns: 1;
+  }
+
+  .sitemap-section {
+    margin-bottom: 32px;
+  }
+
+  .sitemap-section h2 {
+    font-size: 22px;
+  }
+
+  .sitemap-section li + li {
+    margin-top: 10px;
+  }
 }
 </style>

@@ -102,6 +102,9 @@ function fetchJson(url) {
   return new Promise((resolve, reject) => {
     const request = https.get(url, (res) => {
       let data = ''
+      // Decode as a UTF-8 stream so multi-byte characters split across chunk
+      // boundaries are not turned into U+FFFD (e.g. "后续��骤" on /zh/sitemap).
+      res.setEncoding('utf8')
       res.on('data', (chunk) => {
         data += chunk
       })

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-29T15:00:26.599Z",
+  "generatedAt": "2026-12-07T14:05:59.971Z",
   "sections": {
     "en": [
       {
-        "title": "Core Paths",
+        "title": "Main Pages",
         "links": [
           {
             "href": "/",
@@ -11,7 +11,7 @@
           },
           {
             "href": "/about",
-            "label": "About Yunda"
+            "label": "About Yunda Surrogacy"
           },
           {
             "href": "/be-parents",
@@ -579,13 +579,12 @@
             "label": "Surrogate Salary vs. Compensation and Benefits"
           }
         ],
-        "note": "Posts fetched from API: 101 items.",
         "className": "section-blog"
       }
     ],
     "zh": [
       {
-        "title": "核心路径",
+        "title": "主要页面",
         "links": [
           {
             "href": "/zh",
@@ -593,7 +592,7 @@
           },
           {
             "href": "/zh/about",
-            "label": "关于孕达"
+            "label": "关于孕达代孕"
           },
           {
             "href": "/zh/be-parents",
@@ -1117,7 +1116,6 @@
             "label": "代孕妈妈的补偿与福利：需要了解的关键信息"
           }
         ],
-        "note": "从接口获取文章：90篇。",
         "className": "section-blog"
       }
     ]
