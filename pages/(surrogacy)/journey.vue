@@ -61,6 +61,8 @@ interface StepDetail {
   you: TextSeg[]
   we: TextSeg[]
   outputs: TextSeg[]
+  /** 2026-12-09：由 /surrogate-process 并入的阶段细项（可选） */
+  details?: string[]
 }
 
 interface CompareCard {
@@ -99,6 +101,7 @@ interface LocaleBlock {
   whatYouDoLabel: string
   whatWeDoLabel: string
   outputsLabel: string
+  detailsLabel: string
   steps: StepDetail[]
   dnaTitle: string
   compareGestational: CompareCard
@@ -107,6 +110,10 @@ interface LocaleBlock {
   dnaTakeaway: string
   supportTitle: string
   supportCards: SupportCard[]
+  checklistTitle: string
+  checklistItems: string[]
+  communityCta: string
+  communityNewTab: string
   faqTitle: string
   faqItems: FaqItem[]
   ctaTitle: string
@@ -127,7 +134,7 @@ interface LocaleBlock {
 
 const translations: Record<'en' | 'zh', LocaleBlock> = {
   en: {
-    seoTitle: 'Surrogacy Experience and Process Step by Step | Yunda Surrogacy',
+    seoTitle: 'Surrogate Process Step by Step: Application to Birth | Yunda Surrogacy',
     seoDescription:
       'Learn what a surrogacy experience can include, from application and screening to matching, embryo transfer, pregnancy, delivery, postpartum support, and authorized success-story guidance.',
     heroTitle: 'The Surrogate Process Step by Step: From Application to Birth',
@@ -162,6 +169,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     whatYouDoLabel: 'What You Do',
     whatWeDoLabel: 'What Yunda Surrogacy Does',
     outputsLabel: 'What You’ll Receive',
+    detailsLabel: 'What This Stage Can Include',
     steps: [
       {
         id: 1,
@@ -192,6 +200,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: 'A documented screening status and a list of open questions before matching.' },
         ],
+        details: [
+          'OB records review, infectious-disease panel, ultrasound.',
+          'Mental health consult and lifestyle check.',
+          'Insurance advisors review surrogate health insurance options.',
+        ],
       },
       {
         id: 3,
@@ -217,6 +230,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         ],
         outputs: [
           { type: 'text', text: 'Case-specific agreements, coverage information, and funding arrangements as confirmed by the responsible professionals before transfer.' },
+        ],
+        details: [
+          'Decision authority for pregnancy care and delivery.',
+          'Travel, bed rest, multiples, and C-section plans.',
+          'Clear support for wellness and time off.',
         ],
       },
       {
@@ -246,6 +264,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: 'The treating clinic’s test results and next-step plan after transfer. A transfer does not guarantee pregnancy or birth.' },
         ],
+        details: [
+          'Lining review, embryo thaw or selection, and transfer.',
+          'Clinics teach you to follow meds, rest, and scan on time.',
+        ],
       },
       {
         id: 7,
@@ -259,6 +281,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: 'A shared communication and birth-planning process that remains subject to clinical guidance and case-specific events.' },
         ],
+        details: [
+          'Heartbeat scan, NT scan, anatomy scan, growth scans as needed.',
+          'Clear reminders for glucose tests, vaccines, and travel windows.',
+          'Mental health check-ins and lactation support if desired.',
+        ],
       },
       {
         id: 8,
@@ -271,6 +298,12 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         ],
         outputs: [
           { type: 'text', text: 'Postpartum follow-up and administrative wrap-up. Medical care, parentage, and payment reconciliation remain with the relevant professionals and written agreements.' },
+        ],
+        details: [
+          'Packing lists, room plans, and bonding steps.',
+          'Nurses support skin-to-skin time and photos.',
+          'The surrogacy steps cover privacy and respectful good-byes.',
+          'Counselors offer a gentle close for the surrogate.',
         ],
       },
     ],
@@ -311,9 +344,23 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         title: 'Your Well-Being Comes First',
-        body: 'Physical, emotional, and mental well-being are always a priority at Yunda Surrogacy.',
+        body: 'Physical, emotional, and mental well-being are always a priority at Yunda Surrogacy. A counselor teaches tools for boundaries, stress, and family talk.',
       },
     ],
+    checklistTitle: 'Surrogate Checklist (Highlights)',
+    checklistItems: [
+      'Send records; confirm clinic; map the surrogacy process step by step',
+      'Complete labs, ultrasound, psych consult',
+      'Match meeting; confirm values and birth plan',
+      'Sign contracts',
+      'Meds delivered; monitoring set for surrogate IVF',
+      'Transfer day; beta test; first heartbeat scan',
+      'OB calendar saved; insurance claims ready',
+      'Hospital tour; delivery preferences on file',
+      'Birth; order complete; documents stored',
+    ],
+    communityCta: 'Join Our Group',
+    communityNewTab: '(opens in a new tab)',
     faqTitle: 'Frequently Asked Questions',
     faqItems: [
       {
@@ -347,6 +394,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         q: 'What is the next step after contacting a surrogacy agency?',
         a: 'After contacting a surrogacy agency, the next step is usually a conversation or application review. Yunda Surrogacy will learn more about your health history, pregnancy background, and goals, then explain the next candidate-process steps.',
+      },
+      {
+        q: 'What does a surrogate do?',
+        a: 'A surrogate carries a baby for intended parents who cannot carry a pregnancy. She follows medical advice, takes medications for IVF and surrogacy, and attends all key appointments. She does not use her own eggs in a gestational surrogacy program.',
       },
     ],
     ctaTitle: 'Ready to Take the First Step?',
@@ -386,10 +437,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     boundaryBody: 'Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics and physicians handle medical decisions, attorneys handle legal advice, insurance professionals explain coverage, and escrow providers handle funds. This page does not promise approval, a match, pregnancy, birth, compensation, a timeline, or a success rate.',
   },
   zh: {
-    seoTitle: '代孕经历与流程分步指南：从申请到分娩 | Yunda Surrogacy',
+    seoTitle: '代孕妈妈流程分步指南：从申请到分娩 | Yunda Surrogacy',
     seoDescription:
       '了解代孕妈妈旅程如何运作——从申请与筛查到匹配、胚胎移植、孕期、分娩与产后支持。',
-    heroTitle: '代孕流程分步指南：从申请到分娩',
+    heroTitle: '代孕妈妈流程分步指南：从申请到分娩',
     heroSubtitle:
       '我们将说明代孕妈妈旅程如何运作——从申请与筛查到匹配、胚胎移植、孕期、分娩与产后支持。',
     primaryCta: '代孕申请',
@@ -421,6 +472,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     whatYouDoLabel: '你需要做什么',
     whatWeDoLabel: 'Yunda Surrogacy 会做什么',
     outputsLabel: '你将获得什么',
+    detailsLabel: '这一阶段可能包括',
     steps: [
       {
         id: 1,
@@ -451,6 +503,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: '进入匹配前的筛查状态记录和待确认问题清单。' },
         ],
+        details: [
+          '产科记录审核、传染病筛查与超声。',
+          '心理咨询与生活方式评估。',
+          '保险顾问评估代孕妈妈保险方案。',
+        ],
       },
       {
         id: 3,
@@ -476,6 +533,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         ],
         outputs: [
           { type: 'text', text: '在移植前，由相关专业人士确认的个案协议、保障信息和资金安排。' },
+        ],
+        details: [
+          '妊娠与分娩的决策权。',
+          '出行、卧床、多胎与剖宫产计划。',
+          '健康支持与休息安排。',
         ],
       },
       {
@@ -505,6 +567,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: '由诊所提供的检测结果和移植后的下一步计划。移植不保证妊娠或分娩。' },
         ],
+        details: [
+          '内膜评估、胚胎解冻/选择与移植。',
+          '诊所会指导代孕妈妈按时用药、休息与检查。',
+        ],
       },
       {
         id: 7,
@@ -518,6 +584,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         outputs: [
           { type: 'text', text: '一套共同的沟通与分娩规划流程，但仍须遵循医疗指导并根据个案情况调整。' },
         ],
+        details: [
+          '心跳、NT、结构超声与生长监测。',
+          '提醒糖筛、疫苗与出行窗口期。',
+          '心理关怀与泌乳支持（如需）。',
+        ],
       },
       {
         id: 8,
@@ -530,6 +601,12 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         ],
         outputs: [
           { type: 'text', text: '产后跟进和行政收尾。医疗照护、亲子关系和付款结算由相关专业人士及书面协议负责。' },
+        ],
+        details: [
+          '行李清单、病房安排与亲密互动流程。',
+          '护士协助肌肤接触与拍照。',
+          '流程涵盖隐私与尊重的告别。',
+          '咨询师为代孕妈妈提供情感收尾。',
         ],
       },
     ],
@@ -570,9 +647,23 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         title: '你的身心健康优先',
-        body: '在 Yunda Surrogacy，身体、情绪与心理健康始终是首要考量。',
+        body: '在 Yunda Surrogacy，身体、情绪与心理健康始终是首要考量。咨询师会提供边界、压力与家庭沟通的工具。',
       },
     ],
+    checklistTitle: '代孕妈妈清单（重点）',
+    checklistItems: [
+      '提交病历；确认诊所；梳理代孕步骤',
+      '完成化验、超声与心理咨询',
+      '匹配沟通；确认价值观与分娩计划',
+      '签署合同',
+      '药物到位；设置 IVF 监测',
+      '移植日；血检；首次心跳',
+      '产检日历确认；保险理赔准备',
+      '医院参观；分娩偏好备案',
+      '分娩；裁定完成；文件归档',
+    ],
+    communityCta: '加入我们的社群',
+    communityNewTab: '（在新标签页打开）',
     faqTitle: '常见问题',
     faqItems: [
       {
@@ -606,6 +697,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         q: '联系代孕机构后的下一步是什么？',
         a: '联系代孕机构后，下一步通常是沟通或申请审核。Yunda Surrogacy 会了解你的健康史、妊娠背景与目标，并说明候选人流程的下一步。',
+      },
+      {
+        q: '代孕妈妈需要做什么？',
+        a: '代孕妈妈为无法自行怀孕的意向父母孕育孩子。她遵循医疗建议，进行 IVF 与代孕相关用药并参加关键就诊。在妊娠代孕中，她不使用自己的卵子。',
       },
     ],
     ctaTitle: '准备好迈出第一步了吗？',
@@ -654,14 +749,6 @@ const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$
 const c = computed(() => ((locale.value || '').startsWith('zh') ? translations.zh : translations.en))
 const relatedGuides = computed(() => [
   {
-    to: '/surrogate-process',
-    title: locale.value === 'zh' ? '移植与法律步骤' : 'Transfer & Legal Steps',
-    description: locale.value === 'zh'
-      ? '查看 IVF、法律、移植和孕期节点的更细分流程说明。'
-      : 'See a deeper breakdown of IVF, legal, transfer, and pregnancy milestones.',
-    image: '/images/pages/surrogate-process/hero.jpg',
-  },
-  {
     to: '/surrogate-requirements',
     title: locale.value === 'zh' ? '代孕妈妈资格要求' : 'Surrogate Requirements',
     description: locale.value === 'zh'
@@ -670,7 +757,7 @@ const relatedGuides = computed(() => [
     image: '/images/pages/surrogate-requirements/requirements-overview.jpg',
   },
   {
-    to: '/benefit',
+    to: '/surrogate-compensation',
     title: locale.value === 'zh' ? '补偿与福利' : 'Compensation & Benefits',
     description: locale.value === 'zh'
       ? '了解基础补偿、津贴、付款时间和孕期支持如何安排。'
@@ -678,12 +765,12 @@ const relatedGuides = computed(() => [
     image: '/images/pages/benefit/hero.jpg',
   },
   {
-    to: '/surrogate-compensation',
-    title: locale.value === 'zh' ? '付款与托管细节' : 'Payment & Escrow Details',
+    to: '/screening',
+    title: locale.value === 'zh' ? '准备筛查流程' : 'Prepare for Screening',
     description: locale.value === 'zh'
-      ? '查看付款节点、托管、报销和书面协议相关的详细说明。'
-      : 'Review payment timing, escrow, reimbursements, and agreement-based details.',
-    image: '/images/pages/surrogate-compensation/hero.jpg',
+      ? '了解医疗、心理、背景和病历审核如何衔接。'
+      : 'Learn how medical, psychological, background, and records review fit together.',
+    image: '/images/pages/screening/hero.jpg',
   },
   {
     to: '/be-parents',
@@ -710,12 +797,12 @@ const processBulletColumns = computed(() => {
   ]
 })
 
-/** 第六屏 FAQ：按设计稿双列纵向阅读（左列 1/3/5/7，右列 2/4/6/8） */
+/** 第六屏 FAQ：按设计稿双列纵向阅读（左列奇数项，右列偶数项） */
 const faqColumns = computed(() => {
   const items = c.value.faqItems
   return [
-    [items[0], items[2], items[4], items[6]].filter(Boolean),
-    [items[1], items[3], items[5], items[7]].filter(Boolean),
+    items.filter((_, index) => index % 2 === 0),
+    items.filter((_, index) => index % 2 === 1),
   ]
 })
 
@@ -973,6 +1060,16 @@ useHead(() => ({
                         </template>
                       </p>
                     </div>
+                    <div v-if="step.details?.length">
+                      <p class="text-xs text-[var(--yunda-bark)] font-bold tracking-wide uppercase" style="font-family: var(--font-text)">
+                        {{ c.detailsLabel }}
+                      </p>
+                      <ul class="mt-1 list-disc pl-4 text-sm text-[var(--yunda-bark)]/88 leading-[1.7] space-y-1 marker:text-[var(--yunda-harvest)]" style="font-family: var(--font-text)">
+                        <li v-for="(detail, detailIndex) in step.details" :key="`${step.id}-include-${detailIndex}`">
+                          {{ detail }}
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </details>
               </div>
@@ -1078,6 +1175,23 @@ useHead(() => ({
                 </p>
               </div>
             </article>
+          </div>
+
+          <div class="mx-auto mt-10 max-w-[1200px] rounded-[20px] bg-[var(--yunda-petal)] px-6 py-7 lg:mt-12 lg:px-9 lg:py-9" aria-labelledby="journey-checklist-title">
+            <h3 id="journey-checklist-title" class="font-display text-[23px] font-semibold leading-[1.15] text-[var(--yunda-bark)] lg:text-[26px]">
+              {{ c.checklistTitle }}
+            </h3>
+            <ul class="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              <li
+                v-for="(item, itemIndex) in c.checklistItems"
+                :key="`checklist-${itemIndex}`"
+                class="flex items-start gap-2.5 text-[15px] text-[var(--yunda-bark)]/88 leading-[1.62] lg:text-[16px]"
+                style="font-family: var(--font-text)"
+              >
+                <span class="mt-[0.35em] inline-block h-3.5 w-3.5 shrink-0 border border-[var(--yunda-maple)] rounded-[3px]" aria-hidden="true" />
+                <span>{{ item }}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -1230,6 +1344,18 @@ useHead(() => ({
           >
             {{ c.ctaPrimary }}
           </NuxtLink>
+          <p class="mt-5">
+            <a
+              href="https://www.facebook.com/share/g/19M2Zx7XzD/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white underline decoration-white/60 underline-offset-4 hover:decoration-white"
+              style="font-family: var(--font-text)"
+            >
+              {{ c.communityCta }}
+              <span class="sr-only">{{ c.communityNewTab }}</span>
+            </a>
+          </p>
         </div>
       </section>
     </main>

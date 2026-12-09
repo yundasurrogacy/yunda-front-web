@@ -174,10 +174,10 @@ const socialMetaByPath: Record<string, SocialMeta> = {
     },
     image: '/images/pages/journey/hero.jpg',
   },
-  '/benefit': {
+  '/surrogate-compensation': {
     title: {
-      en: 'Surrogate Pay, Benefits & Support | Yunda',
-      zh: '代孕妈妈补偿、福利与支持｜孕达',
+      en: 'Surrogate Compensation in the U.S. | Pay & Benefits',
+      zh: '美国代孕补偿 | 代孕妈妈能获得多少补偿？',
     },
     description: {
       en: 'Understand surrogate pay, benefits, allowances, reimbursements, escrow protection, insurance planning, and support throughout the journey.',

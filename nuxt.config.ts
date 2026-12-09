@@ -166,6 +166,13 @@ const legacyRedirectPaths = new Set([
   '/zh/our-screening-process',
   '/eligibility-to-become-a-surrogate',
   '/zh/eligibility-to-become-a-surrogate',
+  // 2026-12-09 page merges: real 301s live in vercel.json.
+  '/benefit',
+  '/zh/benefit',
+  '/surrogate-process',
+  '/zh/surrogate-process',
+  '/eligibility',
+  '/zh/eligibility',
 ])
 
 // 生成英文路由（默认语言，无前缀）
@@ -262,15 +269,34 @@ export default defineNuxtConfig({
     },
     '/surrogate-journey': {
       redirect: {
-        to: '/surrogate-process',
+        to: '/journey',
         statusCode: 301,
       },
     },
     '/zh/surrogate-journey': {
       redirect: {
-        to: '/zh/surrogate-process',
+        to: '/zh/journey',
         statusCode: 301,
       },
+    },
+    // 2026-12-09 page merges (dev-server parity; production uses vercel.json).
+    '/benefit': {
+      redirect: { to: '/surrogate-compensation', statusCode: 301 },
+    },
+    '/zh/benefit': {
+      redirect: { to: '/zh/surrogate-compensation', statusCode: 301 },
+    },
+    '/surrogate-process': {
+      redirect: { to: '/journey', statusCode: 301 },
+    },
+    '/zh/surrogate-process': {
+      redirect: { to: '/zh/surrogacy-process', statusCode: 301 },
+    },
+    '/eligibility': {
+      redirect: { to: '/surrogate-requirements', statusCode: 301 },
+    },
+    '/zh/eligibility': {
+      redirect: { to: '/zh/surrogate-requirements', statusCode: 301 },
     },
     '/surrogacy-price': {
       redirect: {

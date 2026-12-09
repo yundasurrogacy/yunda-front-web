@@ -51,18 +51,11 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.yundasurrogacy.com/zh/surrogate-process</loc>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/surrogate-process" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/surrogate-process" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/surrogate-process" />
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.yundasurrogacy.com/zh/surrogate-compensation</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/surrogate-compensation" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/surrogate-compensation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/surrogate-compensation" />
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.yundasurrogacy.com/zh/become-a-surrogate</loc>
@@ -212,20 +205,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/surrogacy-protection-california" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/surrogacy-protection-california" />
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.yundasurrogacy.com/zh/benefit</loc>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/benefit" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/benefit" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/benefit" />
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.yundasurrogacy.com/zh/eligibility</loc>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.yundasurrogacy.com/eligibility" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yundasurrogacy.com/zh/eligibility" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.yundasurrogacy.com/eligibility" />
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.yundasurrogacy.com/zh/journey</loc>

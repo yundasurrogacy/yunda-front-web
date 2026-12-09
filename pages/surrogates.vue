@@ -68,7 +68,7 @@ const guideLinks = computed(() => [
   {
     title: tt('See Pay & Benefits', '查看补偿与福利'),
     description: tt('Understand base pay, benefits, reimbursements, escrow timing, and protections.', '了解基础补偿、福利、报销、托管付款时间和保障。'),
-    to: '/benefit',
+    to: '/surrogate-compensation',
     tag: tt('Key Guide', '重点'),
   },
   {
@@ -82,18 +82,6 @@ const guideLinks = computed(() => [
     description: tt('Learn how medical, psychological, background, and records review fit together.', '了解医疗、心理、背景和病历审核如何衔接。'),
     to: '/screening',
     tag: tt('Screening', '筛查'),
-  },
-  {
-    title: tt('Review Payment & Escrow Details', '查看付款与托管说明'),
-    description: tt('Review payment schedules, escrow handling, reimbursements, and compensation details.', '查看付款时间、托管安排、报销项目和补偿细节。'),
-    to: '/surrogate-compensation',
-    tag: tt('Details', '细节'),
-  },
-  {
-    title: tt('Review Transfer & Legal Steps', '查看移植与法律步骤'),
-    description: tt('Review the detailed IVF transfer, legal agreement, and milestone coordination steps.', '查看 IVF 移植、法律协议和关键节点协调的详细说明。'),
-    to: '/surrogate-process',
-    tag: tt('Specialized', '专题'),
   },
   {
     title: tt('Refer a Candidate', '推荐候选人'),
@@ -124,7 +112,7 @@ const schemaItems = computed(() => guideLinks.value.map((item, index) => ({
 
 const relatedPerformanceLinks = computed(() => [
   {
-    to: '/benefit',
+    to: '/surrogate-compensation',
     title: tt('Surrogate Pay & Benefits', '代孕补偿与福利'),
     description: tt('The primary compensation and benefits guide for women comparing whether surrogacy fits their family.', '适合正在判断代孕是否适合家庭安排的女性重点阅读。'),
     image: '/images/pages/benefit/hero.jpg',
@@ -214,7 +202,7 @@ useHead(() => ({
                 <NuxtLink :to="localePath('/be-surrogate')" class="primary-action">
                   {{ tt('Start Application', '开始申请') }}
                 </NuxtLink>
-                <NuxtLink :to="localePath('/benefit')" class="secondary-action">
+                <NuxtLink :to="localePath('/surrogate-compensation')" class="secondary-action">
                   {{ tt('View Pay & Benefits', '查看补偿与福利') }}
                 </NuxtLink>
               </div>
@@ -230,7 +218,7 @@ useHead(() => ({
         :note="tt('This hub explains surrogate eligibility, pay, screening, and support in plain language. Final approval depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本 Hub 用清晰语言说明代孕妈妈资格、补偿、筛查和支持。最终批准取决于产科病历、诊所医学清关、心理筛查、法律审核、保险审核和项目要求。')"
         :sources="[
           { label: tt('Requirements', '资格要求'), href: localePath('/surrogate-requirements') },
-          { label: tt('Pay and benefits', '补偿与福利'), href: localePath('/benefit') },
+          { label: tt('Pay and benefits', '补偿与福利'), href: localePath('/surrogate-compensation') },
           { label: tt('Screening guide', '筛查指南'), href: localePath('/screening') },
           { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
         ]"

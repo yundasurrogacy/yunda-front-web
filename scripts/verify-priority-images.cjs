@@ -17,13 +17,13 @@ const checks = [
   },
   {
     source: 'pages/(surrogate-resources)/surrogate-compensation.vue',
-    markers: ['480w', '768w', '1280w', 'fetchpriority="high"', 'width="1280"', 'height="708"'],
+    // 2026-12-09: /benefit merged into this page; the hero is the clinic-visit photo.
+    // JPG-only for now (no AVIF encoder available when the variants were generated).
+    markers: ['hero-clinic-480.jpg 480w', 'hero-clinic-768.jpg 768w', 'hero-clinic-1080.jpg 1080w', 'fetchpriority="high"', ':srcset="HERO_SRCSET"', ':sizes="HERO_SIZES"'],
     assets: [
-      'public/images/pages/surrogate-compensation/hero-480.avif',
-      'public/images/pages/surrogate-compensation/hero-768.avif',
-      'public/images/pages/surrogate-compensation/hero-1280.avif',
-      'public/images/pages/surrogate-compensation/hero-480.jpg',
-      'public/images/pages/surrogate-compensation/hero-768.jpg',
+      'public/images/pages/surrogate-compensation/hero-clinic-480.jpg',
+      'public/images/pages/surrogate-compensation/hero-clinic-768.jpg',
+      'public/images/pages/surrogate-compensation/hero-clinic-1080.jpg',
     ],
   },
   {

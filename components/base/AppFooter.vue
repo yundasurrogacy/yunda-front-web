@@ -39,7 +39,7 @@ const footerGroups = computed(() => [
       { to: '/be-surrogate', label: t('footer.sections.applyAsSurrogate') },
       { to: '/surrogate-requirements', label: t('footer.sections.requirements') },
       { to: '/journey', label: t('footer.sections.journeyGuide') },
-      { to: '/benefit', label: t('footer.sections.compensationBenefits') },
+      { to: '/surrogate-compensation', label: t('footer.sections.compensationBenefits') },
       { to: '/screening', label: t('footer.sections.screeningGuide') },
       { to: '/referral', label: t('footer.sections.referralProgram') },
     ],
@@ -47,11 +47,8 @@ const footerGroups = computed(() => [
   {
     title: t('footer.sections.surrogateSupportingGuides'),
     links: [
-      { to: '/surrogate-process', label: t('footer.sections.surrogateProcess') },
-      { to: '/surrogate-compensation', label: t('footer.sections.surrogateCompensation') },
       { to: '/become-a-surrogate', label: t('footer.sections.surrogateMother') },
       { to: '/become-surrogate-california', label: t('footer.sections.surrogateCalifornia') },
-      { to: '/eligibility', label: t('footer.sections.eligibilityOverview') },
     ],
   },
 ])

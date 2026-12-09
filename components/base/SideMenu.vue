@@ -30,7 +30,7 @@ const surrogateLinks = [
   { to: '/be-surrogate', label: 'menu.applyAsSurrogate', emphasized: true },
   { to: '/surrogate-requirements', label: 'menu.requirementsGuide' },
   { to: '/journey', label: 'menu.surrogateProcessGuide' },
-  { to: '/benefit', label: 'menu.compensationGuide' },
+  { to: '/surrogate-compensation', label: 'menu.compensationGuide' },
   { to: '/screening', label: 'menu.screeningGuide' },
   { to: '/referral', label: 'menu.referralProgram' },
 ]

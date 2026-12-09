@@ -843,7 +843,7 @@ const relatedGuideLinks = computed(() => {
   return [
     ...primaryGuide,
     { to: localePath('/surrogates'), label: locale.value === 'zh' ? '代孕妈妈指南' : 'Surrogate Guide' },
-    { to: localePath('/surrogate-process'), label: locale.value === 'zh' ? '代孕妈妈流程' : 'Surrogate Process' },
+    { to: localePath('/journey'), label: locale.value === 'zh' ? '代孕妈妈流程' : 'Surrogate Process' },
     { to: localePath('/surrogate-compensation'), label: locale.value === 'zh' ? '代孕妈妈费用与补偿' : 'Surrogate Compensation' },
     { to: localePath('/surrogate-requirements'), label: locale.value === 'zh' ? '代孕妈妈要求' : 'Surrogate Requirements' },
   ].filter((guide, index, guides) => guides.findIndex(item => item.to === guide.to) === index)
@@ -1361,8 +1361,8 @@ useHead(() => (blogStructuredData.value
                 <NuxtLink to="/be-surrogate?step=1" class="yunda-type-button rounded-full bg-[var(--yunda-bark)] px-5 py-3 text-[var(--yunda-petal)]">
                   Apply Now
                 </NuxtLink>
-                <NuxtLink to="/surrogate-process" class="yunda-type-button border border-[var(--yunda-bark)]/30 rounded-full px-5 py-3 text-[var(--yunda-bark)]">
-                  Surrogacy Process Guide
+                <NuxtLink :to="localePath('/journey')" class="yunda-type-button border border-[var(--yunda-bark)]/30 rounded-full px-5 py-3 text-[var(--yunda-bark)]">
+                  Surrogate Process Guide
                 </NuxtLink>
               </section>
 

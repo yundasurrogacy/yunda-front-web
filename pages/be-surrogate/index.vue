@@ -107,7 +107,7 @@ const heroSupportIcons = [
   'M12 3v18M5 21h14M4 7h16M6 7l-4 7h8L6 7Zm12 0-4 7h8l-4-7Z',
   'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
 ]
-const surrogateGuidePaths = ['/surrogate-process', '/surrogate-requirements', '/surrogate-compensation']
+const surrogateGuidePaths = ['/journey', '/surrogate-requirements', '/surrogate-compensation']
 
 const v2ProtectionPillars = computed(() => [
   {
@@ -856,7 +856,7 @@ function focusApplication() {
                   </p>
                 </details>
                 <NuxtLink
-                  :to="localePath('/benefit')"
+                  :to="localePath('/surrogate-compensation')"
                   class="mx-auto mt-2 block w-fit text-center text-3.5 text-white underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
                 >
                   {{ tt('View Compensation & Benefits Overview', '查看补偿与福利总览') }}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-07-29",
+  "updatedAt": "2026-12-09",
   "siteOrigin": "https://www.yundasurrogacy.com",
   "internalHosts": [
     "www.yundasurrogacy.com",
@@ -8,22 +8,17 @@
   ],
   "legacyPathMap": {
     "/become-a-surrogate-mother": "/become-a-surrogate",
-    "/surrogate-journey": "/surrogate-process",
+    "/surrogate-journey": "/journey",
     "/surrogacy-price": "/surrogacy-cost",
     "/become-a-surrogay-mother": "/become-a-surrogate",
     "/surrogate-qualification": "/be-surrogate",
     "/about）": "/about",
-    "/about%EF%BC%89": "/about"
+    "/about%EF%BC%89": "/about",
+    "/benefit": "/surrogate-compensation",
+    "/surrogate-process": "/journey",
+    "/eligibility": "/surrogate-requirements"
   },
-  "recordPathOverrides": [
-    {
-      "route_id": "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know",
-      "field": "en_content",
-      "from": "/journey",
-      "to": "/surrogate-process",
-      "reason": "Correct the one href changed to the wrong target by the 2026-07-29 commercial-blog updater."
-    }
-  ],
+  "recordPathOverrides": [],
   "rules": {
     "rewriteOnlyAnchorHrefAttributes": true,
     "preserveQueryAndFragment": true,
@@ -31,5 +26,10 @@
     "localizeChineseStaticLinksOnlyWhenZhTargetIsInSitemap": true,
     "excludeBlogTargetsFromAutomaticLocalization": true,
     "keepLegacyRedirects": true
-  }
+  },
+  "notes": [
+    "2026-12-09 page merges: /benefit -> /surrogate-compensation, /surrogate-process -> /journey, /eligibility -> /surrogate-requirements.",
+    "Chinese exception (user decision 2026-12-09): /zh/surrogate-process redirects to /zh/surrogacy-process, not /zh/journey. Review Chinese-body links to /surrogate-process by hand before running the cleanup.",
+    "The 2026-07-29 override that rewrote /journey to /surrogate-process in Surrogate-Salary-Benefits-2025 was removed because /surrogate-process no longer exists."
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:05:59.971Z",
+  "generatedAt": "2026-12-09T06:20:40.801Z",
   "sections": {
     "en": [
       {
@@ -112,7 +112,7 @@
             "label": "Journey Guide"
           },
           {
-            "href": "/benefit",
+            "href": "/surrogate-compensation",
             "label": "Compensation & Benefits"
           },
           {
@@ -129,24 +129,12 @@
         "title": "Detailed Surrogate Guides",
         "links": [
           {
-            "href": "/surrogate-process",
-            "label": "Transfer & Legal Steps"
-          },
-          {
-            "href": "/surrogate-compensation",
-            "label": "Payment & Escrow Details"
-          },
-          {
             "href": "/become-a-surrogate",
             "label": "Before You Apply"
           },
           {
             "href": "/become-surrogate-california",
             "label": "California Requirements"
-          },
-          {
-            "href": "/eligibility",
-            "label": "Quick Eligibility Check"
           }
         ]
       },
@@ -693,7 +681,7 @@
             "label": "旅程指南"
           },
           {
-            "href": "/zh/benefit",
+            "href": "/zh/surrogate-compensation",
             "label": "补偿与福利"
           },
           {
@@ -710,24 +698,12 @@
         "title": "代孕妈妈补充指南",
         "links": [
           {
-            "href": "/zh/surrogate-process",
-            "label": "移植与法律步骤"
-          },
-          {
-            "href": "/zh/surrogate-compensation",
-            "label": "付款与托管说明"
-          },
-          {
             "href": "/zh/become-a-surrogate",
             "label": "申请前准备"
           },
           {
             "href": "/zh/become-surrogate-california",
             "label": "加州代孕妈妈要求"
-          },
-          {
-            "href": "/zh/eligibility",
-            "label": "快速资格自查"
           }
         ]
       },

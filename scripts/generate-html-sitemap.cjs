@@ -47,7 +47,7 @@ const STATIC_SECTIONS_EN = [
       { href: '/be-surrogate', label: 'Apply as a Surrogate' },
       { href: '/surrogate-requirements', label: 'Requirements' },
       { href: '/journey', label: 'Journey Guide' },
-      { href: '/benefit', label: 'Compensation & Benefits' },
+      { href: '/surrogate-compensation', label: 'Compensation & Benefits' },
       { href: '/screening', label: 'Screening' },
       { href: '/referral', label: 'Referral Program' },
     ],
@@ -55,11 +55,8 @@ const STATIC_SECTIONS_EN = [
   {
     title: 'Detailed Surrogate Guides',
     links: [
-      { href: '/surrogate-process', label: 'Transfer & Legal Steps' },
-      { href: '/surrogate-compensation', label: 'Payment & Escrow Details' },
       { href: '/become-a-surrogate', label: 'Before You Apply' },
       { href: '/become-surrogate-california', label: 'California Requirements' },
-      { href: '/eligibility', label: 'Quick Eligibility Check' },
     ],
   },
   {
@@ -110,7 +107,7 @@ const STATIC_SECTIONS_ZH = [
       { href: '/be-surrogate', label: '申请成为代孕妈妈' },
       { href: '/surrogate-requirements', label: '资格要求' },
       { href: '/journey', label: '旅程指南' },
-      { href: '/benefit', label: '补偿与福利' },
+      { href: '/surrogate-compensation', label: '补偿与福利' },
       { href: '/screening', label: '筛查流程' },
       { href: '/referral', label: '推荐计划' },
     ],
@@ -118,11 +115,8 @@ const STATIC_SECTIONS_ZH = [
   {
     title: '代孕妈妈补充指南',
     links: [
-      { href: '/surrogate-process', label: '移植与法律步骤' },
-      { href: '/surrogate-compensation', label: '付款与托管说明' },
       { href: '/become-a-surrogate', label: '申请前准备' },
       { href: '/become-surrogate-california', label: '加州代孕妈妈要求' },
-      { href: '/eligibility', label: '快速资格自查' },
     ],
   },
   {

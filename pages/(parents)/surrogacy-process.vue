@@ -331,6 +331,11 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         title: 'Step 8 — Pregnancy Monitoring, Delivery & Parentage Support | About 9 Months',
         you: [
           'Prepare for pregnancy updates, delivery planning, newborn arrangements, and parentage-related steps with your legal and medical team.',
+          'Prepare a hospital pre-registration and a birth-day plan.',
+          'Book the hospital tour and set a newborn plan.',
+          'Plan first-hours bonding for babies born through surrogacy.',
+          'With your attorney: attorneys draft filings early, and many California cases use a pre-birth order. Attorneys finish filings and guide the birth certificate request.',
+          'Store all legal papers and pediatric notes in one folder for travel.',
         ],
         we: [
           'We help coordinate pregnancy milestones, OB care updates, delivery planning, parentage support, and post-birth guidance.',
@@ -595,7 +600,14 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         id: 8,
         title: '步骤 8 — 孕期监测、分娩与亲子支持（约 9 个月）',
-        you: ['为孕期更新、分娩计划、新生儿安排，以及与律师/医疗团队的亲子相关步骤做好准备。'],
+        you: [
+          '为孕期更新、分娩计划、新生儿安排，以及与律师/医疗团队的亲子相关步骤做好准备。',
+          '准备医院预登记与分娩计划。',
+          '预约医院参观并制定新生儿计划。',
+          '规划宝宝出生后初期陪伴。',
+          '与律师配合：律师提前准备文件，许多加州案例采用产前裁定。律师完成文件并指导出生证明申请。',
+          '整理法律与儿科文件，便于出行。',
+        ],
         we: ['协助协调孕期节点、产科随访、分娩计划、亲子支持及产后指引。'],
         outputs: ['贯穿孕期与分娩的协调支持，以及旅程收尾阶段的专业协助。'],
       },

@@ -63,6 +63,7 @@ const sections = computed(() => [
   { id: 'medical-lifestyle', label: tt('Medical & Lifestyle', '医疗与生活方式') },
   { id: 'disqualify', label: tt('Disqualification Section', '不符合情况') },
   { id: 'process', label: tt('Screening Steps', '筛查步骤') },
+  { id: 'how-to-apply', label: tt('How to Apply', '如何申请') },
   { id: 'before-apply', label: tt('Before You Apply', '申请之前') },
   { id: 'compensation', label: tt('Compensation & Support', '补偿与支持') },
   { id: 'faq', label: tt('FAQ', '常见问题') },
@@ -218,6 +219,40 @@ const processSteps = computed(() => [
   },
 ])
 
+// 2026-12-09：由 /eligibility 并入的申请步骤（不含与本页不一致的数字标准和时长）。
+const applyFlowSteps = computed(() => [
+  tt('Apply', '申请'),
+  tt('Pre-Qualify', '预评估'),
+  tt('Consult', '咨询'),
+  tt('Screening', '筛查'),
+  tt('Match', '匹配'),
+  tt('Start the Journey', '开启旅程'),
+])
+
+const applySteps = computed(() => [
+  {
+    title: tt('Step 1 — Initial surrogate application', '步骤 1 — 初始申请'),
+    body: tt(
+      'To apply to be a surrogate, start with the surrogate application. This first step covers basic contact info, where you live, your pregnancy history, and a few health and lifestyle questions.',
+      '想申请成为代孕妈妈，先从代孕妈妈申请开始。第一步包括基础联系方式、居住地、既往妊娠经历，以及少量健康与生活方式问题。',
+    ),
+  },
+  {
+    title: tt('Step 2 — Secure follow-up and portal tasks', '步骤 2 — 安全补充与门户任务'),
+    body: tt(
+      'After your surrogate application, we’ll send secure next steps. This may include uploading records, confirming medications, and answering a few follow-up questions. These portal tasks help us review eligibility and guide you through the process to become a surrogate.',
+      '提交申请后，我们会发送后续的安全步骤。通常包括上传记录、确认用药信息，以及补充少量问题。这些门户任务有助于我们审核资格，并引导你完成成为代孕妈妈的流程。',
+    ),
+  },
+  {
+    title: tt('Step 3 — Consultation (your questions + your timeline)', '步骤 3 — 咨询沟通（你的问题 + 你的时间线）'),
+    body: tt(
+      'Next, you’ll have a consultation to talk through the journey, your support system, and what you can expect. We’ll review your goals, explain screening and matching, and make sure you feel comfortable before moving forward. This step keeps the process clear, respectful, and steady.',
+      '接下来会安排咨询，沟通旅程节奏、你的支持系统，以及你将会经历什么。我们会一起确认你的目标，说明筛查与匹配逻辑，并在你进入下一步前确保你感到舒适和安心。这一步让流程保持清晰、尊重且稳定。',
+    ),
+  },
+])
+
 const beforeApplyItems = computed(() => [
   {
     title: tt('Application Is Not a Commitment', '申请不代表承诺'),
@@ -260,6 +295,40 @@ const faqItems = computed(() => [
   },
 ])
 
+// 2026-12-09：由 /eligibility 并入的常见问题（只搬不含冲突数字的条目）。
+const mergedEligibilityFaqItems = computed(() => [
+  {
+    question: tt('What is the surrogate age limit?', '代孕妈妈年龄限制是多少？'),
+    answer: tt('Most programs use a set age range because pregnancy risk changes over time. Your clinic will confirm eligibility based on age, health, and prior pregnancy history.', '多数项目会设置年龄范围，因为妊娠风险会随时间变化。最终是否符合资格，仍由诊所结合年龄、健康状况与既往妊娠史确认。'),
+  },
+  {
+    question: tt('Can I apply if I’m under 21?', '未满 21 岁可以申请吗？'),
+    answer: tt('Usually no. Age minimums exist to protect your health and support safer pregnancy outcomes.', '通常不可以。最低年龄门槛是为了更好保护你的健康，并支持更安全的妊娠结局。'),
+  },
+  {
+    question: tt('How many times can you be a surrogate?', '一个人最多可以做几次代孕妈妈？'),
+    answer: tt('There’s no single universal number. It depends on your overall pregnancy history, recovery, and the clinic’s medical assessment for another journey.', '没有统一的固定次数。需要根据你的整体妊娠史、恢复情况以及诊所对再次旅程的医学评估来判断。'),
+  },
+  {
+    question: tt('If I’ve had a C-section, can I still be a surrogate?', '如果我有剖宫产经历，还能做代孕妈妈吗？'),
+    answer: tt('Sometimes yes. Clinics look at how many C-sections you’ve had, how you healed, and whether your prior pregnancies were otherwise uncomplicated.', '有些情况下可以。诊所会重点评估剖宫产次数、恢复情况，以及既往妊娠是否总体平稳。'),
+  },
+  {
+    question: tt('What if I had complications in a past pregnancy?', '如果过去妊娠有并发症怎么办？'),
+    answer: tt('Serious prior complications can affect eligibility, because safety comes first. A records review helps the clinic decide what’s medically reasonable.', '严重既往并发症可能影响资格，因为安全始终是第一位。通过病历审核，诊所会判断医学上是否适合继续。'),
+  },
+  {
+    question: tt('How long should it be since my last pregnancy?', '距离上次妊娠多久更合适？'),
+    answer: tt('Clinics usually want enough recovery time before starting a new journey. The exact timing depends on your delivery and postpartum health.', '诊所通常希望有足够恢复时间后再开始新旅程。具体间隔需要结合你的分娩方式与产后恢复状况。'),
+  },
+  {
+    question: tt('What if I live in a state that restricts surrogacy?', '如果我住在限制代孕的州怎么办？'),
+    answer: tt('Some states have legal or practical barriers. Our team can help verify your state and explain your options before you apply.', '部分州在法律或实操上存在限制。我们的团队可以先帮你核实所在州，并在申请前说明可行选项。'),
+  },
+])
+
+const allFaqItems = computed(() => [...faqItems.value, ...mergedEligibilityFaqItems.value])
+
 const surrogateRequirementItemNames = [
   'Records Review & Medical Screening',
   'Psychological Evaluation',
@@ -291,7 +360,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
     { name: 'For Surrogates', url: '/surrogates' },
     { name: 'Surrogate Requirements', url: '/surrogate-requirements' },
   ],
-  faqs: faqItems.value,
+  faqs: allFaqItems.value,
   itemList: {
     name: 'Screening & Clearance Steps: IVF Surrogacy Process',
     items: [
@@ -578,6 +647,61 @@ useHead(() => ({
           </div>
         </section>
 
+        <!-- 如何申请（2026-12-09 由 /eligibility 并入） -->
+        <section id="how-to-apply" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
+          <div class="mx-auto max-w-320 px-6 lg:px-10">
+            <h2 class="text-center font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
+              {{ tt('Surrogate Application: How to Apply to Be a Surrogate (Step-by-Step)', '代孕妈妈申请：如何分步骤申请成为代孕妈妈') }}
+            </h2>
+            <p class="mx-auto mt-5 max-w-220 text-center text-[14.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+              {{ tt('First, you apply to be a surrogate by completing a surrogate application with your basic health and pregnancy history. Next is a pre-qualification to confirm you meet the main requirements to be a surrogate. Then you’ll have a consult to talk through your questions, schedule, and support system. After that, you move into screening: medical, insurance, and emotional readiness. Once you’re cleared, we match you with intended parents based on comfort and expectations, then you enter the clinic and legal process.', '第一步是提交代孕妈妈申请，填写基础健康与既往妊娠信息。接着会进行预评估，确认你是否符合主要资格要求。然后安排咨询，沟通你的问题、时间安排和支持系统。之后进入筛查阶段，包括医学、保险与心理准备评估。通过后，我们会基于双方舒适度与预期进行匹配，再进入诊所和法律流程。') }}
+            </p>
+            <ol class="mx-auto mt-7 max-w-240 flex flex-wrap items-center justify-center gap-x-2 gap-y-2.5 list-none p-0" :aria-label="tt('Process at a glance', '流程一览')">
+              <li
+                v-for="(flowStep, flowIndex) in applyFlowSteps"
+                :key="flowStep"
+                class="flex items-center gap-2"
+              >
+                <span class="border border-[#ddceab] rounded-full bg-[#fbf3e0] px-3.5 py-1.5 text-[13px] text-[var(--yunda-bark)] font-bold leading-none">
+                  {{ flowStep }}
+                </span>
+                <span v-if="flowIndex < applyFlowSteps.length - 1" class="text-[#b5b28a]" aria-hidden="true">→</span>
+              </li>
+            </ol>
+            <div class="mt-9 grid gap-6 md:grid-cols-3 md:gap-x-8">
+              <article
+                v-for="(step, index) in applySteps"
+                :key="step.title"
+                class="flex items-start gap-5 border border-[#ede2ca] rounded-[14px] bg-[#fdf8ec] p-6"
+              >
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#b5b28a] text-[15px] text-[var(--yunda-bark)] font-bold">
+                  {{ index + 1 }}
+                </span>
+                <div>
+                  <h3 class="font-display text-[17px] text-[var(--yunda-bark)] font-semibold leading-snug">
+                    {{ step.title }}
+                  </h3>
+                  <p class="mt-2.5 text-[13.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.75]">
+                    {{ step.body }}
+                  </p>
+                </div>
+              </article>
+            </div>
+            <p class="mt-7 text-center text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+              {{ tt('Related pages:', '相关页面：') }}
+              <NuxtLink :to="localePath('/be-surrogate')" class="mx-1 text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ tt('Apply now', '立即申请') }}
+              </NuxtLink>{{ tt(',', '、') }}
+              <NuxtLink :to="localePath('/screening')" class="mx-1 text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ tt('Screening guide', '筛查指南') }}
+              </NuxtLink>{{ tt(', and', '以及') }}
+              <NuxtLink :to="localePath('/journey')" class="mx-1 text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ tt('surrogate process overview', '代孕妈妈流程总览') }}
+              </NuxtLink>{{ tt('.', '。') }}
+            </p>
+          </div>
+        </section>
+
         <!-- Screen 7: Before You Apply -->
         <section id="before-apply" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
           <div class="mx-auto max-w-320 px-6 lg:px-10">
@@ -684,7 +808,7 @@ useHead(() => ({
             </h2>
             <div class="mt-10 grid items-start gap-x-6 gap-y-4 md:grid-cols-2">
               <details
-                v-for="(item, index) in faqItems"
+                v-for="(item, index) in allFaqItems"
                 :key="item.question"
                 class="group"
               >

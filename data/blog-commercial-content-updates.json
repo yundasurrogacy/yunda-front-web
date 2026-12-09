@@ -137,14 +137,14 @@
         "California surrogate compensation",
         "surrogate pay by California region"
       ],
-      "targetUrl": "/benefit",
+      "targetUrl": "/surrogate-compensation",
       "targetAnchor": "main surrogate pay and benefits guide",
       "title": "Surrogate Pay in California: Regional Comparison",
       "seoTitle": "Surrogate Pay in California by Region | Yunda",
       "seoDescription": "Compare surrogate pay considerations across California regions, then review Yunda's main compensation and benefits guide for package details.",
       "sectionHeading": "Regional comparison versus the main pay guide",
       "directAnswer": "California surrogate compensation is not one guaranteed statewide amount. Eligibility, prior experience, agreement terms, medical events, approved reimbursements, and program requirements can all affect the package.",
-      "positioning": "This article owns California regional comparisons. Broad national pay and benefits queries belong to /benefit."
+      "positioning": "This article owns California regional comparisons. Broad national pay and benefits queries belong to /surrogate-compensation."
     },
     "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know": {
       "primaryKeyword": "surrogate salary vs compensation",
@@ -153,14 +153,14 @@
         "surrogate benefits package",
         "surrogate compensation components"
       ],
-      "targetUrl": "/benefit",
+      "targetUrl": "/surrogate-compensation",
       "targetAnchor": "primary surrogate compensation and benefits guide",
       "title": "Surrogate Salary vs. Compensation and Benefits",
       "seoTitle": "Surrogate Salary vs. Compensation and Benefits | Yunda",
       "seoDescription": "Learn why surrogate compensation is a package rather than a conventional salary, including benefits, allowances and approved reimbursements.",
       "sectionHeading": "Why “salary” and “compensation package” are different",
       "directAnswer": "Surrogates are generally discussing an agreement-based compensation package, not a conventional employee salary. Yunda’s 2026 estimate lists $50,000 in base compensation and an estimated $11,000 benefits package; the agreement distinguishes milestone benefits, allowances, approved reimbursements, and situation-specific terms.",
-      "positioning": "This article owns the salary-versus-package explanation. Broad “how much do surrogates get paid” intent belongs to /benefit."
+      "positioning": "This article owns the salary-versus-package explanation. Broad “how much do surrogates get paid” intent belongs to /surrogate-compensation."
     },
     "First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared": {
       "primaryKeyword": "first-time surrogate pay",
@@ -169,14 +169,14 @@
         "first-time vs experienced surrogate pay",
         "do experienced surrogates get paid more"
       ],
-      "targetUrl": "/benefit",
+      "targetUrl": "/surrogate-compensation",
       "targetAnchor": "complete surrogate compensation and benefits guide",
       "title": "First-Time vs. Experienced Surrogate Pay",
       "seoTitle": "First-Time vs. Experienced Surrogate Pay | Yunda",
       "seoDescription": "Compare how first-time and experienced surrogate compensation packages may differ, including benefits, milestones and case-specific terms.",
       "sectionHeading": "The comparison this article owns",
       "directAnswer": "Prior journey experience can be one factor in a compensation package, but it does not determine the final amount by itself. The 2026 estimate lists $50,000 in base compensation and an estimated $11,000 benefits package; eligibility, agreement terms, location, medical events, approved reimbursements, and program requirements also matter.",
-      "positioning": "This article owns the experience-level comparison and sends broad compensation questions to /benefit."
+      "positioning": "This article owns the experience-level comparison and sends broad compensation questions to /surrogate-compensation."
     },
     "Highest-Paying-Surrogacy-Agencies-in-2026-What-to-Compare": {
       "primaryKeyword": "highest paying surrogacy agency",
@@ -185,14 +185,14 @@
         "surrogacy agencies that pay the most",
         "compare surrogate compensation packages"
       ],
-      "targetUrl": "/benefit",
+      "targetUrl": "/surrogate-compensation",
       "targetAnchor": "Yunda surrogate compensation and benefits guide",
       "title": "Highest-Paying Surrogacy Agencies: What to Compare",
       "seoTitle": "Highest-Paying Surrogacy Agencies: What to Compare",
       "seoDescription": "Compare surrogate compensation packages beyond headline pay, including benefits, reimbursements, insurance support, escrow and contract clarity.",
       "sectionHeading": "Headline pay is not the complete comparison",
       "directAnswer": "The largest advertised number does not by itself identify the best compensation package. Candidates should compare eligibility assumptions, base compensation, benefits, reimbursements, insurance support, payment timing, escrow arrangements, legal review, and the conditions attached to “up to” claims.",
-      "positioning": "This article owns agency-comparison intent and points broad pay questions to /benefit."
+      "positioning": "This article owns agency-comparison intent and points broad pay questions to /surrogate-compensation."
     },
     "Surrogate-Payment-Schedule-and-Surrogate-Payment-Structure-in-California": {
       "primaryKeyword": "surrogate payment schedule",
@@ -208,7 +208,7 @@
       "seoDescription": "Understand how surrogate payment milestones, approved reimbursements and escrow coordination may be documented during a California journey.",
       "sectionHeading": "This page focuses on payment timing",
       "directAnswer": "A surrogate payment schedule is agreement-driven. The 2026 estimate describes intended-parent project funding stages of $42,400, $66,850, and $33,500, while the $50,000 base compensation is described separately and begins after heartbeat confirmation under the written agreement. The page should explain milestones, timing, approved reimbursements, documentation, and trust coordination.",
-      "positioning": "This article and /surrogate-compensation own payment-timing and escrow detail; broad pay and benefits intent belongs to /benefit."
+      "positioning": "This article and /surrogate-compensation own payment-timing and escrow detail; broad pay and benefits intent belongs to /surrogate-compensation."
     }
   }
 }

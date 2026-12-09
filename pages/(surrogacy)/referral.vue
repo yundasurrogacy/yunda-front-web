@@ -111,7 +111,7 @@ useHead(() => ({
           <NuxtLink class="referral-button referral-button-light" :to="localePath('/be-surrogate')">
             {{ $t('surrogacyReferral.confidenceSection.button') }} <span aria-hidden="true">→</span>
           </NuxtLink>
-          <NuxtLink class="referral-benefit-link" :to="localePath('/benefit')">
+          <NuxtLink class="referral-benefit-link" :to="localePath('/surrogate-compensation')">
             {{ $t('menu.benefitsSupport') }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>

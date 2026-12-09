@@ -88,7 +88,7 @@ https://www.yundasurrogacy.com/sitemap-zh.xml
 - `/zh/surrogacy-cost`
 - `/zh/surrogacy-process`
 - `/zh/surrogate-requirements`
-- `/zh/benefit`
+- `/zh/surrogate-compensation`
 - `/zh/journey`
 - `/zh/screening`
 

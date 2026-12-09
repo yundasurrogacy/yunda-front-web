@@ -110,12 +110,12 @@
     },
     {
       "source": "/surrogate-journey",
-      "destination": "/surrogate-process",
+      "destination": "/journey",
       "permanent": true
     },
     {
       "source": "/zh/surrogate-journey",
-      "destination": "/zh/surrogate-process",
+      "destination": "/zh/journey",
       "permanent": true
     },
     {
@@ -211,6 +211,36 @@
     {
       "source": "/zh/index.html",
       "destination": "/zh",
+      "statusCode": 301
+    },
+    {
+      "source": "/benefit",
+      "destination": "/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/benefit",
+      "destination": "/zh/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/surrogate-process",
+      "destination": "/journey",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/surrogate-process",
+      "destination": "/zh/surrogacy-process",
+      "statusCode": 301
+    },
+    {
+      "source": "/eligibility",
+      "destination": "/surrogate-requirements",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/eligibility",
+      "destination": "/zh/surrogate-requirements",
       "statusCode": 301
     },
     {

@@ -269,7 +269,7 @@ export const translations = {
       ],
       guidesLabel: 'Explore surrogate guides',
       guides: [
-        { label: 'Surrogacy Process Guide', description: 'Understand the steps from screening to birth.' },
+        { label: 'Surrogate Process Guide', description: 'Understand the steps from screening to birth.' },
         { label: 'Surrogacy Requirements', description: 'Review eligibility before you apply.' },
         { label: 'Surrogacy Pay & Compensation', description: 'Explore base pay, benefits, and conditions.' },
       ],
@@ -596,7 +596,7 @@ export const translations = {
       ],
       guidesLabel: '了解代孕妈妈指南',
       guides: [
-        { label: '代孕流程指南', description: '了解从筛查到分娩的各个步骤。' },
+        { label: '代孕妈妈流程指南', description: '了解从筛查到分娩的各个步骤。' },
         { label: '代孕妈妈资格要求', description: '申请前先了解基本资格。' },
         { label: '代孕报酬与补偿', description: '了解基础补偿、福利及适用条件。' },
       ],

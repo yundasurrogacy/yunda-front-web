@@ -199,6 +199,15 @@ async function checkHandWritten301s() {
   const cases = [
     ['/surrogacy-process-1', '/surrogacy-process'],
     ['/compensation-benefits-for-surrogates', '/surrogate-compensation'],
+    // 2026-12-09 page merges
+    ['/benefit', '/surrogate-compensation'],
+    ['/zh/benefit', '/zh/surrogate-compensation'],
+    ['/surrogate-process', '/journey'],
+    ['/zh/surrogate-process', '/zh/surrogacy-process'],
+    ['/eligibility', '/surrogate-requirements'],
+    ['/zh/eligibility', '/zh/surrogate-requirements'],
+    ['/surrogate-journey', '/journey'],
+    ['/zh/surrogate-journey', '/zh/journey'],
     ['/zh/be-surrogate-v2/_/useBeSurrogateV2Storage', '/zh/be-surrogate'],
     ['/services', '/intended-parents'],
     ['/zh/services', '/zh/intended-parents'],

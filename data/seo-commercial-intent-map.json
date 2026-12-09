@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-07-29",
+  "updatedAt": "2026-12-09",
   "clusters": {
     "intended-parent-total-cost": {
       "primaryUrl": "/surrogacy-cost",
@@ -9,7 +9,7 @@
       "pageType": "hybrid service and educational guide"
     },
     "surrogate-compensation": {
-      "primaryUrl": "/benefit",
+      "primaryUrl": "/surrogate-compensation",
       "audience": "surrogate candidates",
       "intent": "commercial investigation and application consideration",
       "pageType": "hybrid service and educational guide"
@@ -155,7 +155,7 @@
     "Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation": {
       "cluster": "surrogate-compensation",
       "role": "local-spoke",
-      "primaryUrl": "/benefit",
+      "primaryUrl": "/surrogate-compensation",
       "heading": {
         "en": "Review the complete compensation package",
         "zh": "查看完整补偿方案"
@@ -172,7 +172,7 @@
     "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know": {
       "cluster": "surrogate-compensation",
       "role": "supporting-spoke",
-      "primaryUrl": "/benefit",
+      "primaryUrl": "/surrogate-compensation",
       "heading": {
         "en": "Check the maintained pay and benefits guide",
         "zh": "查看持续更新的补偿与福利指南"
@@ -189,7 +189,7 @@
     "First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared": {
       "cluster": "surrogate-compensation",
       "role": "experience-comparison-spoke",
-      "primaryUrl": "/benefit",
+      "primaryUrl": "/surrogate-compensation",
       "heading": {
         "en": "See how experience fits the full package",
         "zh": "了解经验如何影响完整补偿方案"
@@ -206,7 +206,7 @@
     "Highest-Paying-Surrogacy-Agencies-in-2026-What-to-Compare": {
       "cluster": "surrogate-compensation",
       "role": "agency-comparison-spoke",
-      "primaryUrl": "/benefit",
+      "primaryUrl": "/surrogate-compensation",
       "heading": {
         "en": "Compare more than the headline pay number",
         "zh": "不要只比较表面补偿数字"
