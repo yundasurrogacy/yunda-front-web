@@ -68,10 +68,9 @@
 相关页面：
 
 - 代孕妈妈资质：https://www.yundasurrogacy.com/zh/surrogate-requirements
-- 代孕妈妈补偿和福利：https://www.yundasurrogacy.com/zh/benefit
+- 代孕妈妈补偿和福利：https://www.yundasurrogacy.com/zh/surrogate-compensation
 - 代孕妈妈旅程指南：https://www.yundasurrogacy.com/zh/journey
 - 代孕妈妈筛查指南：https://www.yundasurrogacy.com/zh/screening
-- 付款和托管细节：https://www.yundasurrogacy.com/zh/surrogate-compensation
 
 ## 费用和付款规划
 

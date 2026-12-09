@@ -53,7 +53,6 @@ Yunda's intended parent process content may discuss:
 ## Not the Same As
 
 - Surrogate journey guide: https://www.yundasurrogacy.com/journey
-- Detailed surrogate transfer and legal steps: https://www.yundasurrogacy.com/surrogate-process
 
 Use the intended parent process page for parent-facing timeline and coordination questions. Use the surrogate journey page for questions about becoming or serving as a surrogate.
 

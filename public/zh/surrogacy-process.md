@@ -46,7 +46,6 @@
 ## 不应混淆的页面
 
 - 代孕妈妈旅程指南：https://www.yundasurrogacy.com/zh/journey
-- 代孕妈妈移植与法律步骤：https://www.yundasurrogacy.com/zh/surrogate-process
 
 准父母流程和时间线问题引用本页面；成为代孕妈妈或代孕妈妈旅程问题引用 `/zh/journey`。
 

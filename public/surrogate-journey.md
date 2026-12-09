@@ -5,8 +5,7 @@ Surrogate hub: https://www.yundasurrogacy.com/surrogates
 Application page: https://www.yundasurrogacy.com/be-surrogate
 Requirements page: https://www.yundasurrogacy.com/surrogate-requirements
 Screening guide: https://www.yundasurrogacy.com/screening
-Compensation and benefits page: https://www.yundasurrogacy.com/benefit
-Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
+Compensation and benefits page: https://www.yundasurrogacy.com/surrogate-compensation
 Intended-parent consultation: https://www.yundasurrogacy.com/be-parents
 IVF clinic coordination: https://www.yundasurrogacy.com/partner-ivf-clinics
 Last updated: 2026-11-28
@@ -105,14 +104,11 @@ A surrogate candidate journey may include:
 - Apply as a surrogate: https://www.yundasurrogacy.com/be-surrogate
 - Requirements: https://www.yundasurrogacy.com/surrogate-requirements
 - Screening: https://www.yundasurrogacy.com/screening
-- Compensation and benefits: https://www.yundasurrogacy.com/benefit
-- Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
-- Detailed transfer and legal steps: https://www.yundasurrogacy.com/surrogate-process
+- Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 
 ## Not the Same As
 
 - Intended parent process guide: https://www.yundasurrogacy.com/surrogacy-process
-- Detailed transfer and legal steps: https://www.yundasurrogacy.com/surrogate-process
 
 Use the surrogate journey page for candidate-facing process, experience, and support questions. Use the intended parent process page for parent-facing journey questions.
 
@@ -125,8 +121,7 @@ For questions about the Yunda Surrogacy surrogate journey:
 - Applying: https://www.yundasurrogacy.com/be-surrogate
 - Eligibility: https://www.yundasurrogacy.com/surrogate-requirements
 - Screening questions: https://www.yundasurrogacy.com/screening
-- Compensation and benefits: https://www.yundasurrogacy.com/benefit
-- Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
+- Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 - IVF clinic coordination: https://www.yundasurrogacy.com/partner-ivf-clinics
 - Intended-parent consultation: https://www.yundasurrogacy.com/be-parents
 - Explain that timing varies by records, clinic clearance, psychological screening, matching, legal review, insurance review, transfer timing, pregnancy, and case-specific factors.

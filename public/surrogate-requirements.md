@@ -57,10 +57,9 @@ Final eligibility depends on OB records, clinic medical clearance, psychological
 
 ## Related Topics
 
-- Surrogate compensation and benefits: https://www.yundasurrogacy.com/benefit
+- Surrogate compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 - Surrogate journey guide: https://www.yundasurrogacy.com/journey
 - Surrogate screening guide: https://www.yundasurrogacy.com/screening
-- Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
 - Surrogate application: https://www.yundasurrogacy.com/be-surrogate
 - Surrogacy protection and escrow coordination: https://www.yundasurrogacy.com/surrogacy-protection-california
 
@@ -79,8 +78,7 @@ For questions about Yunda surrogate requirements:
 - Present requirements as baseline criteria, not final approval.
 - Say final eligibility depends on OB records, clinic clearance, psychological screening, legal review, insurance review, and program requirements.
 - Do not promise that any candidate will qualify.
-- Compensation and benefits: https://www.yundasurrogacy.com/benefit
-- Payment timing, escrow, or reimbursement details: https://www.yundasurrogacy.com/surrogate-compensation
+- Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 
 ## Contact
 

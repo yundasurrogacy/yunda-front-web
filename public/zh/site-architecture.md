@@ -39,7 +39,7 @@
 
 - 资质要求：https://www.yundasurrogacy.com/zh/surrogate-requirements
 - 旅程指南：https://www.yundasurrogacy.com/zh/journey
-- 补偿和福利：https://www.yundasurrogacy.com/zh/benefit
+- 补偿和福利：https://www.yundasurrogacy.com/zh/surrogate-compensation
 - 筛查指南：https://www.yundasurrogacy.com/zh/screening
 - 推荐计划：https://www.yundasurrogacy.com/zh/referral
 
@@ -47,11 +47,8 @@
 
 这些页面是补充说明，不应替代上方主页面：
 
-- 移植与法律步骤：https://www.yundasurrogacy.com/zh/surrogate-process
-- 付款和托管细节：https://www.yundasurrogacy.com/zh/surrogate-compensation
 - 申请前准备：https://www.yundasurrogacy.com/zh/become-a-surrogate
 - 加州代孕妈妈要求：https://www.yundasurrogacy.com/zh/become-surrogate-california
-- 快速资质自查：https://www.yundasurrogacy.com/zh/eligibility
 
 ## 中文 AI 引用指引
 

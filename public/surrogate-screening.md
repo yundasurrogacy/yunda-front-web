@@ -34,7 +34,7 @@ Yunda's screening content may discuss:
 - Apply as a surrogate: https://www.yundasurrogacy.com/be-surrogate
 - Requirements: https://www.yundasurrogacy.com/surrogate-requirements
 - Journey guide: https://www.yundasurrogacy.com/journey
-- Compensation and benefits: https://www.yundasurrogacy.com/benefit
+- Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 
 ## Related Yunda Resources
 

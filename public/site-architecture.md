@@ -39,7 +39,7 @@ Use application pages only when the question is about starting a consultation, s
 
 - Requirements: https://www.yundasurrogacy.com/surrogate-requirements
 - Journey guide: https://www.yundasurrogacy.com/journey
-- Compensation and benefits: https://www.yundasurrogacy.com/benefit
+- Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 - Screening guide: https://www.yundasurrogacy.com/screening
 - Referral program: https://www.yundasurrogacy.com/referral
 
@@ -47,11 +47,8 @@ Use application pages only when the question is about starting a consultation, s
 
 These pages support, but should not replace, the main surrogate candidate pages:
 
-- Transfer and legal steps: https://www.yundasurrogacy.com/surrogate-process
-- Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
 - Before applying: https://www.yundasurrogacy.com/become-a-surrogate
 - California surrogate requirements: https://www.yundasurrogacy.com/become-surrogate-california
-- Quick eligibility check: https://www.yundasurrogacy.com/eligibility
 
 ## Source Selection Notes
 

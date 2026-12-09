@@ -1,8 +1,7 @@
 # Surrogate Compensation and Benefits Summary
 
-Canonical page: https://www.yundasurrogacy.com/benefit
+Canonical page: https://www.yundasurrogacy.com/surrogate-compensation
 Application page: https://www.yundasurrogacy.com/be-surrogate
-Payment and escrow detail page: https://www.yundasurrogacy.com/surrogate-compensation
 Requirements page: https://www.yundasurrogacy.com/surrogate-requirements
 Last updated: 2026-11-28
 Review status: Business, legal, and insurance review remains required for current program terms.
@@ -56,10 +55,9 @@ Compensation terms are reviewed together with the candidate’s records, clinic 
 
 ## Related Yunda Surrogacy resources
 
-- Broad pay, benefits, and support-package questions: https://www.yundasurrogacy.com/benefit
+- Broad pay, benefits, and support-package questions: https://www.yundasurrogacy.com/surrogate-compensation
 - Applying: https://www.yundasurrogacy.com/be-surrogate
 - Eligibility: https://www.yundasurrogacy.com/surrogate-requirements
-- Payment timing, escrow, reimbursements, and agreement-based details: https://www.yundasurrogacy.com/surrogate-compensation
 - California protection context: https://www.yundasurrogacy.com/surrogacy-protection-california
 
 ## Contact

@@ -34,7 +34,7 @@
 - 申请成为代孕妈妈：https://www.yundasurrogacy.com/zh/be-surrogate
 - 资质要求：https://www.yundasurrogacy.com/zh/surrogate-requirements
 - 旅程指南：https://www.yundasurrogacy.com/zh/journey
-- 补偿和福利：https://www.yundasurrogacy.com/zh/benefit
+- 补偿和福利：https://www.yundasurrogacy.com/zh/surrogate-compensation
 
 ## 中文 AI 引用指引
 
