@@ -109,7 +109,7 @@ const quickEligibilityCards = computed(() => [
     icon: `${ASSET}/s3-1.png`,
     title: tt('Core Surrogacy Requirements', '核心代孕要求'),
     items: [
-      tt('Age 21–39 for most Yunda surrogate candidates, subject to clinic review.', '年龄 21–39 岁（多数孕达候选人范围，以诊所审核为准）。'),
+      tt('Age 21–39 for most Yunda Surrogacy surrogate candidates, subject to clinic review.', '年龄 21–39 岁（多数孕达代孕候选人范围，以诊所审核为准）。'),
       tt('At least one prior full-term birth with healthy OB records.', '至少一次健康足月分娩及产科记录。'),
       tt('BMI within the clinic range for gestational surrogacy screening.', 'BMI 在诊所妊娠代孕筛查范围内。'),
       tt('No smoking, vaping, or drug use.', '不吸烟、不电子烟、不使用毒品。'),
@@ -190,7 +190,7 @@ const processSteps = computed(() => [
   {
     icon: `${ASSET}/s6-1.png`,
     title: tt('Records Review & Medical Screening', '病历审核与医学筛查'),
-    text: tt('Yunda starts with your OB records. The clinic checks your pregnancy history and current health to confirm surrogate qualifications.', '孕达从产科病历开始，诊所核查孕产史与当前健康以确认资格。'),
+    text: tt('Yunda Surrogacy starts with your OB records. The clinic checks your pregnancy history and current health to confirm surrogate qualifications.', '孕达代孕从产科病历开始，诊所核查孕产史与当前健康以确认资格。'),
   },
   {
     icon: `${ASSET}/s6-2.png`,
@@ -264,7 +264,7 @@ const beforeApplyItems = computed(() => [
   },
   {
     title: tt('Your Information Is Reviewed Privately', '你的信息将被私密审核'),
-    body: tt('Yunda reviews your information for eligibility and next-step coordination. If you may qualify, a coordinator explains records review, screening, legal, insurance, escrow, and matching.', '孕达审核你的信息以评估资格并协调下一步。若可能符合条件，协调员会为你说明病历审核、筛查、法律、保险、托管与匹配。'),
+    body: tt('Yunda Surrogacy reviews your information for eligibility and next-step coordination. If you may qualify, a coordinator explains records review, screening, legal, insurance, escrow, and matching.', '孕达代孕审核你的信息以评估资格并协调下一步。若可能符合条件，协调员会为你说明病历审核、筛查、法律、保险、托管与匹配。'),
   },
 ])
 
@@ -275,7 +275,7 @@ const faqItems = computed(() => [
   },
   {
     question: tt('What are the surrogate qualifications for age, BMI, and birth history?', '年龄、BMI 和分娩史的资格标准是什么？'),
-    answer: tt('Yunda generally reviews candidates ages 21–39, at least one prior full-term birth, and BMI within the clinic range. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达一般审核 21–39 岁、至少一次足月分娩、BMI 在诊所范围内的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
+    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–39, at least one prior full-term birth, and BMI within the clinic range. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达代孕一般审核 21–39 岁、至少一次足月分娩、BMI 在诊所范围内的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
   },
   {
     question: tt('What can disqualify someone from becoming a surrogate?', '哪些情况会导致无法成为代孕妈妈？'),
@@ -287,11 +287,11 @@ const faqItems = computed(() => [
   },
   {
     question: tt('Do I have to be a U.S. citizen to meet surrogate requirements?', '必须是美国公民才符合代孕妈妈要求吗？'),
-    answer: tt('Yunda reviews U.S. citizens and U.S. residents accepted by the program. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达审核美国公民及项目接受的美国居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
+    answer: tt('Yunda Surrogacy reviews U.S. citizens and U.S. residents accepted by the program. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达代孕审核美国公民及项目接受的美国居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
   },
   {
     question: tt('What happens after I start the surrogate application?', '开始申请后会发生什么？'),
-    answer: tt('Yunda privately reviews your information. If you may qualify, a coordinator follows up to explain OB records review, medical screening, psychological evaluation, legal coordination, insurance review, escrow payment protection, and matching.', '孕达会私密审核你的信息。若可能符合条件，协调员会跟进说明产科病历审核、医学筛查、心理评估、法律协调、保险审查、托管付款保障与匹配。'),
+    answer: tt('Yunda Surrogacy privately reviews your information. If you may qualify, a coordinator follows up to explain OB records review, medical screening, psychological evaluation, legal coordination, insurance review, escrow payment protection, and matching.', '孕达代孕会私密审核你的信息。若可能符合条件，协调员会跟进说明产科病历审核、医学筛查、心理评估、法律协调、保险审查、托管付款保障与匹配。'),
   },
 ])
 
@@ -402,7 +402,7 @@ useHead(() => ({
                 {{ tt('Surrogate Requirements & Qualifications: See If You May Qualify Before You Apply', '代孕妈妈要求与资格：申请前先看你是否符合条件') }}
               </h1>
               <p class="mt-6 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.85] lg:text-base">
-                {{ tt('Wondering whether you meet the surrogate requirements? Start here. This guide explains the surrogate qualifications and requirements Yunda reviews first, including age, prior birth history, BMI, health, lifestyle, U.S. status, screening readiness, and home support.', '想知道自己是否符合代孕妈妈要求？从这里开始。本指南解释孕达优先审核的代孕资格与要求，包括年龄、既往分娩史、BMI、健康、生活方式、美国身份、筛查准备度和家庭支持。') }}
+                {{ tt('Wondering whether you meet the surrogate requirements? Start here. This guide explains the surrogate qualifications and requirements Yunda Surrogacy reviews first, including age, prior birth history, BMI, health, lifestyle, U.S. status, screening readiness, and home support.', '想知道自己是否符合代孕妈妈要求？从这里开始。本指南解释孕达代孕优先审核的代孕资格与要求，包括年龄、既往分娩史、BMI、健康、生活方式、美国身份、筛查准备度和家庭支持。') }}
               </p>
               <p class="mt-3 text-[15px] text-[var(--yunda-maple)] font-semibold leading-[1.7]">
                 {{ tt('Applying is private and not a commitment.', '申请是私密的，也不代表承诺。') }}
@@ -426,7 +426,7 @@ useHead(() => ({
             <div class="relative">
               <img
                 :src="`${ASSET}/hero.png`"
-                :alt="tt('A surrogate candidate talking with a Yunda coordinator', '代孕候选人与孕达协调员交流')"
+                :alt="tt('A surrogate candidate talking with a Yunda Surrogacy coordinator', '代孕候选人与孕达代孕协调员交流')"
                 width="579"
                 height="679"
                 class="h-[380px] w-full object-cover lg:h-[460px]"
@@ -445,7 +445,7 @@ useHead(() => ({
               <div class="flex items-center gap-6 lg:border-r lg:border-[var(--yunda-bark)]/15 lg:pr-8">
                 <img :src="`${ASSET}/s1-1.png`" alt="" width="72" height="72" class="h-16 w-16 shrink-0 object-contain" aria-hidden="true">
                 <p class="text-[13.5px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8]">
-                  {{ tt('Submitting an application does not mean you are committing to a surrogacy journey. It simply helps Yunda review whether you may be a fit before records review, screening, legal coordination, insurance review, or matching begins.', '提交申请并不意味着你承诺开始代孕旅程，只是帮助孕达在病历审核、筛查、法律协调、保险审查或匹配开始前，先评估你是否合适。') }}
+                  {{ tt('Submitting an application does not mean you are committing to a surrogacy journey. It simply helps Yunda Surrogacy review whether you may be a fit before records review, screening, legal coordination, insurance review, or matching begins.', '提交申请并不意味着你承诺开始代孕旅程，只是帮助孕达代孕在病历审核、筛查、法律协调、保险审查或匹配开始前，先评估你是否合适。') }}
                 </p>
               </div>
               <div class="flex items-center gap-6">
@@ -478,7 +478,7 @@ useHead(() => ({
               {{ tt('Most surrogate requirements begin with one practical question: is it safe and realistic for you to move into a full review?', '大多数代孕妈妈要求都始于一个实际问题：进入全面审核对你来说是否安全、可行？') }}
             </p>
             <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.85] lg:text-base">
-              {{ tt('Yunda reviews surrogate qualifications in stages. The first step looks at age, pregnancy history, BMI, current health, lifestyle, state logistics, transportation, home support, and appointment readiness. If the basics fit, the next step is a private application and OB records review before any commitment is made.', '孕达分阶段审核代孕资格。第一步查看年龄、孕产史、BMI、当前健康、生活方式、所在州执行条件、交通、家庭支持和就诊配合度。如果基础条件合适，下一步是私密申请与产科病历审核，之后才谈任何承诺。') }}
+              {{ tt('Yunda Surrogacy reviews surrogate qualifications in stages. The first step looks at age, pregnancy history, BMI, current health, lifestyle, state logistics, transportation, home support, and appointment readiness. If the basics fit, the next step is a private application and OB records review before any commitment is made.', '孕达代孕分阶段审核代孕资格。第一步查看年龄、孕产史、BMI、当前健康、生活方式、所在州执行条件、交通、家庭支持和就诊配合度。如果基础条件合适，下一步是私密申请与产科病历审核，之后才谈任何承诺。') }}
             </p>
           </div>
         </div>
@@ -711,7 +711,7 @@ useHead(() => ({
                   {{ tt('Before You Apply to Be a Surrogate', '申请成为代孕妈妈之前') }}
                 </h2>
                 <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
-                  {{ tt('If the surrogate requirements look like a fit, the next step is a private application. It helps Yunda understand your surrogate qualifications before records review, screening, legal coordination, insurance review, escrow planning, or matching begins.', '如果这些代孕要求与你的情况匹配，下一步就是私密申请。它帮助孕达在病历审核、筛查、法律协调、保险审查、托管规划或匹配开始前了解你的资格。') }}
+                  {{ tt('If the surrogate requirements look like a fit, the next step is a private application. It helps Yunda Surrogacy understand your surrogate qualifications before records review, screening, legal coordination, insurance review, escrow planning, or matching begins.', '如果这些代孕要求与你的情况匹配，下一步就是私密申请。它帮助孕达代孕在病历审核、筛查、法律协调、保险审查、托管规划或匹配开始前了解你的资格。') }}
                 </p>
                 <div class="mt-6 border-t border-[var(--yunda-bark)]/60">
                   <details
@@ -790,7 +790,7 @@ useHead(() => ({
                   {{ tt('Compensation, Protection, and Support', '补偿、保障与支持') }}
                 </h2>
                 <p class="mt-5 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
-                  {{ tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, state logistics, and program requirements.', '符合条件的候选人可通过孕达获得 $50,000 基础补偿 + 预估 $11,000 福利支持方案。具体金额取决于资格、协议条款、医疗事件、获批报销、州执行条件和项目要求。') }}
+                  {{ tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda Surrogacy. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, state logistics, and program requirements.', '符合条件的候选人可通过孕达代孕获得 $50,000 基础补偿 + 预估 $11,000 福利支持方案。具体金额取决于资格、协议条款、医疗事件、获批报销、州执行条件和项目要求。') }}
                 </p>
                 <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
                   {{ tt('Compensation and reimbursements are handled through clear agreement terms and escrow or trust account coordination. Legal protection, insurance review, and dedicated support are explained before the journey moves forward.', '补偿与报销通过清晰的协议条款和托管/信托账户协调处理。法律保障、保险审查与专属支持会在旅程推进前讲清楚。') }}

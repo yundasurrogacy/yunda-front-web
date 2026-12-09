@@ -147,8 +147,10 @@ const translations = {
     ],
     scheduleTitle: 'Surrogate Payment Schedule: When Are Funds Available?',
     scheduleIntro: 'Paid surrogacy should follow a written payment schedule. Intended parents may fund an independent third-party trust, which can release approved installments and reimbursements under the agreement. The provider’s release process and the case documents determine timing.',
-    scheduleNote: 'A surrogate payment schedule should be written as milestones. It may address contract effectiveness, medication or transfer steps, pregnancy or heartbeat confirmation, later pregnancy milestones, delivery, postpartum items, and final accounting. An independent escrow or trust provider may release approved payments and reimbursements according to the agreement and submitted documentation. This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
+    scheduleNote: 'This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
+    scheduleCostLead: 'For family-side costs, see the',
     scheduleCostLink: 'Surrogacy Cost Guide',
+    scheduleCostTail: '.',
     scheduleCards: [
       { title: 'How agencies manage surrogate payment schedules', text: 'A funded third-party escrow or trust provider may track milestones, release approved payments, and record reimbursements under the written agreement. Yunda Surrogacy can coordinate communication and documentation, while the provider controls its own account administration.' },
       { title: 'Installments during pregnancy', text: 'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.' },
@@ -161,8 +163,7 @@ const translations = {
     protections: [
       { title: 'Insurance: design it to fit gestational surrogacy', paragraphs: ['Insurance fit is case-specific. An insurance professional should review the plan’s exclusions, deductibles, coinsurance, premiums, claims process, supplemental options, and cash-pay contingencies for the journey. A plan label or state location alone does not establish coverage.'] },
       { title: 'Escrow: scheduled releases under the agreement', paragraphs: [
-        'A third-party escrow or trust provider may release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, which releases require documents, how changes or delays are handled, and when final accounting is provided.',
-        'An independent escrow or trust provider may hold funds and release approved installments or reimbursements after the milestones and documentation stated in the agreement. Ask who provides statements, which releases require approval or receipts, how changes are handled, and how final accounting is completed.',
+        'A third-party escrow or trust provider may hold funds and release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, who provides statements, which releases require approval, receipts, or other documents, how changes or delays are handled, and when final accounting is provided.',
         'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
       ] },
       { title: 'Legal: independent counsel and parentage orders', paragraphs: ['Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.'] },
@@ -273,15 +274,17 @@ const translations = {
     factorsTitle: '哪些因素影响补偿？代孕补偿因素',
     factorsIntro: '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。',
     factors: [
-      { title: '首次与重复代孕补偿', text: '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个 headline 金额。' },
+      { title: '首次与重复代孕补偿', text: '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个表面金额。' },
       { title: '地区、保险与法律配置', text: '加州与其他州可能在法律流程、协议审核、诊所资源、保险适配、出行、当地费用和项目要求上存在差异。保险专业人士应审查除外责任、自付额、共保、保费、理赔和补充或现金支付方案。独立律师应说明协议和州别法律问题。州别本身不能确定统一补偿标准。' },
       { title: '妊娠细节与医疗因素', text: '妊娠情况和医疗事件可能影响哪些支持或报销项目适用。额外监测、医疗操作、手术分娩、卧床、获批出行、托育或泌乳选择，应与协议对应，并在需要时留存材料。应确认哪些属于补偿、哪些属于报销，以及适用什么审批或票据规则。' },
       { title: '机构支持 vs 独立进行', text: '机构可以协调匹配、时间线、沟通与文件。独立托管或信托机构可依据书面协议发放分期补偿和获批报销。应比较完整方案、专业人员职责、支付控制、支持范围和审核流程，不要只根据“最高补偿”标题选择项目。' },
     ],
     scheduleTitle: '代孕付款时间表：资金何时到位？',
     scheduleIntro: '有偿代孕应遵循书面的付款时间表。意向父母可向独立的第三方信托入账，由其依据协议发放获批的分期款项和报销。发放时间取决于托管机构的流程和个案文件。',
-    scheduleNote: '代孕付款时间表应以里程碑写入协议，可能涉及合同生效、用药或移植、确认妊娠或胎心、孕期后续节点、分娩、产后项目和最终结算。独立托管或信托机构可依据协议和提交材料发放获批补偿与报销。本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
+    scheduleNote: '本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
+    scheduleCostLead: '家庭侧费用见',
     scheduleCostLink: '代孕费用指南',
+    scheduleCostTail: '。',
     scheduleCards: [
       { title: '机构如何管理代孕付款时间表', text: '已注资的第三方托管或信托机构可依据书面协议记录里程碑、发放获批款项并登记报销。Yunda Surrogacy（孕达代孕）可协调沟通和文件，账户管理由托管机构自行负责。' },
       { title: '孕期分期发放', text: '达到协议规定的里程碑和材料要求后，可发放获批的分期款项。诊所确认医疗节点，托管或信托机构按自身流程办理发放。应事先确认付款延迟或个案情况变化时该联系谁。' },
@@ -294,8 +297,7 @@ const translations = {
     protections: [
       { title: '保险：为妊娠代孕量身设计', paragraphs: ['保险适配取决于个案。保险专业人士应针对旅程审查保单除外责任、自付额、共保、保费、理赔流程、补充方案和现金支付预案。保单名称或所在州本身不能证明已获得覆盖。'] },
       { title: '托管：按协议里程碑发放', paragraphs: [
-        '第三方托管或信托机构可按协议规定的里程碑发放分期和获批报销。应确认谁持有资金、哪些发放需要材料、变化或延迟如何处理，以及何时提供最终结算。',
-        '独立托管或信托机构可依据协议规定的里程碑和材料要求保管资金并发放获批分期或报销。应确认谁提供账单、哪些发放需要审批或票据、流程变化如何处理，以及如何完成最终结算。',
+        '第三方托管或信托机构可按协议规定的里程碑保管资金，并发放分期和获批报销。应确认谁持有资金、谁提供账单、哪些发放需要审批、票据或其他材料，变化或延迟如何处理，以及何时提供最终结算。',
         '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy（孕达代孕）在支持范围内协调沟通和个案文件。',
       ] },
       { title: '法律：独立律师与亲权裁定', paragraphs: ['各方都应有独立律师。律师负责解释并起草协议、处理州别相关的亲权问题，并确定个案所需文件。Yunda Surrogacy（孕达代孕）围绕法律工作协调信息和时间安排，法律意见和法律步骤由律师提供并确认。'] },
@@ -317,7 +319,7 @@ const translations = {
     stateCards: [
       { title: '2026 年客户费用预估', amount: '$50,000', text: '当前资料列出 $50,000 基础补偿和预估 $11,000 福利/支持方案。这是审核用预估，不是普遍标准或保证报价。' },
       { title: '加州', amount: '州别相关', text: '应确认独立律师、保险审查、托管协调、获批报销和付款时间如何适用于加州旅程。' },
-      { title: '美国其他州', amount: '州别相关', text: '应按州别、日期、项目、包含项目、可变费用、付款触发条件和书面协议比较，不要只看一个 headline 金额。' },
+      { title: '美国其他州', amount: '州别相关', text: '应按州别、日期、项目、包含项目、可变费用、付款触发条件和书面协议比较，不要只看一个表面金额。' },
     ],
     faqTitle: '代孕补偿 FAQ：补偿、福利、付款、保险与州别差异',
     faqItems: [
@@ -814,9 +816,9 @@ useHead(() => ({
             </p>
             <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
               {{ c.scheduleNote }}
+              {{ c.scheduleCostLead }}
               <NuxtLink :to="localePath('/surrogacy-cost')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
-                {{ c.scheduleCostLink }}
-              </NuxtLink>
+                {{ c.scheduleCostLink }}</NuxtLink>{{ c.scheduleCostTail }}
             </p>
           </div>
           <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
@@ -1647,7 +1649,7 @@ useHead(() => ({
   }
 
   .benefit-onpage-grid {
-    grid-template-columns: minmax(190px, 0.95fr) repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(170px, 0.95fr) repeat(5, minmax(0, 1fr));
   }
 
   .benefit-onpage-heading,
