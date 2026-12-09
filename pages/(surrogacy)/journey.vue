@@ -111,8 +111,6 @@ interface LocaleBlock {
   dnaTakeaway: string
   supportTitle: string
   supportCards: SupportCard[]
-  checklistTitle: string
-  checklistItems: string[]
   communityCta: string
   communityNewTab: string
   faqTitle: string
@@ -347,18 +345,6 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         title: 'Your Well-Being Comes First',
         body: 'Physical, emotional, and mental well-being are always a priority at Yunda Surrogacy. A counselor teaches tools for boundaries, stress, and family talk.',
       },
-    ],
-    checklistTitle: 'Surrogate Checklist (Highlights)',
-    checklistItems: [
-      'Send records; confirm clinic; map the surrogacy process step by step',
-      'Complete labs, ultrasound, psych consult',
-      'Match meeting; confirm values and birth plan',
-      'Sign contracts',
-      'Meds delivered; monitoring set for surrogate IVF',
-      'Transfer day; beta test; first heartbeat scan',
-      'OB calendar saved; insurance claims ready',
-      'Hospital tour; delivery preferences on file',
-      'Birth; order complete; documents stored',
     ],
     communityCta: 'Join Our Group',
     communityNewTab: '(opens in a new tab)',
@@ -650,18 +636,6 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         title: '你的身心健康优先',
         body: '在 Yunda Surrogacy，身体、情绪与心理健康始终是首要考量。咨询师会提供边界、压力与家庭沟通的工具。',
       },
-    ],
-    checklistTitle: '代孕妈妈清单（重点）',
-    checklistItems: [
-      '提交病历；确认诊所；梳理代孕步骤',
-      '完成化验、超声与心理咨询',
-      '匹配沟通；确认价值观与分娩计划',
-      '签署合同',
-      '药物到位；设置 IVF 监测',
-      '移植日；血检；首次心跳',
-      '产检日历确认；保险理赔准备',
-      '医院参观；分娩偏好备案',
-      '分娩；裁定完成；文件归档',
     ],
     communityCta: '加入我们的社群',
     communityNewTab: '（在新标签页打开）',
@@ -1176,23 +1150,6 @@ useHead(() => ({
                 </p>
               </div>
             </article>
-          </div>
-
-          <div class="mx-auto mt-10 max-w-[1200px] rounded-[20px] bg-[var(--yunda-petal)] px-6 py-7 lg:mt-12 lg:px-9 lg:py-9" aria-labelledby="journey-checklist-title">
-            <h3 id="journey-checklist-title" class="font-display text-[23px] font-semibold leading-[1.15] text-[var(--yunda-bark)] lg:text-[26px]">
-              {{ c.checklistTitle }}
-            </h3>
-            <ul class="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              <li
-                v-for="(item, itemIndex) in c.checklistItems"
-                :key="`checklist-${itemIndex}`"
-                class="flex items-start gap-2.5 text-[15px] text-[var(--yunda-bark)]/88 leading-[1.62] lg:text-[16px]"
-                style="font-family: var(--font-text)"
-              >
-                <span class="mt-[0.35em] inline-block h-3.5 w-3.5 shrink-0 border border-[var(--yunda-maple)] rounded-[3px]" aria-hidden="true" />
-                <span>{{ item }}</span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>

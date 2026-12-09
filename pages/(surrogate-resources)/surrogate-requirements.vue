@@ -653,9 +653,6 @@ useHead(() => ({
             <h2 class="text-center font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
               {{ tt('Surrogate Application: How to Apply to Be a Surrogate (Step-by-Step)', '代孕妈妈申请：如何分步骤申请成为代孕妈妈') }}
             </h2>
-            <p class="mx-auto mt-5 max-w-220 text-center text-[14.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
-              {{ tt('First, you apply to be a surrogate by completing a surrogate application with your basic health and pregnancy history. Next is a pre-qualification to confirm you meet the main requirements to be a surrogate. Then you’ll have a consult to talk through your questions, schedule, and support system. After that, you move into screening: medical, insurance, and emotional readiness. Once you’re cleared, we match you with intended parents based on comfort and expectations, then you enter the clinic and legal process.', '第一步是提交代孕妈妈申请，填写基础健康与既往妊娠信息。接着会进行预评估，确认你是否符合主要资格要求。然后安排咨询，沟通你的问题、时间安排和支持系统。之后进入筛查阶段，包括医学、保险与心理准备评估。通过后，我们会基于双方舒适度与预期进行匹配，再进入诊所和法律流程。') }}
-            </p>
             <ol class="mx-auto mt-7 max-w-240 flex flex-wrap items-center justify-center gap-x-2 gap-y-2.5 list-none p-0" :aria-label="tt('Process at a glance', '流程一览')">
               <li
                 v-for="(flowStep, flowIndex) in applyFlowSteps"
