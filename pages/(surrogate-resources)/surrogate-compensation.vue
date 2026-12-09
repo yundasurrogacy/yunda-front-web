@@ -31,14 +31,7 @@ const PAGE_ASSETS = {
     '/images/pages/benefit/overview-03.png',
     '/images/pages/benefit/overview-04.png',
   ],
-  paymentSteps: [
-    '/images/pages/benefit/payment-step-01.png',
-    '/images/pages/benefit/payment-step-02.png',
-    '/images/pages/benefit/payment-step-03.png',
-  ],
   benefits: [
-    '/images/pages/benefit/overview-02.png',
-    '/images/pages/benefit/overview-03.png',
     '/images/pages/benefit/benefit-01.png',
     '/images/pages/benefit/benefit-02.png',
     '/images/pages/benefit/benefit-03.png',
@@ -55,13 +48,6 @@ const PAGE_ASSETS = {
     '/images/pages/benefit/timeline-05.png',
     '/images/pages/benefit/timeline-06.png',
     '/images/pages/benefit/timeline-07.png',
-  ],
-  states: [
-    '/images/pages/benefit/state-01.png',
-    '/images/pages/benefit/state-02.png',
-    '/images/pages/benefit/state-03.png',
-    '/images/pages/benefit/state-04.png',
-    '/images/pages/benefit/state-05.png',
   ],
 } as const
 
@@ -110,23 +96,15 @@ const translations = {
     trustSourceAsrm: 'ASRM carrier guidance',
     overviewTitle: 'How Much Do Surrogates Make? Surrogate Pay & Compensation',
     overviewIntro: 'When people ask how much surrogates make, the best answer is total compensation plus conditions. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.',
-    overviewIntro2: 'Surrogate compensation is usually an agreement-based package that should be reviewed line by line before signing. Base compensation, benefits, approved reimbursements, insurance-related items, and payment timing can follow different rules.',
+    overviewNote: 'This is an estimate for review, not a universal rate or guaranteed offer.',
     overviewCards: [
       { title: 'Base Compensation', amount: '$50,000', text: 'The 2026 customer estimate lists $50,000 in base compensation, paid under the written agreement.' },
       { title: 'Monthly Allowance', amount: '$300 /month', text: 'The customer estimate lists a $300 monthly non-reimbursable allowance; timing follows the written agreement.' },
       { title: 'Estimated Benefits Total', amount: '$11,000', text: 'The current 2026 customer estimate lists this as benefits/support beyond base compensation. Final items and amounts depend on the agreement.' },
     ],
-    paymentTitle: 'How Surrogate Payment Works',
-    paymentSteps: [
-      { title: 'Base Compensation & Milestones', text: 'Base compensation follows the written agreement and may be released in installments after the payment triggers stated in that agreement.' },
-      { title: 'Benefits & Approved Reimbursements', text: 'Benefits, allowances, and reimbursements are separate line items. Travel, childcare, medical, or other journey costs may require approval, receipts, or other documentation.' },
-      { title: 'Independent Escrow Coordination', text: 'An independent escrow or trust provider may release approved payments and reimbursements according to the agreement. Yunda Surrogacy coordinates communication and documentation rather than directly providing escrow services.' },
-    ],
     packageTitle: 'Surrogate Compensation Package: Base Pay, Monthly Allowance & Common Benefits',
     packageIntro: 'These are current customer-estimate examples and common categories. The written agreement, approved items, actual costs, and applicable professional review control the final package.',
     packageBenefits: [
-      { title: 'Base Compensation', subtitle: '2026 estimate', amount: '$50,000' },
-      { title: 'Monthly Allowance', subtitle: 'Throughout Pregnancy', amount: '$300 /month' },
       { title: 'Embryo Transfer Stipend', subtitle: 'Per Transfer', amount: '$2,000' },
       { title: 'Signing Bonus', subtitle: 'Upon Contract Signing', amount: '$1,000' },
       { title: 'Injection Medication Stipend', subtitle: 'Per Cycle', amount: '$1,200' },
@@ -155,8 +133,6 @@ const translations = {
       { title: 'How agencies manage surrogate payment schedules', text: 'A funded third-party escrow or trust provider may track milestones, release approved payments, and record reimbursements under the written agreement. Yunda Surrogacy can coordinate communication and documentation, while the provider controls its own account administration.' },
       { title: 'Installments during pregnancy', text: 'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.' },
       { title: 'Reimbursements and everyday expenses', text: 'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.' },
-      { title: 'Independent escrow partners', text: 'Independent third-party providers may support trust administration and insurance coordination. The provider, scope, and payment controls depend on the written agreement and case requirements.' },
-      { title: 'Final accounting', text: 'After delivery, the team closes the books. The trust reconciles all installments and reimbursements. Any unused funds return to the family per the agreement, and your file shows a full payment history.' },
     ],
     protectionsTitle: 'Insurance, Escrow & Legal: Protecting Your Surrogate Pay',
     protectionsIntro: 'Surrogate compensation is strongest when the protection system is clear. Insurance review, legal coordination, escrow funding, and written reimbursement rules help protect payment timing and reduce confusion during the journey.',
@@ -167,7 +143,6 @@ const translations = {
         'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
       ] },
       { title: 'Legal: independent counsel and parentage orders', paragraphs: ['Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.'] },
-      { title: 'Reimbursements and documentation', paragraphs: ['Approved reimbursements should be tied to the written agreement and may require receipts, physician notes, travel records, or other documentation. The payment record should show the item, approval path, release date, and relationship to the agreement.'] },
       { title: 'Why this structure builds trust', paragraphs: ['A clear protection process identifies the roles of the escrow provider, independent counsel, insurance professional, clinic, and agency. Each role has its own scope. Written payment and reimbursement rules make the journey easier to track without turning coordination into a guarantee of coverage or payment.'] },
     ],
     timelineTitle: 'Payment Timeline: Do Surrogates Get Paid Monthly and When Does Pay Start?',
@@ -180,13 +155,6 @@ const translations = {
       { title: 'Final Accounting', lines: ['The provider reconciles releases, reimbursements, unused funds, and records according to the agreement.'] },
     ],
     timelineCta: 'BECOME A SURROGATE',
-    stateTitle: 'Customer Estimate and Agreement Terms',
-    stateIntro: 'The 2026 customer estimate is one program reference. California and other states can differ in legal process, insurance fit, clinic access, local costs, travel, approved items, and agreement terms.',
-    stateCards: [
-      { title: '2026 Customer Estimate', amount: '$50,000', text: 'Current site materials list $50,000 in base compensation plus an estimated $11,000 benefits/support package. This is an estimate for review, not a universal rate or guaranteed offer.' },
-      { title: 'California', amount: 'State-specific', text: 'Ask how independent legal counsel, insurance review, escrow coordination, approved reimbursements, and payment timing apply to the California journey.' },
-      { title: 'Other U.S. States', amount: 'State-specific', text: 'Compare the state, date, program, included items, variable costs, payment triggers, and written-agreement terms rather than relying on one headline number.' },
-    ],
     faqTitle: 'Surrogate Pay FAQ: Compensation, Benefits, Payment, Insurance, and State Differences',
     faqItems: [
       { q: 'Do surrogates get paid?', a: 'Yes. In most U.S. journeys, surrogates receive structured surrogate compensation and reimbursements. The terms are written into a legal agreement and paid on a set timeline.' },
@@ -195,15 +163,11 @@ const translations = {
       { q: 'Do surrogates get paid if they miscarry?', a: 'It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early.' },
       { q: 'How much do surrogates get paid?', a: 'It varies by experience, state, and medical factors. The best way to understand compensation is to look at the full package: base pay, allowances, benefits, and reimbursements.' },
       { q: 'How much do surrogates make a year?', a: 'Surrogacy compensation is not guaranteed annual income because the timeline can span many months and varies by matching and clinic schedules. We usually explain expected totals over the journey instead.' },
-      { q: 'How much do surrogates make overall?', a: 'If you are asking what surrogates get paid, the total depends on base compensation plus milestone benefits and any situation-based add-ons defined in the agreement.' },
-      { q: 'What does a surrogate make in California compared to other states?', a: 'The applicable amount depends on the customer estimate, eligibility, approved items, actual costs, and the written agreement. State and case details should be reviewed with the relevant professionals.' },
       { q: 'How much can I make as a surrogate?', a: 'It depends on whether you are first-time or experienced, your state, and your medical and insurance profile. It also depends on whether you qualify smoothly for screening and matching.' },
-      { q: 'How much can you make as a surrogate if you are eligible and ready?', a: 'If you are eligible, the next step is to complete screening, confirm insurance fit, and review the proposed agreement. Compensation becomes clearer when the package and payment triggers are written and tied to specific milestones.' },
       { q: 'What is the difference between surrogate compensation and reimbursement?', a: 'Compensation pays for the surrogate’s role, time, and pregnancy journey. Reimbursement repays an approved journey-related cost and may require receipts, a physician note, or other documentation. The agreement should identify the categories separately.' },
       { q: 'How does insurance affect surrogate compensation and benefits?', a: 'Insurance review can affect which medical costs, premiums, deductibles, coinsurance, claims, or supplemental items need to be planned. An insurance professional should confirm the plan terms for the specific journey. A plan label alone does not establish coverage.' },
       { q: 'How are California and other states different for surrogate pay?', a: 'State differences can affect legal process, agreement review, clinic access, insurance fit, local costs, travel, and program requirements. Compare the date, state, included items, variable costs, payment triggers, and written agreement.' },
       { q: 'Is the $142,750 figure surrogate income?', a: 'No. The $142,750 figure is a 2026 intended-parent project planning estimate for a family-side budget. It is not surrogate income, base compensation, a benefits total, or a guaranteed payment.' },
-      { q: 'How do agencies manage the surrogate payment schedule?', a: 'Agencies usually manage surrogate payment schedules through a funded escrow or trust account. The agreement defines payment milestones, approved reimbursements, and timing. Escrow then releases funds according to the schedule, helping both the surrogate and intended parents track payments clearly.' },
     ],
     ctaTitle: 'Ready to Talk Through Compensation With Confidence?',
     ctaBody: 'We’re here to answer your questions and walk you through every detail—so you always feel informed and supported.',
@@ -244,23 +208,15 @@ const translations = {
     trustSourceAsrm: 'ASRM 妊娠载体指南',
     overviewTitle: '代孕妈妈能获得多少补偿？',
     overviewIntro: '当人们询问代孕妈妈能获得多少补偿时，最准确的答案是总补偿加条件说明。最终收入取决于资格、协议条款、保险、匹配情况、医疗事件和获批费用。',
-    overviewIntro2: '代孕妈妈补偿通常是一套以书面协议为基础的方案。基础补偿、福利、获批报销、保险相关项目和付款时间可能遵循不同规则，应在签署前逐项确认。',
+    overviewNote: '这是审核用预估，不是普遍标准或保证报价。',
     overviewCards: [
       { title: '基础补偿', amount: '$50,000', text: '2026 年客户费用说明列明基础补偿为 $50,000，按书面协议执行。' },
       { title: '月度津贴', amount: '$300 /月', text: '客户费用说明列明月度非实报销津贴 $300，发放时间以书面协议为准。' },
       { title: '福利预计总额', amount: '$11,000', text: '当前 2026 年客户费用预估列为基础补偿之外的福利/支持参考，最终项目和金额以协议为准。' },
     ],
-    paymentTitle: '代孕付款如何运作',
-    paymentSteps: [
-      { title: '基础补偿与里程碑', text: '基础补偿按照书面协议和其中规定的付款触发条件分期发放。' },
-      { title: '福利与获批报销', text: '福利、津贴和报销是不同项目。出行、托育、医疗或其他旅程费用可能需要获批、票据或其他材料。' },
-      { title: '独立托管协调', text: '独立托管或信托机构可依据协议发放获批款项与报销。Yunda Surrogacy负责沟通和文件协调，不直接提供托管服务。' },
-    ],
     packageTitle: '代孕补偿方案：基础报酬、月度津贴与常见福利',
     packageIntro: '以下是当前客户费用预估中的示例和常见类别。最终方案受书面协议、获批项目、实际费用和相关专业审核约束。',
     packageBenefits: [
-      { title: '基础补偿', subtitle: '2026 年预估', amount: '$50,000' },
-      { title: '月度津贴', subtitle: '整个孕期', amount: '$300 /月' },
       { title: '胚胎移植津贴', subtitle: '每次移植', amount: '$2,000' },
       { title: '签约奖金', subtitle: '合同签署后', amount: '$1,000' },
       { title: '注射用药津贴', subtitle: '每个周期', amount: '$1,200' },
@@ -289,8 +245,6 @@ const translations = {
       { title: '机构如何管理代孕付款时间表', text: '已注资的第三方托管或信托机构可依据书面协议记录里程碑、发放获批款项并登记报销。Yunda Surrogacy（孕达代孕）可协调沟通和文件，账户管理由托管机构自行负责。' },
       { title: '孕期分期发放', text: '达到协议规定的里程碑和材料要求后，可发放获批的分期款项。诊所确认医疗节点，托管或信托机构按自身流程办理发放。应事先确认付款延迟或个案情况变化时该联系谁。' },
       { title: '报销与日常费用', text: '获批的旅程费用（如必要就诊期间的托育、医生要求的卧床支持、监测相关出行）可按协议要求的材料提交。应确认哪些项目需要事先批准、票据或医疗证明。' },
-      { title: '独立托管合作方', text: '独立第三方机构可支持托管与保险协调，具体机构、服务范围和资金控制方式以书面协议及个案要求为准。' },
-      { title: '最终结算', text: '分娩后完成结算，托管核对所有分期与报销。未使用资金按协议返还家庭，你的档案记录完整支付历史。' },
     ],
     protectionsTitle: '保险、托管与法律：保护你的补偿',
     protectionsIntro: '当保障体系清晰时，代孕补偿才更可靠。保险审查、法律协调、托管入账和书面报销规则有助于保护付款时间，并减少旅程中的不确定。',
@@ -301,7 +255,6 @@ const translations = {
         '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy（孕达代孕）在支持范围内协调沟通和个案文件。',
       ] },
       { title: '法律：独立律师与亲权裁定', paragraphs: ['各方都应有独立律师。律师负责解释并起草协议、处理州别相关的亲权问题，并确定个案所需文件。Yunda Surrogacy（孕达代孕）围绕法律工作协调信息和时间安排，法律意见和法律步骤由律师提供并确认。'] },
-      { title: '报销与文件管理', paragraphs: ['获批报销应与书面协议对应，并可能需要票据、医生证明、出行记录或其他材料。支付记录应显示项目、审批路径、发放日期及其与协议的关系。'] },
       { title: '为什么这种结构能建立信任', paragraphs: ['清晰的保障流程应明确托管机构、独立律师、保险专业人士、诊所和机构各自的职责范围。书面的付款和报销规则有助于追踪旅程，但协调服务不等于保障或付款承诺。'] },
     ],
     timelineTitle: '付款时间线：代孕妈妈是否按月领取报酬？何时开始发放？',
@@ -314,13 +267,6 @@ const translations = {
       { title: '最终结算', lines: ['托管方按协议核对发放、报销、未使用资金与支付记录。'] },
     ],
     timelineCta: '成为代孕妈妈',
-    stateTitle: '客户费用预估与协议条款',
-    stateIntro: '2026 年客户费用说明只是一个项目参考。加州与其他州可能在法律流程、保险适配、诊所资源、当地费用、出行、获批项目和协议条款上存在差异。',
-    stateCards: [
-      { title: '2026 年客户费用预估', amount: '$50,000', text: '当前资料列出 $50,000 基础补偿和预估 $11,000 福利/支持方案。这是审核用预估，不是普遍标准或保证报价。' },
-      { title: '加州', amount: '州别相关', text: '应确认独立律师、保险审查、托管协调、获批报销和付款时间如何适用于加州旅程。' },
-      { title: '美国其他州', amount: '州别相关', text: '应按州别、日期、项目、包含项目、可变费用、付款触发条件和书面协议比较，不要只看一个表面金额。' },
-    ],
     faqTitle: '代孕补偿 FAQ：补偿、福利、付款、保险与州别差异',
     faqItems: [
       { q: '代孕妈妈会获得补偿吗？', a: '会。在美国大多数代孕项目中，代孕妈妈会获得结构化补偿与报销。条款会写入法律协议，并按明确时间线执行发放。' },
@@ -329,15 +275,11 @@ const translations = {
       { q: '如果发生流产，代孕妈妈还能拿到补偿吗？', a: '取决于妊娠阶段和合同条款。很多协议会明确已产生补偿如何处理，以及妊娠提前结束时的发放规则。' },
       { q: '代孕妈妈一般能拿多少补偿？', a: '金额会因经验、所在州和医疗因素而变化。最可靠的方式是看完整补偿包：基础补偿、津贴、福利和报销。' },
       { q: '代孕妈妈一年能赚多少？', a: '代孕补偿通常不是“固定年收入”，因为时间线会跨越多个月，且受匹配和诊所排期影响。更建议看整段旅程的预计总额。' },
-      { q: '代孕整体能拿到多少？', a: '总体金额通常由基础补偿、里程碑福利以及合同约定的情境附加项共同组成。' },
-      { q: '加州与其他州相比，补偿差异大吗？', a: '具体金额以客户费用说明、资格、获批项目、实际费用和书面协议为准；州别与个案细节需由相关专业人士审核。' },
       { q: '我作为代孕妈妈大概能拿多少？', a: '取决于你是首次还是有经验代孕、所在州、以及医疗和保险档案情况，也与是否顺利通过筛查和匹配有关。' },
-      { q: '如果我符合资格并准备好了，补偿怎么更快明确？', a: '下一步通常是完成筛查、确认保险适配并审核拟定协议。补偿方案和付款触发条件写清楚后，金额和时间会更容易确认。' },
       { q: '代孕补偿与可报销费用有什么区别？', a: '补偿是对代孕妈妈角色、时间和孕程的支付。报销是对与旅程相关的获批支出的返还，可能需要票据、医生证明或其他材料。协议应在移植前分别列明两类项目。' },
       { q: '保险会如何影响代孕补偿和福利？', a: '保险审查可能影响医疗费用、保费、自付额、共保、理赔和补充保障的规划。具体旅程应由保险专业人士确认计划条款，保单名称本身不等于已确认覆盖。' },
       { q: '加州和其他州的代孕补偿为什么可能不同？', a: '州别可能影响法律流程、协议审核、诊所资源、保险适配、当地费用、出行和项目要求。应比较日期、州别、包含项目、可变费用、付款节点和书面协议。' },
       { q: '$142,750 是代孕妈妈的收入吗？', a: '不是。$142,750 是 2026 年准父母项目规划估算，用于家庭侧预算，不是代孕妈妈收入、基础补偿、福利总额或保证付款。' },
-      { q: '机构如何管理代孕付款时间表？', a: '机构通常通过已注资的托管或信托账户管理代孕付款时间表。协议会定义付款里程碑、获批报销和时间节点。托管账户再按时间表发放资金，帮助代孕妈妈和意向父母清楚追踪付款。' },
     ],
     ctaTitle: '准备好安心了解补偿细节了吗？',
     ctaBody: '我们随时解答你的疑问，陪你理清每一步，让你始终感到被支持与尊重。',
@@ -588,9 +530,6 @@ useHead(() => ({
               <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
                 {{ c.overviewIntro }}
               </p>
-              <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
-                {{ c.overviewIntro2 }}
-              </p>
 
               <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
                 <article
@@ -615,46 +554,13 @@ useHead(() => ({
                   </p>
                 </article>
               </div>
+              <p class="benefit-type-caption mx-auto mt-5 max-w-3xl text-[var(--yunda-bark)]/80">
+                {{ c.overviewNote }}
+              </p>
             </div>
           </div>
         </div>
 
-        <div class="benefit-payment-panel">
-          <div class="benefit-section-inner mx-auto max-w-[1400px]">
-            <div class="benefit-payment-block text-center">
-              <h3 class="benefit-type-subsection-title">
-                {{ c.paymentTitle }}
-              </h3>
-              <div class="mt-6 grid gap-4 text-left lg:mt-8 lg:grid-cols-3 lg:gap-5">
-                <article
-                  v-for="(step, index) in c.paymentSteps"
-                  :key="`payment-${index}`"
-                  class="benefit-payment-step rounded-[20px] px-5 py-5 sm:px-6 sm:py-6"
-                >
-                  <div class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 sm:gap-x-4 sm:gap-y-2.5">
-                    <span class="benefit-payment-step-badge col-start-1 row-start-1 inline-flex h-7 w-7 items-center justify-center rounded-full font-bold leading-none text-white sm:h-8 sm:w-8">
-                      {{ index + 1 }}
-                    </span>
-                    <img
-                      :src="PAGE_ASSETS.paymentSteps[index]"
-                      alt=""
-                      class="benefit-payment-icon col-start-1 row-start-2 h-11 w-11 object-contain sm:h-12 sm:w-12 lg:h-[3.25rem] lg:w-[3.25rem]"
-                      loading="lazy"
-                    >
-                    <div class="col-start-2 row-span-2 row-start-1 min-w-0 self-center sm:self-start sm:pt-1">
-                      <h4 class="benefit-type-card-title">
-                        {{ step.title }}
-                      </h4>
-                      <p class="benefit-type-card-body mt-2 text-[var(--yunda-bark)]/86">
-                        {{ step.text }}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- 第三屏：对照 docx image5 -->
@@ -668,7 +574,7 @@ useHead(() => ({
               {{ c.packageIntro }}
             </p>
 
-            <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
+            <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-5">
               <article
                 v-for="(item, index) in c.packageBenefits"
                 :key="`benefit-${index}`"
@@ -854,7 +760,6 @@ useHead(() => ({
               v-for="(item, index) in c.protections"
               :key="`protection-${index}`"
               class="benefit-payment-step rounded-[20px] px-5 py-6 text-left sm:px-7 sm:py-7"
-              :class="index === c.protections.length - 1 ? 'lg:col-span-2' : ''"
             >
               <h3 class="benefit-type-card-title">
                 {{ item.title }}
@@ -867,51 +772,6 @@ useHead(() => ({
                 {{ paragraph }}
               </p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 第五屏：对照 docx image7 -->
-      <section id="state-pay" class="benefit-section benefit-state-section w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="benefit-state-block text-center">
-            <h2 class="benefit-section-title">
-              {{ c.stateTitle }}
-            </h2>
-            <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
-              {{ c.stateIntro }}
-            </p>
-
-            <div class="mx-auto mt-8 grid max-w-xl items-stretch gap-4 lg:mt-10">
-              <article
-                v-for="(card, index) in c.stateCards"
-                :key="`state-${index}`"
-                class="benefit-state-card relative flex h-full flex-col items-center rounded-[20px] px-5 py-7 text-center sm:px-6 sm:py-8"
-              >
-                <span
-                  v-if="index === 1"
-                  class="benefit-state-badge absolute right-4 top-4 inline-flex h-7 w-7 items-center justify-center rounded-full"
-                  aria-hidden="true"
-                >
-                  <Icon name="radix-icons:star-filled" class="h-3.5 w-3.5 text-white" />
-                </span>
-                <img
-                  :src="PAGE_ASSETS.states[index]"
-                  alt=""
-                  class="benefit-state-icon h-16 w-16 object-contain lg:h-[4.5rem] lg:w-[4.5rem]"
-                  loading="lazy"
-                >
-                <h3 class="benefit-type-card-title mt-5">
-                  {{ card.title }}
-                </h3>
-                <p class="benefit-type-state-amount mt-3">
-                  {{ card.amount }}
-                </p>
-                <p class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/84">
-                  {{ card.text }}
-                </p>
-              </article>
-            </div>
           </div>
         </div>
       </section>
