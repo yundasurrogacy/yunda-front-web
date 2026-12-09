@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
@@ -11,9 +12,10 @@ import { buildCoreServicePageSchemas } from '~/utils/schema'
 /**
  * 2026-12-09：/benefit 并入本页（保留本页 URL、title、H1；沿用 /benefit 的排版与素材）。
  * 排版来源：`修改/2026-06-16/benefit页面改版/benefit页面优化.docx`、`修改/2026-06-18/yunda benefit页面修改.docx`
- * 静态素材：`public/images/pages/benefit/`；首图响应式版本在 `public/images/pages/surrogate-compensation/`
+ * 静态素材：`public/images/pages/benefit/`；首图响应式版本（AVIF + JPG）在 `public/images/pages/surrogate-compensation/`
  */
 const HERO_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.jpg 480w, /images/pages/surrogate-compensation/hero-clinic-768.jpg 768w, /images/pages/surrogate-compensation/hero-clinic-1080.jpg 1080w'
+const HERO_AVIF_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.avif 480w, /images/pages/surrogate-compensation/hero-clinic-768.avif 768w, /images/pages/surrogate-compensation/hero-clinic-1080.avif 1080w'
 const HERO_SIZES = '(min-width: 1024px) 870px, 130vw'
 const PAGE_ASSETS = {
   hero: '/images/pages/surrogate-compensation/hero-clinic-768.jpg',
@@ -438,7 +440,7 @@ function isFaqOpen(index: number) {
 useHead(() => ({
   title: c.value.seoTitle,
   meta: [{ name: 'description', content: c.value.seoDescription }],
-  link: [{ rel: 'preload', as: 'image', href: PAGE_ASSETS.hero, imagesrcset: HERO_SRCSET, imagesizes: HERO_SIZES, fetchpriority: 'high' }],
+  link: [{ rel: 'preload', as: 'image', type: 'image/avif', href: '/images/pages/surrogate-compensation/hero-clinic-768.avif', imagesrcset: HERO_AVIF_SRCSET, imagesizes: HERO_SIZES, fetchpriority: 'high' }],
 }))
 
 useHead(() => ({
@@ -512,6 +514,7 @@ useHead(() => ({
               <OptimizedPicture
                 :src="PAGE_ASSETS.hero"
                 :srcset="HERO_SRCSET"
+                :avif-srcset="HERO_AVIF_SRCSET"
                 :sizes="HERO_SIZES"
                 :alt="c.heroImageAlt"
                 :width="896"

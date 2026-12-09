@@ -18,8 +18,8 @@ const ASSET = '/images/surrogate-requirements/redesign'
 
 const pageTitle = computed(() =>
   tt(
-    'Surrogate Requirements & Qualifications Before You Apply | Yunda',
-    '代孕妈妈要求与资格：申请前先看 | Yunda',
+    'Surrogate Requirements & Qualifications Before You Apply | Yunda Surrogacy',
+    '代孕妈妈要求与资格：申请前先看 | Yunda Surrogacy',
   ),
 )
 const pageDescription = computed(() =>

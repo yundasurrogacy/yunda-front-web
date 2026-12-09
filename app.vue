@@ -154,8 +154,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogate-requirements': {
     title: {
-      en: 'Surrogate Requirements & Qualifications | Yunda',
-      zh: '代孕妈妈要求与资格｜孕达',
+      en: 'Surrogate Requirements & Qualifications Before You Apply | Yunda Surrogacy',
+      zh: '代孕妈妈要求与资格：申请前先看 | Yunda Surrogacy',
     },
     description: {
       en: 'Review surrogate requirements, including age, pregnancy history, health, lifestyle, support system, screening, legal clearance, and next steps.',
@@ -165,8 +165,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/journey': {
     title: {
-      en: 'Surrogate Journey: Application to Birth | Yunda',
-      zh: '代孕妈妈旅程：从申请到分娩｜孕达',
+      en: 'Surrogate Process Step by Step: Application to Birth | Yunda Surrogacy',
+      zh: '代孕妈妈流程分步指南：从申请到分娩 | Yunda Surrogacy',
     },
     description: {
       en: 'Follow the surrogate journey from application and screening to matching, legal clearance, embryo transfer, pregnancy monitoring, birth, and postpartum support.',
