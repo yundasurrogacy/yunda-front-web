@@ -16,7 +16,8 @@ import { buildCoreServicePageSchemas } from '~/utils/schema'
  */
 const HERO_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.jpg 480w, /images/pages/surrogate-compensation/hero-clinic-768.jpg 768w, /images/pages/surrogate-compensation/hero-clinic-1080.jpg 1080w'
 const HERO_AVIF_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.avif 480w, /images/pages/surrogate-compensation/hero-clinic-768.avif 768w, /images/pages/surrogate-compensation/hero-clinic-1080.avif 1080w'
-const HERO_SIZES = '(min-width: 1024px) 870px, 130vw'
+// The variants are upright portrait files (rotation baked in, no EXIF orientation), so the w descriptors are true widths.
+const HERO_SIZES = '(min-width: 1024px) 540px, 92vw'
 const PAGE_ASSETS = {
   hero: '/images/pages/surrogate-compensation/hero-clinic-768.jpg',
   cta: '/images/pages/benefit/cta.jpg',
