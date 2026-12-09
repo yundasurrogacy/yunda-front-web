@@ -16,9 +16,32 @@
     "/about%EF%BC%89": "/about",
     "/benefit": "/surrogate-compensation",
     "/surrogate-process": "/journey",
-    "/eligibility": "/surrogate-requirements"
+    "/eligibility": "/surrogate-requirements",
+    "/zh/benefit": "/zh/surrogate-compensation",
+    "/zh/surrogate-process": "/zh/surrogacy-process",
+    "/zh/eligibility": "/zh/surrogate-requirements"
   },
-  "recordPathOverrides": [],
+  "recordPathOverrides": [
+    {
+      "route_id": "Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation",
+      "field": "content",
+      "from": "/zh/surrogate-process",
+      "to": "/zh/journey",
+      "reason": "Hand review 2026-12-09: the Chinese anchor refers to the surrogate journey in a surrogate-compensation article, so it goes to the surrogate process page instead of the intended-parent process page."
+    },
+    {
+      "route_id": "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know",
+      "field": "content",
+      "from": "/zh/surrogate-process",
+      "to": "/zh/journey",
+      "reason": "Hand review 2026-12-09: the Chinese anchor refers to the surrogate journey in a surrogate-compensation article, so it goes to the surrogate process page instead of the intended-parent process page."
+    }
+  ],
+  "fieldPathOverrides": {
+    "content": {
+      "/surrogate-process": "/zh/surrogacy-process"
+    }
+  },
   "rules": {
     "rewriteOnlyAnchorHrefAttributes": true,
     "preserveQueryAndFragment": true,
@@ -29,7 +52,7 @@
   },
   "notes": [
     "2026-12-09 page merges: /benefit -> /surrogate-compensation, /surrogate-process -> /journey, /eligibility -> /surrogate-requirements.",
-    "Chinese exception (user decision 2026-12-09): /zh/surrogate-process redirects to /zh/surrogacy-process, not /zh/journey. Review Chinese-body links to /surrogate-process by hand before running the cleanup.",
+    "Chinese exception (user decision 2026-12-09): /zh/surrogate-process redirects to /zh/surrogacy-process, not /zh/journey. fieldPathOverrides.content applies the same target to unprefixed /surrogate-process links in Chinese bodies.",
     "The 2026-07-29 override that rewrote /journey to /surrogate-process in Surrogate-Salary-Benefits-2025 was removed because /surrogate-process no longer exists."
   ]
 }

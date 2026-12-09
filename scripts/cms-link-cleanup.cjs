@@ -9,8 +9,16 @@ const API_BASE = (process.env.BLOG_API_BASE || 'https://yunda-admin-system.yunda
 const CONFIG_PATH = path.join(ROOT, 'data', 'cms-link-cleanup-map.json')
 const ZH_SITEMAP_PATH = path.join(ROOT, 'public', 'sitemap-zh.xml')
 const EVIDENCE_DIR = path.join(ROOT, 'seo-project', '06-technical', 'release-checks')
-const SNAPSHOT_PATH = path.join(EVIDENCE_DIR, '2026-07-29-cms-links-before.json')
-const PLAN_PATH = path.join(EVIDENCE_DIR, '2026-07-29-cms-link-cleanup-plan.json')
+// Evidence files are namespaced per run so a later cleanup never overwrites an earlier one.
+// CMS_LINK_RUN_ID defaults to the first run (2026-07-29).
+const RUN_ID = process.env.CMS_LINK_RUN_ID || '2026-07-29'
+if (!/^[\w-]+$/.test(RUN_ID))
+  throw new Error(`Unsafe CMS_LINK_RUN_ID: ${RUN_ID}`)
+// CMS_LINK_LEGACY_ONLY=1 limits a run to legacyPathMap/override rewrites and skips the
+// Chinese-body localization pass. Use the same value for dry-run, apply and verify.
+const LEGACY_ONLY = process.env.CMS_LINK_LEGACY_ONLY === '1'
+const SNAPSHOT_PATH = path.join(EVIDENCE_DIR, `${RUN_ID}-cms-links-before.json`)
+const PLAN_PATH = path.join(EVIDENCE_DIR, `${RUN_ID}-cms-link-cleanup-plan.json`)
 const DEFAULT_BATCH_SIZE = 4
 const FETCH_CONCURRENCY = 6
 const API_TIMEOUT_MS = Number.parseInt(process.env.CMS_API_TIMEOUT_MS || '90000', 10)
@@ -169,6 +177,10 @@ function transformHtml(html, field, config, zhIndexablePaths, routeId) {
       normalizePathname(to),
     ]),
   )
+  // Field-level exceptions, e.g. a Chinese-body link whose Chinese target differs from the
+  // localized English target (content = Chinese body, en_content = English body).
+  for (const [from, to] of Object.entries(config.fieldPathOverrides?.[field] || {}))
+    pathMap.set(normalizePathname(decodeURIComponent(from)), normalizePathname(to))
   for (const override of config.recordPathOverrides || []) {
     if (override.route_id === routeId && override.field === field)
       pathMap.set(normalizePathname(override.from), normalizePathname(override.to))
@@ -206,7 +218,7 @@ function transformHtml(html, field, config, zhIndexablePaths, routeId) {
       if (nextPath !== originalPath)
         reasons.push('legacy-canonical')
 
-      if (field === 'content' && !nextPath.startsWith('/zh') && !nextPath.startsWith('/blog/')) {
+      if (!LEGACY_ONLY && field === 'content' && !nextPath.startsWith('/zh') && !nextPath.startsWith('/blog/')) {
         const zhCandidate = nextPath === '/' ? '/zh' : `/zh${nextPath}`
         if (zhIndexablePaths.has(normalizePathname(zhCandidate))) {
           nextPath = normalizePathname(zhCandidate)
@@ -356,7 +368,7 @@ function routesForBatch(plan) {
 }
 
 function resultPath(action) {
-  return path.join(EVIDENCE_DIR, `2026-07-29-cms-link-cleanup-${action}-batch-${batchNumber}.json`)
+  return path.join(EVIDENCE_DIR, `${RUN_ID}-cms-link-cleanup-${action}-batch-${batchNumber}.json`)
 }
 
 async function snapshot() {
@@ -694,7 +706,7 @@ async function verifyAll() {
     legacy_redirects_preserved: requiredRedirects.length - missingRedirects.length,
     failures,
   }
-  writeJson(path.join(EVIDENCE_DIR, '2026-07-29-cms-link-cleanup-final-verification.json'), evidence)
+  writeJson(path.join(EVIDENCE_DIR, `${RUN_ID}-cms-link-cleanup-final-verification.json`), evidence)
   if (failures.length)
     throw new Error(`Full verification failed: ${failures.join('; ')}`)
   console.log(`Full verification passed: ${currentBlogs.length} CMS records, ${plan.changed_links} href changes, 0 remaining.`)
