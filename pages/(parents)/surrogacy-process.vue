@@ -219,7 +219,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ctaSecondary: 'Book a Free Consultation',
     timelineLabel: 'Step',
     whatYouDoLabel: 'What You Do',
-    whatWeDoLabel: 'What Yunda Does',
+    whatWeDoLabel: 'What Yunda Surrogacy Does',
     outputsLabel: 'What You’ll Receive',
     timelineTitle: 'The 8-Step Surrogacy Timeline at a Glance',
     stepsInfographicAlt: 'Illustrated overview of the eight surrogacy steps from consultation through delivery.',
@@ -413,12 +413,12 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         title: 'Surrogate Matching Support',
         body:
-          'Finding the right gestational surrogate is one of the most important steps. Yunda helps guide the surrogate matching process based on fit, timing, and shared expectations.',
+          'Finding the right gestational surrogate is one of the most important steps. Yunda Surrogacy helps guide the surrogate matching process based on fit, timing, and shared expectations.',
       },
       {
         title: 'California Surrogacy Process Experience',
         body:
-          'Yunda supports intended parents through the California surrogacy process, including legal coordination, parentage planning, escrow setup, and professional guidance.',
+          'Yunda Surrogacy supports intended parents through the California surrogacy process, including legal coordination, parentage planning, escrow setup, and professional guidance.',
       },
       {
         title: 'IVF and Embryo Transfer Coordination',
@@ -532,7 +532,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ctaSecondary: '预约免费咨询',
     timelineLabel: '步骤',
     whatYouDoLabel: '你要做什么',
-    whatWeDoLabel: 'Yunda 的工作',
+    whatWeDoLabel: 'Yunda Surrogacy 的工作',
     outputsLabel: '你将获得',
     timelineTitle: '8 步代孕时间线一览',
     stepsInfographicAlt: '从咨询到分娩的八个代孕步骤配图式总览。',
@@ -657,12 +657,12 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         body: '合同、托管与法律放行是移植前的必要步骤，也是加州代孕流程中的关键环节。',
       },
     ],
-    whyYundaTitle: '准父母为何选择 Yunda',
-    whyIllustrationAlt: '准父母选择 Yunda 的六大理由示意。',
+    whyYundaTitle: '准父母为何选择 Yunda Surrogacy',
+    whyIllustrationAlt: '准父母选择 Yunda Surrogacy 的六大理由示意。',
     whyYunda: [
       {
         title: '全流程协调',
-        body: '从匹配、诊所沟通、法律与托管，到孕期里程碑，Yunda 协助准父母统筹整个代孕流程。',
+        body: '从匹配、诊所沟通、法律与托管，到孕期里程碑，Yunda Surrogacy 协助准父母统筹整个代孕流程。',
       },
       {
         title: '清晰的时间线指引',
@@ -1030,7 +1030,7 @@ useHead(() => ({
             {{ locale === 'zh' ? '代孕流程如何运作？' : 'How does the surrogacy process work?' }}
           </h2>
           <p class="mt-4 text-base text-[var(--yunda-bark)]/86 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。孕达负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'The intended parent surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. Yunda coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
+            {{ locale === 'zh' ? '准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。孕达代孕负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'The intended parent surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. Yunda Surrogacy coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
           </p>
         </div>
       </section>
@@ -1239,7 +1239,7 @@ useHead(() => ({
             {{ whyYundaTitle }}
           </h2>
           <p class="mx-auto mt-5 max-w-4xl text-center text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '孕达通过匹配、IVF 协调、法律与托管时间线、保险审查和个案管理，把复杂流程拆成可执行步骤。' : 'Yunda turns a complex surrogacy process into coordinated steps across matching, IVF clinic communication, legal and escrow timing, insurance review, and case management.' }}
+            {{ locale === 'zh' ? '孕达代孕通过匹配、IVF 协调、法律与托管时间线、保险审查和个案管理，把复杂流程拆成可执行步骤。' : 'Yunda Surrogacy turns a complex surrogacy process into coordinated steps across matching, IVF clinic communication, legal and escrow timing, insurance review, and case management.' }}
           </p>
           <p class="sr-only">
             {{ whyIllustrationAlt }}
