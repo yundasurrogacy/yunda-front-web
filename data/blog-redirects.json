@@ -1,0 +1,85 @@
+{
+  "description": "English blog posts merged into another page with a permanent 301 (batch B, approved 2026-12-09). Each /blog/<route> and /zh/blog/<route> redirects in vercel.json and is left out of prerendering, the blog list, the XML and HTML sitemaps, the Chinese-missing manifest and llms.txt. The CMS records stay in place, so removing an entry here and in vercel.json restores the post.",
+  "updatedAt": "2026-12-09",
+  "routes": [
+    {
+      "route": "How-Much-Does-Surrogacy-Cost-And-Pricing",
+      "to": "/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family",
+      "zhTo": "/zh/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family",
+      "reason": "Batch B #1: same total-cost intent as the target, which kept its rankings. Redirect only."
+    },
+    {
+      "route": "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know",
+      "to": "/surrogate-compensation",
+      "zhTo": "/zh/surrogate-compensation",
+      "reason": "Batch B #2: surrogate pay intent already served by /surrogate-compensation. Gap content handed to the page owner."
+    },
+    {
+      "route": "Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation",
+      "to": "/surrogate-compensation",
+      "zhTo": "/zh/surrogate-compensation",
+      "reason": "Batch B #5: regional pay ranges cannot be sourced; /surrogate-compensation already serves the pay queries."
+    },
+    {
+      "route": "How-Much-Does-Surrogacy-Cost-With-Insurance-in-California",
+      "to": "/blog/Average-Compensation-Surrogacy-Cost-in-California",
+      "zhTo": "/zh/blog/Average-Compensation-Surrogacy-Cost-in-California",
+      "reason": "Batch B #7: California cost-with-insurance intent merged into the California cost guide (absorbed by writer A1)."
+    },
+    {
+      "route": "Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning",
+      "to": "/surrogacy-cost",
+      "zhTo": "/zh/surrogacy-cost",
+      "reason": "Batch B #9: no unique intent; the itemized cost breakdown lives on /surrogacy-cost."
+    },
+    {
+      "route": "surrogate-medical-screening-process",
+      "to": "/screening",
+      "zhTo": "/zh/screening",
+      "reason": "Batch B #14: two URLs for one surrogate-screening intent; unique answers carried into /screening."
+    },
+    {
+      "route": "Surrogacy-Insurance-A-2025-Coverage-Guide",
+      "to": "/blog/insurance-and-art-risk-guide-2026",
+      "zhTo": "/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide",
+      "reason": "Batch B #15: insurance posts consolidated into the post that currently performs on the same queries (GSC, see the batch B insurance-target decision note).",
+      "zhReason": "The English target has no Chinese body (its /zh URL is a temporary redirect to English), so the Chinese source goes to the closest indexable Chinese insurance guide for intended parents."
+    },
+    {
+      "route": "egg-donation-and-surrogacy",
+      "to": "/egg-donation",
+      "zhTo": "/zh/egg-donation",
+      "reason": "Batch B #16: both URLs competed for the egg-donation head terms; education only, no donor program implied."
+    },
+    {
+      "route": "California-Surrogacy-Laws-2025-Legal-Rights-Process-Explained",
+      "to": "/blog/Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract",
+      "zhTo": "/zh/blog/Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract",
+      "reason": "Batch B #18: California surrogacy-law intent merged (absorbed by writer A2); retires the \"full legal protection\" wording."
+    },
+    {
+      "route": "What-States-Is-Surrogacy-Illegal-A-Clear-Guide-to-US-Surrogacy-Laws",
+      "to": "/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "zhTo": "/zh/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "reason": "Batch B #21: state-law intent merged into the 2026 law map (absorbed by writer A2)."
+    },
+    {
+      "route": "Top-Surrogacy-Agencies-in-California-Compare-Fees-Matching-Time-Support-2026",
+      "to": "/blog/Best-Surrogacy-Agencies-in-California-2026",
+      "zhTo": "/zh/blog/Best-Surrogacy-Agencies-in-California-2026",
+      "reason": "Batch B #25: duplicate California agency-list intent (absorbed by writer A3)."
+    },
+    {
+      "route": "How-Surrogate-Works-A-Clear-and-Simple-Guide",
+      "to": "/surrogacy-process",
+      "zhTo": "/zh/surrogacy-process",
+      "reason": "Batch B #32: process-overview duplicate of the intended-parent process page; retires the donor-network claim."
+    },
+    {
+      "route": "What-Is-Com-Surrogate-and-How-Does-Surrogacy-Work-in-2025",
+      "to": "/surrogacy-process",
+      "zhTo": "/zh/surrogacy-process",
+      "reason": "Batch B #34: thin process overview; 301 rather than 410 (approved default). Redirect only."
+    }
+  ]
+}

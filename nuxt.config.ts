@@ -2,6 +2,7 @@
 import process from 'node:process'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import blogRedirects from './data/blog-redirects.json'
 import seoRoutes from './data/seo-routes.json'
 import zhMissingBlogs from './data/zh-missing-blogs.json'
 
@@ -15,6 +16,12 @@ if (zhMissingManifest.signalReliable === false)
   throw new Error('data/zh-missing-blogs.json is not authoritative. Run npm run sitemap:xml before building.')
 
 const zhMissingBlogRouteSet = new Set(zhMissingManifest.routes ?? [])
+
+// 2026-12-09 batch B blog merges: real 301s live in vercel.json. These posts stay
+// in the CMS but are never prerendered, listed or paginated.
+const redirectedBlogs = (blogRedirects as { routes?: Array<{ route: string, to: string, zhTo: string }> }).routes ?? []
+const redirectedBlogPaths = new Set(redirectedBlogs.flatMap(item => [`/blog/${item.route}`, `/zh/blog/${item.route}`]))
+
 const blogApiRetries = Math.max(1, Number.parseInt(process.env.BLOG_API_RETRIES || '3', 10))
 
 function sleep(ms: number) {
@@ -123,13 +130,16 @@ if (
     + 'Run npm run sitemap:xml and rebuild.',
   )
 }
-const blogRoutes = blogEntries.map((blog: { loc: string }) => blog.loc)
+// The manifest count check above uses every CMS post; routes and pagination
+// use only the posts that are still served (redirected posts excluded).
+const listedBlogEntries = blogEntries.filter((blog: { loc: string }) => !redirectedBlogPaths.has(blog.loc))
+const blogRoutes = listedBlogEntries.map((blog: { loc: string }) => blog.loc)
 const blogPageSize = 10
 const englishBlogPaginationRoutes = Array.from(
-  { length: Math.max(0, Math.ceil(blogEntries.length / blogPageSize) - 1) },
+  { length: Math.max(0, Math.ceil(listedBlogEntries.length / blogPageSize) - 1) },
   (_, index) => `/blog/page/${index + 2}`,
 )
-const chineseBlogCount = blogEntries.filter((entry: any) => entry.hasZhContent).length
+const chineseBlogCount = listedBlogEntries.filter((entry: any) => entry.hasZhContent).length
 const chineseBlogPaginationRoutes = Array.from(
   { length: Math.max(0, Math.ceil(chineseBlogCount / blogPageSize) - 1) },
   (_, index) => `/zh/blog/page/${index + 2}`,
@@ -178,7 +188,7 @@ const englishRoutes = [
 // 只预渲染有中文内容的博客页；无中文内容的页面由 vercel.json 临时重定向到英文版
 const chineseRoutes = [
   ...staticPages.map(page => toZhPath(page.loc)),
-  ...blogEntries
+  ...listedBlogEntries
     .filter((entry: any) => entry.hasZhContent)
     .map((entry: any) => toZhPath(entry.loc)),
   ...chineseBlogPaginationRoutes,
@@ -272,6 +282,11 @@ export default defineNuxtConfig({
         statusCode: 301,
       },
     },
+    // 2026-12-09 batch B blog merges (dev-server parity; production uses vercel.json).
+    ...Object.fromEntries(redirectedBlogs.flatMap(item => [
+      [`/blog/${item.route}`, { redirect: { to: item.to, statusCode: 301 } }],
+      [`/zh/blog/${item.route}`, { redirect: { to: item.zhTo, statusCode: 301 } }],
+    ])),
     '/surrogacy-price': {
       redirect: {
         to: '/surrogacy-cost',
@@ -379,6 +394,7 @@ export default defineNuxtConfig({
         (path: string) => path.includes(':'),
         (path: string) => zhMissingBlogRouteSet.has(path.replace(/\/+$/, '')),
         (path: string) => legacyRedirectPaths.has(path),
+        (path: string) => redirectedBlogPaths.has(path.replace(/\/+$/, '')),
         (path: string) => path === '/be-surrogate/success' || path === '/zh/be-surrogate/success',
       ],
     },

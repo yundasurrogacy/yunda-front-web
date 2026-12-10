@@ -219,11 +219,16 @@ const translations = {
     sourceFdaOverview: 'U.S. FDA: Reproductive tissue donation',
     sourceFdaTesting: 'U.S. FDA: Donor testing requirements',
     sourceSart: 'SART: Fresh or frozen donor eggs',
+    sourceAsrmGc: 'ASRM: Gestational carrier policy in the U.S.',
     faqTitle: 'Egg Donor Surrogacy FAQ',
     faqs: [
       {
         q: 'What is egg donor surrogacy?',
         a: 'Egg donor surrogacy uses an egg donor’s eggs to create embryos through IVF. A separate gestational surrogate carries the pregnancy and does not provide the egg.',
+      },
+      {
+        q: 'Whose eggs are used in gestational surrogacy?',
+        a: 'The embryo is created through IVF with an intended parent’s eggs or with donor eggs. The gestational surrogate does not provide the egg; ASRM describes a gestational carrier as a person who carries an IVF embryo and is not the genetic parent of the child. Traditional surrogacy, which relies on the carrier’s own egg instead of IVF, is a separate arrangement that ASRM notes raises distinct legal and ethical questions. Whether your own eggs or donor eggs fit your plan is a decision for your IVF physician.',
       },
       {
         q: 'Who decides whether donor eggs are medically appropriate?',
@@ -400,9 +405,11 @@ const translations = {
     sourceFdaOverview: '美国 FDA：生殖组织捐赠',
     sourceFdaTesting: '美国 FDA：供体检测要求',
     sourceSart: 'SART：新鲜或冷冻捐赠卵子',
+    sourceAsrmGc: 'ASRM：美国妊娠载体政策',
     faqTitle: '捐卵代孕常见问题',
     faqs: [
       { q: '什么是捐卵代孕？', a: '捐卵代孕使用卵子捐赠者的卵子，通过 IVF 建立胚胎，再由独立的妊娠代孕妈妈怀孕；代孕妈妈不提供卵子。' },
+      { q: '妊娠代孕使用谁的卵子？', a: '胚胎通过 IVF 使用准父母本人的卵子或捐赠卵子建立。妊娠代孕妈妈不提供卵子；ASRM 将妊娠载体描述为孕育 IVF 胚胎、但不是孩子遗传学父母的人。传统代孕不经过 IVF，而是使用代孕者本人的卵子，属于另一种安排，ASRM 指出它会带来不同的法律和伦理问题。使用自己的卵子还是捐赠卵子，应由 IVF 医生评估。' },
       { q: '谁来判断供卵是否适合医疗方案？', a: '应由生殖内分泌医生或 IVF 医生评估医疗方案。诊所给出意见后，孕达可以帮助准父母整理问题并协调下一步。' },
       { q: '谁负责筛查卵子捐赠者？', a: '负责的诊所、供卵项目、卵子库、实验室及其他合格专业人士完成个案所需的筛查与供体资格步骤。FDA 规则涵盖捐赠生殖组织的传染病筛查与检测，诊所还可能要求额外医疗、遗传及心理社会评估。' },
       { q: '新鲜供卵一定比冷冻卵子好吗？', a: '并非对所有家庭如此。两种路径在可用性、协调、批次数量、费用结构和诊所流程上不同，应让诊所结合其实验室经验和你的家庭目标进行比较。' },
@@ -823,6 +830,10 @@ useHead(() => ({
           {
             label: c.sourceSart,
             href: 'https://www.sart.org/patients/fyi-videos/donor-eggs-fresh-or-frozen/',
+          },
+          {
+            label: c.sourceAsrmGc,
+            href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/',
           },
         ]"
       />

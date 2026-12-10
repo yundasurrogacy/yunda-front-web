@@ -214,6 +214,136 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/How-Much-Does-Surrogacy-Cost-And-Pricing",
+      "destination": "/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/How-Much-Does-Surrogacy-Cost-And-Pricing",
+      "destination": "/zh/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know",
+      "destination": "/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know",
+      "destination": "/zh/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation",
+      "destination": "/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation",
+      "destination": "/zh/surrogate-compensation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California",
+      "destination": "/blog/Average-Compensation-Surrogacy-Cost-in-California",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/How-Much-Does-Surrogacy-Cost-With-Insurance-in-California",
+      "destination": "/zh/blog/Average-Compensation-Surrogacy-Cost-in-California",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning",
+      "destination": "/surrogacy-cost",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning",
+      "destination": "/zh/surrogacy-cost",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/surrogate-medical-screening-process",
+      "destination": "/screening",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/surrogate-medical-screening-process",
+      "destination": "/zh/screening",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/Surrogacy-Insurance-A-2025-Coverage-Guide",
+      "destination": "/blog/insurance-and-art-risk-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/Surrogacy-Insurance-A-2025-Coverage-Guide",
+      "destination": "/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/egg-donation-and-surrogacy",
+      "destination": "/egg-donation",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/egg-donation-and-surrogacy",
+      "destination": "/zh/egg-donation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/California-Surrogacy-Laws-2025-Legal-Rights-Process-Explained",
+      "destination": "/blog/Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/California-Surrogacy-Laws-2025-Legal-Rights-Process-Explained",
+      "destination": "/zh/blog/Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/What-States-Is-Surrogacy-Illegal-A-Clear-Guide-to-US-Surrogacy-Laws",
+      "destination": "/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/What-States-Is-Surrogacy-Illegal-A-Clear-Guide-to-US-Surrogacy-Laws",
+      "destination": "/zh/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/Top-Surrogacy-Agencies-in-California-Compare-Fees-Matching-Time-Support-2026",
+      "destination": "/blog/Best-Surrogacy-Agencies-in-California-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/Top-Surrogacy-Agencies-in-California-Compare-Fees-Matching-Time-Support-2026",
+      "destination": "/zh/blog/Best-Surrogacy-Agencies-in-California-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/How-Surrogate-Works-A-Clear-and-Simple-Guide",
+      "destination": "/surrogacy-process",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/How-Surrogate-Works-A-Clear-and-Simple-Guide",
+      "destination": "/zh/surrogacy-process",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/What-Is-Com-Surrogate-and-How-Does-Surrogacy-Work-in-2025",
+      "destination": "/surrogacy-process",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh/blog/What-Is-Com-Surrogate-and-How-Does-Surrogacy-Work-in-2025",
+      "destination": "/zh/surrogacy-process",
+      "statusCode": 301
+    },
+    {
       "source": "/zh/blog/a-gift-that-goes-beyond-one-moment",
       "destination": "/blog/a-gift-that-goes-beyond-one-moment",
       "permanent": false

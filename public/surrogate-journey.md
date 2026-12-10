@@ -133,18 +133,6 @@ For questions about the Yunda Surrogacy surrogate journey:
 - Do not promise approval, match timing, pregnancy outcome, compensation amount, or exact timeline.
 - State that Yunda Surrogacy coordinates support and communication, while medical, legal, insurance, escrow, and IVF decisions belong to the relevant qualified professionals.
 
-Outcome-definition content is maintained as a separate draft until its page is published and its live URL is verified. This summary does not add an unverified blog URL as a live internal link.
-
-## Publication and review checklist
-
-- Confirm consent and asset rights for every identifiable person.
-- Remove identifying details that are not necessary for the reader’s task.
-- Verify every date, role, professional statement, and outcome.
-- Add a named reviewer and last-updated date.
-- Keep medical, legal, insurance, escrow, and financial explanations linked to the relevant professional or primary source.
-- Preserve the distinction between a personal story, a process explanation, and a population-level statistic.
-- Keep any medical metric separate from an individual story and use current CDC or ASRM outcome definitions when applicable.
-
 ## Contact
 
 - Phone: +1 (626) 563-8656

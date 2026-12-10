@@ -176,6 +176,10 @@ const translations = {
         a: 'Surrogate medical screening may include medical record review, lab work, physical exam, and reproductive health checks. The fertility clinic uses this information to decide whether moving forward is medically appropriate.',
       },
       {
+        q: 'What medical tests does a surrogate need to pass?',
+        a: 'The fertility clinic sets the exact list. ASRM’s 2022 recommendations for gestational carriers include a complete medical evaluation and physical exam; testing of the carrier and her partner for HIV, hepatitis B and C, syphilis, gonorrhea, and chlamydia before embryo transfer; blood type and Rh factor; varicella and rubella immunity; a urine drug screen; cervical cancer screening; and an evaluation of the uterine cavity, such as a saline-infusion sonogram. A psychological evaluation is recommended as well. Passing these tests means the clinic can proceed under its protocol; it does not guarantee a pregnancy.',
+      },
+      {
         q: 'Do surrogates need a psychological evaluation?',
         a: 'Yes. A psychological evaluation helps confirm that you understand the emotional side of surrogacy and feel prepared for the journey.',
       },
@@ -196,6 +200,8 @@ const translations = {
         a: 'The timeline can vary based on your medical records, clinic requirements, appointments, and follow-up needs. Our team helps keep the process clear and organized.',
       },
     ],
+    faqSourceIntro: 'Medical testing source:',
+    faqSourceLabel: 'ASRM, Recommendations for practices using gestational carriers (2022)',
   },
   zh: {
     seoTitle: '代孕筛查流程：申请之后会发生什么 | 孕达代孕',
@@ -342,6 +348,10 @@ const translations = {
         a: '可能包括病历审阅、化验、体格检查与生殖健康评估。生殖诊所据此判断从医学角度继续推进是否合适。',
       },
       {
+        q: '代孕妈妈需要通过哪些医学检查？',
+        a: '具体项目由生殖诊所决定。美国生殖医学会（ASRM）2022 年妊娠载体建议包括：完整医学评估与体格检查；胚胎移植前，代孕妈妈及其伴侣进行 HIV、乙肝、丙肝、梅毒、淋病和衣原体检测；血型与 Rh 因子；水痘和风疹抗体；尿液药物筛查；宫颈癌筛查；以及通过生理盐水灌注超声等方式评估子宫腔。ASRM 也建议进行心理评估。通过这些检查只表示诊所可以按其方案继续推进，并不保证怀孕。',
+      },
+      {
         q: '代孕妈妈需要做心理评估吗？',
         a: '需要。心理评估有助于确认你理解代孕的情感层面，并对旅程有充分准备。',
       },
@@ -362,11 +372,14 @@ const translations = {
         a: '时间因病历完整性、诊所要求、预约与随访需求而异。我们的团队会帮助你保持流程清晰、有条理。',
       },
     ],
+    faqSourceIntro: '医学检查来源：',
+    faqSourceLabel: 'ASRM《妊娠载体实践建议》（2022）',
   },
 }
 
 const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
 const pagePath = '/screening'
+const ASRM_GC_RECOMMENDATIONS_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 const schemaScreeningItems = computed(() =>
   c.value.heroSteps.map((step, index) => ({
@@ -775,6 +788,10 @@ useHead(() => ({
                 </div>
               </template>
               </div>
+            <p class="mt-2 text-[14px] leading-[1.7] opacity-80" style="font-family: var(--font-text)">
+              {{ c.faqSourceIntro }}
+              <a :href="ASRM_GC_RECOMMENDATIONS_URL" target="_blank" rel="noopener noreferrer" class="underline underline-offset-3">{{ c.faqSourceLabel }}</a>
+            </p>
           </article>
         </div>
       </section>

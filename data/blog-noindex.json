@@ -1,0 +1,27 @@
+{
+  "description": "Blog posts kept out of the index (robots noindex,follow) and out of the XML and HTML sitemaps. \"locales\" limits an entry to those languages; without it both languages are covered. Remove a route here and rebuild to restore indexing.",
+  "updatedAt": "2026-12-10",
+  "routes": [
+    {
+      "route": "surrogacy-experience-and-success-stories",
+      "reason": "No real, consented success stories yet (Batch 1 item B1-2, option A, approved 2026-12-09).",
+      "reviewWhen": "Real stories with written consent and a reviewer are ready"
+    },
+    {
+      "route": "Is-Surrogacy-Haram-in-Islam--Understanding-Islamic-Views-on-Surrogacy",
+      "locales": [
+        "en"
+      ],
+      "reason": "Audience almost entirely outside the market (3% U.S. impressions) and impressions falling (batch C, approved 2026-12-10). The Chinese version stays indexable.",
+      "reviewWhen": "The business decides to publish sourced faith-perspective content"
+    },
+    {
+      "route": "What-Does-the-Bible-Say-About-Surrogacy-Faith-Ethics-and-Modern-Questions",
+      "locales": [
+        "en"
+      ],
+      "reason": "Low client fit and impressions falling (batch C, approved 2026-12-10). The Chinese version stays indexable.",
+      "reviewWhen": "The business decides to publish sourced faith-perspective content"
+    }
+  ]
+}

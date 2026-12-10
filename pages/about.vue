@@ -14,7 +14,7 @@ const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 const isZh = computed(() => (locale.value || '').startsWith('zh'))
 const tt = (en, zh) => (isZh.value ? zh : en)
-const dateModified = '2026-11-17'
+const dateModified = '2026-12-10'
 const heroContent = computed(() => ({
   title: tt('Where professional commitment meets heartfelt care', '专业之上，更有温度'),
   description: tt('Yunda Surrogacy supports intended parents and surrogates with education, coordination, and case management. From the first conversation through the journey ahead, we help you understand each step and stay connected with the professionals involved.', 'Yunda Surrogacy（孕达代孕）为准父母与代孕妈妈提供信息教育、流程协调和个案管理。从初次咨询到旅程中的各个阶段，我们帮助您理解每一步，并与相关专业人士保持沟通。'),
@@ -169,6 +169,9 @@ useHead(() => ({
           </h2>
           <p class="mt-5 text-base text-[var(--yunda-bark)]/82 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
             {{ tt('Surrogacy involves family, health, legal identity, insurance, and significant financial planning. Our content and consultations are written to help people understand the path, ask better questions, and involve the right professionals before making irreversible decisions.', '代孕涉及家庭、健康、法律身份、保险和重要财务规划。我们的内容和咨询旨在帮助用户理解路径、提出更好的问题，并在做出重大决定前让合适专业人士参与。') }}
+          </p>
+          <p class="mt-4 text-base text-[var(--yunda-bark)]/82 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+            {{ tt('Yunda Surrogacy is a member of the American Society for Reproductive Medicine (ASRM).', 'Yunda Surrogacy（孕达代孕）是美国生殖医学学会（ASRM）会员。') }}
           </p>
         </div>
         <div class="grid mt-7 gap-4 md:grid-cols-3">

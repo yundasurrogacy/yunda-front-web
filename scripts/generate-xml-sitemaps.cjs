@@ -3,6 +3,23 @@ const https = require('node:https')
 const path = require('node:path')
 const process = require('node:process')
 
+// Editorial noindex list shared with pages/blog/[id].vue (robots noindex,follow).
+// An entry without "locales" covers both languages.
+const NOINDEX_BLOG_ENTRIES = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'blog-noindex.json'), 'utf8')).routes || []
+function noindexBlogLocs(locale) {
+  return new Set(NOINDEX_BLOG_ENTRIES
+    .filter(item => (item.locales || ['en', 'zh']).includes(locale))
+    .map(item => `/blog/${item.route}`))
+}
+const NOINDEX_BLOG_LOCS = { en: noindexBlogLocs('en'), zh: noindexBlogLocs('zh') }
+// Posts merged into another page with a 301 (data/blog-redirects.json, vercel.json).
+// They are left out of both sitemaps and of the Chinese-missing manifest routes,
+// so scripts/sync-vercel-zh-redirects.cjs never adds a temporary redirect for them.
+const REDIRECTED_BLOG_LOCS = new Set(
+  (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'blog-redirects.json'), 'utf8')).routes || [])
+    .map(item => `/blog/${item.route}`),
+)
+
 const SITE_URL = (process.env.SITE_URL || 'https://www.yundasurrogacy.com').replace(/\/+$/, '')
 const BLOG_API_URL = process.env.BLOG_API_URL || 'https://yunda-admin-system.yundasurrogacy.com/api/blog/slugs'
 const BLOG_API_FALLBACK_URL = process.env.BLOG_API_FALLBACK_URL || 'https://yunda-admin-system.yundasurrogacy.com/api/blog'
@@ -386,15 +403,18 @@ function buildLocaleEntries(locale, blogEntries) {
   // For zh sitemap, only include blog posts that have Chinese content.
   // Posts with hasZhContent === false have an empty Chinese body (placeholder)
   // and should be excluded so Google does not see them as indexable content.
+  const indexableBlogEntries = blogEntries.filter(b => !NOINDEX_BLOG_LOCS[locale].has(b.loc) && !REDIRECTED_BLOG_LOCS.has(b.loc))
   const filteredBlogEntries = locale === 'zh'
-    ? blogEntries.filter(b => b.hasZhContent !== false)
-    : blogEntries
+    ? indexableBlogEntries.filter(b => b.hasZhContent !== false)
+    : indexableBlogEntries
   const blogLocaleEntries = filteredBlogEntries.map(blog => ({
     loc: localize(blog.loc),
     priority: 0.6,
     lastmod: formatLastmod(blog.lastmod),
     // Drives hreflang: omit the zh-CN alternate when the Chinese body is empty.
     includeZhAlternate: blog.hasZhContent !== false,
+    // No alternates when the English version is noindex.
+    ...(NOINDEX_BLOG_LOCS.en.has(blog.loc) ? { alternates: false } : {}),
   }))
   return {
     pages: uniqueByLoc(pageEntries),
@@ -491,7 +511,7 @@ function createIndexXml(enEntries, zhEntries) {
  */
 function writeZhMissingManifest(blogEntries, signalReliable) {
   const routes = signalReliable
-    ? blogEntries.filter(b => b.hasZhContent === false).map(b => toZhPath(b.loc)).sort()
+    ? blogEntries.filter(b => b.hasZhContent === false && !REDIRECTED_BLOG_LOCS.has(b.loc)).map(b => toZhPath(b.loc)).sort()
     : []
 
   const manifest = {

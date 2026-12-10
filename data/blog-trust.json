@@ -1,0 +1,1295 @@
+{
+  "2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ASRM: Gestational Carrier Policy in the United States (fact sheet)",
+        "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Navigating the gestational surrogacy seas (J Assist Reprod Genet, 2024), PMC11621256, Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Arizona Revised Statutes §25-218",
+        "url": "https://www.azleg.gov/ars/25/00218.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror, verified by the mirror against leginfo on Dec. 7, 2026; leginfo.legislature.ca.gov returned HTTP 403 on 2026-12-09)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7962",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7960 (California.Public.Law mirror; official site HTTP 403)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7960",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Colorado General Assembly: HB21-1022 Surrogacy Agreements",
+        "url": "https://leg.colorado.gov/bills/hb21-1022",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Connecticut General Statutes ch. 818 (Parentage Act)",
+        "url": "https://cga.ct.gov/Current/pub/chap_818.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Delaware Code Title 13, ch. 8, subch. VIII",
+        "url": "https://delcode.delaware.gov/title13/c008/sc08/index.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "D.C. Code §16-404",
+        "url": "https://code.dccouncil.gov/us/dc/council/code/sections/16-404",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Florida Statutes §742.15",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0742/Sections/0742.15.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Florida Statutes §286.101",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0286/Sections/0286.101.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Illinois Gestational Surrogacy Act (750 ILCS 47)",
+        "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2613&ChapterID=59",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Louisiana Revised Statutes §9:2718.1",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=1015740",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Louisiana Revised Statutes §9:2720",
+        "url": "https://legis.la.gov/legis/LawPrint.aspx?d=1015743",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Maine Revised Statutes Title 19-A §1932",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec1932.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Michigan Legislature: Act 24 of 2024 (Assisted Reproduction and Surrogacy Parentage Act)",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-act-24-of-2024",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Michigan Legislature: MCL 722.1902",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-722-1902",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Michigan Legislature: MCL 722.1903",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-722-1903",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Michigan Legislature: Act 199 of 1988 (Surrogate Parenting Act)",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-Act-199-of-1988",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Nebraska Revised Statute §25-21,200",
+        "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=25-21%2C200",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Nevada Revised Statutes ch. 126 (NRS 126.710-126.810)",
+        "url": "https://www.leg.state.nv.us/nrs/nrs-126.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "New Hampshire RSA 168-B",
+        "url": "https://gc.nh.gov/rsa/html/XII/168-B/168-B-mrg.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "New Jersey P.L.2018, c.18 (New Jersey Gestational Carrier Agreement Act)",
+        "url": "https://pub.njleg.state.nj.us/Bills/2018/PL18/18_.HTM",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "New York Family Court Act §581-403",
+        "url": "https://www.nysenate.gov/legislation/laws/FCT/581-403",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Rhode Island General Laws §15-8.1-801",
+        "url": "http://webserver.rilegislature.gov/Statutes/TITLE15/15-8.1/15-8.1-801.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Texas Family Code §160.754 (Texas.Public.Law mirror citing statutes.capitol.texas.gov; the official page renders only with JavaScript)",
+        "url": "https://texas.public.law/statutes/tex._fam._code_section_160.754",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Texas Family Code §160.756 (Texas.Public.Law mirror)",
+        "url": "https://texas.public.law/statutes/tex._fam._code_section_160.756",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Vermont Statutes 15C V.S.A. §802",
+        "url": "https://legislature.vermont.gov/statutes/section/15C/008/00802",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Code of Virginia §§20-156 to 20-165",
+        "url": "https://law.lis.virginia.gov/vacodefull/title20/chapter9/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Revised Code of Washington ch. 26.26A (RCW 26.26A.705-26.26A.715)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=26.26A&full=true",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  },
+  "5-Best-Gay-Surrogacy-Agencies-in-2026-A-Shortlist-for-Two-Dads": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Circle Surrogacy: LGBTQ+ intended parents",
+        "url": "https://www.circlesurrogacy.com/intended-parents/who-we-help/lgbtq-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: surrogacy cost page",
+        "url": "https://www.circlesurrogacy.com/intended-parents/process/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: LGBTQIA+ parents",
+        "url": "https://www.growinggenerations.com/intended-parents/lgbtqia-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: surrogacy costs",
+        "url": "https://www.growinggenerations.com/intended-parents/surrogacy-costs",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: intended parents",
+        "url": "https://www.hatch.us/intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: surrogacy cost (fixed-price packages)",
+        "url": "https://www.hatch.us/peace-of-mind-program",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: home page",
+        "url": "https://www.hatch.us/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ConceiveAbilities: same-sex parenting",
+        "url": "https://www.conceiveabilities.com/parents/same-sex/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ConceiveAbilities: intended parents",
+        "url": "https://www.conceiveabilities.com/parents/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Roots Surrogacy: intended parents (pricing and FAQ)",
+        "url": "https://www.rootssurrogacy.com/intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022 committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Consideration of the gestational carrier (2023 ethics committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help Guide: parentage cases for gestational carrier agreements",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Men Having Babies: Gay Parenting Assistance Program (GPAP)",
+        "url": "https://www.menhavingbabies.org/assistance/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: LGBTQ+ and single-parent surrogacy",
+        "url": "https://www.yundasurrogacy.com/single-parents-lgbtq",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy cost",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogate compensation",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: California surrogacy consultation",
+        "url": "https://www.yundasurrogacy.com/california-surrogacy-consultation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Men Having Babies: Yunda Surrogacy provider profile",
+        "url": "https://surrogacyadvisor.menhavingbabies.org/providers/583",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Average-Compensation-Surrogacy-Cost-in-California": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "KFF: 2026 Employer Health Benefits Survey (published Oct 22, 2026)",
+        "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Department of Labor, elaws Health Benefits Advisor: Childbirth, group health plan through my job",
+        "url": "https://webapps.dol.gov/elaws/ebsa/health/72.asp",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "HealthCare.gov: Special Enrollment Period",
+        "url": "https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "HealthCare.gov: Summary of Benefits and Coverage",
+        "url": "https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "HealthCare.gov glossary: Deductible",
+        "url": "https://www.healthcare.gov/glossary/deductible/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "HealthCare.gov glossary: Coinsurance",
+        "url": "https://www.healthcare.gov/glossary/co-insurance/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "HealthCare.gov glossary: Out-of-pocket maximum/limit",
+        "url": "https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers: a committee opinion (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Bureau of Economic Analysis: Regional Price Parities by State and Metro Area",
+        "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Bureau of Economic Analysis, Survey of Current Business infographic: U.S. Metropolitan Area RPPs, 2024 (seven highest of 387)",
+        "url": "https://apps.bea.gov/scb/infographics/2026/0526-rpp.pdf",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ART Risk Solutions",
+        "url": "https://artrisksolutions.com/",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Best-Surrogacy-Agencies-in-California-2026": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Circle Surrogacy: home page",
+        "url": "https://www.circlesurrogacy.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: surrogacy cost page",
+        "url": "https://www.circlesurrogacy.com/intended-parents/process/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: matching with a surrogate",
+        "url": "https://www.circlesurrogacy.com/intended-parents/process/matching-surrogate",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: international intended parents",
+        "url": "https://www.circlesurrogacy.com/intended-parents/who-we-help/international-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: home page (structured data)",
+        "url": "https://www.growinggenerations.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: about",
+        "url": "https://www.growinggenerations.com/about",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: surrogacy costs",
+        "url": "https://www.growinggenerations.com/intended-parents/surrogacy-costs",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: LGBTQIA+ parents",
+        "url": "https://www.growinggenerations.com/intended-parents/lgbtqia-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: home page",
+        "url": "https://www.hatch.us/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: contact page",
+        "url": "https://www.hatch.us/contact",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: surrogacy cost (fixed-price packages)",
+        "url": "https://www.hatch.us/peace-of-mind-program",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: international intended parents",
+        "url": "https://www.hatch.us/international-intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Roots Surrogacy: home page (structured data)",
+        "url": "https://www.rootssurrogacy.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Roots Surrogacy: intended parents (pricing and FAQ)",
+        "url": "https://www.rootssurrogacy.com/intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help Guide: parentage cases for gestational carrier agreements",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022 committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: about",
+        "url": "https://www.yundasurrogacy.com/about",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy cost",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy process for intended parents",
+        "url": "https://www.yundasurrogacy.com/surrogacy-process",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: California surrogacy consultation",
+        "url": "https://www.yundasurrogacy.com/california-surrogacy-consultation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogate compensation",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Do-You-Need-PGT-A-Before-Surrogacy-2026-ASRM-Insights": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ASRM Practice Committee: The use of preimplantation genetic testing for aneuploidy, a committee opinion (2024), Fertil Steril 2024;122:421-34",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/the-use-of-preimplantation-genetic-testing-for-aneuploidy-a-committee-opinion-2024/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recurrent pregnancy loss, a committee opinion (2026), Fertil Steril 2026;125:1023-41",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recurrent-pregnancy-loss-a-committee-opinion-2026/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Use of preimplantation genetic testing for polygenic disorders (PGT-P), Fertil Steril 2026;125:24-30",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/use-of-preimplantation-genetic-testing-for-polygenic-disorders-pgt-p-an-ethics-committee-opinion-2026/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Consideration of the gestational carrier (2023)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  },
+  "Highest-Paying-Surrogacy-Agencies-in-2026-What-to-Compare": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogate Compensation page (company page)",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers: a committee opinion (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "How-to-Become-a-Surrogate-Mother-for-Celebrities-Requirements-Compensation": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022 committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Consideration of the gestational carrier (2023 ethics committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help Guide: parentage cases for gestational carrier agreements",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogate compensation",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy cost",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: California surrogacy consultation",
+        "url": "https://www.yundasurrogacy.com/california-surrogacy-consultation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "California Family Code §7960 (definitions)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7960",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7961 (client funds held by nonattorney facilitators)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7961",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7962 (gestational carrier agreements and parentage)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7962",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help Guide: Surrogacy (parentage in gestational carrier agreement cases)",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Consideration of the gestational carrier (2023)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Family members as gamete donors or gestational carriers (2024)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/family-members-as-gamete-donors-or-gestational-carriers/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Is-Surrogacy-Legal-in-the-UK-Understanding-UK-Surrogacy-Law-and-Process": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "GOV.UK: Surrogacy, legal rights of parents and surrogates",
+        "url": "https://www.gov.uk/legal-rights-when-using-surrogates-and-donors",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "GOV.UK: Become the child's legal parent",
+        "url": "https://www.gov.uk/legal-rights-when-using-surrogates-and-donors/become-the-childs-legal-parent",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "GOV.UK (FCDO): Surrogacy overseas",
+        "url": "https://www.gov.uk/government/publications/surrogacy-overseas/surrogacy-overseas",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "GOV.UK (FCDO): Information for foreign agencies, UK law on surrogacy",
+        "url": "https://www.gov.uk/government/publications/surrogacy-information-for-foreign-agencies-uk-law-on-surrogacy/information-for-foreign-agencies-united-kingdom-law-on-surrogacy",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Human Fertilisation and Embryology Act 2008, section 54",
+        "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/54",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Human Fertilisation and Embryology Act 2008, section 54A",
+        "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/54A",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Human Fertilisation and Embryology Act 2008, section 33",
+        "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/33",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Surrogacy Arrangements Act 1985, section 1A",
+        "url": "https://www.legislation.gov.uk/ukpga/1985/49/section/1A",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Surrogacy Arrangements Act 1985, section 2",
+        "url": "https://www.legislation.gov.uk/ukpga/1985/49/section/2",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Surrogacy Arrangements Act 1985, section 3",
+        "url": "https://www.legislation.gov.uk/ukpga/1985/49/section/3",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "HFEA: Surrogacy",
+        "url": "https://www.hfea.gov.uk/treatments/explore-all-treatments/surrogacy/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Law Commission: Surrogacy project",
+        "url": "https://lawcom.gov.uk/project/surrogacy/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "California Family Code section 7962",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "Nonviable-Pregnancy-Explained-Causes-Signs-and-Next": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ACOG: Early Pregnancy Loss (patient FAQ, last updated September 2024, reviewed April 2025)",
+        "url": "https://www.acog.org/womens-health/faqs/early-pregnancy-loss",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ACOG Practice Bulletin No. 200: Early Pregnancy Loss (November 2018, reaffirmed 2025), abstract",
+        "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/11/early-pregnancy-loss",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ACOG: Ectopic Pregnancy (patient FAQ, last reviewed April 2026)",
+        "url": "https://www.acog.org/womens-health/faqs/ectopic-pregnancy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "MedlinePlus Medical Encyclopedia: Miscarriage (review date 10/15/2024)",
+        "url": "https://medlineplus.gov/ency/article/001488.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recurrent pregnancy loss, a committee opinion (2026), Fertil Steril 2026;125:1023-41",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recurrent-pregnancy-loss-a-committee-opinion-2026/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Consideration of the gestational carrier (2023)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  },
+  "San-Francisco-and-San-Jose-surrogate-costs-surrogacy-costs-in-the-Bay-Area": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogate Compensation page (reimbursements; company location in footer)",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Bureau of Economic Analysis, Survey of Current Business infographic: U.S. Metropolitan Area RPPs, 2024",
+        "url": "https://apps.bea.gov/scb/infographics/2026/0526-rpp.pdf",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Bureau of Economic Analysis: Regional Price Parities by State and Metro Area",
+        "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "KFF: 2026 Employer Health Benefits Survey (published Oct 22, 2026)",
+        "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "What-Are-the-Top-Surrogacy-Agencies-in-the-United-States": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Circle Surrogacy: home page",
+        "url": "https://www.circlesurrogacy.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: surrogacy cost page",
+        "url": "https://www.circlesurrogacy.com/intended-parents/process/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: matching with a surrogate",
+        "url": "https://www.circlesurrogacy.com/intended-parents/process/matching-surrogate",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Circle Surrogacy: international intended parents",
+        "url": "https://www.circlesurrogacy.com/intended-parents/who-we-help/international-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: home page (structured data)",
+        "url": "https://www.growinggenerations.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: about",
+        "url": "https://www.growinggenerations.com/about",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: surrogacy costs",
+        "url": "https://www.growinggenerations.com/intended-parents/surrogacy-costs",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Growing Generations: LGBTQIA+ parents",
+        "url": "https://www.growinggenerations.com/intended-parents/lgbtqia-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: home page",
+        "url": "https://www.hatch.us/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: contact page",
+        "url": "https://www.hatch.us/contact",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: surrogacy cost (fixed-price packages)",
+        "url": "https://www.hatch.us/peace-of-mind-program",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: intended parents",
+        "url": "https://www.hatch.us/intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Hatch Fertility: international intended parents",
+        "url": "https://www.hatch.us/international-intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ConceiveAbilities: intended parents",
+        "url": "https://www.conceiveabilities.com/parents/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ConceiveAbilities: same-sex parenting",
+        "url": "https://www.conceiveabilities.com/parents/same-sex/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Roots Surrogacy: home page (structured data)",
+        "url": "https://www.rootssurrogacy.com/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Roots Surrogacy: intended parents (pricing and FAQ)",
+        "url": "https://www.rootssurrogacy.com/intended-parents",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022 committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: about",
+        "url": "https://www.yundasurrogacy.com/about",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy cost",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy process for intended parents",
+        "url": "https://www.yundasurrogacy.com/surrogacy-process",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: California surrogacy consultation",
+        "url": "https://www.yundasurrogacy.com/california-surrogacy-consultation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogate compensation",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: LGBTQ+ and single-parent surrogacy",
+        "url": "https://www.yundasurrogacy.com/single-parents-lgbtq",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "What-Is-Traditional-Surrogacy--Understanding-How-It-Works-Today": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ASRM: Gestational Carrier Policy in the United States (fact sheet)",
+        "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Navigating the gestational surrogacy seas: the legalities and complexities of gestational carrier services (J Assist Reprod Genet, 2024), PMC11621256",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Ethics Committee: Family members as gamete donors or gestational carriers (2024)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/family-members-as-gamete-donors-or-gestational-carriers/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7960 (text via California.Public.Law mirror; leginfo.legislature.ca.gov returned HTTP 403 to automated requests on 2026-12-09)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7960",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror; official site returned HTTP 403)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7962",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help: Surrogacy parentage instructions",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Revised Code of Washington ch. 26.26A (RCW 26.26A.735, 26.26A.760, 26.26A.765)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=26.26A&full=true",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Connecticut General Statutes ch. 818 (§46b-533)",
+        "url": "https://cga.ct.gov/Current/pub/chap_818.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Nevada Revised Statutes ch. 126 (NRS 126.740)",
+        "url": "https://www.leg.state.nv.us/nrs/nrs-126.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Texas Family Code §160.754 (text via Texas.Public.Law mirror, which cites statutes.capitol.texas.gov; the official page renders only with JavaScript)",
+        "url": "https://texas.public.law/statutes/tex._fam._code_section_160.754",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  },
+  "What-Is-a-Surrogacy-Father--Understanding-the-Role-and-Meaning": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Oxford Learner's Dictionaries: surrogate",
+        "url": "https://www.oxfordlearnersdictionaries.com/definition/english/surrogate_1",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Longman Dictionary of Contemporary English: surrogate",
+        "url": "https://www.ldoceonline.com/dictionary/surrogate",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ASRM: International Glossary on Infertility and Fertility Care (2025)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/the-international-glossary-on-infertility-and-fertility-care-2025/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "California Family Code section 7962",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "California Courts: parentage in gestational carrier cases",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Surrogacy and reproductive rights: peer-reviewed review (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ASRM Ethics Committee: informing offspring of donor conception (2018)",
+        "url": "https://www.asrm.org/practice-guidance/ethics-opinions/informing-offspring-of-their-conception-by-gamete-or-embryo-donation-an-ethics-committee-opinion-2018/",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "When-Did-Surrogacy-Start--A-Brief-History-of-Surrogacy": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": false,
+    "sources": [
+      {
+        "label": "Surrogacy and reproductive rights: peer-reviewed review (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621256/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Yale Avalon Project: Code of Hammurabi",
+        "url": "https://avalon.law.yale.edu/ancient/hamcode.asp",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "USCCB Bible: Genesis 16",
+        "url": "https://bible.usccb.org/bible/genesis/16",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Nobel Prize: the 2010 prize in medicine",
+        "url": "https://www.nobelprize.org/prizes/medicine/2010/popular-information/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "In re Baby M, 109 N.J. 396 (1988), full opinion",
+        "url": "https://biotech.law.lsu.edu/cases/cloning/baby_m.htm",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ASRM: Gestational carrier policy in the United States",
+        "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "UK Surrogacy Arrangements Act 1985, section 2",
+        "url": "https://www.legislation.gov.uk/ukpga/1985/49/section/2",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "California Family Code section 7962",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "how-to-afford-surrogacy": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "KFF: 2026 Employer Health Benefits Survey (published Oct 22, 2026)",
+        "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "BabyQuest Foundation: Surrogacy grant requirements (page dated May 14, 2026)",
+        "url": "https://babyquestfoundation.org/surrogacy/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: interest rate vs. APR",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Consumer Financial Protection Bureau: What is a home equity loan? (last reviewed Nov 20, 2026)",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "IRS Publication 502 (2025), Medical and Dental Expenses",
+        "url": "https://www.irs.gov/publications/p502",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  },
+  "how-to-find-a-surrogate-in-california": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: surrogacy process for intended parents",
+        "url": "https://www.yundasurrogacy.com/surrogacy-process",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogacy cost",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: California surrogacy consultation",
+        "url": "https://www.yundasurrogacy.com/california-surrogacy-consultation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: surrogate compensation",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers (2022 committee opinion)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Courts Self-Help Guide: parentage cases for gestational carrier agreements",
+        "url": "https://selfhelp.courts.ca.gov/parentage/surrogacy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "ART Risk Solutions",
+        "url": "https://artrisksolutions.com/",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "orange-county-surrogate-costs-surrogate-mother-pay-2025-guide": {
+    "contentCheckedDate": "2026-12-10",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogate Screening Process (company page)",
+        "url": "https://www.yundasurrogacy.com/screening",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogate Compensation page (reimbursements; company location in footer)",
+        "url": "https://www.yundasurrogacy.com/surrogate-compensation",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Census Bureau: 2023 CBSA delineation file, List 2 (principal cities)",
+        "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list2_2023.xlsx",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "U.S. Bureau of Economic Analysis, Survey of Current Business infographic: U.S. Metropolitan Area RPPs, 2024",
+        "url": "https://apps.bea.gov/scb/infographics/2026/0526-rpp.pdf",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Superior Court of California, County of Orange: Parentage (Family Law Division)",
+        "url": "https://www.occourts.org/divisions/family-law/parentage",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Superior Court of California, County of Orange: Lamoreaux Justice Center",
+        "url": "https://www.occourts.org/location/lamoreaux-justice-center",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM: Recommendations for practices using gestational carriers: a committee opinion (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "SeedTrust Escrow: security",
+        "url": "https://seedtrustescrow.com/security/",
+        "checked": "2026-12-10"
+      },
+      {
+        "label": "Clarity Trust: fund security",
+        "url": "https://www.claritytrustservices.com/security-trust",
+        "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "surrogacy-and-dna-does-a-surrogate-share-dna-with-the-baby": {
+    "contentCheckedDate": "2026-12-09",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "ASRM: Gestational Carrier Policy in the United States (fact sheet)",
+        "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ASRM Practice Committee: Recommendations for practices using gestational carriers (2022)",
+        "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "MedlinePlus Genetics: What is a gene?",
+        "url": "https://medlineplus.gov/genetics/understanding/basics/gene/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "MedlinePlus Genetics: What is noninvasive prenatal testing (NIPT)?",
+        "url": "https://medlineplus.gov/genetics/understanding/testing/nipt/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "ACOG: The Rh Factor: How It Can Affect Your Pregnancy (last updated September 2024, reviewed October 2025)",
+        "url": "https://www.acog.org/womens-health/faqs/the-rh-factor-how-it-can-affect-your-pregnancy",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Feto-maternal microchimerism: Memories from pregnancy (iScience, 2022), PMC8762399",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8762399/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "MedlinePlus Genetics: What is epigenetics?",
+        "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/epigenome/",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7960 (text via California.Public.Law mirror; leginfo.legislature.ca.gov returned HTTP 403 to automated requests)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7960",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror; official site returned HTTP 403)",
+        "url": "https://california.public.law/statutes/ca_fam_code_section_7962",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Connecticut General Statutes ch. 818 (§46b-529(d))",
+        "url": "https://cga.ct.gov/Current/pub/chap_818.htm",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Florida Statutes §742.15 (Gestational surrogacy contract)",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0742/Sections/0742.15.html",
+        "checked": "2026-12-09"
+      },
+      {
+        "label": "Louisiana Revised Statutes §9:2718.1 (definitions)",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=1015740",
+        "checked": "2026-12-09"
+      }
+    ],
+    "review": null
+  }
+}
