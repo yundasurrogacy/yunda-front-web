@@ -1047,8 +1047,8 @@ const relatedPerformanceLinks = computed(() => [
     to: '/blog/Average-Compensation-Surrogacy-Cost-in-California',
     title: locale.value === 'zh' ? '加州平均补偿与代孕费用' : 'Average Compensation & Surrogacy Cost in California',
     description: locale.value === 'zh'
-      ? 'GSC 高曝光博客，适合继续了解加州代孕预算、代母补偿和费用变量。'
-      : 'A high-impression GSC blog for California surrogacy budget, compensation, and cost variables.',
+      ? '继续了解加州代孕预算、代孕妈妈补偿，以及会改变总费用的因素。'
+      : 'California surrogacy budget items, surrogate compensation, and the variables that change the total.',
     image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761716620530-82fdj9.webp',
     date: locale.value === 'zh' ? '2025年10月29日' : 'October 29, 2025',
   },
@@ -1056,19 +1056,20 @@ const relatedPerformanceLinks = computed(() => [
     to: '/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family',
     title: locale.value === 'zh' ? '美国代孕真实费用' : 'How Much Is Surrogacy?',
     description: locale.value === 'zh'
-      ? '围绕真实代孕成本、费用范围和家庭预算问题的高曝光内容。'
-      : 'High-impression content on real surrogacy costs, ranges, and family budget planning.',
+      ? '美国代孕预算包含哪些项目，以及家庭做预算时常见的问题。'
+      : 'What a U.S. surrogacy budget includes and the questions families ask when planning it.',
     image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761881438525-s95lbq.webp',
     date: locale.value === 'zh' ? '2025年10月31日' : 'October 31, 2025',
   },
   {
-    to: '/blog/How-Much-Does-Surrogacy-Cost-And-Pricing',
-    title: locale.value === 'zh' ? '代孕费用与定价说明' : 'Surrogacy Cost and Pricing',
+    // Replaces the former cost-and-pricing post, which now 301s to the post above (data/blog-redirects.json).
+    to: '/blog/how-to-afford-surrogacy',
+    title: locale.value === 'zh' ? '如何负担代孕费用' : 'How to Afford Surrogacy',
     description: locale.value === 'zh'
-      ? '补充说明代孕费用拆分、定价逻辑和常见预算问题。'
-      : 'A supporting guide for cost breakdowns, pricing logic, and common budget questions.',
-    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761892319234-7s7v5q.png',
-    date: locale.value === 'zh' ? '2025年10月31日' : 'October 31, 2025',
+      ? '确定代孕项目前，可以先了解的预算规划和融资方式。'
+      : 'Budget planning and financing options to review before committing to a surrogacy program.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1762924140689-h2c0x8.webp',
+    date: locale.value === 'zh' ? '2025年11月7日' : 'November 7, 2025',
   },
 ])
 const pagePath = '/surrogacy-cost'

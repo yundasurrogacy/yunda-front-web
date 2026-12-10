@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
+import blogRedirects from '~/data/blog-redirects.json'
 
 useScrollAnimation()
 
@@ -167,12 +168,16 @@ async function fetchCategoryPosts(category: string): Promise<BlogItem[]> {
   const response = await $fetch<BlogApiResponse>(`${apiBase.value}/api/blog`, {
     query: {
       page: 1,
-      limit: 8,
+      limit: 12,
       lang: blogApiLang.value,
       ...(category === 'all' ? {} : { category }),
     },
   })
-  return Array.isArray(response?.blogs) ? response.blogs.slice(0, 8) : []
+  // Posts merged with a 301 (batch B, 2026-12-09) are not listed.
+  const redirected = new Set(((blogRedirects as { routes?: Array<{ route: string }> }).routes ?? []).map(item => item.route))
+  return Array.isArray(response?.blogs)
+    ? response.blogs.filter(post => !redirected.has(String(post.route_id || post.id || '').trim())).slice(0, 8)
+    : []
 }
 
 async function loadPostsByCategory(category: string) {

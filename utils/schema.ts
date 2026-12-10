@@ -144,7 +144,7 @@ export function buildOrganizationSchema(options: OrganizationSchemaOptions = {})
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     'name': options.name || DEFAULT_SITE_NAME,
-    'alternateName': options.alternateName || ['Yunda', 'Yunda Surrogacy Agency', '云达代孕', '孕达代孕'],
+    'alternateName': options.alternateName || ['Yunda', 'Yunda Surrogacy Agency', '孕达代孕'],
     'url': baseUrl,
     'description': options.description || DEFAULT_BRAND_DESCRIPTION,
     'logo': options.logo || `${baseUrl}${DEFAULT_LOGO_PATH}`,
@@ -157,7 +157,20 @@ export function buildOrganizationSchema(options: OrganizationSchemaOptions = {})
     'areaServed': options.areaServed || ['California', 'United States', 'International intended parents'],
     'audience': options.audience || DEFAULT_AUDIENCE,
     'knowsAbout': options.knowsAbout || DEFAULT_KNOWS_ABOUT,
+    'memberOf': {
+      '@type': 'Organization',
+      'name': 'American Society for Reproductive Medicine',
+      'alternateName': 'ASRM',
+      'url': 'https://www.asrm.org/',
+    },
     'founder': options.founder || {
+      '@type': 'Person',
+      '@id': `${baseUrl}/about#kare-zhang`,
+      'name': 'Kare Zhang',
+      'url': `${baseUrl}/about`,
+    },
+    // Pages reference this Person by @id in reviewedBy, so the name must stay defined site-wide.
+    'employee': {
       '@type': 'Person',
       '@id': `${baseUrl}/about#kayla-luo`,
       'name': 'Kayla Luo',

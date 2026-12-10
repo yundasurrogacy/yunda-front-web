@@ -6,8 +6,6 @@ Consultation page: https://www.yundasurrogacy.com/be-parents
 Cost guide: https://www.yundasurrogacy.com/surrogacy-cost
 Legal, insurance, and escrow guide: https://www.yundasurrogacy.com/surrogacy-protection-california
 Last updated: 2026-11-28
-Professional review note: Business, legal, medical, insurance, and editorial review should be completed before publication or commitment.
-Review status: Draft update pending business, legal, medical, insurance, and editorial review
 
 ## Summary
 

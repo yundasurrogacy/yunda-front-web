@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-26",
+  "updatedAt": "2026-12-09",
   "updates": {
     "Average-Compensation-Surrogacy-Cost-in-California": {
       "primaryKeyword": "how much does a surrogate cost in California",
@@ -18,22 +18,6 @@
       "directAnswer": "The total cost paid by intended parents and the compensation received by a surrogate are related, but they are not the same number. A complete California budget also considers agency coordination, medical care, legal work, insurance review, escrow funding, travel, and case-specific contingencies.",
       "positioning": "This article compares cost and compensation in California. It supports, but does not replace, Yunda's primary intended-parent cost page."
     },
-    "How-Much-Does-Surrogacy-Cost-And-Pricing": {
-      "primaryKeyword": "surrogacy pricing factors",
-      "secondaryKeywords": [
-        "what affects surrogacy cost",
-        "surrogacy agency pricing",
-        "surrogacy payment milestones"
-      ],
-      "targetUrl": "/surrogacy-cost",
-      "targetAnchor": "primary surrogacy cost guide",
-      "title": "Surrogacy Pricing Factors: What Changes the Total Cost?",
-      "seoTitle": "Surrogacy Pricing Factors and Payment Milestones | Yunda",
-      "seoDescription": "Learn which agency, medical, legal, insurance and journey variables change surrogacy pricing, with a link to Yunda's complete cost guide.",
-      "sectionHeading": "What this pricing article covers",
-      "directAnswer": "Yunda’s 2026 planning estimate lists $142,750 for an intended-parent program, but the final amount depends on the match, medical needs, insurance, third-party invoices, and written agreement. Compare the estimate with its agency, medical, legal, insurance, trust, reserve, and payment-stage assumptions.",
-      "positioning": "This article explains why pricing varies. The broad query “surrogacy cost” belongs to Yunda's primary cost page."
-    },
     "How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family": {
       "primaryKeyword": "what is included in surrogacy cost",
       "secondaryKeywords": [
@@ -49,38 +33,6 @@
       "sectionHeading": "Use the inclusion list, not one headline number",
       "directAnswer": "The 2026 planning estimate lists a $142,750 project total, but a useful estimate also identifies what is included, what remains variable, when funds are due, how unused funds are handled, and which medical or insurance events could change the budget. Comparing only a headline total can hide important differences between programs.",
       "positioning": "This article owns the “what is included” question and sends broad cost planning to Yunda's primary cost page."
-    },
-    "Surrogacy-Cost-Breakdown-2025-Transparent-Fees-Smart-Planning": {
-      "primaryKeyword": "surrogacy cost breakdown",
-      "secondaryKeywords": [
-        "surrogacy agency fees",
-        "surrogacy medical and legal costs",
-        "surrogacy budget categories"
-      ],
-      "targetUrl": "/surrogacy-cost",
-      "targetAnchor": "current surrogacy cost planning page",
-      "title": "Surrogacy Cost Breakdown: Six Budget Categories",
-      "seoTitle": "Surrogacy Cost Breakdown: Six Budget Categories | Yunda",
-      "seoDescription": "Organize a surrogacy budget into agency, compensation, medical, legal, insurance and contingency categories before comparing program estimates.",
-      "sectionHeading": "How to use this cost breakdown",
-      "directAnswer": "A cost breakdown is most useful when it separates agency coordination, surrogate compensation and benefits, medical care, legal services, insurance and contingency funding. The exact amount depends on the case, so each category should be reviewed together with exclusions and payment timing.",
-      "positioning": "This page owns the itemized budget-category angle. Current broad estimates and consultation guidance belong to the primary cost page."
-    },
-    "How-Much-Does-Surrogacy-Cost-With-Insurance-in-California": {
-      "primaryKeyword": "surrogacy cost with insurance in California",
-      "secondaryKeywords": [
-        "does insurance cover surrogacy in California",
-        "surrogacy insurance cost",
-        "surrogate health insurance California"
-      ],
-      "targetUrl": "/surrogacy-cost",
-      "targetAnchor": "full California surrogacy cost guide",
-      "title": "Surrogacy Cost With Insurance in California",
-      "seoTitle": "Surrogacy Cost With Insurance in California | Yunda",
-      "seoDescription": "Understand how insurance review can affect California surrogacy costs, what may remain outside coverage, and which budget questions families should ask.",
-      "sectionHeading": "Insurance is one part of the total budget",
-      "directAnswer": "Insurance may affect pregnancy-related medical expenses, but it does not automatically cover every part of a surrogacy journey. The 2026 estimate lists a $10,000 surrogate medical-insurance premium as an estimate and a $2,000 insurance review fee; coverage, exclusions, deductibles, network rules, and actual invoices still require case-specific review.",
-      "positioning": "This article owns the California insurance-cost angle and links broad budget planning to the primary cost page."
     },
     "orange-county-surrogate-costs-surrogate-mother-pay-2025-guide": {
       "primaryKeyword": "Orange County surrogate costs",
@@ -129,38 +81,6 @@
       "sectionHeading": "Use this page for Los Angeles-specific planning",
       "directAnswer": "Los Angeles estimates can reflect local medical, legal, insurance, travel, and coordination assumptions. Families should compare what an agency fee covers separately from third-party expenses and case-specific contingencies.",
       "positioning": "This article owns Los Angeles cost and agency-fee intent. Broad national cost queries belong to the primary cost page."
-    },
-    "Surrogate-Pay-in-California-A-Regional-Breakdown-of-Salary-and-Compensation": {
-      "primaryKeyword": "surrogate pay California",
-      "secondaryKeywords": [
-        "how much do surrogates get paid in California",
-        "California surrogate compensation",
-        "surrogate pay by California region"
-      ],
-      "targetUrl": "/surrogate-compensation",
-      "targetAnchor": "main surrogate pay and benefits guide",
-      "title": "Surrogate Pay in California: Regional Comparison",
-      "seoTitle": "Surrogate Pay in California by Region | Yunda",
-      "seoDescription": "Compare surrogate pay considerations across California regions, then review Yunda's main compensation and benefits guide for package details.",
-      "sectionHeading": "Regional comparison versus the main pay guide",
-      "directAnswer": "California surrogate compensation is not one guaranteed statewide amount. Eligibility, prior experience, agreement terms, medical events, approved reimbursements, and program requirements can all affect the package.",
-      "positioning": "This article owns California regional comparisons. Broad national pay and benefits queries belong to /surrogate-compensation."
-    },
-    "Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know": {
-      "primaryKeyword": "surrogate salary vs compensation",
-      "secondaryKeywords": [
-        "are surrogates paid a salary",
-        "surrogate benefits package",
-        "surrogate compensation components"
-      ],
-      "targetUrl": "/surrogate-compensation",
-      "targetAnchor": "primary surrogate compensation and benefits guide",
-      "title": "Surrogate Salary vs. Compensation and Benefits",
-      "seoTitle": "Surrogate Salary vs. Compensation and Benefits | Yunda",
-      "seoDescription": "Learn why surrogate compensation is a package rather than a conventional salary, including benefits, allowances and approved reimbursements.",
-      "sectionHeading": "Why “salary” and “compensation package” are different",
-      "directAnswer": "Surrogates are generally discussing an agreement-based compensation package, not a conventional employee salary. Yunda’s 2026 estimate lists $50,000 in base compensation and an estimated $11,000 benefits package; the agreement distinguishes milestone benefits, allowances, approved reimbursements, and situation-specific terms.",
-      "positioning": "This article owns the salary-versus-package explanation. Broad “how much do surrogates get paid” intent belongs to /surrogate-compensation."
     },
     "First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared": {
       "primaryKeyword": "first-time surrogate pay",

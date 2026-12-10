@@ -3,6 +3,18 @@ const https = require('node:https')
 const path = require('node:path')
 const process = require('node:process')
 
+// Editorial noindex list shared with pages/blog/[id].vue (robots noindex,follow).
+// An entry without "locales" covers both languages.
+const NOINDEX_BLOG_ENTRIES = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'blog-noindex.json'), 'utf8')).routes || []
+function isNoindexBlog(slug, locale) {
+  return NOINDEX_BLOG_ENTRIES.some(item => item.route === slug && (item.locales || ['en', 'zh']).includes(locale))
+}
+// Posts merged into another page with a 301 (data/blog-redirects.json, vercel.json).
+const REDIRECTED_BLOG_ROUTES = new Set(
+  (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'blog-redirects.json'), 'utf8')).routes || [])
+    .map(item => item.route),
+)
+
 const BLOG_API_URL = process.env.BLOG_API_URL || 'https://yunda-admin-system.yundasurrogacy.com/api/blog/slugs'
 const BLOG_API_FALLBACK_URL = process.env.BLOG_API_FALLBACK_URL || 'https://yunda-admin-system.yundasurrogacy.com/api/blog'
 const BLOG_API_LIMIT = Number.parseInt(process.env.BLOG_API_LIMIT || '100', 10)
@@ -222,7 +234,11 @@ async function run() {
   }
   const zhMissingRoutes = new Set(zhMissingManifest.routes || [])
 
-  const blogLinksEn = blogs.map((blog) => {
+  const isListedBlog = (blog, locale) => {
+    const slug = String(blog.route_id || blog.id || '').trim()
+    return !isNoindexBlog(slug, locale) && !REDIRECTED_BLOG_ROUTES.has(slug)
+  }
+  const blogLinksEn = blogs.filter(blog => isListedBlog(blog, 'en')).map((blog) => {
     const slugValue = blog.route_id || blog.id
     const slug = String(slugValue).trim()
     if (!/^[a-z0-9~-]+$/i.test(slug))
@@ -238,7 +254,7 @@ async function run() {
   const blogLinksZh = blogs
     .filter((blog) => {
       const slug = String(blog.route_id || blog.id || '').trim()
-      return slug && !zhMissingRoutes.has(`/zh/blog/${slug}`)
+      return slug && !zhMissingRoutes.has(`/zh/blog/${slug}`) && isListedBlog(blog, 'zh')
     })
     .map((blog) => {
       const slugValue = blog.route_id || blog.id
