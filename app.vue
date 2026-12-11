@@ -33,12 +33,12 @@ interface SocialMeta {
 const socialMetaByPath: Record<string, SocialMeta> = {
   '/': {
     title: {
-      en: 'Yunda Surrogacy | California Surrogacy Agency',
-      zh: '孕达代孕｜加州代孕机构',
+      en: 'Yunda Surrogacy | California Surrogacy Agency for Intended Parents',
+      zh: '美国代孕全流程服务机构 - 孕达代孕',
     },
     description: {
-      en: 'Yunda supports intended parents and surrogates with matching, IVF coordination, legal steps, insurance review, escrow planning, and bilingual care.',
-      zh: '孕达为准父母和代孕妈妈提供匹配、IVF 协调、法律步骤、保险审核、托管规划和双语支持。',
+      en: 'Yunda Surrogacy supports intended parents and surrogates with matching, IVF coordination, legal steps, insurance review, escrow planning, and bilingual care.',
+      zh: 'Yunda Surrogacy（孕达代孕）为准父母和代孕妈妈提供匹配、IVF 协调、法律步骤、保险审核、托管规划和双语支持。',
     },
     image: '/images/pages/home/hero.webp',
   },
@@ -66,7 +66,7 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-cost': {
     title: {
-      en: 'Surrogacy Cost in California & the U.S. | Yunda',
+      en: 'Surrogacy Cost in California & the U.S. | Yunda Surrogacy',
       zh: '美国与加州代孕费用｜孕达代孕',
     },
     description: {
@@ -77,7 +77,7 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-process': {
     title: {
-      en: 'Surrogacy Process & Timeline for Parents | Yunda',
+      en: 'Surrogacy Process Step by Step for Intended Parents | Yunda Surrogacy',
       zh: '准父母代孕流程与时间线｜孕达代孕',
     },
     description: {
@@ -88,8 +88,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-protection-california': {
     title: {
-      en: 'California Surrogacy Protection | Legal, Escrow & Insurance',
-      zh: '加州代孕保障｜法律、托管与保险',
+      en: 'California Surrogacy Laws, Escrow & Insurance | Yunda Surrogacy',
+      zh: '加州代孕法律、托管与保险指南 | Yunda Surrogacy',
     },
     description: {
       en: 'Review California-focused surrogacy protection, including legal coordination, escrow payment timing, insurance planning, and parentage milestones.',
@@ -255,8 +255,8 @@ const canonicalUrl = computed(() => {
 })
 const defaultOgTitle = computed(() =>
   locale.value === 'zh'
-    ? '云达代孕｜加州准父母代孕机构'
-    : 'Yunda Surrogacy ｜California Surrogacy Agency for Intended Parents',
+    ? 'Yunda Surrogacy（孕达代孕）| 加州准父母代孕机构'
+    : 'Yunda Surrogacy | California Surrogacy Agency for Intended Parents',
 )
 const defaultOgDescription = computed(() =>
   locale.value === 'zh'

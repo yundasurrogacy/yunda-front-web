@@ -47,8 +47,8 @@ const footerGroups = computed(() => [
   {
     title: t('footer.sections.surrogateSupportingGuides'),
     links: [
-      { to: '/become-a-surrogate', label: t('footer.sections.surrogateMother') },
       { to: '/become-surrogate-california', label: t('footer.sections.surrogateCalifornia') },
+      { to: '/become-a-surrogate', label: t('footer.sections.surrogateMother') },
     ],
   },
 ])

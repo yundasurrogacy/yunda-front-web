@@ -32,6 +32,8 @@ const surrogateLinks = [
   { to: '/journey', label: 'menu.surrogateProcessGuide' },
   { to: '/surrogate-compensation', label: 'menu.compensationGuide' },
   { to: '/screening', label: 'menu.screeningGuide' },
+  { to: '/become-surrogate-california', label: 'menu.surrogateCalifornia' },
+  { to: '/become-a-surrogate', label: 'menu.surrogateSouthernCalifornia' },
   { to: '/referral', label: 'menu.referralProgram' },
 ]
 

@@ -424,7 +424,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Yunda Surrogacy ｜California Surrogacy Agency for Intended Parents',
+      title: 'Yunda Surrogacy | California Surrogacy Agency for Intended Parents',
       titleTemplate: '%s',
       link: [
         // 只 preload 首屏关键字体

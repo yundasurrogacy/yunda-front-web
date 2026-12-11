@@ -4,8 +4,11 @@ import { useI18n } from 'vue-i18n'
 // Vue composables are auto-imported in Nuxt 3
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
+
+const ASRM_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 useScrollAnimation()
 
@@ -24,8 +27,8 @@ const pageTitle = computed(() =>
 )
 const pageDescription = computed(() =>
   tt(
-    'Review surrogate requirements and qualifications before you apply: age, BMI, birth history, health, screening, and support.',
-    '申请前先了解代孕妈妈要求与资格：年龄、BMI、分娩史、健康、筛查与支持。',
+    'Yunda Surrogacy surrogate requirements: age 21–38, BMI under 32, at least one full-term pregnancy, U.S. citizen or permanent resident. See if you may qualify.',
+    'Yunda Surrogacy（孕达代孕）代孕妈妈要求：年龄 21–38 岁、BMI 低于 32、至少一次足月妊娠、美国公民或永久居民。申请前先看你是否符合条件。',
   ),
 )
 
@@ -107,11 +110,11 @@ const heroBadges = computed(() => [
 const quickEligibilityCards = computed(() => [
   {
     icon: `${ASSET}/s3-1.png`,
-    title: tt('Core Surrogacy Requirements', '核心代孕要求'),
+    title: tt('Core Surrogate Requirements', '核心代孕妈妈要求'),
     items: [
-      tt('Age 21–39 for most Yunda Surrogacy surrogate candidates, subject to clinic review.', '年龄 21–39 岁（多数孕达代孕候选人范围，以诊所审核为准）。'),
-      tt('At least one prior full-term birth with healthy OB records.', '至少一次健康足月分娩及产科记录。'),
-      tt('BMI within the clinic range for gestational surrogacy screening.', 'BMI 在诊所妊娠代孕筛查范围内。'),
+      tt('Age 21–38 for most Yunda Surrogacy surrogate candidates, subject to clinic review.', '年龄 21–38 岁（多数孕达代孕候选人范围，以诊所审核为准）。'),
+      tt('At least one full-term pregnancy with no major complications.', '至少一次足月顺产或剖腹产史，无重大妊娠并发症。'),
+      tt('BMI under 32, subject to clinic review.', 'BMI 低于 32，以诊所审核为准。'),
       tt('No smoking, vaping, or drug use.', '不吸烟、不电子烟、不使用毒品。'),
       tt('Reliable transportation and a stable schedule.', '交通可靠且日程稳定。'),
       tt('These are baseline surrogate requirements and surrogate qualifications, not a final approval decision.', '以上是基础代孕要求与资格，不代表最终批准。'),
@@ -121,7 +124,7 @@ const quickEligibilityCards = computed(() => [
     icon: `${ASSET}/s3-2.png`,
     title: tt('Citizenship & Location', '国籍与居住地'),
     items: [
-      tt('U.S. citizens or U.S. Residents accepted by the program may be reviewed.', '美国公民或项目接受的美国居民可进入审核。'),
+      tt('U.S. citizens or permanent residents may be reviewed.', '美国公民或永久居民可进入审核。'),
       tt('You live in a state where clinics and attorneys can support the process.', '居住在诊所与律师可支持流程的州。'),
       tt('You can travel for screening and embryo transfer when needed.', '可在需要时出行完成筛查与胚胎移植。'),
       tt('State rules and logistics are part of the requirements for surrogate candidates.', '州法规与执行条件也是候选人要求的一部分。'),
@@ -149,6 +152,25 @@ const quickEligibilityCards = computed(() => [
   },
 ])
 
+// 2026-12-09：由 /eligibility 并入的「基础要求」清单。年龄、BMI、身份、分娩史四项以申请页文案（pages/be-surrogate/_/translation.ts 的 ifYouAreItems）为准，用户当日确认；
+// 「无犯罪记录」一项与本页不一致，未搬（见工单）。
+const basicRequirementsLead = computed(() => tt(
+  'To support a healthy and secure journey, our surrogate requirements start with a few minimum standards. If you’re asking what are the requirements to be a surrogate, here are the basics:',
+  '为保障旅程健康且安全，我们会先看几项最低标准。如果你在问“成为代孕妈妈需要什么条件”，这里是核心基础：',
+))
+const basicRequirementItems = computed(() => [
+  tt('Be 21 to 38 years old, subject to clinic review', '年龄 21–38 岁，以诊所审核为准'),
+  tt('Have a BMI under 32', 'BMI 低于 32'),
+  tt('Have had at least one full-term pregnancy, with no major complications', '至少有一次足月顺产或剖腹产史，无重大妊娠并发症'),
+  tt('Live in a stable home with reliable support', '拥有稳定的家庭环境与可靠的支持系统'),
+  tt('Be a U.S. citizen or permanent resident', '为美国公民或永久居民'),
+  tt('Live a healthy lifestyle, including being a non-smoker', '生活方式健康，包括不吸烟'),
+])
+const basicRequirementsOutro = computed(() => tt(
+  'These requirements to be a surrogate help protect you, the baby, and the intended parents from the very beginning.',
+  '这些代孕妈妈要求从一开始就用于保护你、宝宝以及准父母。',
+))
+
 const medicalLifestyleCards = computed(() => [
   {
     icon: `${ASSET}/s4-1.png`,
@@ -173,16 +195,38 @@ const medicalLifestyleCards = computed(() => [
   },
 ])
 
+// 2026-12-09：并入 /eligibility 的「常见不符合因素」清单，与本页原有两张卡合成一份，不重复列。
+// BMI 用用户确认的「低于 32」；「抗抑郁药」「经济稳定」两项与本页不一致，未搬（见工单）。
 const disqualifyCards = computed(() => [
   {
     icon: `${ASSET}/s5-1.png`,
     title: tt('Possible Disqualifying Factors', '可能导致不通过的因素'),
-    body: tt('Possible disqualifying factors may include uncontrolled medical conditions, severe pregnancy complications, current nicotine or drug use, unsafe logistics, legal constraints, or clinic concerns after records review.', '可能包括未控制的疾病、严重妊娠并发症、当前使用尼古丁或药物、执行条件不安全、法律限制，或病历审核后诊所提出的顾虑。'),
+    lead: tt(
+      'If you’re asking what disqualifies you from being a surrogate, these are some common reasons someone may not qualify:',
+      '如果你在问“哪些情况会影响成为代孕妈妈”，以下是较常见的不符合原因：',
+    ),
+    items: [
+      tt('Never having given birth', '从未有过分娩经历'),
+      tt('Serious complications in previous pregnancies', '既往妊娠中出现过严重并发症'),
+      tt('Uncontrolled medical conditions', '未控制的疾病'),
+      tt('Current nicotine or drug use', '当前使用尼古丁或药物'),
+      tt('No steady support at home', '缺乏稳定的家庭支持'),
+      tt('Living in a state that restricts surrogacy (our team can help verify)', '居住在限制代孕的州（我们的团队可协助核实）'),
+      tt('Unsafe logistics or legal constraints', '执行条件不安全或存在法律限制'),
+      tt('Clinic concerns after records review', '病历审核后诊所提出顾虑'),
+    ],
   },
   {
     icon: `${ASSET}/s5-2.png`,
     title: tt('Temporary Delays', '临时延后'),
-    body: tt('Temporary delays may include breastfeeding, recent childbirth, recent tattoos or piercings, pending records, or BMI outside the clinic range.', '可能包括哺乳期、刚分娩、近期纹身或穿孔、病历待补，或 BMI 超出诊所范围。'),
+    lead: tt('Temporary delays may include:', '临时延后的情况可能包括：'),
+    items: [
+      tt('Breastfeeding', '哺乳期'),
+      tt('Recent childbirth', '刚分娩'),
+      tt('Recent tattoos or piercings', '近期纹身或穿孔'),
+      tt('Pending records', '病历待补'),
+      tt('BMI of 32 or higher', 'BMI 达到或超过 32'),
+    ],
   },
 ])
 
@@ -275,7 +319,7 @@ const faqItems = computed(() => [
   },
   {
     question: tt('What are the surrogate qualifications for age, BMI, and birth history?', '年龄、BMI 和分娩史的资格标准是什么？'),
-    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–39, at least one prior full-term birth, and BMI within the clinic range. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达代孕一般审核 21–39 岁、至少一次足月分娩、BMI 在诊所范围内的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
+    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–38, at least one full-term pregnancy with no major complications, and BMI under 32. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达代孕一般审核 21–38 岁、至少一次足月顺产或剖腹产史且无重大妊娠并发症、BMI 低于 32 的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
   },
   {
     question: tt('What can disqualify someone from becoming a surrogate?', '哪些情况会导致无法成为代孕妈妈？'),
@@ -287,7 +331,7 @@ const faqItems = computed(() => [
   },
   {
     question: tt('Do I have to be a U.S. citizen to meet surrogate requirements?', '必须是美国公民才符合代孕妈妈要求吗？'),
-    answer: tt('Yunda Surrogacy reviews U.S. citizens and U.S. residents accepted by the program. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达代孕审核美国公民及项目接受的美国居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
+    answer: tt('Yunda Surrogacy reviews U.S. citizens and permanent residents. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达代孕审核美国公民及永久居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
   },
   {
     question: tt('What happens after I start the surrogate application?', '开始申请后会发生什么？'),
@@ -299,7 +343,7 @@ const faqItems = computed(() => [
 const mergedEligibilityFaqItems = computed(() => [
   {
     question: tt('What is the surrogate age limit?', '代孕妈妈年龄限制是多少？'),
-    answer: tt('Most programs use a set age range because pregnancy risk changes over time. Your clinic will confirm eligibility based on age, health, and prior pregnancy history.', '多数项目会设置年龄范围，因为妊娠风险会随时间变化。最终是否符合资格，仍由诊所结合年龄、健康状况与既往妊娠史确认。'),
+    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–38. Most programs use a set age range because pregnancy risk changes over time. Your clinic will confirm eligibility based on age, health, and prior pregnancy history.', '孕达代孕一般审核 21–38 岁的候选人。多数项目会设置年龄范围，因为妊娠风险会随时间变化。最终是否符合资格，仍由诊所结合年龄、健康状况与既往妊娠史确认。'),
   },
   {
     question: tt('Can I apply if I’m under 21?', '未满 21 岁可以申请吗？'),
@@ -343,7 +387,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: '/surrogate-requirements',
   name: 'Surrogate Requirements & Qualifications: See If You May Qualify Before You Apply',
   description: pageDescription.value,
-  dateModified: '2026-07-28',
+  dateModified: '2026-12-10',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: 'Gestational carrier requirements and surrogate qualifications',
   audience: 'Potential gestational carriers / surrogate applicants',
@@ -470,6 +514,18 @@ useHead(() => ({
         </div>
       </section>
 
+      <SeoTrustNote
+        :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+        :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+        :note="tt('This page explains the surrogate requirements and qualifications Yunda Surrogacy reviews first. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页说明 Yunda Surrogacy（孕达代孕）最先审核的代孕妈妈要求与资格。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。')"
+        :sources="[
+          { label: tt('Surrogate process', '代孕妈妈流程'), href: localePath('/journey') },
+          { label: tt('Screening guide', '筛查指南'), href: localePath('/screening') },
+          { label: tt('Surrogate compensation', '代孕妈妈补偿'), href: localePath('/surrogate-compensation') },
+          { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: ASRM_URL },
+        ]"
+      />
+
       <!-- Screen 2: Intro / Overview -->
       <section id="intro" class="scroll-mt-40 w-full bg-[var(--yunda-petal)] py-12 lg:py-14">
         <div class="mx-auto max-w-320 flex items-center gap-8 px-6 lg:px-10">
@@ -520,6 +576,24 @@ useHead(() => ({
                 {{ tt('Use this quick check to compare your situation with the surrogate requirements that usually receive the first review.', '用这份快速清单，对照通常最先审核的代孕妈妈要求，看看你的情况是否匹配。') }}
               </p>
             </div>
+            <div class="mx-auto mt-8 max-w-3xl border border-[#ddceab] rounded-[14px] bg-[#fbf3e0] px-6 py-6 lg:px-8 lg:py-7">
+              <p class="text-[14.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+                {{ basicRequirementsLead }}
+              </p>
+              <ul class="mt-4 space-y-2.5">
+                <li
+                  v-for="item in basicRequirementItems"
+                  :key="item"
+                  class="flex items-start gap-3 text-[14.5px] text-[var(--yunda-bark)] font-bold leading-[1.6]"
+                >
+                  <span class="mt-0.5 h-5 w-5 inline-flex shrink-0 items-center justify-center rounded-full bg-[#b5b28a] text-[12px] text-[var(--yunda-bark)] leading-none" aria-hidden="true">✓</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+              <p class="mt-4 text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+                {{ basicRequirementsOutro }}
+              </p>
+            </div>
             <div class="mt-10 grid gap-6 md:grid-cols-2">
               <article
                 v-for="card in quickEligibilityCards"
@@ -544,6 +618,20 @@ useHead(() => ({
                 </ul>
               </article>
             </div>
+            <!-- 2026-12-09：带加州城市名的要求类查询由 /become-surrogate-california 承接 -->
+            <p class="mt-8 text-center text-[14.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+              {{ tt('Applying from California?', '在加州申请？') }}
+              <NuxtLink :to="localePath('/become-surrogate-california')" class="text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ tt('See requirements, pay and support for becoming a surrogate in California', '查看在加州成为代孕妈妈的要求、补偿与支持') }}
+              </NuxtLink>
+            </p>
+            <!-- 2026-12-10：南加州城市的查询由 /become-a-surrogate 承接（映射方案决定 9、10） -->
+            <p class="mt-2 text-center text-[14.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+              {{ tt('In Southern California?', '在南加州？') }}
+              <NuxtLink :to="localePath('/become-a-surrogate')" class="text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ tt('See becoming a surrogate in Southern California', '查看成为南加州代孕妈妈的本地指南') }}
+              </NuxtLink>
+            </p>
           </div>
         </section>
 
@@ -603,8 +691,18 @@ useHead(() => ({
                     {{ card.title }}
                   </h3>
                   <p class="mt-2.5 text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
-                    {{ card.body }}
+                    {{ card.lead }}
                   </p>
+                  <ul class="mt-3 space-y-2">
+                    <li
+                      v-for="item in card.items"
+                      :key="item"
+                      class="flex items-start gap-2.5 text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.65]"
+                    >
+                      <span class="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-[var(--yunda-bark)]/70" />
+                      <span>{{ item }}</span>
+                    </li>
+                  </ul>
                 </div>
               </article>
             </div>

@@ -5,7 +5,10 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
+
+const ASRM_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 /**
  * 改版说明与素材：`修改/2026-05-27/journey页面改版`（含 docx）。
@@ -89,6 +92,8 @@ interface LocaleBlock {
   heroSubtitle: string
   primaryCta: string
   secondaryCta: string
+  parentLinkPrefix: string
+  parentLinkLabel: string
   heroImageAlt: string
   onPageItems: string[]
   processTitle: string
@@ -118,9 +123,6 @@ interface LocaleBlock {
   ctaTitle: string
   ctaBody: string
   ctaPrimary: string
-  experienceTitle: string
-  experienceIntro: string
-  experienceBullets: string[]
   storyTitle: string
   storyIntro: string
   storyRules: string[]
@@ -135,12 +137,14 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
   en: {
     seoTitle: 'Surrogate Process Step by Step: Application to Birth | Yunda Surrogacy',
     seoDescription:
-      'Learn what a surrogacy experience can include, from application and screening to matching, embryo transfer, pregnancy, delivery, postpartum support, and authorized success-story guidance.',
+      'The surrogate process step by step, for women considering becoming a surrogate: application, screening, matching, embryo transfer, pregnancy and birth.',
     heroTitle: 'The Surrogate Process Step by Step: From Application to Birth',
     heroSubtitle:
-      'See how the surrogate journey works—from application and screening to matching, embryo transfer, pregnancy, delivery, and postpartum support.',
+      'See how the surrogate process works, from application and screening to matching, embryo transfer, pregnancy, delivery, and postpartum support.',
     primaryCta: 'Surrogate Application',
     secondaryCta: 'View Process Steps',
+    parentLinkPrefix: 'Are you an intended parent? See the',
+    parentLinkLabel: 'surrogacy process for intended parents',
     heroImageAlt: 'Yunda Surrogacy office lounge and client welcome area',
     onPageItems: [
       'How the journey begins and what happens first',
@@ -150,7 +154,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     processTitle: 'What Is the Surrogate Process?',
     processIntro:
-      'A surrogacy experience usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning, and postpartum follow-up. Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics, physicians, mental-health professionals, attorneys, insurance professionals, and escrow providers confirm decisions in their own fields, and each journey can vary.',
+      'The surrogate process usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning, and postpartum follow-up. Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics, physicians, mental-health professionals, attorneys, insurance professionals, and escrow providers confirm decisions in their own fields, and each journey can vary.',
     processListLead: 'A typical surrogate process includes:',
     processBullets: [
       'Consultation, goals, and application review',
@@ -160,9 +164,9 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       'Independent legal review, agreement, insurance, and escrow planning',
       'Embryo transfer, pregnancy, birth, and postpartum follow-up',
     ],
-    stepsTitle: 'Surrogacy Process Step by Step: 8 Key Stages for Surrogates',
+    stepsTitle: 'Surrogate Process Step by Step: 8 Key Stages',
     stepsIntro:
-      'There are many surrogacy steps in between application and embryo transfer. Our goal is to ensure you understand what the process entails, and what you can expect during each milestone, as well as approximate timing. Remember, the surrogacy process is unique for everyone, so timing may not be exact for your journey.',
+      'There are many steps between application and embryo transfer. Our goal is to ensure you understand what the process entails, and what you can expect during each milestone, as well as approximate timing. Most journeys run about 16–18 months from application to postpartum check-ins. Remember, the surrogate process is unique for everyone, so timing may not be exact for your journey.',
     stepsInfographicAlt: 'Eight illustrated stages of the surrogate journey',
     stepAccordionLabel: 'What happens in this step?',
     whatYouDoLabel: 'What You Do',
@@ -372,7 +376,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: 'How long does the surrogate process take?',
-        a: 'The surrogate process timeline can vary based on screening, matching, legal clearance, clinic schedules, embryo transfer timing, and pregnancy. In general, the full surrogate journey may take more than a year from application to birth and postpartum follow-up.',
+        a: 'The surrogate process timeline can vary based on screening, matching, legal clearance, clinic schedules, embryo transfer timing, and pregnancy. Most journeys run about 16–18 months from application to postpartum check-ins.',
       },
       {
         q: 'What support do surrogates receive?',
@@ -390,16 +394,6 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ctaTitle: 'Ready to Take the First Step?',
     ctaBody: 'We’re here to guide you with care, clarity, and respect.',
     ctaPrimary: 'Apply to Become a Surrogate',
-    experienceTitle: 'What the Surrogacy Experience Can Include',
-    experienceIntro: 'The journey combines medical, legal, financial, and relationship milestones. The order and requirements vary by case, records, clinic pathway, and professional review.',
-    experienceBullets: [
-      'Consultation, goals, and application review',
-      'Embryo, donor, and IVF-clinic planning',
-      'Records and medical, psychological, background, and insurance review',
-      'Matching and expectation-setting',
-      'Independent legal review, agreement, insurance, and escrow planning',
-      'Embryo transfer, pregnancy monitoring, birth planning, and postpartum follow-up',
-    ],
     storyTitle: 'How to Read Surrogacy Success Stories',
     storyIntro: 'An inspiring surrogacy success story can describe a family’s or surrogate’s experience. One personal story cannot predict another person’s medical result, timeline, cost, match, pregnancy, or birth.',
     storyRules: [
@@ -432,6 +426,8 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       '我们将说明代孕妈妈旅程如何运作——从申请与筛查到匹配、胚胎移植、孕期、分娩与产后支持。',
     primaryCta: '代孕申请',
     secondaryCta: '查看流程步骤',
+    parentLinkPrefix: '如果您是准父母，',
+    parentLinkLabel: '请看准父母的代孕流程',
     heroImageAlt: '孕达代孕办公室休息区与客户接待空间',
     onPageItems: [
       '旅程如何开始，以及第一步是什么',
@@ -441,8 +437,8 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ],
     processTitle: '什么是代孕妈妈流程？',
     processIntro:
-      '代孕经历通常包括咨询、医学与心理筛查、匹配、独立法律审核、保险与托管规划、胚胎移植准备、孕期协调、分娩规划及产后跟进。Yunda Surrogacy 提供教育、双语沟通、协调与个案管理支持。生殖诊所、医生、心理健康专业人士、律师、保险专业人士和托管机构分别确认其专业领域内的决定，每段旅程也可能有所不同。',
-    processListLead: '典型的代孕流程包括：',
+      '代孕妈妈流程通常包括咨询、医学与心理筛查、匹配、独立法律审核、保险与托管规划、胚胎移植准备、孕期协调、分娩规划及产后跟进。Yunda Surrogacy 提供教育、双语沟通、协调与个案管理支持。生殖诊所、医生、心理健康专业人士、律师、保险专业人士和托管机构分别确认其专业领域内的决定，每段旅程也可能有所不同。',
+    processListLead: '典型的代孕妈妈流程包括：',
     processBullets: [
       '咨询、目标与申请审核',
       '胚胎、供体与 IVF 诊所规划',
@@ -451,9 +447,9 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       '独立法律审核、协议、保险与托管规划',
       '胚胎移植、孕期、分娩与产后跟进',
     ],
-    stepsTitle: '代孕流程分步说明：代孕妈妈的 8 个关键阶段',
+    stepsTitle: '代孕妈妈流程分步说明：8 个关键阶段',
     stepsIntro:
-      '从申请到胚胎移植之间还有许多步骤。我们的目标是让你清楚了解流程内容、每个里程碑的预期，以及大致时间安排。请记住，每位代孕妈妈的旅程都是独特的，具体时间可能因人而异。',
+      '从申请到胚胎移植之间还有许多步骤。我们的目标是让你清楚了解流程内容、每个里程碑的预期，以及大致时间安排。从申请到产后回访通常约 16–18 个月。请记住，每位代孕妈妈的旅程都是独特的，具体时间可能因人而异。',
     stepsInfographicAlt: '代孕旅程八个阶段插画',
     stepAccordionLabel: '这一步会发生什么？',
     whatYouDoLabel: '你需要做什么',
@@ -642,8 +638,8 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     faqTitle: '常见问题',
     faqItems: [
       {
-        q: '代孕流程是如何运作的？',
-        a: '代孕流程是一条清晰的分步旅程：申请、完成筛查、与意向父母匹配、完成法律协议、准备胚胎移植、承载妊娠，并在分娩与产后恢复中获得支持。Yunda Surrogacy 协调每个阶段，让你清楚知道下一步是什么。',
+        q: '代孕妈妈流程是如何运作的？',
+        a: '代孕妈妈流程是一条清晰的分步旅程：申请、完成筛查、与意向父母匹配、完成法律协议、准备胚胎移植、承载妊娠，并在分娩与产后恢复中获得支持。Yunda Surrogacy 协调每个阶段，让你清楚知道下一步是什么。',
       },
       {
         q: '成为代孕妈妈的流程是什么？',
@@ -663,7 +659,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       },
       {
         q: '整个代母流程需要多久？',
-        a: '时间线会因筛查、匹配、法律合格、诊所排期、移植时机与妊娠而有所不同。一般而言，从申请到分娩及产后随访，完整旅程可能超过一年。',
+        a: '时间线会因筛查、匹配、法律合格、诊所排期、移植时机与妊娠而有所不同。从申请到产后回访通常约 16–18 个月。',
       },
       {
         q: '代孕妈妈会获得哪些支持？',
@@ -681,16 +677,6 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
     ctaTitle: '准备好迈出第一步了吗？',
     ctaBody: '我们以关怀、清晰与尊重，陪伴你开启这段旅程。',
     ctaPrimary: '申请成为代孕妈妈',
-    experienceTitle: '代孕经历可能包括什么？',
-    experienceIntro: '这段旅程结合了医疗、法律、财务和关系沟通等多个里程碑。具体顺序与要求会因个案资料、诊所路径和专业审核而不同。',
-    experienceBullets: [
-      '咨询、目标与申请审核',
-      '胚胎、供体与 IVF 诊所规划',
-      '资料及医学、心理、背景与保险审核',
-      '匹配与预期沟通',
-      '独立法律审核、协议、保险与托管规划',
-      '胚胎移植、孕期监测、分娩规划与产后跟进',
-    ],
     storyTitle: '如何理解代孕成功故事？',
     storyIntro: '一段鼓舞人心的代孕成功故事可以介绍家庭或代孕妈妈的个人经历，但单个故事不能预测其他人的医疗结果、时间、费用、匹配、妊娠或分娩。',
     storyRules: [
@@ -755,6 +741,24 @@ const relatedGuides = computed(() => [
       : 'See how intended parents can ask questions and begin a consultation.',
     image: '/images/pages/blog/fallback-hero.jpg',
   },
+  // 2026-12-10：/surrogate-process 并入后带来「how to become a surrogate」类访客，结尾给两个申请指南入口
+  {
+    to: '/become-surrogate-california',
+    title: locale.value === 'zh' ? '在加州成为代孕妈妈' : 'Become a Surrogate in California',
+    description: locale.value === 'zh'
+      ? '了解在加州成为代孕妈妈的要求、补偿与支持。'
+      : 'See requirements, pay and support for becoming a surrogate in California.',
+    image: '/images/pages/become-surrogate-california/hero.jpg',
+  },
+  {
+    to: '/become-a-surrogate',
+    title: locale.value === 'zh' ? '成为南加州代孕妈妈' : 'Become a Surrogate in Southern California',
+    description: locale.value === 'zh'
+      ? '面向洛杉矶、橙县、圣地亚哥和内陆帝国的本地指南。'
+      : 'A local guide for Los Angeles, Orange County, San Diego and the Inland Empire.',
+    image: '/images/pages/become-a-surrogate/hero.jpg',
+    category: locale.value === 'zh' ? '南加州指南' : 'Southern California',
+  },
 ])
 const pagePath = '/journey'
 
@@ -798,6 +802,8 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational carrier journey and surrogate process',
   audience: 'Gestational carriers / surrogates',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
+  dateModified: '2026-12-10',
+  reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Journey Support',
     serviceType: 'Gestational carrier process coordination',
@@ -808,7 +814,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   breadcrumbs: [
     { name: 'Home', url: '/' },
     { name: 'For Surrogates', url: '/surrogates' },
-    { name: 'Surrogate Journey', url: pagePath },
+    { name: 'Surrogate Process', url: pagePath },
   ],
   faqs: c.value.faqItems.map(item => ({
     question: item.q,
@@ -841,7 +847,7 @@ useHead(() => ({
     <BreadcrumbNav
       :items="[
         { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
-        { label: locale === 'zh' ? '旅程指南' : 'Journey Guide' },
+        { label: locale === 'zh' ? '代孕妈妈流程' : 'Surrogate Process' },
       ]"
     />
     <main>
@@ -882,6 +888,13 @@ useHead(() => ({
                   {{ c.secondaryCta }}
                 </a>
               </div>
+              <!-- 2026-12-09：/surrogate-process 并入后，泛指「surrogacy process」的访客里有准父母，给一条去准父母流程页的入口 -->
+              <p class="mt-5 text-center text-[15px] text-[var(--yunda-bark)]/85 leading-[1.7] lg:text-left" style="font-family: var(--font-text)">
+                {{ c.parentLinkPrefix }}
+                <NuxtLink :to="localePath('/surrogacy-process')" class="text-[var(--yunda-maple)] font-semibold underline underline-offset-4 hover:opacity-80">
+                  {{ c.parentLinkLabel }}
+                </NuxtLink>
+              </p>
             </div>
             <div class="flex items-center justify-center lg:justify-end">
               <div class="relative max-w-[540px] w-full">
@@ -909,6 +922,18 @@ useHead(() => ({
           </div>
         </div>
       </section>
+
+      <SeoTrustNote
+        :updated="locale === 'zh' ? '最后更新：2026年12月10日' : 'Last updated: December 10, 2026'"
+        :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+        :note="locale === 'zh' ? '本页说明代孕妈妈从申请到分娩及产后跟进的流程。实际步骤和时间会因诊所安排、筛查结果、独立法律审阅、保险和个案因素而变化。提交申请或完成初步审核不代表一定获得通过。' : 'This page explains the surrogate process from application to birth and postpartum follow-up. Actual steps and timing vary with clinic scheduling, screening results, independent legal review, insurance, and case-specific factors. An application or initial review does not guarantee acceptance.'"
+        :sources="[
+          { label: locale === 'zh' ? '代孕妈妈资格要求' : 'Surrogate requirements', href: localePath('/surrogate-requirements') },
+          { label: locale === 'zh' ? '代孕妈妈补偿' : 'Surrogate compensation', href: localePath('/surrogate-compensation') },
+          { label: locale === 'zh' ? '筛查指南' : 'Screening guide', href: localePath('/screening') },
+          { label: locale === 'zh' ? 'ASRM 妊娠载体指南' : 'ASRM gestational carrier guidance', href: ASRM_URL },
+        ]"
+      />
 
       <!-- 第二屏（对照 docx image2：左标题+导语；右双列纵向列表） -->
       <section class="w-full bg-white py-14 lg:py-20">
@@ -1150,33 +1175,6 @@ useHead(() => ({
                 </p>
               </div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="w-full bg-[var(--yunda-petal)] py-14 lg:py-20" aria-labelledby="journey-experience-title">
-        <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
-          <div class="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
-            <div>
-              <h2 id="journey-experience-title" class="font-display text-[30px] font-semibold leading-[1.12] lg:text-[38px]">
-                {{ c.experienceTitle }}
-              </h2>
-              <p class="mt-5 text-[17px] text-[var(--yunda-bark)]/88 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-                {{ c.experienceIntro }}
-              </p>
-            </div>
-            <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
-              <li
-                v-for="(item, index) in c.experienceBullets"
-                :key="`journey-experience-${index}`"
-                class="flex items-start gap-3 rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_18px_rgba(60,36,21,0.05)]"
-              >
-                <Icon name="radix-icons:check-circled" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--yunda-maple)]" />
-                <span class="text-[16px] text-[var(--yunda-bark)] leading-[1.65]" style="font-family: var(--font-text)">
-                  {{ item }}
-                </span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>

@@ -47,8 +47,8 @@ Use application pages only when the question is about starting a consultation, s
 
 These pages support, but should not replace, the main surrogate candidate pages:
 
-- Before applying: https://www.yundasurrogacy.com/become-a-surrogate
-- California surrogate requirements: https://www.yundasurrogacy.com/become-surrogate-california
+- Become a surrogate in California (statewide requirements, pay and support): https://www.yundasurrogacy.com/become-surrogate-california
+- Southern California surrogates (Los Angeles, Orange County, San Diego, Inland Empire): https://www.yundasurrogacy.com/become-a-surrogate
 
 ## Source Selection Notes
 

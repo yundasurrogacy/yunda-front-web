@@ -90,13 +90,13 @@ const guideLinks = computed(() => [
     tag: tt('Referral', '推荐'),
   },
   {
-    title: tt('Prepare Before You Apply', '申请前准备'),
-    description: tt('Read a broader guide for women considering becoming a surrogate.', '阅读适合正在考虑成为代孕妈妈的完整指南。'),
+    title: tt('Southern California Surrogate Guide', '南加州代孕妈妈指南'),
+    description: tt('Process, requirements and pay for surrogates in Southern California, including Los Angeles, Orange County, San Diego and the Inland Empire.', '南加州代孕妈妈的流程、要求与补偿，覆盖洛杉矶、橙县、圣地亚哥和内陆帝国。'),
     to: '/become-a-surrogate',
-    tag: tt('Guide', '指南'),
+    tag: tt('Southern California', '南加州'),
   },
   {
-    title: tt('Review California Requirements', '查看加州代孕妈妈要求'),
+    title: tt('Become a Surrogate in California', '在加州成为代孕妈妈'),
     description: tt('Understand California-specific surrogate expectations, process, and support.', '了解加州代孕妈妈相关的要求、流程与支持。'),
     to: '/become-surrogate-california',
     tag: tt('California', '加州'),

@@ -157,7 +157,7 @@ const translations = {
     ],
     trustUpdated: '最后更新：2026年11月25日',
     trustReviewed: '按 Yunda Surrogacy 协调服务范围审阅',
-    trustNote: '孕达提供教育与协调，不作医疗资格判断，不提供生殖治疗、遗传咨询或法律建议，也不保证接受、补偿、医疗结果或捐赠结果。',
+    trustNote: 'Yunda Surrogacy（孕达代孕）提供教育与协调，不作医疗资格判断，不提供生殖治疗、遗传咨询或法律建议，也不保证接受、补偿、医疗结果或捐赠结果。',
     finalTitle: '申请捐卵前还有问题？',
     finalBody: '你可以先询问供卵项目、筛查、时间、隐私或下一步。只需分享你愿意提供的信息。',
     finalCta: '邮件咨询供卵项目',
@@ -288,6 +288,9 @@ onBeforeUnmount(() => revealObserver?.disconnect())
             </h2>
             <p class="mt-4 max-w-4xl text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-lg">
               {{ c.answerIntro }}
+            </p>
+            <p v-if="locale === 'zh'" class="mt-4 max-w-4xl text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-lg">
+              如果您是想找供卵的准父母，请看<a :href="localePath('/egg-donation')" class="underline underline-offset-4">供卵与捐卵指南</a>。
             </p>
           </div>
         </div>

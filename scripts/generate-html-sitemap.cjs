@@ -27,8 +27,8 @@ const STATIC_SECTIONS_EN = [
     links: [
       { href: '/intended-parents', label: 'Intended Parents Overview' },
       { href: '/be-parents', label: 'Start Consultation' },
-      { href: '/surrogacy-cost', label: 'Cost Guide' },
-      { href: '/surrogacy-process', label: 'Process Guide' },
+      { href: '/surrogacy-cost', label: 'Surrogacy Cost' },
+      { href: '/surrogacy-process', label: 'Surrogacy Process' },
       { href: '/surrogacy-protection-california', label: 'Legal, Insurance & Escrow' },
       { href: '/california-surrogacy-consultation', label: 'California Consultation Guidance' },
       { href: '/egg-donation', label: 'Egg Donation Guide' },
@@ -46,8 +46,8 @@ const STATIC_SECTIONS_EN = [
       { href: '/surrogates', label: 'Surrogate Overview' },
       { href: '/be-surrogate', label: 'Apply as a Surrogate' },
       { href: '/surrogate-requirements', label: 'Requirements' },
-      { href: '/journey', label: 'Journey Guide' },
-      { href: '/surrogate-compensation', label: 'Compensation & Benefits' },
+      { href: '/journey', label: 'Surrogate Process' },
+      { href: '/surrogate-compensation', label: 'Pay & Compensation' },
       { href: '/screening', label: 'Screening' },
       { href: '/referral', label: 'Referral Program' },
     ],
@@ -55,8 +55,8 @@ const STATIC_SECTIONS_EN = [
   {
     title: 'Detailed Surrogate Guides',
     links: [
-      { href: '/become-a-surrogate', label: 'Before You Apply' },
-      { href: '/become-surrogate-california', label: 'California Requirements' },
+      { href: '/become-surrogate-california', label: 'Become a Surrogate in California' },
+      { href: '/become-a-surrogate', label: 'Southern California Surrogates' },
     ],
   },
   {
@@ -87,8 +87,8 @@ const STATIC_SECTIONS_ZH = [
     links: [
       { href: '/intended-parents', label: '准父母总览' },
       { href: '/be-parents', label: '预约咨询' },
-      { href: '/surrogacy-cost', label: '费用指南' },
-      { href: '/surrogacy-process', label: '流程指南' },
+      { href: '/surrogacy-cost', label: '代孕费用' },
+      { href: '/surrogacy-process', label: '代孕流程' },
       { href: '/surrogacy-protection-california', label: '法律、保险与托管' },
       { href: '/california-surrogacy-consultation', label: '加州咨询指导' },
       { href: '/egg-donation', label: '卵子捐赠指南' },
@@ -106,7 +106,7 @@ const STATIC_SECTIONS_ZH = [
       { href: '/surrogates', label: '代孕妈妈总览' },
       { href: '/be-surrogate', label: '申请成为代孕妈妈' },
       { href: '/surrogate-requirements', label: '资格要求' },
-      { href: '/journey', label: '旅程指南' },
+      { href: '/journey', label: '代孕妈妈流程' },
       { href: '/surrogate-compensation', label: '补偿与福利' },
       { href: '/screening', label: '筛查流程' },
       { href: '/referral', label: '推荐计划' },
@@ -115,8 +115,8 @@ const STATIC_SECTIONS_ZH = [
   {
     title: '代孕妈妈补充指南',
     links: [
-      { href: '/become-a-surrogate', label: '申请前准备' },
-      { href: '/become-surrogate-california', label: '加州代孕妈妈要求' },
+      { href: '/become-surrogate-california', label: '在加州成为代孕妈妈' },
+      { href: '/become-a-surrogate', label: '南加州代孕妈妈' },
     ],
   },
   {

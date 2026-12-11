@@ -194,10 +194,10 @@ interface LocaleBlock {
 
 const translations: Record<'en' | 'zh', LocaleBlock> = {
   en: {
-    metaTitle: 'California Surrogacy Process & Timeline | Yunda Surrogacy',
+    metaTitle: 'Surrogacy Process Step by Step for Intended Parents | Yunda Surrogacy',
     metaDesc:
-      'See the California surrogacy process for intended parents: consultation, IVF coordination, matching, screening, legal and escrow, transfer, pregnancy, and delivery.',
-    heroTitle: 'California Surrogacy Process & Timeline for Intended Parents: How Does Surrogacy Work?',
+      'Follow the surrogacy process step by step as an intended parent in California: consultation, IVF, matching, legal and escrow, transfer, pregnancy and birth.',
+    heroTitle: 'The Surrogacy Process Step by Step: A Timeline for Intended Parents',
     heroSubtitle:
       'Learn how the California surrogacy process works, from consultation and surrogate matching to IVF coordination, legal clearance, embryo transfer, pregnancy, and delivery.',
     heroTrustBullets: [
@@ -436,7 +436,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       'We’ll guide you with clarity, conciseness, and expertise—so you can focus on the joy of building your family.',
     ctaBandPrimary: 'Start Your Surrogacy Process',
     ctaBandSecondary: 'Get a Free Timeline & Cost Estimate',
-    faqTitle: 'FAQ',
+    faqTitle: 'California Surrogacy Process FAQ',
     faq: [
       {
         q: 'How does the surrogacy process work in California?',
@@ -849,7 +849,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational surrogacy process for intended parents',
   audience: 'Intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-06-29',
+  dateModified: '2026-12-09',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Surrogacy Process Support for Intended Parents',
@@ -1009,7 +1009,7 @@ useHead(() => ({
       </section>
 
       <SeoTrustNote
-        :updated="locale === 'zh' ? '最后更新：2026年6月29日' : 'Last updated: June 29, 2026'"
+        :updated="locale === 'zh' ? '最后更新：2026年12月9日' : 'Last updated: December 9, 2026'"
         :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
         :note="locale === 'zh' ? '本页说明准父母代孕流程和常见时间线。实际时间会因诊所安排、筛查、法律文件、保险、胚胎情况和个案因素而变化。' : 'This page explains the intended parent surrogacy process and typical timeline. Actual timing varies by clinic scheduling, screening, legal documents, insurance, embryo status, and case-specific factors.'"
         :sources="[
@@ -1030,7 +1030,13 @@ useHead(() => ({
             {{ locale === 'zh' ? '代孕流程如何运作？' : 'How does the surrogacy process work?' }}
           </h2>
           <p class="mt-4 text-base text-[var(--yunda-bark)]/86 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。孕达代孕负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'The intended parent surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. Yunda Surrogacy coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
+            {{ locale === 'zh' ? '对准父母来说，代孕是如何运作的？妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。孕达代孕负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'How does surrogacy work for intended parents? In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. The surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. Yunda Surrogacy coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
+          </p>
+          <!-- 2026-12-10：给想成为代孕妈妈的读者一条去代孕妈妈流程页的入口（与 /journey 首屏的链接互为反向） -->
+          <p class="mt-4 text-base text-[var(--yunda-bark)]/86 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
+            {{ locale === 'zh' ? '想成为代孕妈妈？请看' : 'Thinking about carrying for a family? See' }}
+            <NuxtLink :to="localePath('/journey')" class="text-[var(--yunda-maple)] font-semibold underline underline-offset-4 hover:opacity-80">
+              {{ locale === 'zh' ? '代孕妈妈流程' : 'the surrogate process' }}</NuxtLink>{{ locale === 'zh' ? '。' : '.' }}
           </p>
         </div>
       </section>

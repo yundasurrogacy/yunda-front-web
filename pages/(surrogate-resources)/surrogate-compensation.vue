@@ -63,10 +63,10 @@ function avifSrc(src: string) {
 const translations = {
   en: {
     seoTitle: 'Surrogate Compensation in the U.S. | Pay & Benefits',
-    seoDescription: 'Understand how surrogate compensation is structured, which benefits and reimbursements may apply, how payment milestones are documented, and which family-side costs remain separate.',
-    heroTitle: 'Surrogate Compensation in the U.S. | Pay, Benefits & FAQs',
+    seoDescription: 'How surrogate compensation works in the U.S.: base pay, benefits and reimbursements, payment milestones, and which family-side costs stay separate.',
+    heroTitle: 'Surrogate Compensation in the U.S.: Pay, Benefits & FAQs',
     heroImageAlt: 'Surrogate Compensation',
-    heroSubtitle: 'Surrogate compensation is usually an agreement-based package. It can include base compensation, benefits, approved reimbursements, and escrow-managed milestone payments, with final terms shaped by experience, location, insurance, medical circumstances, and the written agreement.',
+    heroSubtitle: 'Surrogate compensation should feel clear and fair. On this page, we answer how much surrogates get paid in the U.S., what benefits are included, and how a simple surrogate payment schedule works.',
     heroPayLabelLine1: '2026 base',
     heroPayLabelLine2: 'compensation',
     heroPayAmount: '$50,000',
@@ -88,14 +88,15 @@ const translations = {
       'Why California and other states can have different terms',
     ],
     trustUpdated: 'Last updated: December 9, 2026',
-    trustReviewedBy: '',
+    trustReviewedBy: 'Reviewed by Kayla Luo, Vice President, North America',
     trustNote: 'This page explains surrogate compensation, benefits, payment timing, and escrow coordination. Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.',
     trustSourceApply: 'Apply to be a surrogate',
     trustSourceRequirements: 'Surrogate requirements',
     trustSourceProtection: 'California protection guide',
     trustSourceAsrm: 'ASRM carrier guidance',
     overviewTitle: 'How Much Do Surrogates Make? Surrogate Pay & Compensation',
-    overviewIntro: 'When people ask how much surrogates make, the best answer is total compensation plus conditions. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.',
+    overviewIntro: 'Surrogate compensation includes more than one number. A complete pay package can include base compensation, allowances, approved reimbursements, medical event payments, and escrow-managed milestones.',
+    overviewIntro2: 'When people ask how much surrogates make, the best answer is total compensation plus conditions. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.',
     overviewNote: 'This is an estimate for review, not a universal rate or guaranteed offer.',
     overviewCards: [
       { title: 'Base Compensation', amount: '$50,000', text: 'The 2026 customer estimate lists $50,000 in base compensation, paid under the written agreement.' },
@@ -117,6 +118,11 @@ const translations = {
     addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
     factorsTitle: 'What Affects Your Surrogate Pay? Surrogate Compensation Factors',
     factorsIntro: 'Surrogate pay changes by case. Your total surrogate compensation reflects experience, location, and medical needs. The full package also includes support for approved surrogacy expenses and a clear surrogate payment schedule. In short, paid surrogacy rewards time, health, and responsibility—not just miles traveled.',
+    regionLeadCa: 'Looking at pay in California? See',
+    regionLinkCa: 'surrogate pay in California',
+    regionLeadSoCal: '. In Southern California, see',
+    regionLinkSoCal: 'becoming a surrogate in Southern California',
+    regionTail: '.',
     factors: [
       { title: 'First-Time vs Repeat Surrogate Compensation', text: 'First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. Medical history, clinic clearance, location, insurance, matching circumstances, agreement terms, and case-specific events also matter. Compare the complete written package instead of one headline rate.' },
       { title: 'Location, insurance, and legal setup', text: 'California and other states can differ in legal process, agreement review, clinic access, insurance fit, travel, local costs, and program requirements. Insurance professionals should review exclusions, deductibles, coinsurance, premiums, claims handling, and any supplemental or cash-pay plan. Independent counsel should explain the agreement and state-specific legal questions. A state label alone does not establish a universal compensation rate.' },
@@ -130,9 +136,8 @@ const translations = {
     scheduleCostLink: 'Surrogacy Cost Guide',
     scheduleCostTail: '.',
     scheduleCards: [
-      { title: 'How agencies manage surrogate payment schedules', text: 'A funded third-party escrow or trust provider may track milestones, release approved payments, and record reimbursements under the written agreement. Yunda Surrogacy can coordinate communication and documentation, while the provider controls its own account administration.' },
       { title: 'Installments during pregnancy', text: 'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.' },
-      { title: 'Reimbursements and everyday expenses', text: 'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.' },
+      { title: 'Reimbursements and everyday expenses', text: 'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.', text2: 'Approved reimbursements should be tied to the written agreement and may require receipts, physician notes, travel records, or other documentation. The payment record should show the item, approval path, release date, and relationship to the agreement.' },
     ],
     protectionsTitle: 'Insurance, Escrow & Legal: Protecting Your Surrogate Pay',
     protectionsIntro: 'Surrogate compensation is strongest when the protection system is clear. Insurance review, legal coordination, escrow funding, and written reimbursement rules help protect payment timing and reduce confusion during the journey.',
@@ -161,13 +166,14 @@ const translations = {
       { q: 'Do surrogates get paid, or is it a "salary"?', a: 'Surrogates are typically paid as compensation, not a traditional salary. That means payments follow milestones and agreed support items, rather than hourly wages.' },
       { q: 'Can surrogates get paid monthly?', a: 'Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps.' },
       { q: 'Do surrogates get paid if they miscarry?', a: 'It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early.' },
-      { q: 'How much do surrogates get paid?', a: 'It varies by experience, state, and medical factors. The best way to understand compensation is to look at the full package: base pay, allowances, benefits, and reimbursements.' },
+      { q: 'How much do surrogates get paid?', a: 'Surrogate pay in the U.S. varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Current site materials use a $50,000 base compensation estimate plus an estimated $11,000 benefits/support package as review inputs for qualified candidates. Final terms depend on eligibility, independent review, the written agreement, and approved items.' },
       { q: 'How much do surrogates make a year?', a: 'Surrogacy compensation is not guaranteed annual income because the timeline can span many months and varies by matching and clinic schedules. We usually explain expected totals over the journey instead.' },
       { q: 'How much can I make as a surrogate?', a: 'It depends on whether you are first-time or experienced, your state, and your medical and insurance profile. It also depends on whether you qualify smoothly for screening and matching.' },
       { q: 'What is the difference between surrogate compensation and reimbursement?', a: 'Compensation pays for the surrogate’s role, time, and pregnancy journey. Reimbursement repays an approved journey-related cost and may require receipts, a physician note, or other documentation. The agreement should identify the categories separately.' },
       { q: 'How does insurance affect surrogate compensation and benefits?', a: 'Insurance review can affect which medical costs, premiums, deductibles, coinsurance, claims, or supplemental items need to be planned. An insurance professional should confirm the plan terms for the specific journey. A plan label alone does not establish coverage.' },
       { q: 'How are California and other states different for surrogate pay?', a: 'State differences can affect legal process, agreement review, clinic access, insurance fit, local costs, travel, and program requirements. Compare the date, state, included items, variable costs, payment triggers, and written agreement.' },
       { q: 'Is the $142,750 figure surrogate income?', a: 'No. The $142,750 figure is a 2026 intended-parent project planning estimate for a family-side budget. It is not surrogate income, base compensation, a benefits total, or a guaranteed payment.' },
+      { q: 'How do agencies manage the surrogate payment schedule?', a: 'Agencies usually manage surrogate payment schedules through a funded escrow or trust account. The agreement defines payment milestones, approved reimbursements, and timing. Escrow then releases funds according to the schedule, helping both the surrogate and intended parents track payments clearly.' },
     ],
     ctaTitle: 'Ready to Talk Through Compensation With Confidence?',
     ctaBody: 'We’re here to answer your questions and walk you through every detail—so you always feel informed and supported.',
@@ -176,9 +182,9 @@ const translations = {
   zh: {
     seoTitle: '美国代孕补偿 | 代孕妈妈能获得多少补偿？',
     seoDescription: '了解代孕妈妈补偿的结构、可能适用的福利与报销、付款里程碑如何记录，以及哪些家庭侧费用另行计算。',
-    heroTitle: '美国代孕补偿｜补偿、福利与常见问题',
+    heroTitle: '美国代孕补偿：补偿、福利与常见问题',
     heroImageAlt: '代孕补偿',
-    heroSubtitle: '代孕妈妈补偿通常是一套以协议为基础的方案，可能包括基础补偿、福利、获批报销和由托管管理的里程碑付款。最终金额和时间取决于经验、所在州、保险、医疗情况与书面协议。',
+    heroSubtitle: '代孕补偿应当清晰、公平。本页解答美国代孕补偿金额、包含的福利，以及简明的付款时间表。',
     heroPayLabelLine1: '2026 年基础',
     heroPayLabelLine2: '补偿预估',
     heroPayAmount: '$50,000',
@@ -200,14 +206,15 @@ const translations = {
       '加州与其他州为什么可能不同',
     ],
     trustUpdated: '最后更新：2026年12月9日',
-    trustReviewedBy: '',
+    trustReviewedBy: 'Kayla Luo（北美区副总裁）审阅',
     trustNote: '本页说明代孕补偿、福利、付款时间与托管协调。实际补偿取决于资格、协议条款、医疗事件、获批报销与项目要求。',
     trustSourceApply: '申请成为代孕妈妈',
     trustSourceRequirements: '代孕妈妈资格',
     trustSourceProtection: '加州代孕保护指南',
     trustSourceAsrm: 'ASRM 妊娠载体指南',
     overviewTitle: '代孕妈妈能获得多少补偿？',
-    overviewIntro: '当人们询问代孕妈妈能获得多少补偿时，最准确的答案是总补偿加条件说明。最终收入取决于资格、协议条款、保险、匹配情况、医疗事件和获批费用。',
+    overviewIntro: '代孕补偿不只是一个数字。完整补偿方案可能包括基础补偿、津贴、获批报销、医疗事件补偿，以及由托管管理的付款里程碑。',
+    overviewIntro2: '当人们询问代孕妈妈能获得多少补偿时，最准确的答案是总补偿加条件说明。最终收入取决于资格、协议条款、保险、匹配情况、医疗事件和获批费用。',
     overviewNote: '这是审核用预估，不是普遍标准或保证报价。',
     overviewCards: [
       { title: '基础补偿', amount: '$50,000', text: '2026 年客户费用说明列明基础补偿为 $50,000，按书面协议执行。' },
@@ -229,6 +236,11 @@ const translations = {
     addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
     factorsTitle: '哪些因素影响补偿？代孕补偿因素',
     factorsIntro: '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。',
+    regionLeadCa: '想了解加州的补偿？请看',
+    regionLinkCa: '加州代孕妈妈补偿',
+    regionLeadSoCal: '。在南加州，请看',
+    regionLinkSoCal: '成为南加州代孕妈妈',
+    regionTail: '。',
     factors: [
       { title: '首次与重复代孕补偿', text: '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个表面金额。' },
       { title: '地区、保险与法律配置', text: '加州与其他州可能在法律流程、协议审核、诊所资源、保险适配、出行、当地费用和项目要求上存在差异。保险专业人士应审查除外责任、自付额、共保、保费、理赔和补充或现金支付方案。独立律师应说明协议和州别法律问题。州别本身不能确定统一补偿标准。' },
@@ -242,9 +254,8 @@ const translations = {
     scheduleCostLink: '代孕费用指南',
     scheduleCostTail: '。',
     scheduleCards: [
-      { title: '机构如何管理代孕付款时间表', text: '已注资的第三方托管或信托机构可依据书面协议记录里程碑、发放获批款项并登记报销。Yunda Surrogacy（孕达代孕）可协调沟通和文件，账户管理由托管机构自行负责。' },
       { title: '孕期分期发放', text: '达到协议规定的里程碑和材料要求后，可发放获批的分期款项。诊所确认医疗节点，托管或信托机构按自身流程办理发放。应事先确认付款延迟或个案情况变化时该联系谁。' },
-      { title: '报销与日常费用', text: '获批的旅程费用（如必要就诊期间的托育、医生要求的卧床支持、监测相关出行）可按协议要求的材料提交。应确认哪些项目需要事先批准、票据或医疗证明。' },
+      { title: '报销与日常费用', text: '获批的旅程费用（如必要就诊期间的托育、医生要求的卧床支持、监测相关出行）可按协议要求的材料提交。应确认哪些项目需要事先批准、票据或医疗证明。', text2: '获批报销应与书面协议对应，并可能需要票据、医生证明、出行记录或其他材料。支付记录应显示项目、审批路径、发放日期及其与协议的关系。' },
     ],
     protectionsTitle: '保险、托管与法律：保护你的补偿',
     protectionsIntro: '当保障体系清晰时，代孕补偿才更可靠。保险审查、法律协调、托管入账和书面报销规则有助于保护付款时间，并减少旅程中的不确定。',
@@ -273,13 +284,14 @@ const translations = {
       { q: '代孕妈妈获得的是“工资”吗？', a: '通常不是传统工资，而是补偿方案。也就是说，付款依据里程碑和约定支持项目执行，而不是按小时计薪。' },
       { q: '代孕补偿可以按月发放吗？', a: '多数情况下可以。很多项目采用里程碑付款机制，基础补偿通常在关键妊娠确认后按月分期发放。' },
       { q: '如果发生流产，代孕妈妈还能拿到补偿吗？', a: '取决于妊娠阶段和合同条款。很多协议会明确已产生补偿如何处理，以及妊娠提前结束时的发放规则。' },
-      { q: '代孕妈妈一般能拿多少补偿？', a: '金额会因经验、所在州和医疗因素而变化。最可靠的方式是看完整补偿包：基础补偿、津贴、福利和报销。' },
+      { q: '代孕妈妈一般能拿多少补偿？', a: '美国代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而变化。Yunda Surrogacy（孕达代孕）为符合条件的代孕妈妈候选人说明 $50,000 基础补偿与预估 $11,000 福利支持方案，但最终金额取决于资格、协议审核和获批项目。' },
       { q: '代孕妈妈一年能赚多少？', a: '代孕补偿通常不是“固定年收入”，因为时间线会跨越多个月，且受匹配和诊所排期影响。更建议看整段旅程的预计总额。' },
       { q: '我作为代孕妈妈大概能拿多少？', a: '取决于你是首次还是有经验代孕、所在州、以及医疗和保险档案情况，也与是否顺利通过筛查和匹配有关。' },
       { q: '代孕补偿与可报销费用有什么区别？', a: '补偿是对代孕妈妈角色、时间和孕程的支付。报销是对与旅程相关的获批支出的返还，可能需要票据、医生证明或其他材料。协议应在移植前分别列明两类项目。' },
       { q: '保险会如何影响代孕补偿和福利？', a: '保险审查可能影响医疗费用、保费、自付额、共保、理赔和补充保障的规划。具体旅程应由保险专业人士确认计划条款，保单名称本身不等于已确认覆盖。' },
       { q: '加州和其他州的代孕补偿为什么可能不同？', a: '州别可能影响法律流程、协议审核、诊所资源、保险适配、当地费用、出行和项目要求。应比较日期、州别、包含项目、可变费用、付款节点和书面协议。' },
       { q: '$142,750 是代孕妈妈的收入吗？', a: '不是。$142,750 是 2026 年准父母项目规划估算，用于家庭侧预算，不是代孕妈妈收入、基础补偿、福利总额或保证付款。' },
+      { q: '机构如何管理代孕付款时间表？', a: '机构通常通过已注资的托管或信托账户管理代孕付款时间表。协议会定义付款里程碑、获批报销和时间节点。托管账户再按时间表发放资金，帮助代孕妈妈和意向父母清楚追踪付款。' },
     ],
     ctaTitle: '准备好安心了解补偿细节了吗？',
     ctaBody: '我们随时解答你的疑问，陪你理清每一步，让你始终感到被支持与尊重。',
@@ -340,6 +352,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
   dateModified: '2026-12-09',
+  reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Compensation Guidance',
     serviceType: 'Gestational carrier compensation and escrow guidance',
@@ -530,6 +543,9 @@ useHead(() => ({
               <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
                 {{ c.overviewIntro }}
               </p>
+              <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
+                {{ c.overviewIntro2 }}
+              </p>
 
               <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
                 <article
@@ -619,6 +635,14 @@ useHead(() => ({
             </h2>
             <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
               {{ c.factorsIntro }}
+            </p>
+            <!-- 2026-12-10：加州的报酬词归加州页，南加州城市的归南加州页（映射方案决定 10） -->
+            <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
+              {{ c.regionLeadCa }}
+              <NuxtLink :to="localePath('/become-surrogate-california')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ c.regionLinkCa }}</NuxtLink>{{ c.regionLeadSoCal }}
+              <NuxtLink :to="localePath('/become-a-surrogate')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
+                {{ c.regionLinkSoCal }}</NuxtLink>{{ c.regionTail }}
             </p>
           </div>
           <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-2 lg:gap-5">
@@ -727,7 +751,7 @@ useHead(() => ({
                 {{ c.scheduleCostLink }}</NuxtLink>{{ c.scheduleCostTail }}
             </p>
           </div>
-          <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
+          <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-5">
             <article
               v-for="(card, index) in c.scheduleCards"
               :key="`schedule-${index}`"
@@ -738,6 +762,9 @@ useHead(() => ({
               </h3>
               <p class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86">
                 {{ card.text }}
+              </p>
+              <p v-if="'text2' in card" class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86">
+                {{ card.text2 }}
               </p>
             </article>
           </div>

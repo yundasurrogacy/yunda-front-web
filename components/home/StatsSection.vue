@@ -3,6 +3,8 @@ import { useScrollAnimation } from '~/composables/useScrollAnimation'
 
 useScrollAnimation()
 
+const localePath = useLocalePath()
+
 const partners = [
   { name: 'ASRM', logo: '/images/shared/associations/asrm.svg', url: 'https://www.asrm.org/', width: 300, height: 120 },
   { name: 'MHB', logo: '/images/shared/associations/men-having-babies.webp', url: 'https://surrogacyadvisor.menhavingbabies.org/providers/583?back=public.directory_agency', width: 230, height: 113 },
@@ -34,17 +36,27 @@ const partners = [
     <div class="relative z-[1] mx-auto max-w-320 px-6 py-12 md:px-12 md:py-16 lg:px-16 lg:py-16">
       <div class="stats-columns">
         <div class="stats-column scroll-animate lg:pr-12 xl:pr-16">
-          <h2
+          <h1
             class="font-display text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] md:text-[42px]"
           >
-            {{ $t('home.statsSection.chooseUsTitle') }}
-          </h2>
+            {{ $t('home.statsSection.h1') }}
+          </h1>
           <div class="stats-copy space-y-4 md:space-y-5">
             <p>
               {{ $t('home.statsSection.chooseUsParagraph1') }}
             </p>
             <p>
-              {{ $t('home.statsSection.chooseUsParagraph2') }}
+              {{ $t('home.statsSection.chooseUsParagraph2Prefix') }}<NuxtLink
+                :to="localePath('/intended-parents')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.statsSection.chooseUsParagraph2ParentsLinkText') }}
+              </NuxtLink>{{ $t('home.statsSection.chooseUsParagraph2Middle') }}<NuxtLink
+                :to="localePath('/surrogates')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.statsSection.chooseUsParagraph2SurrogatesLinkText') }}
+              </NuxtLink>{{ $t('home.statsSection.chooseUsParagraph2Suffix') }}
             </p>
           </div>
         </div>
@@ -134,6 +146,7 @@ const partners = [
   gap: 1.5rem;
 }
 
+.stats-column h1,
 .stats-column h2,
 .stats-column h3 {
   margin: 0;

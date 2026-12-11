@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
-import { useScrollAnimation } from '~/composables/useScrollAnimation'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas, buildFAQPageSchema, buildItemListSchema } from '~/utils/schema'
 
-useScrollAnimation()
+const ASRM_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 // 定义 block 接口
 interface ParagraphBlock {
@@ -29,19 +29,20 @@ function isListBlock(block: Block): block is ListBlock {
   return block.type === 'list'
 }
 const { locale } = useI18n()
+const localePath = useLocalePath()
 const isZh = computed(() => (locale.value || '').startsWith('zh'))
 const tt = (en: string, zh: string) => (isZh.value ? zh : en)
 
 const pageTitle = computed(() =>
   tt(
-    'Become a Surrogate in Southern California | Process, Requirements & Pay',
-    '南加州代孕妈妈：流程、要求与补偿 | Yunda',
+    'Become a Surrogate in Southern California | Requirements & Pay',
+    '南加州代孕妈妈：流程、要求与补偿 | Yunda Surrogacy',
   ),
 )
 const pageDescription = computed(() =>
   tt(
-    'Become a surrogate in Southern California with Yunda. Learn the process, requirements and pay, with IVF clinic support in Los Angeles and San Diego.',
-    '了解南加州代孕妈妈流程、基本要求与补偿，Yunda 提供洛杉矶与圣地亚哥 IVF 诊所协作支持。',
+    'Become a surrogate in Southern California with Yunda Surrogacy. Learn the process, requirements and pay, with IVF clinic support in Los Angeles and San Diego.',
+    '了解南加州代孕妈妈流程、基本要求与补偿，Yunda Surrogacy（孕达代孕）提供洛杉矶与圣地亚哥 IVF 诊所协作支持。',
   ),
 )
 
@@ -132,9 +133,6 @@ const surrogacyTabs = computed(() => [
   },
 ])
 
-const activeTabId = ref(surrogacyTabs.value[0].id)
-const activeTab = computed(() => surrogacyTabs.value.find(tab => tab.id === activeTabId.value) ?? surrogacyTabs.value[0])
-
 const compensationTabs = computed(() => [
   { id: 'coverage', title: tt('Coverage', '覆盖范围') },
   { id: 'payments', title: tt('Payments', '支付方式') },
@@ -142,11 +140,9 @@ const compensationTabs = computed(() => [
   { id: 'protection', title: tt('Protection', '保障') },
 ])
 
-const activeCompensationTab = ref(compensationTabs.value[0].id)
-
 const quickFitChecks = computed(() => [
-  tt('You fall within the program\'s surrogate age limit (most clinics look for early 20s to late 30s).', '符合代孕妈妈年龄范围（多数诊所为 20 岁出头至 30 多岁）。'),
-  tt('You keep a healthy BMI within clinic guidelines.', 'BMI 在诊所要求的健康范围内。'),
+  tt('You are 21 to 38 years old, subject to clinic review.', '年龄 21–38 岁，以诊所审核为准。'),
+  tt('You have a BMI under 32, subject to clinic review.', 'BMI 低于 32，以诊所审核为准。'),
   tt('You don\'t smoke, vape, or use drugs.', '不吸烟、不电子烟、不使用毒品。'),
   tt('You don\'t misuse alcohol.', '无滥用酒精习惯。'),
   tt('You manage stress well and have steady sleep and nutrition.', '压力管理良好，作息与营养稳定。'),
@@ -178,12 +174,12 @@ interface RequirementDropdown {
 const requirementDropdowns = computed<RequirementDropdown[]>(() => [
   {
     id: 'who',
-    title: tt('Who Can Be a surrogate?', '谁可以成为代孕妈妈？'),
+    title: tt('Who Can Be a Surrogate?', '谁可以成为代孕妈妈？'),
     blocks: [
       {
         type: 'paragraph',
         text: tt(
-          'We welcome surrogates from across Southern California, including Los Angeles, Orange County, San Diego and the Inland Empire, as long as you meet the basic surrogate requirements below.You ask, who can be a surrogate. You qualify when you meet clear surrogacy requirements and surrogacy qualifications set by clinics and your legal team. You\'ve had at least one full-term birth. You feel healthy. You want to help a family. You understand gestational surrogacy and the role of a gestational surrogate.',
+          'We welcome surrogates from across Southern California, including Los Angeles, Orange County, San Diego and the Inland Empire, as long as you meet the basic surrogate requirements below. You ask, who can be a surrogate. You qualify when you meet clear surrogate requirements and qualifications set by clinics and your legal team. You\'ve had at least one full-term birth. You feel healthy. You want to help a family. You understand gestational surrogacy and the role of a gestational surrogate.',
           '我们欢迎来自南加州各地的代孕妈妈，包括洛杉矶、橙县、圣地亚哥和内陆帝国地区，只要符合以下基本要求。你会问“谁可以成为代孕妈妈？”当你满足诊所与法律团队设定的清晰要求时，你就具备资格：至少有一次足月分娩，身体健康，愿意帮助家庭，并理解妊娠代孕的角色。',
         ),
       },
@@ -228,7 +224,7 @@ const requirementDropdowns = computed<RequirementDropdown[]>(() => [
       {
         type: 'paragraph',
         text: tt(
-          'Because our program is based in Southern California, most surrogates live within driving distance of Los Angeles or San Diego, which keeps clinic visits and support simple.Where you live matters. Many programs match within surrogate friendly states so lawyers can secure parentage on time. You work with your own attorney. You review your contract line by line. You approve every clause before you move forward.',
+          'Because our program is based in Southern California, most surrogates live within driving distance of Los Angeles or San Diego, which keeps clinic visits and support simple. Where you live matters. Many programs match within surrogate friendly states so lawyers can secure parentage on time. You work with your own attorney. You review your contract line by line. You approve every clause before you move forward.',
           '我们的项目位于南加州，多数代孕妈妈居住在洛杉矶或圣地亚哥附近，便于就诊与支持。居住地很重要，很多项目会在代孕友好州内匹配，以便律师及时确立亲权。你会有自己的律师，逐条审阅合同并在确认后推进。',
         ),
       },
@@ -255,22 +251,87 @@ const requirementDropdowns = computed<RequirementDropdown[]>(() => [
   },
 ])
 
-const expandedRequirements = ref<Record<string, boolean>>({})
+// 2026-12-10 整页重做：吸顶目录与各版块的编号标签共用这份列表
+const pageSections = computed(() => [
+  { id: 'why', label: tt('Why Surrogacy', '为什么选择代孕') },
+  { id: 'requirements', label: tt('Requirements', '要求与资格') },
+  { id: 'journey', label: tt('Steps & Timeline', '步骤与时间线') },
+  { id: 'compensation', label: tt('Compensation', '补偿与福利') },
+  { id: 'areas', label: tt('Service Areas', '服务地区') },
+  { id: 'why-yunda', label: tt('Why Yunda Surrogacy', '为什么选择 Yunda Surrogacy') },
+])
 
-function toggleRequirement(id: string) {
-  expandedRequirements.value = {
-    ...expandedRequirements.value,
-    [id]: !expandedRequirements.value[id],
-  }
+const pad = (value: number) => String(value).padStart(2, '0')
+
+const activeSection = ref(pageSections.value[0].id)
+
+function handleScroll() {
+  const offsets = pageSections.value.map((section) => {
+    const element = document.getElementById(section.id)
+    if (!element)
+      return { id: section.id, distance: Number.POSITIVE_INFINITY }
+    return { id: section.id, distance: Math.abs(element.getBoundingClientRect().top - 160) }
+  })
+  activeSection.value = offsets.reduce((prev, current) => (current.distance < prev.distance ? current : prev)).id
 }
 
-function isRequirementExpanded(id: string) {
-  return expandedRequirements.value[id] === true
-}
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  handleScroll()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
+
+// 首屏下方要点条：四个数字都取自本页正文（年龄、BMI 见「谁可以成为代孕妈妈」，金额见「支付方式」，时长见「步骤与时间线」）
+const heroFacts = computed(() => [
+  {
+    label: tt('Age', '年龄'),
+    value: tt('21–38', '21–38 岁'),
+    note: tt('Years old, subject to clinic review', '以诊所审核为准'),
+  },
+  {
+    label: 'BMI',
+    value: tt('Under 32', '低于 32'),
+    note: tt('Subject to clinic review', '以诊所审核为准'),
+  },
+  {
+    label: tt('Base compensation', '基础补偿'),
+    value: '$50,000',
+    note: tt('2026 customer estimate, plus an estimated $11,000 benefits/support package', '2026 年客户费用说明，另有预估 $11,000 福利支持方案'),
+  },
+  {
+    label: tt('Journey length', '旅程时长'),
+    value: tt('16–18 months', '16–18 个月'),
+    note: tt('Most journeys, from application to postpartum check-ins', '多数旅程，从申请到产后回访'),
+  },
+])
+
+const heroFactsNote = computed(() =>
+  tt(
+    'Final amounts depend on eligibility, approved items, actual costs, and the written agreement.',
+    '最终金额取决于资格、获批项目、实际费用和书面协议。',
+  ),
+)
+
+// 服务地区的大字列表：地名与本版块正文一致
+const serviceAreas = computed(() => {
+  const inlandEmpire = tt('Inland Empire', '内陆帝国')
+  return [
+    { name: tt('Los Angeles', '洛杉矶'), region: '' },
+    { name: tt('Orange County', '橙县'), region: '' },
+    { name: tt('San Diego', '圣地亚哥'), region: '' },
+    { name: tt('Riverside', '河滨'), region: inlandEmpire },
+    { name: tt('Temecula', '特曼库拉'), region: inlandEmpire },
+    { name: tt('San Bernardino', '圣贝纳迪诺'), region: inlandEmpire },
+    { name: tt('Corona', '科罗纳'), region: inlandEmpire },
+  ]
+})
 
 const journeyIntro = computed(() =>
   tt(
-    'surrogates often ask what the surrogate process looks like in Southern California. Here is a clear map of the steps, from application and screening to legal, IVF and delivery.surrogate often asks what is the process to become a surrogate. Here\'s a clear map of the surrogacy steps. You move through seven stages with a steady team, simple checklists, and honest timelines. These surrogate steps keep the process calm and predictable.',
+    'Surrogates often ask what the surrogate process looks like in Southern California. Here is a clear map of the steps, from application and screening to legal, IVF and delivery. You move through seven stages with a steady team, simple checklists, and honest timelines. These surrogate steps keep the process calm and predictable.',
     '许多代孕妈妈会问：南加州的代孕流程是什么样？以下是从申请与筛查到法律、IVF 与分娩的清晰地图。你将经历七个阶段，团队稳定、清单清晰、时间线坦诚，让过程更可控、更安心。',
   ),
 )
@@ -279,7 +340,7 @@ const journeySteps = computed(() => [
   {
     title: tt('Step 1: Apply & Pre-Qualify', '步骤 1：申请与预评估'),
     details: [
-      tt('surrogate completes a short form and shares birth history.', '填写简短申请并分享分娩史。'),
+      tt('Surrogate completes a short form and shares birth history.', '填写简短申请并分享分娩史。'),
       tt('A coordinator calls to learn goals and answer basics.', '协调员来电了解目标并回答基础问题。'),
       tt('You get a clean overview of the surrogacy timeline and what happens next.', '获得清晰的时间线与下一步说明。'),
       tt('If the fit looks right, we open your file and schedule records review.', '匹配合适后，我们建立档案并安排病历审核。'),
@@ -288,7 +349,7 @@ const journeySteps = computed(() => [
   {
     title: tt('Step 2: Records & Screening', '步骤 2：病历与筛查'),
     details: [
-      tt('surrogate sends OB records and prior delivery notes.', '提交产科记录与分娩情况。'),
+      tt('Surrogate sends OB records and prior delivery notes.', '提交产科记录与分娩情况。'),
       tt('You finish labs, a mental-health evaluation, and a background check.', '完成化验、心理评估和背景审核。'),
       tt('The clinic confirms readiness for a planned pregnancy.', '诊所确认你适合计划性妊娠。'),
       tt('You get plain-English guidance on travel, scheduling, and insurance.', '获得关于出行、排期与保险的清晰指导。'),
@@ -358,7 +419,7 @@ const communicationParagraph = computed(() =>
 )
 
 const compensationCoverParagraphs = computed(() => [
-  tt('surrogate gives time, health, and heart. Surrogate compensation reflects that work.', '代孕妈妈付出时间、健康与心力，补偿体现这份投入。'),
+  tt('Surrogate gives time, health, and heart. Surrogate compensation reflects that work.', '代孕妈妈付出时间、健康与心力，补偿体现这份投入。'),
   tt('The package includes base surrogate pay, monthly living stipends, and event-based amounts. It also includes travel, meals, and lodging for clinic visits.', '补偿包含基础报酬、月度津贴与事件性费用，也包含诊所就诊的差旅、餐食与住宿。'),
   tt('Programs add childcare and wage-loss support when a doctor orders bedrest. This is paid surrogacy with clear categories, not guesswork.', '若医生建议卧床，会增加托育与收入补偿支持。所有类别清晰，不是模糊估算。'),
 ])
@@ -369,7 +430,7 @@ const typicalInclusions = computed(() => [
   tt('Maternity clothing allowance', '孕期服装补贴'),
   tt('Travel and childcare reimbursement for required appointments', '就诊所需差旅与托育报销'),
   tt('Bedrest support when medically necessary', '必要时卧床支持'),
-  tt('Pumping/breast-milk stipend if surrogate chooses to pump', '若选择泵奶，提供相应补贴'),
+  tt('Pumping/breast-milk stipend if you choose to pump', '若选择泵奶，提供相应补贴'),
   tt('Separate amounts for procedures like C-section', '剖宫产等特殊程序单独补偿'),
 ])
 
@@ -382,7 +443,7 @@ const paymentsParagraphs = computed(() => [
 ])
 
 const benefitsIntroParagraphs = computed(() => [
-  tt('surrogate deserves support beyond a single number. We coordinate real-life help so the journey stays calm.', '代孕妈妈需要的不只是一个数字，我们会协调实际支持，让旅程更安心。'),
+  tt('Surrogate deserves support beyond a single number. We coordinate real-life help so the journey stays calm.', '代孕妈妈需要的不只是一个数字，我们会协调实际支持，让旅程更安心。'),
 ])
 
 const supportExamples = computed(() => [
@@ -394,7 +455,7 @@ const supportExamples = computed(() => [
 ])
 
 const benefitsClosingParagraph = computed(() =>
-  tt('These bedrest support benefits and travel perks free up time and energy. surrogate can focus on health and daily life.', '卧床支持与出行补贴可释放精力，让代孕妈妈专注健康与生活。'),
+  tt('These bedrest support benefits and travel perks free up time and energy. You can focus on your health and daily life.', '卧床支持与出行补贴可释放精力，让代孕妈妈专注健康与生活。'),
 )
 
 const milestonesList = computed(() => [
@@ -416,28 +477,28 @@ const experiencedCarrierParagraph = computed(() =>
 
 const legalProtectionParagraph = computed(() =>
   tt(
-    'surrogate meets with an independent attorney. You read every clause. You approve before anything starts. Insurance partners like ART Risk help structure coverage for pregnancy care. We coordinate claims so bills route to the right plan. We document every reimbursement. We keep records clean and easy to audit.',
+    'Surrogate meets with an independent attorney. You read every clause. You approve before anything starts. Insurance partners like ART Risk help structure coverage for pregnancy care. We coordinate claims so bills route to the right plan. We document every reimbursement. We keep records clean and easy to audit.',
     '代孕妈妈会与独立律师沟通，逐条审阅并在开始前确认。ART Risk 等保险伙伴协助设计孕期保障，我们协调理赔并记录每一笔报销，账目清晰可追溯。',
   ),
 )
 
 const clarityParagraphs = computed(() => [
   tt('We do not inflate numbers. We do not hide fees. We publish categories, schedules, and examples in writing. We align with clinic policy and state law. If a detail changes, we update the contract and the calendar.', '我们不虚高数字、不隐藏费用，所有类别、时间表与示例均书面呈现，并与诊所和州法律对齐。若细节变化，将同步更新合同与日历。'),
-  tt('If surrogate wants to get paid to be a surrogate with confidence, this structure makes it real and reliable—without surprises.', '如果你希望安心获得代孕补偿，这套结构真实、可靠且无意外。'),
+  tt('If you want to get paid to be a surrogate with confidence, this structure makes it real and reliable—without surprises.', '如果你希望安心获得代孕补偿，这套结构真实、可靠且无意外。'),
 ])
 
 const yundaPillars = computed(() => [
   {
     title: tt('Trusted Partners, Transparent Escrow', '可信伙伴，透明托管'),
     body: tt(
-      'surrogate wants clear money flow. We work with sector leaders like ART Risk and SeedTrust so funds, insurance, and risk plans stay organized and trackable. Intended parents fund a dedicated trust account. The account covers surrogate compensation, insurance, legal, and reimbursable items. We align disbursements to milestones and keep the ledger tidy.',
+      'Surrogate wants clear money flow. We work with sector leaders like ART Risk and SeedTrust so funds, insurance, and risk plans stay organized and trackable. Intended parents fund a dedicated trust account. The account covers surrogate compensation, insurance, legal, and reimbursable items. We align disbursements to milestones and keep the ledger tidy.',
       '代孕妈妈需要清晰的资金流。我们与 ART Risk、SeedTrust 等伙伴合作，让资金、保险与风险计划清晰可追踪。意向父母存入专用信托账户，用于补偿、保险、法律与报销，并按里程碑发放。',
     ),
   },
   {
     title: tt('Top Fertility Clinics in Southern California', '南加州顶尖生殖诊所'),
     body: tt(
-      'We coordinate with proven IVF centers in Los Angeles and San Diego. California Fertility Partners (CFP) brings decades of third-party reproduction experience and advanced lab outcomes. Gen 5 Fertility Center in San Diego focuses on complex cases and embryo science, led by internationally recognized physicians. surrogate benefits from strong clinical teams and clear calendars.',
+      'We coordinate with proven IVF centers in Los Angeles and San Diego. California Fertility Partners (CFP) brings decades of third-party reproduction experience and advanced lab outcomes. Gen 5 Fertility Center in San Diego focuses on complex cases and embryo science, led by internationally recognized physicians. Surrogate benefits from strong clinical teams and clear calendars.',
       '我们与洛杉矶和圣地亚哥的 IVF 中心协作。CFP 拥有多年第三方生殖经验与先进实验室；圣地亚哥的 Gen 5 擅长复杂病例与胚胎科学。代孕妈妈可获得强大的医疗团队与清晰排期。',
     ),
   },
@@ -500,6 +561,8 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: '/become-a-surrogate',
   name: pageTitle.value,
   description: pageDescription.value,
+  dateModified: '2026-12-10',
+  reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: tt('Southern California surrogate requirements, process, and pay', '南加州代孕妈妈要求、流程与补偿'),
   audience: [
     tt('Surrogate candidates in Southern California', '南加州代孕妈妈候选人'),
@@ -508,17 +571,17 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   service: {
     name: tt('Southern California Surrogate Program', '南加州代孕妈妈项目'),
     description: tt(
-      'Yunda explains surrogate requirements, process steps, compensation, clinic expectations, legal protection, and support for women considering surrogacy in Southern California.',
-      '孕达为正在考虑南加州代孕的女性说明代孕要求、流程步骤、补偿、诊所要求、法律保护和支持。',
+      'Yunda Surrogacy explains surrogate requirements, process steps, compensation, clinic expectations, legal protection, and support for women considering surrogacy in Southern California.',
+      'Yunda Surrogacy（孕达代孕）为正在考虑南加州代孕的女性说明代孕要求、流程步骤、补偿、诊所要求、法律保护和支持。',
     ),
     serviceType: tt('Surrogate education and application support', '代孕妈妈教育与申请支持'),
-    areaServed: ['Southern California', 'Los Angeles', 'San Diego', 'California'],
+    areaServed: ['Southern California', 'Los Angeles', 'Orange County', 'San Diego', 'Inland Empire', 'Riverside', 'Temecula', 'San Bernardino', 'California'],
   },
   breadcrumbs: [
     { name: tt('Home', '首页'), url: '/' },
     { name: tt('For Surrogates', '代孕妈妈指南'), url: '/surrogates' },
     { name: tt('Detailed Surrogate Guides', '代孕妈妈补充指南'), url: '/surrogates' },
-    { name: tt('Before You Apply', '申请前准备'), url: '/become-a-surrogate' },
+    { name: tt('Southern California Surrogates', '南加州代孕妈妈'), url: '/become-a-surrogate' },
   ],
   locale: locale.value,
 }))
@@ -551,616 +614,595 @@ useHead(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
+  <div class="sl min-h-screen">
     <AppHeader />
     <BreadcrumbNav
       :items="[
         { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
         { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈补充指南' : 'Detailed Surrogate Guides' },
-        { label: locale === 'zh' ? '申请前准备' : 'Before You Apply' },
+        { label: locale === 'zh' ? '南加州代孕妈妈' : 'Southern California Surrogates' },
       ]"
     />
 
-    <!-- Hero -->
-    <section class="relative overflow-hidden from-[var(--hero-center)]/80 via-[var(--yunda-petal)] to-[var(--yunda-petal)] bg-gradient-to-b py-18 lg:py-24">
-      <div class="pointer-events-none absolute inset-0 opacity-40">
-        <div class="absolute left-10 top-10 h-40 w-40 animate-pulse rounded-full bg-[var(--olive-green)] blur-[120px]" />
-        <div class="absolute bottom-10 right-10 h-60 w-60 animate-pulse rounded-full bg-[var(--primary-brown)]/70 blur-[160px]" style="animation-delay: 1s;" />
-      </div>
-      <div class="relative mx-auto max-w-280 px-5 lg:px-10">
-        <div class="grid gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
-          <div class="animate-fade-in-up text-center space-y-6 lg:text-left">
-            <h1 class="text-8 font-semibold leading-tight transition-all duration-700 hover:scale-105 lg:text-12" >
-              {{ tt('Become a Surrogate in Southern California: A Supported, Transparent Path with Yunda', '成为南加州代孕妈妈：Yunda 提供清晰、透明的支持路径') }}
+    <main>
+      <!-- 首屏：深色整幅 + 两张照片拼贴（2026-12-10 整页重做） -->
+      <section class="sl-band--dark relative">
+        <span class="sl-rings hidden -right-44 -top-60 lg:block" aria-hidden="true" />
+        <div class="sl-wrap relative grid items-center gap-12 pb-32 pt-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-16 lg:pb-44 lg:pt-20">
+          <div>
+            <p class="sl-eyebrow">
+              {{ tt('Southern California Surrogate Program', '南加州代孕妈妈项目') }}
+            </p>
+            <h1 class="sl-h1 mt-6">
+              {{ tt('Become a Surrogate in Southern California: A Supported, Transparent Path with Yunda Surrogacy', '成为南加州代孕妈妈：Yunda Surrogacy（孕达代孕）提供清晰、透明的支持路径') }}
             </h1>
-            <p class="mx-auto max-w-160 text-4.5 leading-relaxed lg:mx-0">
+            <p class="sl-lead mt-7 max-w-xl text-[#faf1e0]/85">
               {{ tt('Thinking about becoming a surrogate in Southern California? This page walks through the surrogate process, basic requirements and what surrogate pay typically looks like, with support from top IVF clinics in Los Angeles and San Diego.', '想在南加州成为代孕妈妈？这里介绍代孕流程、基本要求与补偿概况，并由洛杉矶和圣地亚哥顶级 IVF 诊所支持。') }}
             </p>
-            <div class="flex flex-wrap justify-center gap-4 lg:justify-start">
-              <NuxtLink
-                to="/be-surrogate"
-                class="rounded-full bg-[var(--primary-brown)] px-6 py-3 text-3.5 text-white font-semibold uppercase transition-all duration-300 hover:scale-105 hover:bg-[var(--yunda-bark)] hover:shadow-lg"
-              >
+            <div class="mt-10 flex flex-wrap gap-4">
+              <NuxtLink :to="localePath('/be-surrogate')" class="sl-btn sl-btn--primary">
                 {{ tt('Start Application', '开始申请') }}
+                <Icon name="radix-icons:arrow-right" class="h-4 w-4" />
               </NuxtLink>
-              <NuxtLink
-                to="/referral"
-                class="border border-[var(--primary-brown)] rounded-full px-6 py-3 text-3.5 font-semibold uppercase transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-lg"
-              >
+              <NuxtLink :to="localePath('/referral')" class="sl-btn sl-btn--ghost">
                 {{ tt('Talk to a Coordinator', '与顾问沟通') }}
               </NuxtLink>
             </div>
           </div>
-          <div class="flex animate-fade-in-right justify-center">
-            <div class="image-placeholder max-w-500 w-full transition-all duration-500 hover:scale-105">
-              <img src="/images/pages/become-a-surrogate/hero.jpg" :alt="tt('Yunda presenting a surrogate journey story at a community event', '孕达在社区活动中分享代孕旅程故事')">
+
+          <div class="relative mx-auto max-w-[540px] w-full pb-16 pl-8 lg:pb-20 lg:pl-14">
+            <div class="sl-frame">
+              <img
+                src="/images/pages/become-a-surrogate/community-story.jpg"
+                :alt="tt('Yunda Surrogacy team member meeting with clients', 'Yunda Surrogacy 团队与客户见面')"
+                width="1600"
+                height="1028"
+                class="sl-photo aspect-[5/4]"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              >
             </div>
+            <img
+              src="/images/pages/become-a-surrogate/hero.jpg"
+              :alt="tt('Yunda Surrogacy presenting a surrogate journey story at a community event', 'Yunda Surrogacy 在社区活动中分享代孕旅程故事')"
+              width="1600"
+              height="1067"
+              class="absolute bottom-0 left-0 aspect-[4/3] w-[48%] border-[6px] border-[#2a1a10] rounded-[20px] object-cover shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+              loading="eager"
+              decoding="async"
+            >
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Why Women Choose Surrogacy -->
-    <section id="why" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="flex flex-col gap-10 lg:flex-row lg:items-start">
-          <div class="animate-fade-in-left lg:w-1/3">
-            <h2 class="text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-              {{ tt('Why Women Choose Surrogacy', '为什么女性选择代孕') }}
-            </h2>
-            <p class="mt-4 text-4.5 leading-relaxed">
-              {{ tt('Explore what surrogacy means today, why women step forward, and how you stay in control at every stage.', '了解代孕的意义、女性选择代孕的原因，以及你如何在每个阶段保持掌控。') }}
+      <!-- 要点条：压在首屏下沿 -->
+      <div class="sl-wrap -mt-20 lg:-mt-24">
+        <div class="sl-facts">
+          <div v-for="fact in heroFacts" :key="fact.label">
+            <p class="sl-label">
+              {{ fact.label }}
             </p>
-            <div class="mt-10 flex flex-col gap-4">
-              <button
+            <p class="sl-facts__value mt-3">
+              {{ fact.value }}
+            </p>
+            <p class="mt-3 text-[13.5px] text-[#3c2415]/75 leading-[1.6]">
+              {{ fact.note }}
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 px-1 text-[13px] text-[#3c2415]/65 leading-[1.6]">
+          {{ heroFactsNote }}
+        </p>
+      </div>
+
+      <div class="mt-8 lg:mt-10">
+        <SeoTrustNote
+          :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :note="tt('This page explains the process, requirements, and pay for becoming a surrogate in Southern California. Age, BMI, and health criteria are subject to clinic review, and final amounts depend on eligibility, approved items, actual costs, and the written agreement.', '本页说明在南加州成为代孕妈妈的流程、要求与补偿。年龄、BMI 和健康条件以诊所审核为准；最终金额取决于资格、获批项目、实际费用和书面协议。')"
+          :sources="[
+            { label: tt('Surrogate requirements', '代孕妈妈资格要求'), href: localePath('/surrogate-requirements') },
+            { label: tt('Surrogate compensation', '代孕妈妈补偿'), href: localePath('/surrogate-compensation') },
+            { label: tt('Surrogate process', '代孕妈妈流程'), href: localePath('/journey') },
+            { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: ASRM_URL },
+          ]"
+        />
+      </div>
+
+      <div class="relative mt-12 lg:mt-16">
+        <!-- 吸顶目录 -->
+        <nav class="sl-nav" :aria-label="tt('On this page', '本页内容')">
+          <div class="sl-wrap overflow-x-auto">
+            <div class="sl-nav__list">
+              <a
+                v-for="(item, index) in pageSections"
+                :key="item.id"
+                :href="`#${item.id}`"
+                class="sl-nav__item"
+                :class="{ 'sl-nav__item--active': activeSection === item.id }"
+                :aria-current="activeSection === item.id ? 'true' : undefined"
+              >
+                <span class="sl-nav__index">{{ pad(index + 1) }}</span>
+                {{ item.label }}
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- 01 为什么选择代孕：左侧标题吸附，右侧四段编号正文 -->
+        <section id="why" class="sl-band sl-band--cream scroll-mt-36">
+          <div class="sl-wrap grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <div class="self-start lg:sticky lg:top-44">
+              <p class="sl-eyebrow">
+                {{ pad(1) }} · {{ pageSections[0].label }}
+              </p>
+              <h2 class="sl-h2 mt-5">
+                {{ tt('Why Women Become Surrogates', '为什么女性选择成为代孕妈妈') }}
+              </h2>
+              <p class="sl-lead mt-6 text-[#3c2415]/85">
+                {{ tt('Explore what surrogacy means today, why women step forward, and how you stay in control at every stage.', '了解代孕的意义、女性选择代孕的原因，以及你如何在每个阶段保持掌控。') }}
+              </p>
+            </div>
+            <div>
+              <article
                 v-for="(tab, index) in surrogacyTabs"
                 :key="tab.id"
-                type="button"
-                class="transform border rounded-4 px-4 py-3 text-left transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                :class="tab.id === activeTabId ? 'border-[var(--primary-brown)] bg-[var(--yunda-petal)] shadow-lg shadow-black/10 scale-105' : 'border-[var(--olive-green)]/40 bg-white hover:border-[var(--primary-brown)]/60 hover:bg-[var(--yunda-petal)]/50'"
-                :style="{ animationDelay: `${index * 100}ms` }"
-                @click="activeTabId = tab.id"
+                class="sl-rule grid gap-5 py-9 md:grid-cols-[96px_1fr] first:border-t-0 lg:py-11 first:pt-0"
               >
-                <span class="text-3 tracking-widest uppercase">{{ tab.heading }}</span>
-                <span class="mt-1 block text-4.5 font-medium">{{ tab.title }}</span>
-              </button>
-            </div>
-          </div>
-          <div class="flex flex-col animate-fade-in-right items-center gap-8 text-center lg:w-2/3">
-            <div class="max-w-150 w-full border border-[var(--primary-brown)]/50 rounded-5 border-dashed bg-white/60 p-6 text-3.5 text-[var(--primary-brown)] tracking-wide uppercase transition-all duration-500 hover:scale-105 hover:shadow-lg">
-              <div class="image-placeholder">
-                <img src="/images/pages/become-a-surrogate/community-story.jpg" :alt="tt('Yunda team member meeting with clients', '孕达团队与客户见面')">
-              </div>
-            </div>
-            <div class="max-w-150 w-full border border-[var(--olive-green)]/40 rounded-5 bg-white/90 p-8 shadow-black/10 shadow-lg transition-all duration-500 hover:shadow-xl">
-              <h3 class="text-6 font-semibold uppercase transition-all duration-300" >
-                {{ activeTab.title }}
-              </h3>
-              <div class="mt-6 text-4.25 leading-relaxed transition-all duration-500 space-y-4">
-                <p
-                  v-for="(paragraph, index) in activeTab.content" :key="paragraph"
-                  class="transition-all duration-300"
-                  :style="{ animationDelay: `${index * 200}ms` }"
-                >
-                  {{ paragraph }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Requirements -->
-    <section id="requirements" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-          {{ tt('Surrogacy Requirements & Qualifications', '代孕要求与资格') }}
-        </h2>
-        <div class="mt-8 space-y-6">
-          <article
-            v-for="(dropdown, index) in requirementDropdowns"
-            :key="dropdown.id"
-            class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-5 bg-white/95 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl"
-            :style="{ animationDelay: `${index * 150}ms` }"
-          >
-            <button
-              type="button"
-              class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left transition-all duration-300 hover:bg-[var(--yunda-petal)]/30"
-              @click="toggleRequirement(dropdown.id)"
-            >
-              <h3 class="text-5 font-semibold uppercase transition-all duration-300" >
-                {{ dropdown.title }}
-              </h3>
-              <Icon
-                :name="isRequirementExpanded(dropdown.id) ? 'radix-icons:chevron-up' : 'radix-icons:chevron-down'"
-                class="h-6 w-6 transform text-[var(--primary-brown)] transition-all duration-300"
-                :class="isRequirementExpanded(dropdown.id) ? 'rotate-180' : 'rotate-0'"
-              />
-            </button>
-            <Transition
-              enter-active-class="transition-all duration-500 ease-out"
-              enter-from-class="opacity-0 max-h-0"
-              enter-to-class="opacity-100 max-h-[2000px]"
-              leave-active-class="transition-all duration-300 ease-in"
-              leave-from-class="opacity-100 max-h-[2000px]"
-              leave-to-class="opacity-0 max-h-0"
-            >
-              <div
-                v-if="isRequirementExpanded(dropdown.id)"
-                class="overflow-hidden border-t border-[var(--olive-green)]/30 px-6 py-5 text-4.25 leading-relaxed space-y-4"
-              >
-                <template v-for="(block, blockIndex) in dropdown.blocks" :key="`${dropdown.id}-${blockIndex}`">
-                  <p v-if="block.type === 'paragraph'" class="animate-fade-in-up transition-all duration-300" :style="{ animationDelay: `${blockIndex * 100}ms` }">
-                    {{ block.text }}
+                <span class="sl-num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                <div>
+                  <p v-if="tab.heading !== tab.title" class="sl-label mb-2">
+                    {{ tab.heading }}
                   </p>
-                  <div v-else-if="isListBlock(block)" class="animate-fade-in-up transition-all duration-300 space-y-3" :style="{ animationDelay: `${blockIndex * 100}ms` }">
-                    <p v-if="block.label" class="text-3.5 text-[var(--primary-brown)] font-semibold tracking-wide uppercase">
-                      {{ block.label }}
-                    </p>
-                    <ul class="space-y-3">
-                      <li v-for="(item, itemIndex) in block.items" :key="item" class="flex animate-fade-in-left items-start gap-3 transition-all duration-300" :style="{ animationDelay: `${(blockIndex * 100) + (itemIndex * 50)}ms` }">
-                        <Icon :name="block.icon" class="mt-0.5 h-4 w-4 text-[var(--primary-brown)] transition-all duration-300 hover:scale-125" />
-                        <span>{{ item }}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </template>
-              </div>
-            </Transition>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Journey -->
-    <section id="journey" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-          {{ tt('Your Surrogacy Journey: Steps & Timeline', '代孕旅程：步骤与时间线') }}
-        </h2>
-        <p class="mt-4 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 200ms;">
-          {{ journeyIntro }}
-        </p>
-
-        <!-- Progress Timeline -->
-        <div class="relative mt-12">
-          <div class="absolute bottom-0 left-8 top-0 w-0.5 from-[var(--primary-brown)] via-[var(--olive-green)] to-[var(--primary-brown)] bg-gradient-to-b opacity-30" />
-          <div class="grid gap-8">
-            <div
-              v-for="(step, index) in journeySteps"
-              :key="step.title"
-              class="relative flex animate-fade-in-up items-start gap-6"
-              :style="{ animationDelay: `${index * 200}ms` }"
-            >
-              <!-- Step Number Circle -->
-              <div class="relative z-10 flex-shrink-0">
-                <div class="h-16 w-16 flex items-center justify-center border-4 border-[var(--primary-brown)] rounded-full bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl">
-                  <span class="text-2xl text-[var(--primary-brown)] font-bold">{{ index + 1 }}</span>
-                </div>
-              </div>
-
-              <!-- Step Content -->
-              <div class="flex-1 border border-[var(--olive-green)]/40 rounded-5 bg-white/95 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl">
-                <h3 class="text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                  {{ step.title }}
-                </h3>
-                <div class="mt-4 text-4.25 leading-relaxed space-y-3">
-                  <p
-                    v-for="(detail, detailIndex) in step.details" :key="detail"
-                    class="animate-fade-in-left transition-all duration-300"
-                    :style="{ animationDelay: `${(index * 200) + (detailIndex * 100)}ms` }"
-                  >
-                    {{ detail }}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-10 animate-fade-in-up text-4.5 leading-relaxed space-y-6" style="animation-delay: 1400ms;">
-          <p
-            v-for="(paragraph, index) in timelineParagraphs" :key="paragraph"
-            class="transition-all duration-300"
-            :style="{ animationDelay: `${1400 + (index * 200)}ms` }"
-          >
-            {{ paragraph }}
-          </p>
-          <p class="transition-all duration-300" style="animation-delay: 1800ms;">
-            {{ communicationParagraph }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Compensation -->
-    <section id="compensation" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <h2 class="animate-fade-in-up text-center text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-          {{ tt('Compensation & Benefits', '补偿与福利') }}
-        </h2>
-        <p class="mt-6 animate-fade-in-up text-4.25 leading-relaxed" style="animation-delay: 400ms;">
-          {{ tt('Most first-time surrogates in Southern California receive total compensation in the mid–five figures, plus structured benefits. This section explains how surrogate pay works, what is covered and how your payments are protected.', '2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案，具体按资格、获批项目和书面协议执行。本节说明补偿如何支付、涵盖哪些内容以及如何保障款项。') }}
-        </p>
-
-        <!-- Compensation Overview Cards -->
-        <div class="grid mt-12 gap-8 lg:grid-cols-3">
-          <!-- Base Compensation Card -->
-          <div class="hover:shadow-3xl animate-fade-in-up rounded-8 from-[var(--primary-brown)] to-[var(--yunda-bark)] bg-gradient-to-br p-8 text-white shadow-2xl transition-all duration-500 hover:scale-105" style="animation-delay: 300ms;">
-            <div class="mx-auto mb-6 h-16 w-16 flex items-center justify-center rounded-full bg-white/20">
-              <Icon name="radix-icons:star-filled" class="h-8 w-8 text-white" />
-            </div>
-
-            <h3 class="mb-4 text-center text-5 font-bold uppercase" >
-              {{ tt('Base Compensation', '基础补偿') }}
-            </h3>
-            <div class="mb-4 text-center">
-              <span class="text-6 font-bold">$50,000 base + estimated $11,000 support</span>
-              <p class="mt-2 text-3.5 opacity-90">
-                {{ tt('First-time packages', '首次代孕常见区间') }}
-              </p>
-            </div>
-            <p class="text-center text-4 leading-relaxed opacity-90">
-              {{ tt('Our Southern California surrogate compensation packages are milestone-based, funded through secure escrow and clearly mapped out before you begin.', '南加州代孕补偿以里程碑发放，通过安全托管支付，开始前即可清晰了解。') }}
-            </p>
-          </div>
-
-          <!-- Monthly Support Card -->
-          <div class="hover:shadow-3xl animate-fade-in-up rounded-8 from-[var(--olive-green)] to-[var(--primary-brown)] bg-gradient-to-br p-8 text-white shadow-2xl transition-all duration-500 hover:scale-105" style="animation-delay: 500ms;">
-            <div class="mx-auto mb-6 h-16 w-16 flex items-center justify-center rounded-full bg-white/20">
-              <Icon name="radix-icons:calendar" class="h-8 w-8 text-white" />
-            </div>
-            <h3 class="mb-4 text-center text-5 font-bold uppercase" >
-              {{ tt('Monthly Support', '月度支持') }}
-            </h3>
-            <div class="mb-4 text-center">
-              <span class="text-6 font-bold">{{ tt('Ongoing', '持续') }}</span>
-              <p class="mt-2 text-3.5 opacity-90">
-                {{ tt('Living stipends', '生活津贴') }}
-              </p>
-            </div>
-            <p class="text-center text-4 leading-relaxed opacity-90">
-              {{ tt('Monthly stipends for everyday costs, plus maternity clothing and travel allowances.', '每月生活津贴，含孕期服装与出行补贴。') }}
-            </p>
-          </div>
-
-          <!-- Additional Benefits Card -->
-          <div class="hover:shadow-3xl animate-fade-in-up rounded-8 from-[var(--yunda-bark)] to-[var(--olive-green)] bg-gradient-to-br p-8 text-white shadow-2xl transition-all duration-500 hover:scale-105" style="animation-delay: 700ms;">
-            <div class="mx-auto mb-6 h-16 w-16 flex items-center justify-center rounded-full bg-white/20">
-              <Icon name="radix-icons:heart" class="h-8 w-8 text-white" />
-            </div>
-            <h3 class="mb-4 text-center text-5 font-bold uppercase" >
-              {{ tt('Additional Benefits', '额外福利') }}
-            </h3>
-            <div class="mb-4 text-center">
-              <span class="text-6 font-bold">{{ tt('Comprehensive', '全面') }}</span>
-              <p class="mt-2 text-3.5 opacity-90">
-                {{ tt('Full support', '完整支持') }}
-              </p>
-            </div>
-            <p class="text-center text-4 leading-relaxed opacity-90">
-              {{ tt('Travel, childcare, bedrest support, and pumping supplies when needed.', '包含出行、托育、卧床支持及泵奶用品等。') }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Detailed Information Tabs -->
-        <div class="mt-16">
-          <div class="mb-8 flex flex-wrap animate-fade-in-up justify-center gap-4" style="animation-delay: 900ms;">
-            <button
-              v-for="(tab, index) in compensationTabs"
-              :key="tab.id"
-              type="button"
-              class="border-2 rounded-full px-6 py-3 text-3.5 font-semibold uppercase transition-all duration-300"
-              :class="activeCompensationTab === tab.id
-                ? 'border-[var(--primary-brown)] bg-[var(--primary-brown)] text-white shadow-lg'
-                : 'border-[var(--olive-green)] bg-white text-[var(--yunda-bark)] hover:border-[var(--primary-brown)] hover:bg-[var(--yunda-petal)]'"
-              :style="{ animationDelay: `${1000 + (index * 100)}ms` }"
-              @click="activeCompensationTab = tab.id"
-            >
-              {{ tab.title }}
-            </button>
-          </div>
-
-          <!-- Tab Content -->
-          <div class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-8 shadow-xl" style="animation-delay: 1200ms;">
-            <div v-if="activeCompensationTab === 'coverage'" class="space-y-6">
-              <h3 class="mb-6 text-5 text-[var(--primary-brown)] font-semibold uppercase" >
-                {{ tt('What Surrogate Compensation Covers', '补偿覆盖范围') }}
-              </h3>
-              <div class="grid gap-6 lg:grid-cols-2">
-                <div class="space-y-4">
-                  <p
-                    v-for="(paragraph, index) in compensationCoverParagraphs" :key="paragraph"
-                    class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300"
-                    :style="{ animationDelay: `${1300 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-                <div class="rounded-6 bg-[var(--yunda-petal)]/50 p-6">
-                  <h4 class="mb-4 text-4 text-[var(--primary-brown)] font-semibold uppercase">
-                    {{ tt('Typical Inclusions', '常见包含项') }}
-                  </h4>
-                  <ul class="space-y-3">
-                    <li
-                      v-for="(item, index) in typicalInclusions" :key="item"
-                      class="flex animate-fade-in-left items-start gap-3 rounded p-2 text-4 leading-relaxed transition-all duration-300 hover:bg-white/50"
-                      :style="{ animationDelay: `${1400 + (index * 50)}ms` }"
-                    >
-                      <Icon name="radix-icons:check-circled" class="mt-0.5 h-4 w-4 text-[var(--primary-brown)] transition-all duration-300 hover:scale-125" />
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div v-if="activeCompensationTab === 'payments'" class="space-y-6">
-              <h3 class="mb-6 text-5 text-[var(--primary-brown)] font-semibold uppercase" >
-                {{ tt('How Payments Work', '支付方式') }}
-              </h3>
-              <div class="grid gap-8 lg:grid-cols-2">
-                <div class="space-y-4">
-                  <p
-                    v-for="(paragraph, index) in paymentsParagraphs" :key="paragraph"
-                    class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300"
-                    :style="{ animationDelay: `${1300 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-                <div class="border border-[var(--olive-green)]/30 rounded-6 from-[var(--yunda-petal)] to-white bg-gradient-to-br p-6">
-                  <h4 class="mb-4 text-4 text-[var(--primary-brown)] font-semibold uppercase">
-                    {{ tt('Payment Timeline', '付款时间线') }}
-                  </h4>
-                  <div class="space-y-3">
-                    <div
-                      v-for="(milestone, index) in milestonesList" :key="milestone"
-                      class="flex animate-fade-in-left items-center gap-3 rounded bg-white/70 p-3 transition-all duration-300 hover:bg-white hover:shadow-md"
-                      :style="{ animationDelay: `${1400 + (index * 100)}ms` }"
-                    >
-                      <div class="h-8 w-8 flex items-center justify-center rounded-full bg-[var(--primary-brown)] text-3 text-white font-bold">
-                        {{ index + 1 }}
-                      </div>
-                      <span class="text-4">{{ milestone }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div v-if="activeCompensationTab === 'benefits'" class="space-y-6">
-              <h3 class="mb-6 text-5 text-[var(--primary-brown)] font-semibold uppercase" >
-                {{ tt('Benefits That Make Life Easier', '让生活更轻松的福利') }}
-              </h3>
-              <div class="grid gap-8 lg:grid-cols-2">
-                <div class="space-y-4">
-                  <p
-                    v-for="(paragraph, index) in benefitsIntroParagraphs" :key="paragraph"
-                    class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300"
-                    :style="{ animationDelay: `${1300 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                  <p class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300" style="animation-delay: 1400ms;">
-                    {{ benefitsClosingParagraph }}
-                  </p>
-                </div>
-                <div class="rounded-6 bg-[var(--yunda-petal)]/50 p-6">
-                  <h4 class="mb-4 text-4 text-[var(--primary-brown)] font-semibold uppercase">
-                    {{ tt('Support Examples', '支持示例') }}
-                  </h4>
-                  <ul class="space-y-3">
-                    <li
-                      v-for="(item, index) in supportExamples" :key="item"
-                      class="flex animate-fade-in-left items-start gap-3 rounded p-2 text-4 leading-relaxed transition-all duration-300 hover:bg-white/50"
-                      :style="{ animationDelay: `${1500 + (index * 50)}ms` }"
-                    >
-                      <Icon name="radix-icons:dot-filled" class="mt-1 h-3 w-3 text-[var(--primary-brown)] transition-all duration-300 hover:scale-125" />
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div v-if="activeCompensationTab === 'protection'" class="space-y-6">
-              <h3 class="mb-6 text-5 text-[var(--primary-brown)] font-semibold uppercase" >
-                {{ tt('Legal, Insurance, and Protection', '法律、保险与保障') }}
-              </h3>
-              <div class="grid gap-8 lg:grid-cols-2">
-                <div class="space-y-4">
-                  <p class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300" style="animation-delay: 1300ms;">
-                    {{ legalProtectionParagraph }}
-                  </p>
-                  <p class="animate-fade-in-left text-4.25 leading-relaxed transition-all duration-300" style="animation-delay: 1400ms;">
-                    {{ experiencedCarrierParagraph }}
-                  </p>
-                </div>
-                <div class="border border-[var(--olive-green)]/30 rounded-6 from-[var(--yunda-petal)] to-white bg-gradient-to-br p-6">
-                  <h4 class="mb-4 text-4 text-[var(--primary-brown)] font-semibold uppercase">
-                    {{ tt('Our Promise', '我们的承诺') }}
-                  </h4>
-                  <div class="space-y-4">
-                    <p
-                      v-for="(paragraph, index) in clarityParagraphs" :key="paragraph"
-                      class="animate-fade-in-left text-4 leading-relaxed transition-all duration-300"
-                      :style="{ animationDelay: `${1500 + (index * 100)}ms` }"
-                    >
+                  <h3 class="sl-h3">
+                    {{ tab.title }}
+                  </h3>
+                  <div class="mt-4 space-y-3.5">
+                    <p v-for="paragraph in tab.content" :key="paragraph" class="sl-body">
                       {{ paragraph }}
                     </p>
                   </div>
                 </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 要求与资格：左侧深色清单面板，右侧三段分隔线正文 -->
+        <section id="requirements" class="sl-band sl-band--paper scroll-mt-36">
+          <div class="sl-wrap">
+            <div class="max-w-3xl">
+              <p class="sl-eyebrow">
+                {{ pad(2) }} · {{ pageSections[1].label }}
+              </p>
+              <h2 class="sl-h2 mt-5">
+                {{ tt('Surrogate Requirements & Qualifications', '代孕妈妈要求与资格') }}
+              </h2>
+            </div>
+            <div class="grid mt-12 items-start gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-16">
+              <div>
+                <article class="sl-panel-dark sl-on-dark p-8 lg:p-11">
+                  <h3 class="sl-h3">
+                    {{ requirementDropdowns[0].title }}
+                  </h3>
+                  <div class="mt-5 space-y-5">
+                    <template v-for="(block, blockIndex) in requirementDropdowns[0].blocks" :key="`who-${blockIndex}`">
+                      <p v-if="block.type === 'paragraph'" class="sl-body">
+                        {{ block.text }}
+                      </p>
+                      <ul v-else-if="isListBlock(block)" class="list-none p-0 space-y-3.5">
+                        <li v-for="item in block.items" :key="item" class="sl-check">
+                          <Icon name="radix-icons:check-circled" class="sl-check__icon" />
+                          <span>{{ item }}</span>
+                        </li>
+                      </ul>
+                    </template>
+                  </div>
+                  <NuxtLink :to="localePath('/be-surrogate')" class="sl-btn sl-btn--primary mt-9">
+                    {{ tt('Start Application', '开始申请') }}
+                    <Icon name="radix-icons:arrow-right" class="h-4 w-4" />
+                  </NuxtLink>
+                </article>
+                <article class="mt-10 px-1 lg:mt-12">
+                  <h3 class="sl-h3">
+                    {{ requirementDropdowns[3].title }}
+                  </h3>
+                  <div class="mt-4 space-y-4">
+                    <template v-for="(block, blockIndex) in requirementDropdowns[3].blocks" :key="`beyond-${blockIndex}`">
+                      <p v-if="block.type === 'paragraph'" class="sl-body">
+                        {{ block.text }}
+                      </p>
+                    </template>
+                  </div>
+                  <!-- 2026-12-10：与要求页互链 -->
+                  <NuxtLink :to="localePath('/surrogate-requirements')" class="sl-link mt-7">
+                    {{ tt('See the full surrogate requirements', '查看完整的代孕妈妈要求') }}
+                    <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+                  </NuxtLink>
+                </article>
+              </div>
+
+              <div>
+                <article
+                  v-for="dropdown in requirementDropdowns.slice(1, 3)"
+                  :key="dropdown.id"
+                  class="sl-rule py-9 first:border-t-0 lg:py-10 first:pt-0"
+                >
+                  <h3 class="sl-h3">
+                    {{ dropdown.title }}
+                  </h3>
+                  <div class="mt-4 space-y-4">
+                    <template v-for="(block, blockIndex) in dropdown.blocks" :key="`${dropdown.id}-${blockIndex}`">
+                      <p v-if="block.type === 'paragraph'" class="sl-body">
+                        {{ block.text }}
+                      </p>
+                      <ul v-else-if="isListBlock(block)" class="grid list-none gap-x-8 gap-y-3 p-0 sm:grid-cols-2">
+                        <li v-for="item in block.items" :key="item" class="sl-check">
+                          <Icon name="radix-icons:check-circled" class="sl-check__icon" />
+                          <span>{{ item }}</span>
+                        </li>
+                      </ul>
+                    </template>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Why Yunda -->
-    <section id="why-yunda" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <h2 class="animate-fade-in-up text-8 font-semibold tracking-wide uppercase transition-all duration-700 hover:scale-105 lg:text-10" >
-          {{ tt('Why Yunda', '为什么选择 Yunda') }}
-        </h2>
-        <p class="mt-4 animate-fade-in-up text-4.5 leading-relaxed transition-all duration-500" style="animation-delay: 200ms;">
-          {{ tt('Yunda is a focused Southern California surrogacy program rather than a nationwide call center. You work with a small, local team that knows the clinics, hospitals and legal framework in this region.', 'Yunda 是扎根南加州的代孕项目，而不是全国呼叫中心。你将与熟悉本地区诊所、医院和法律体系的小型本地团队合作。') }}
-        </p>
-        <div class="mt-8 flex animate-fade-in-up justify-center" style="animation-delay: 200ms;">
-          <div class="image-placeholder max-w-160 w-full transition-all duration-500 hover:scale-105 hover:shadow-xl">
-            <picture class="block h-full w-full">
-              <source srcset="/images/pages/become-a-surrogate/local-care.webp" type="image/webp">
-              <img src="/images/pages/become-a-surrogate/local-care.jpg" :alt="tt('Why Yunda', '为什么选择 Yunda')">
-            </picture>
+        <!-- 03 步骤与时间线：通栏编号行 -->
+        <section id="journey" class="sl-band sl-band--cream scroll-mt-36">
+          <div class="sl-wrap">
+            <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p class="sl-eyebrow">
+                  {{ pad(3) }} · {{ pageSections[2].label }}
+                </p>
+                <h2 class="sl-h2 mt-5">
+                  {{ tt('The Surrogate Process: Steps & Timeline', '代孕妈妈流程：步骤与时间线') }}
+                </h2>
+              </div>
+              <p class="sl-body">
+                {{ journeyIntro }}
+              </p>
+            </div>
+
+            <ol class="mt-14 list-none p-0">
+              <li
+                v-for="(step, index) in journeySteps"
+                :key="step.title"
+                class="sl-rule grid grid-cols-[60px_1fr] items-center gap-x-4 gap-y-4 py-7 lg:grid-cols-[120px_0.82fr_1.18fr] lg:items-start lg:gap-10 lg:py-9"
+              >
+                <span class="sl-num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                <h3 class="sl-h3">
+                  {{ step.title }}
+                </h3>
+                <ul class="col-span-2 list-none p-0 lg:col-span-1 space-y-2.5">
+                  <li v-for="detail in step.details" :key="detail" class="sl-body flex items-start gap-3">
+                    <span class="sl-dot" />
+                    <span>{{ detail }}</span>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="grid mt-4 gap-6 lg:grid-cols-2">
+              <div class="sl-panel p-8 lg:p-10">
+                <Icon name="radix-icons:calendar" class="h-7 w-7 text-[#c17c45]" />
+                <div class="mt-5 space-y-3.5">
+                  <p v-for="paragraph in timelineParagraphs" :key="paragraph" class="sl-body">
+                    {{ paragraph }}
+                  </p>
+                </div>
+              </div>
+              <div class="sl-panel p-8 lg:p-10">
+                <Icon name="radix-icons:chat-bubble" class="h-7 w-7 text-[#c17c45]" />
+                <p class="sl-body mt-5">
+                  {{ communicationParagraph }}
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="grid mt-10 gap-8 lg:grid-cols-2">
-          <div
-            v-for="(pillar, index) in yundaPillars"
-            :key="pillar.title"
-            class="animate-fade-in-up border border-[var(--primary-brown)]/30 rounded-5 bg-white/90 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-[var(--yunda-petal)]/60 hover:shadow-xl hover:-translate-y-2"
-            :style="{ animationDelay: `${400 + (index * 200)}ms` }"
-          >
-            <h3 class="text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-              {{ pillar.title }}
-            </h3>
-            <p class="mt-3 text-4.25 leading-relaxed transition-all duration-300">
-              {{ pillar.body }}
+        </section>
+
+        <!-- 04 补偿与福利：深色版块 + 大号金额 -->
+        <section id="compensation" class="sl-band sl-band--dark scroll-mt-36">
+          <span class="sl-rings top-24 hidden -left-72 lg:block" aria-hidden="true" />
+          <div class="sl-wrap relative">
+            <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p class="sl-eyebrow">
+                  {{ pad(4) }} · {{ pageSections[3].label }}
+                </p>
+                <h2 class="sl-h2 mt-5">
+                  {{ tt('Compensation & Benefits', '补偿与福利') }}
+                </h2>
+              </div>
+              <p class="sl-body">
+                {{ tt('This section explains how surrogate pay works in Southern California, what is covered and how your payments are protected.', '2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案，具体按资格、获批项目和书面协议执行。本节说明补偿如何支付、涵盖哪些内容以及如何保障款项。') }}
+              </p>
+            </div>
+
+            <div class="sl-rule grid mt-14 gap-12 pt-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-20 lg:pt-16">
+              <div>
+                <h3 class="sl-label">
+                  {{ tt('Base Compensation', '基础补偿') }}
+                </h3>
+                <p class="mt-5 font-semibold font-display">
+                  <span class="block text-[76px] leading-[0.9] lg:text-[132px]">$50,000</span>
+                  <span class="mt-4 block text-[22px] text-[#e3b287] leading-snug lg:text-[30px]">{{ tt('base + estimated $11,000 support', '基础补偿 + 预估 $11,000 福利支持') }}</span>
+                </p>
+                <p class="sl-label mt-7">
+                  {{ tt('First-time packages', '首次代孕常见区间') }}
+                </p>
+                <p class="sl-body mt-3 max-w-xl">
+                  {{ tt('Our Southern California surrogate compensation packages are milestone-based, funded through secure escrow and clearly mapped out before you begin.', '南加州代孕补偿以里程碑发放，通过安全托管支付，开始前即可清晰了解。') }}
+                </p>
+              </div>
+              <div>
+                <div class="pb-8">
+                  <div class="flex items-center gap-3">
+                    <Icon name="radix-icons:calendar" class="h-5 w-5 text-[#e3b287]" />
+                    <h3 class="sl-label">
+                      {{ tt('Monthly Support', '月度支持') }}
+                    </h3>
+                  </div>
+                  <p class="mt-4 text-[34px] font-semibold leading-none font-display lg:text-[42px]">
+                    {{ tt('Ongoing', '持续') }}
+                  </p>
+                  <p class="mt-3 text-[14px] text-[#faf1e0]/70 font-bold">
+                    {{ tt('Living stipends', '生活津贴') }}
+                  </p>
+                  <p class="sl-body mt-2">
+                    {{ tt('Monthly stipends for everyday costs, plus maternity clothing and travel allowances.', '每月生活津贴，含孕期服装与出行补贴。') }}
+                  </p>
+                </div>
+                <div class="sl-rule pt-8">
+                  <div class="flex items-center gap-3">
+                    <Icon name="radix-icons:heart" class="h-5 w-5 text-[#e3b287]" />
+                    <h3 class="sl-label">
+                      {{ tt('Additional Benefits', '额外福利') }}
+                    </h3>
+                  </div>
+                  <p class="mt-4 text-[34px] font-semibold leading-none font-display lg:text-[42px]">
+                    {{ tt('Comprehensive', '全面') }}
+                  </p>
+                  <p class="mt-3 text-[14px] text-[#faf1e0]/70 font-bold">
+                    {{ tt('Full support', '完整支持') }}
+                  </p>
+                  <p class="sl-body mt-2">
+                    {{ tt('Travel, childcare, bedrest support, and pumping supplies when needed.', '包含出行、托育、卧床支持及泵奶用品等。') }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid mt-16 gap-px overflow-hidden rounded-[28px] bg-[#faf1e0]/16 lg:grid-cols-2">
+              <!-- Coverage -->
+              <article class="bg-[#33200f] p-8 lg:p-11">
+                <p class="sl-label">
+                  {{ compensationTabs[0].title }}
+                </p>
+                <h3 class="sl-h3 mt-3">
+                  {{ tt('What Surrogate Compensation Covers', '补偿覆盖范围') }}
+                </h3>
+                <div class="mt-4 space-y-3.5">
+                  <p v-for="paragraph in compensationCoverParagraphs" :key="paragraph" class="sl-body">
+                    {{ paragraph }}
+                  </p>
+                </div>
+                <h4 class="sl-label mt-7">
+                  {{ tt('Typical Inclusions', '常见包含项') }}
+                </h4>
+                <ul class="mt-4 list-none p-0 space-y-3">
+                  <li v-for="item in typicalInclusions" :key="item" class="sl-check">
+                    <Icon name="radix-icons:check-circled" class="sl-check__icon" />
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Payments -->
+              <article class="bg-[#33200f] p-8 lg:p-11">
+                <p class="sl-label">
+                  {{ compensationTabs[1].title }}
+                </p>
+                <h3 class="sl-h3 mt-3">
+                  {{ tt('How Payments Work', '支付方式') }}
+                </h3>
+                <div class="mt-4 space-y-3.5">
+                  <p v-for="paragraph in paymentsParagraphs" :key="paragraph" class="sl-body">
+                    {{ paragraph }}
+                  </p>
+                </div>
+                <h4 class="sl-label mt-7">
+                  {{ tt('Payment Timeline', '付款时间线') }}
+                </h4>
+                <ol class="mt-4 list-none p-0 space-y-3">
+                  <li v-for="(milestone, index) in milestonesList" :key="milestone" class="flex items-baseline gap-4 text-[15px] font-semibold leading-[1.5]">
+                    <span class="w-7 shrink-0 text-[20px] text-[#e3b287] font-semibold leading-none font-display">{{ pad(index + 1) }}</span>
+                    <span>{{ milestone }}</span>
+                  </li>
+                </ol>
+              </article>
+
+              <!-- Benefits -->
+              <article class="bg-[#33200f] p-8 lg:p-11">
+                <p class="sl-label">
+                  {{ compensationTabs[2].title }}
+                </p>
+                <h3 class="sl-h3 mt-3">
+                  {{ tt('Benefits That Make Life Easier', '让生活更轻松的福利') }}
+                </h3>
+                <div class="mt-4 space-y-3.5">
+                  <p v-for="paragraph in benefitsIntroParagraphs" :key="paragraph" class="sl-body">
+                    {{ paragraph }}
+                  </p>
+                  <p class="sl-body">
+                    {{ benefitsClosingParagraph }}
+                  </p>
+                </div>
+                <h4 class="sl-label mt-7">
+                  {{ tt('Support Examples', '支持示例') }}
+                </h4>
+                <ul class="mt-4 list-none p-0 space-y-3">
+                  <li v-for="item in supportExamples" :key="item" class="sl-check">
+                    <Icon name="radix-icons:check-circled" class="sl-check__icon" />
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Protection -->
+              <article class="bg-[#33200f] p-8 lg:p-11">
+                <p class="sl-label">
+                  {{ compensationTabs[3].title }}
+                </p>
+                <h3 class="sl-h3 mt-3">
+                  {{ tt('Legal, Insurance, and Protection', '法律、保险与保障') }}
+                </h3>
+                <div class="mt-4 space-y-3.5">
+                  <p class="sl-body">
+                    {{ legalProtectionParagraph }}
+                  </p>
+                  <p class="sl-body">
+                    {{ experiencedCarrierParagraph }}
+                  </p>
+                </div>
+                <h4 class="sl-label mt-7">
+                  {{ tt('Our Promise', '我们的承诺') }}
+                </h4>
+                <div class="mt-4 space-y-3.5">
+                  <p v-for="paragraph in clarityParagraphs" :key="paragraph" class="sl-body">
+                    {{ paragraph }}
+                  </p>
+                </div>
+              </article>
+            </div>
+            <!-- 2026-12-10：按映射方案决定 10，与补偿页互链 -->
+            <NuxtLink :to="localePath('/surrogate-compensation')" class="sl-link mt-10">
+              {{ tt('See the full surrogate compensation guide', '查看完整的代孕妈妈补偿指南') }}
+              <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+            </NuxtLink>
+          </div>
+        </section>
+
+        <!-- 05 南加州服务地区：大字地名列表；与全州页 /become-surrogate-california 互链 -->
+        <section id="areas" class="sl-band sl-band--sky scroll-mt-36">
+          <div class="sl-wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <p class="sl-eyebrow">
+                {{ pad(5) }} · {{ pageSections[4].label }}
+              </p>
+              <h2 class="sl-h2 mt-5">
+                {{ tt('Where in Southern California You Can Be a Surrogate', '在南加州哪些地区可以成为代孕妈妈') }}
+              </h2>
+              <p class="sl-body mt-6">
+                {{ tt('Yunda Surrogacy reviews applications from surrogates across Southern California, including Los Angeles, Orange County, San Diego, and the Inland Empire cities of Riverside, Temecula, San Bernardino and Corona.', 'Yunda Surrogacy（孕达代孕）接受南加州各地代孕妈妈的申请，包括洛杉矶、橙县、圣地亚哥，以及内陆帝国的河滨（Riverside）、特曼库拉（Temecula）、圣贝纳迪诺和科罗纳。') }}
+              </p>
+              <p class="sl-body mt-3.5">
+                {{ tt('You don’t need to live next to a fertility clinic. If you can travel for key appointments, our team coordinates local monitoring, travel arrangements and reimbursements.', '你无需居住在生殖诊所附近。只要可以配合关键就诊出行，我们会协调本地监测、出行安排与费用报销。') }}
+              </p>
+              <div class="sl-rule mt-9 pt-7">
+                <p class="sl-body">
+                  {{ tt('Live elsewhere in California?', '住在加州其他地区？') }}
+                </p>
+                <NuxtLink :to="localePath('/become-surrogate-california')" class="sl-link mt-3">
+                  {{ tt('See the statewide guide: Become a Surrogate in California', '查看全州指南：在加州成为代孕妈妈') }}
+                  <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+                </NuxtLink>
+              </div>
+            </div>
+            <ul class="list-none self-center p-0">
+              <li
+                v-for="area in serviceAreas"
+                :key="area.name"
+                class="sl-rule flex items-baseline justify-between gap-6 py-5 first:border-t-0 lg:py-6"
+              >
+                <span class="text-[30px] font-semibold leading-none font-display lg:text-[42px]">{{ area.name }}</span>
+                <span v-if="area.region" class="sl-label shrink-0 text-right">{{ area.region }}</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 06 为什么选择 Yunda：错位描边照片 + 四条编号 -->
+        <section id="why-yunda" class="sl-band sl-band--paper scroll-mt-36">
+          <div class="sl-wrap">
+            <div class="grid items-center gap-12 lg:grid-cols-[0.96fr_1.04fr] lg:gap-20">
+              <div class="sl-frame sl-frame--left ml-5">
+                <picture class="block">
+                  <source srcset="/images/pages/become-a-surrogate/local-care.webp" type="image/webp">
+                  <img
+                    src="/images/pages/become-a-surrogate/local-care.jpg"
+                    :alt="tt('Why Yunda Surrogacy', '为什么选择 Yunda Surrogacy')"
+                    width="1280"
+                    height="722"
+                    class="sl-photo aspect-[4/3]"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <div>
+                <p class="sl-eyebrow">
+                  {{ pad(6) }} · {{ pageSections[5].label }}
+                </p>
+                <h2 class="sl-h2 mt-5">
+                  {{ tt('Why Yunda Surrogacy', '为什么选择 Yunda Surrogacy') }}
+                </h2>
+                <p class="sl-lead mt-6 text-[#3c2415]/85">
+                  {{ tt('Yunda Surrogacy is a focused Southern California surrogacy program rather than a nationwide call center. You work with a small, local team that knows the clinics, hospitals and legal framework in this region.', 'Yunda Surrogacy 是扎根南加州的代孕项目，而不是全国呼叫中心。你将与熟悉本地区诊所、医院和法律体系的小型本地团队合作。') }}
+                </p>
+              </div>
+            </div>
+            <div class="grid mt-16 gap-x-16 md:grid-cols-2 lg:mt-20">
+              <article
+                v-for="(pillar, index) in yundaPillars"
+                :key="pillar.title"
+                class="sl-rule py-9 lg:py-10"
+              >
+                <span class="text-[22px] text-[#a8652f] font-semibold leading-none font-display" aria-hidden="true">{{ pad(index + 1) }}</span>
+                <h3 class="sl-h3 mt-3">
+                  {{ pillar.title }}
+                </h3>
+                <p class="sl-body mt-4">
+                  {{ pillar.body }}
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 结尾 CTA -->
+      <section class="sl-band sl-band--dark text-center">
+        <span class="sl-rings left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
+        <div class="sl-wrap relative">
+          <div class="mx-auto max-w-3xl">
+            <h2 class="sl-h2">
+              {{ tt('Ready to Carry with Confidence?', '准备好自信开启代孕之旅？') }}
+            </h2>
+            <p class="sl-lead mx-auto mt-6 max-w-2xl text-[#faf1e0]/85">
+              {{ tt('Start with a plan that centers your voice, honors your experience, and delivers for the family you choose to help.', '从一个以你为中心、尊重你的经验、并帮助你所选择家庭的计划开始。') }}
             </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+              <NuxtLink :to="localePath('/be-surrogate')" class="sl-btn sl-btn--primary">
+                {{ tt('Start Application', '开始申请') }}
+                <Icon name="radix-icons:arrow-right" class="h-4 w-4" />
+              </NuxtLink>
+              <NuxtLink :to="localePath('/journey')" class="sl-btn sl-btn--ghost">
+                {{ tt('Explore the Journey', '了解流程') }}
+              </NuxtLink>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="relative overflow-hidden bg-[var(--yunda-bark)] py-18 text-white">
-      <div class="pointer-events-none absolute inset-0">
-        <div class="absolute left-1/4 top-0 h-60 w-60 animate-pulse rounded-full bg-[var(--primary-brown)]/40 blur-[160px]" />
-        <div class="absolute bottom-0 right-1/5 h-48 w-48 animate-pulse rounded-full bg-[var(--olive-green)]/50 blur-[140px]" style="animation-delay: 1s;" />
-      </div>
-      <div class="relative mx-auto max-w-260 px-5 text-center">
-        <h2 class="animate-fade-in-up text-8 font-semibold tracking-wide uppercase transition-all duration-700 hover:scale-105 lg:text-10" >
-          {{ tt('Ready to Carry with Confidence?', '准备好自信开启代孕之旅？') }}
-        </h2>
-        <p class="mt-4 animate-fade-in-up text-4.5 leading-relaxed transition-all duration-500" style="animation-delay: 200ms;">
-          {{ tt('Start with a plan that centers your voice, honors your experience, and delivers for the family you choose to help.', '从一个以你为中心、尊重你的经验、并帮助你所选择家庭的计划开始。') }}
-        </p>
-        <div class="mt-8 flex flex-wrap animate-fade-in-up justify-center gap-4" style="animation-delay: 400ms;">
-          <NuxtLink
-            to="/be-surrogate"
-            class="rounded-full bg-white px-6 py-3 text-3.5 text-[var(--yunda-bark)] font-semibold uppercase transition-all duration-300 hover:scale-110 hover:bg-[var(--yunda-petal)] hover:shadow-xl"
-          >
-            {{ tt('Start Application', '开始申请') }}
-          </NuxtLink>
-          <NuxtLink
-            to="/journey"
-            class="border border-white rounded-full px-6 py-3 text-3.5 text-white font-semibold uppercase transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:shadow-xl"
-          >
-            {{ tt('Explore the Journey', '了解流程') }}
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <AppFooter />
   </div>
 </template>
 
-<style scoped>
-.image-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-  border: 2px dashed rgba(169, 108, 66, 0.5);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.6);
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
-}
-
-/* Custom Animation Classes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-left {
-  animation: fadeInLeft 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-right {
-  animation: fadeInRight 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-/* Smooth scrolling for better UX */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Enhanced hover effects */
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-/* Improved focus states for accessibility */
-button:focus,
-a:focus {
-  outline: 2px solid var(--primary-brown);
-  outline-offset: 2px;
-}
-
-/* Better mobile responsiveness */
-@media (max-width: 768px) {
-  .animate-fade-in-up,
-  .animate-fade-in-left,
-  .animate-fade-in-right {
-    animation-duration: 0.6s;
-  }
-}
-</style>
+<style src="@/assets/css/surrogate-landing.css"></style>

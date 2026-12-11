@@ -2,7 +2,7 @@
 
 Canonical page: https://www.yundasurrogacy.com/surrogate-requirements
 Application page: https://www.yundasurrogacy.com/be-surrogate
-Last updated: 2026-06-29
+Last updated: 2026-12-10
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary
@@ -21,11 +21,10 @@ Surrogate requirements are the baseline medical, pregnancy-history, lifestyle, l
 
 Common preliminary surrogate requirements may include:
 
-- Age within the program or clinic requirement range.
-- At least one prior full-term pregnancy.
-- No major pregnancy complications in the candidate's history.
-- BMI within program or clinic guidelines.
-- U.S. citizenship, permanent residency, or other identity status accepted by the program.
+- Age 21–38 for most Yunda Surrogacy surrogate candidates, subject to clinic review.
+- At least one full-term pregnancy with no major complications.
+- BMI under 32, subject to clinic review.
+- U.S. citizenship or permanent residency.
 - No smoking, vaping, recreational drug use, or other disqualifying lifestyle risks.
 - Ability to attend medical, legal, psychological, and screening appointments.
 - Willingness to complete OB record review, background review, psychological screening, clinic clearance, legal review, and insurance review.
@@ -36,7 +35,7 @@ Some factors may delay or prevent approval, depending on clinic and program revi
 
 - Recent major pregnancy complications.
 - OB records or medical history that do not meet clinic requirements.
-- BMI outside the program or clinic range.
+- BMI of 32 or higher.
 - Current smoking, vaping, recreational drug use, or related health risks.
 - Legal or practical restrictions in the candidate's state.
 - Inability to complete required appointments, communication, travel, screening, or legal steps.

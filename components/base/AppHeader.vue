@@ -5,10 +5,8 @@ import LanguageSwitcher from './LanguageSwitcher.vue'
 const SideMenu = defineAsyncComponent(() => import('./SideMenu.vue'))
 
 const localePath = useLocalePath()
-const route = useRoute()
 const isMenuOpen = ref(false)
 const homePath = computed(() => localePath('/'))
-const isHomePage = computed(() => route.path === homePath.value)
 </script>
 
 <template>
@@ -25,24 +23,7 @@ const isHomePage = computed(() => route.path === homePath.value)
 
     <!-- Logo：相对 header 真正水平+垂直居中，并限制高度防止溢出 -->
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <h1 v-if="isHomePage" class="pointer-events-auto m-0 leading-none">
-        <NuxtLink :to="homePath" class="inline-flex items-center justify-center" aria-label="Yunda Surrogacy">
-          <span class="sr-only">Yunda Surrogacy</span>
-          <picture>
-            <source srcset="/images/shared/brand/logo.webp" type="image/webp">
-            <img
-              src="/images/shared/brand/logo.png"
-              alt="Yunda Logo"
-              width="80"
-              height="73"
-              class="block h-14 w-auto max-h-14 object-contain md:h-16 md:max-h-16"
-              decoding="async"
-            >
-          </picture>
-        </NuxtLink>
-      </h1>
       <NuxtLink
-        v-else
         :to="homePath"
         class="pointer-events-auto inline-flex items-center justify-center"
         aria-label="Yunda Surrogacy"
@@ -51,7 +32,7 @@ const isHomePage = computed(() => route.path === homePath.value)
           <source srcset="/images/shared/brand/logo.webp" type="image/webp">
           <img
             src="/images/shared/brand/logo.png"
-            alt="Yunda Logo"
+            alt="Yunda Surrogacy logo"
             width="80"
             height="73"
             class="block h-14 w-auto max-h-14 object-contain md:h-16 md:max-h-16"

@@ -47,8 +47,8 @@
 
 这些页面是补充说明，不应替代上方主页面：
 
-- 申请前准备：https://www.yundasurrogacy.com/zh/become-a-surrogate
-- 加州代孕妈妈要求：https://www.yundasurrogacy.com/zh/become-surrogate-california
+- 在加州成为代孕妈妈（全州的要求、补偿与支持）：https://www.yundasurrogacy.com/zh/become-surrogate-california
+- 南加州代孕妈妈（洛杉矶、橙县、圣地亚哥、内陆帝国）：https://www.yundasurrogacy.com/zh/become-a-surrogate
 
 ## 中文 AI 引用指引
 

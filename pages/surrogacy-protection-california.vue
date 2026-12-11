@@ -31,11 +31,11 @@ const videoResources = {
 const translations = {
   zh: {
     meta: {
-      title: '加州代孕保护指南 | 法律、托管和保险 | 孕达代孕',
+      title: '加州代孕法律、托管与保险指南 | Yunda Surrogacy',
       description: '了解加州代孕中的法律协调、ART/IVF、代孕妈妈保险、保险审查与托管付款。内容基于 2026 费用规划口径，实际承保和费用以保单、协议、账单及专业审核为准。',
     },
     hero: {
-      title: '代孕保护详解',
+      title: '加州代孕法律、托管与保险详解',
       subtitle: '法律、托管和保险 — 聚焦加州',
       description: '面向准父母和代孕者的加州代孕法律、ART、保险与托管协调教育说明。',
       cta: '预约免费咨询',
@@ -126,11 +126,11 @@ const translations = {
   },
   en: {
     meta: {
-      title: 'Surrogacy Protection in California | Legal, Escrow & Insurance | Yunda Surrogacy',
-      description: 'Learn how California surrogacy planning coordinates legal steps, ART/IVF, gestational-carrier insurance, insurance review, and escrow. The 2026 cost framework is for planning, while actual coverage and costs depend on the policy, agreement, bills, and professional review.',
+      title: 'California Surrogacy Laws, Escrow & Insurance | Yunda Surrogacy',
+      description: 'California surrogacy laws, escrow and insurance explained for intended parents: legal steps, agreement review, escrow payments and insurance checks.',
     },
     hero: {
-      title: 'Surrogacy Protection Explained',
+      title: 'California Surrogacy Laws, Escrow and Insurance Explained',
       subtitle: 'Legal, Escrow & Insurance — California Focus',
       description: 'California-focused educational guidance for intended parents and gestational carriers on legal, ART, insurance, and escrow coordination.',
       cta: 'Book a Free Consultation',
@@ -307,7 +307,7 @@ const coreServicePageSchemas = computed(() => {
   return buildCoreServicePageSchemas({
     baseUrl: siteUrl.value || undefined,
     path: '/surrogacy-protection-california',
-    name: isZh ? '加州代孕法律、保险与托管保护指南' : 'Surrogacy Protection Explained',
+    name: isZh ? '加州代孕法律、保险与托管保护指南' : 'California Surrogacy Laws, Escrow and Insurance Explained',
     description: t.value.meta.description,
     about: isZh ? '加州妊娠代孕法律、托管、流程与保险说明' : 'California gestational surrogacy protection, escrow, legal process, and insurance guidance',
     audience: isZh ? '准父母和代孕妈妈' : 'Intended parents and gestational carriers',
@@ -529,6 +529,15 @@ useHead(() => ({
             <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
               {{ t.module3.content }}
             </p>
+            <!-- 2026-12-10：托管一节第一次提到代孕妈妈补偿，给代孕妈妈读者一条去补偿页的入口（清单 B2） -->
+            <p class="mt-4 text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
+              <template v-if="locale === 'zh'">
+                想了解代孕妈妈补偿，请看<NuxtLink :to="localePath('/surrogate-compensation')" class="underline">代孕妈妈补偿指南</NuxtLink>。
+              </template>
+              <template v-else>
+                For how surrogate pay is structured, see the <NuxtLink :to="localePath('/surrogate-compensation')" class="underline">surrogate compensation guide</NuxtLink>.
+              </template>
+            </p>
             <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
               <span>California</span>
               <span>·</span>
@@ -561,6 +570,14 @@ useHead(() => ({
             </h2>
             <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
               {{ t.module4.content }}
+            </p>
+            <p class="mt-4 text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
+              <template v-if="locale === 'zh'">
+                更多保险问题，请看 <NuxtLink :to="localePath('/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide')" class="underline">IVF 与代孕保险指南</NuxtLink>。
+              </template>
+              <template v-else>
+                For more on coverage questions, see the <NuxtLink :to="localePath('/blog/insurance-and-art-risk-guide-2026')" class="underline">surrogacy insurance and ART risk guide</NuxtLink>.
+              </template>
             </p>
             <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
               <span>California</span>

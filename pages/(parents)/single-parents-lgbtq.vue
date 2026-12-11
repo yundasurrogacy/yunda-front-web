@@ -49,7 +49,7 @@ const translations = {
   en: {
     seoTitle: 'California LGBTQ+ & Gay Surrogacy Agency | Yunda Surrogacy',
     seoDescription:
-      'LGBTQ-friendly California surrogacy agency support for gay couples, same-sex parents, lesbian couples, and single intended parents, including donor planning, surrogate matching, insurance review, and parentage coordination.',
+      'LGBTQ-friendly California surrogacy agency for gay couples, same-sex parents and single intended parents: donor planning, matching and parentage steps.',
     heroEyebrow: 'California LGBTQ+ surrogacy agency · Gay, same-sex and single parent support',
     heroTitle: 'California LGBTQ+, Gay & Same-Sex Surrogacy Support',
     heroBody:
@@ -82,8 +82,8 @@ const translations = {
         body: 'Kayla Luo, Vice President, North America',
       },
       {
-        title: 'Yunda\'s role',
-        body: 'Yunda provides education, coordination, bilingual communication and case-management support for intended parents. Legal, medical, insurance, escrow and IVF treatment decisions should be confirmed with the relevant qualified professionals.',
+        title: 'Yunda Surrogacy\'s role',
+        body: 'Yunda Surrogacy provides education, coordination, bilingual communication and case-management support for intended parents. Legal, medical, insurance, escrow and IVF treatment decisions should be confirmed with the relevant qualified professionals.',
       },
       {
         title: 'Best for',
@@ -96,7 +96,7 @@ const translations = {
     audienceCards: [
       {
         title: 'Gay Dads and Male Couples',
-        body: 'For gay surrogacy in California, many families need donor egg planning, embryo creation, surrogate matching, legal parentage coordination, insurance review and a birth plan that supports both dads from the start. Yunda helps organize these moving parts so your first steps feel clear rather than scattered.',
+        body: 'For gay surrogacy in California, many families need donor egg planning, embryo creation, surrogate matching, legal parentage coordination, insurance review and a birth plan that supports both dads from the start. Yunda Surrogacy helps organize these moving parts so your first steps feel clear rather than scattered.',
       },
       {
         title: 'Lesbian Couples and Two-Mom Families',
@@ -108,16 +108,16 @@ const translations = {
       },
       {
         title: 'Single Mothers and Solo Intended Parents',
-        body: 'Single parent surrogacy may include embryo review, donor sperm planning, medical coordination, insurance review and a clear support plan for pregnancy updates and birth. Yunda helps single intended parents understand what to prepare and which professionals should be involved.',
+        body: 'Single parent surrogacy may include embryo review, donor sperm planning, medical coordination, insurance review and a clear support plan for pregnancy updates and birth. Yunda Surrogacy helps single intended parents understand what to prepare and which professionals should be involved.',
       },
     ],
     changesTitle: 'What Changes When Your Path Is LGBTQ+ or Single Parent Surrogacy?',
     changesIntro:
-      'The medical, legal and emotional questions are often more specific: donor genetics, who is listed as a parent, how matching conversations should happen, what insurance review is needed, and what documents must be ready before birth. Yunda keeps these decisions organized while your legal, medical, insurance and escrow professionals handle the decisions within their fields.',
+      'The medical, legal and emotional questions are often more specific: donor genetics, who is listed as a parent, how matching conversations should happen, what insurance review is needed, and what documents must be ready before birth. Yunda Surrogacy keeps these decisions organized while your legal, medical, insurance and escrow professionals handle the decisions within their fields.',
     changesSections: [
       {
         title: 'Donor and Embryo Planning Comes Earlier',
-        body: 'Gay couples, single fathers and some same-sex parents often need donor egg planning before matching can move forward. Lesbian couples may compare reciprocal IVF, donor sperm, one partner\'s eggs, donor eggs or existing embryos. Yunda helps coordinate the conversation between intended parents, donor resources and IVF clinics so the medical plan and matching plan stay aligned.',
+        body: 'Gay couples, single fathers and some same-sex parents often need donor egg planning before matching can move forward. Lesbian couples may compare reciprocal IVF, donor sperm, one partner\'s eggs, donor eggs or existing embryos. Yunda Surrogacy helps coordinate the conversation between intended parents, donor resources and IVF clinics so the medical plan and matching plan stay aligned.',
         links: [
           { label: 'donor egg planning', to: '/egg-donation' },
           { label: 'IVF clinic coordination', to: '/partner-ivf-clinics' },
@@ -125,7 +125,7 @@ const translations = {
       },
       {
         title: 'Parentage Planning Is Not an Afterthought',
-        body: 'Questions like "Can both dads be on the birth certificate in California?", "Can both moms be recognized?", or "Can a single intended parent establish parentage?" should be discussed early with qualified legal professionals. Yunda coordinates timing, documents, insurance review and escrow planning around that legal work so parentage planning is not left until the end.',
+        body: 'Questions like "Can both dads be on the birth certificate in California?", "Can both moms be recognized?", or "Can a single intended parent establish parentage?" should be discussed early with qualified legal professionals. Yunda Surrogacy coordinates timing, documents, insurance review and escrow planning around that legal work so parentage planning is not left until the end.',
         links: [
           { label: 'parentage and protection planning', to: '/surrogacy-protection-california' },
         ],
@@ -140,12 +140,12 @@ const translations = {
     ],
     serviceTitle: 'California LGBTQ+ Surrogacy Support Across Los Angeles, the Bay Area and Beyond',
     serviceBody:
-      'Yunda works with intended parents comparing LGBTQ+ surrogacy agency options in California, including families searching for gay surrogacy in Los Angeles, same-sex surrogacy agency support in Los Angeles, Bay Area gay surrogacy, San Francisco gay surrogacy, San Jose gay surrogacy and Southern California surrogacy for gay parents. The specific clinic, legal and insurance pathway depends on your embryos, donor needs, surrogate match, residence, and where the professional teams are located.',
+      'Yunda Surrogacy works with intended parents comparing LGBTQ+ surrogacy agency options in California, including families searching for gay surrogacy in Los Angeles, same-sex surrogacy agency support in Los Angeles, Bay Area gay surrogacy, San Francisco gay surrogacy, San Jose gay surrogacy and Southern California surrogacy for gay parents. The specific clinic, legal and insurance pathway depends on your embryos, donor needs, surrogate match, residence, and where the professional teams are located.',
     serviceNote:
       'This page is not a separate city page for Los Angeles, San Francisco or San Jose. It is a California-focused LGBTQ+ and single parent surrogacy guide.',
     serviceMapAlt: 'California map highlighting San Francisco, San Jose, Los Angeles and San Diego',
     pathTitle: 'A Practical Planning Path Before Matching Begins',
-    pathIntroBefore: 'For the full step-by-step surrogacy process, use Yunda\'s ',
+    pathIntroBefore: 'For the full step-by-step surrogacy process, use Yunda Surrogacy\'s ',
     pathIntroLink: 'process guide',
     pathIntroAfter:
       '. Here, the focus is the LGBTQ+ and single parent planning path that helps your team prepare before contracts, embryo transfer and birth.',
@@ -190,7 +190,7 @@ const translations = {
       },
       {
         title: 'Support Continues After the Match',
-        body: 'A match is not the end of coordination. Yunda helps organize pregnancy updates, milestone communication, birth planning and respectful support for both intended parents and the surrogate.',
+        body: 'A match is not the end of coordination. Yunda Surrogacy helps organize pregnancy updates, milestone communication, birth planning and respectful support for both intended parents and the surrogate.',
       },
     ],
     costTitle: 'Cost and Insurance Variables for LGBTQ+ and Gay Surrogacy',
@@ -206,9 +206,9 @@ const translations = {
     ],
     costNoteTitle: 'Insurance Note',
     costInsuranceNote:
-      'Gay surrogate insurance questions should be reviewed early. Insurance review may affect budget planning, surrogate match readiness and pre-transfer timing. Yunda coordinates insurance review context, while coverage decisions should be confirmed with qualified insurance professionals.',
+      'Gay surrogate insurance questions should be reviewed early. Insurance review may affect budget planning, surrogate match readiness and pre-transfer timing. Yunda Surrogacy coordinates insurance review context, while coverage decisions should be confirmed with qualified insurance professionals.',
     costCta: 'See Full Cost Breakdown',
-    guidesTitle: 'Use the Right Yunda Guide for the Next Question',
+    guidesTitle: 'Use the Right Yunda Surrogacy Guide for the Next Question',
     guidesIntro:
       'To keep this page focused, detailed process, cost, legal, IVF and donor questions live on their own source-of-truth pages.',
     eventTitle: 'Yunda Surrogacy at MHB New York 2026',
@@ -217,7 +217,7 @@ const translations = {
     eventCta: 'Read the event recap',
     twoDadsTitle: 'How Does Surrogacy Work for Two Dads?',
     twoDadsAnswer:
-      'Surrogacy for two dads usually uses a donor egg, IVF and a gestational carrier. After the fathers discuss genetic options with an IVF clinic, eggs are retrieved from a screened donor and fertilized with sperm from one father or, in separate embryos, potentially each father. The clinic creates and evaluates the embryos. A gestational carrier is then screened and matched; she does not provide the egg. Before medication or embryo transfer, the parties complete the independent legal review, insurance analysis and financial or escrow planning required for their arrangement. After transfer, the carrier directs her own medical care while the clinic and obstetric team manage treatment and pregnancy. Legal counsel plans parentage and birth documents for the relevant jurisdictions. The exact order varies by embryo status, donor arrangements, clinic readiness, match, state law and insurance. Yunda coordinates information and handoffs; qualified professionals make medical, legal, insurance and escrow decisions.',
+      'Surrogacy for two dads usually uses a donor egg, IVF and a gestational carrier. After the fathers discuss genetic options with an IVF clinic, eggs are retrieved from a screened donor and fertilized with sperm from one father or, in separate embryos, potentially each father. The clinic creates and evaluates the embryos. A gestational carrier is then screened and matched; she does not provide the egg. Before medication or embryo transfer, the parties complete the independent legal review, insurance analysis and financial or escrow planning required for their arrangement. After transfer, the carrier directs her own medical care while the clinic and obstetric team manage treatment and pregnancy. Legal counsel plans parentage and birth documents for the relevant jurisdictions. The exact order varies by embryo status, donor arrangements, clinic readiness, match, state law and insurance. Yunda Surrogacy coordinates information and handoffs; qualified professionals make medical, legal, insurance and escrow decisions.',
     twoDadsBranchTitle: 'The five planning branches to resolve before transfer',
     twoDadsBranches: [
       {
@@ -316,24 +316,24 @@ const translations = {
       },
       {
         q: 'How much does LGBTQ+ or gay surrogacy cost in California?',
-        a: 'Costs vary by IVF needs, donor eggs or donor sperm, surrogate-related costs, legal work, insurance review, escrow, travel and agency coordination. Yunda\'s cost guide should be used for the detailed budget breakdown.',
+        a: 'Costs vary by IVF needs, donor eggs or donor sperm, surrogate-related costs, legal work, insurance review, escrow, travel and agency coordination. Yunda Surrogacy\'s cost guide should be used for the detailed budget breakdown.',
       },
       {
         q: 'What should I know about gay surrogate insurance?',
-        a: 'Insurance review should happen before transfer planning is finalized. Coverage questions may affect the budget, surrogate match readiness and timing. Yunda can coordinate insurance review context, while coverage decisions should be confirmed with qualified insurance professionals.',
+        a: 'Insurance review should happen before transfer planning is finalized. Coverage questions may affect the budget, surrogate match readiness and timing. Yunda Surrogacy can coordinate insurance review context, while coverage decisions should be confirmed with qualified insurance professionals.',
       },
       {
         q: 'Do international LGBTQ+ or single intended parents need extra planning?',
         a: 'Often yes. International families should plan early for travel timing, translation, birth documents, passport or citizenship questions and communication across time zones. Requirements vary by country.',
       },
       {
-        q: 'Does Yunda support same-sex surrogacy in Los Angeles, the Bay Area and San Francisco?',
-        a: 'Yunda supports intended parents comparing California LGBTQ+ and same-sex surrogacy options, including families researching Los Angeles, the Bay Area, San Francisco, San Jose and Southern California. Your exact path depends on your clinic, legal team, insurance review, surrogate match and personal timeline.',
+        q: 'Does Yunda Surrogacy support same-sex surrogacy in Los Angeles, the Bay Area and San Francisco?',
+        a: 'Yunda Surrogacy supports intended parents comparing California LGBTQ+ and same-sex surrogacy options, including families researching Los Angeles, the Bay Area, San Francisco, San Jose and Southern California. Your exact path depends on your clinic, legal team, insurance review, surrogate match and personal timeline.',
       },
     ],
     finalTitle: 'Ready to Understand Your Family-Building Path?',
     finalBody:
-      'Tell us whether you are a gay couple, lesbian couple, same-sex parent, single intended parent or international family. Yunda will help you map the right next questions before you commit to a clinic, donor, surrogate match or legal timeline.',
+      'Tell us whether you are a gay couple, lesbian couple, same-sex parent, single intended parent or international family. Yunda Surrogacy will help you map the right next questions before you commit to a clinic, donor, surrogate match or legal timeline.',
     finalCta: 'Schedule a Private Consultation',
   },
   zh: {
@@ -343,7 +343,7 @@ const translations = {
     heroEyebrow: '加州 LGBTQ+ 代孕机构 · 男同志、同性伴侣与单身父母支持',
     heroTitle: '加州 LGBTQ+、男同志与同性伴侣代孕支持',
     heroBody:
-      '孕达为男同志伴侣、女同志伴侣、同性伴侣、LGBTQ+ 准父母和单身准父母提供包容的代孕妈妈匹配、供卵或供精规划、IVF 诊所协调、亲权规划、保险审核、资金托管规划和双语个案管理。如果你正在比较加州男同志代孕、洛杉矶 LGBTQ+ 代孕机构，或美国单身父母代孕路径，本页会说明你的成家路径有哪些不同，以及匹配开始前需要提前准备什么。',
+      'Yunda Surrogacy（孕达代孕）为男同志伴侣、女同志伴侣、同性伴侣、LGBTQ+ 准父母和单身准父母提供包容的代孕妈妈匹配、供卵或供精规划、IVF 诊所协调、亲权规划、保险审核、资金托管规划和双语个案管理。如果你正在比较加州男同志代孕、洛杉矶 LGBTQ+ 代孕机构，或美国单身父母代孕路径，本页会说明你的成家路径有哪些不同，以及匹配开始前需要提前准备什么。',
     heroBullets: [
       '面向男同志、女同志、同性伴侣、LGBTQ+ 与单身准父母的包容性代孕妈妈匹配',
       '供卵、供精、胚胎与 IVF 诊所协调',
@@ -372,8 +372,8 @@ const translations = {
         body: 'Kayla Luo，北美副总裁',
       },
       {
-        title: '孕达的角色',
-        body: '孕达为准父母提供教育、协调、双语沟通与个案管理支持。法律、医疗、保险、托管和 IVF 治疗相关决定，应由对应合格专业人士确认。',
+        title: 'Yunda Surrogacy 的角色',
+        body: 'Yunda Surrogacy 为准父母提供教育、协调、双语沟通与个案管理支持。法律、医疗、保险、托管和 IVF 治疗相关决定，应由对应合格专业人士确认。',
       },
       {
         title: '适合人群',
@@ -386,7 +386,7 @@ const translations = {
     audienceCards: [
       {
         title: '男同志伴侣与两位爸爸',
-        body: '加州男同志代孕通常涉及供卵规划、胚胎创建、代孕妈妈匹配、亲权协调、保险审核，以及从一开始就支持两位爸爸的分娩计划。孕达帮助你梳理这些环节，让第一步更清楚，而不是被零散信息淹没。',
+        body: '加州男同志代孕通常涉及供卵规划、胚胎创建、代孕妈妈匹配、亲权协调、保险审核，以及从一开始就支持两位爸爸的分娩计划。Yunda Surrogacy 帮助你梳理这些环节，让第一步更清楚，而不是被零散信息淹没。',
       },
       {
         title: '女同志伴侣与两位妈妈',
@@ -398,16 +398,16 @@ const translations = {
       },
       {
         title: '单身妈妈与单身准父母',
-        body: '单身父母代孕可能包括胚胎审核、供精规划、医疗协调、保险审核，以及孕期沟通和分娩阶段的支持计划。孕达帮助单身准父母理解需要准备什么，以及哪些专业人士应参与其中。',
+        body: '单身父母代孕可能包括胚胎审核、供精规划、医疗协调、保险审核，以及孕期沟通和分娩阶段的支持计划。Yunda Surrogacy 帮助单身准父母理解需要准备什么，以及哪些专业人士应参与其中。',
       },
     ],
     changesTitle: 'LGBTQ+ 或单身父母代孕路径有什么不同？',
     changesIntro:
-      '这类路径中的医疗、法律和情绪问题往往更具体：捐赠者遗传关系、谁被确认为父母、匹配沟通如何进行、需要怎样的保险审核，以及分娩前哪些文件必须准备好。孕达帮助你把这些决策有序推进，同时由法律、医疗、保险和托管专业人士处理各自领域内的决定。',
+      '这类路径中的医疗、法律和情绪问题往往更具体：捐赠者遗传关系、谁被确认为父母、匹配沟通如何进行、需要怎样的保险审核，以及分娩前哪些文件必须准备好。Yunda Surrogacy 帮助你把这些决策有序推进，同时由法律、医疗、保险和托管专业人士处理各自领域内的决定。',
     changesSections: [
       {
         title: '供卵、供精与胚胎规划更早介入',
-        body: '男同志伴侣、单身爸爸和部分同性伴侣通常需要在匹配前先处理供卵规划。女同志伴侣可能需要比较互惠 IVF、供精、一方卵子、供卵或已有胚胎。孕达帮助准父母、捐赠者资源和 IVF 诊所之间保持沟通，让医疗方案和匹配方案保持一致。',
+        body: '男同志伴侣、单身爸爸和部分同性伴侣通常需要在匹配前先处理供卵规划。女同志伴侣可能需要比较互惠 IVF、供精、一方卵子、供卵或已有胚胎。Yunda Surrogacy 帮助准父母、捐赠者资源和 IVF 诊所之间保持沟通，让医疗方案和匹配方案保持一致。',
         links: [
           { label: '供卵规划', to: '/egg-donation' },
           { label: 'IVF 诊所协调', to: '/partner-ivf-clinics' },
@@ -415,7 +415,7 @@ const translations = {
       },
       {
         title: '亲权规划不能等到最后',
-        body: '“在加州，两位爸爸能否都写入出生证？”“两位妈妈能否同时获得确认？”“单身准父母能否确立亲权？”这类问题应尽早与合格法律专业人士讨论。孕达围绕法律工作协调时间、文件、保险审核和资金托管规划，避免亲权问题被留到最后。',
+        body: '“在加州，两位爸爸能否都写入出生证？”“两位妈妈能否同时获得确认？”“单身准父母能否确立亲权？”这类问题应尽早与合格法律专业人士讨论。Yunda Surrogacy 围绕法律工作协调时间、文件、保险审核和资金托管规划，避免亲权问题被留到最后。',
         links: [
           { label: '亲权与保障规划', to: '/surrogacy-protection-california' },
         ],
@@ -430,12 +430,12 @@ const translations = {
     ],
     serviceTitle: '覆盖洛杉矶、湾区及更多地区的加州 LGBTQ+ 代孕支持',
     serviceBody:
-      '孕达支持正在比较加州 LGBTQ+ 代孕机构的准父母，包括搜索洛杉矶男同志代孕、洛杉矶同性伴侣代孕机构、湾区男同志代孕、旧金山男同志代孕、圣何塞男同志代孕，以及南加州男同志准父母代孕支持的家庭。具体诊所、法律和保险路径，会根据你的胚胎情况、捐赠者需求、代孕妈妈匹配、居住地和专业团队所在地而不同。',
+      'Yunda Surrogacy 支持正在比较加州 LGBTQ+ 代孕机构的准父母，包括搜索洛杉矶男同志代孕、洛杉矶同性伴侣代孕机构、湾区男同志代孕、旧金山男同志代孕、圣何塞男同志代孕，以及南加州男同志准父母代孕支持的家庭。具体诊所、法律和保险路径，会根据你的胚胎情况、捐赠者需求、代孕妈妈匹配、居住地和专业团队所在地而不同。',
     serviceNote:
       '本页不是洛杉矶、旧金山或圣何塞的独立城市页，而是聚焦加州 LGBTQ+ 与单身父母代孕路径的指南页。',
     serviceMapAlt: '加州地图，标出旧金山、圣何塞、洛杉矶与圣迭戈',
     pathTitle: '匹配开始前的实际规划路径',
-    pathIntroBefore: '完整的代孕流程请查看孕达',
+    pathIntroBefore: '完整的代孕流程请查看 Yunda Surrogacy ',
     pathIntroLink: '流程指南',
     pathIntroAfter:
       '。本页重点是 LGBTQ+ 与单身准父母在合同、胚胎移植和分娩前需要完成的路径规划。',
@@ -480,7 +480,7 @@ const translations = {
       },
       {
         title: '匹配后支持仍会继续',
-        body: '匹配并不是协调工作的终点。孕达会协助组织孕期更新、关键节点沟通、分娩规划，并为准父母和代孕妈妈提供互相尊重的支持。',
+        body: '匹配并不是协调工作的终点。Yunda Surrogacy 会协助组织孕期更新、关键节点沟通、分娩规划，并为准父母和代孕妈妈提供互相尊重的支持。',
       },
     ],
     costTitle: 'LGBTQ+ 与男同志代孕的费用和保险变量',
@@ -496,9 +496,9 @@ const translations = {
     ],
     costNoteTitle: '保险提示',
     costInsuranceNote:
-      '男同志代孕相关保险问题应尽早审核。保险审核可能影响预算规划、代孕妈妈匹配准备和移植前时间线。孕达协调保险审核相关信息，具体覆盖范围应由合格保险专业人士确认。',
+      '男同志代孕相关保险问题应尽早审核。保险审核可能影响预算规划、代孕妈妈匹配准备和移植前时间线。Yunda Surrogacy 协调保险审核相关信息，具体覆盖范围应由合格保险专业人士确认。',
     costCta: '查看完整费用拆解',
-    guidesTitle: '根据下一个问题选择正确的孕达指南',
+    guidesTitle: '根据下一个问题选择正确的 Yunda Surrogacy 指南',
     guidesIntro:
       '为了让本页保持聚焦，详细流程、费用、法律、IVF 和供卵问题分别由对应主页面承接。',
     eventTitle: 'Yunda Surrogacy 参加 MHB New York 2026',
@@ -507,7 +507,7 @@ const translations = {
     eventCta: '阅读活动回顾',
     twoDadsTitle: '两位爸爸的代孕流程如何进行？',
     twoDadsAnswer:
-      '两位爸爸的代孕路径通常包括供卵、IVF 与妊娠代孕。两位准父亲先与 IVF 诊所讨论遗传方案；经筛查的卵子捐赠者完成取卵后，诊所可使用其中一位父亲的精子，或在不同胚胎中分别使用两位父亲的精子完成受精与胚胎评估。之后进入妊娠载体筛查和匹配；妊娠载体不提供卵子。在开始用药或胚胎移植前，各方需要完成适用于个案的独立法律审核、保险分析，以及资金和托管规划。移植后，妊娠载体对自己的医疗照护拥有决定权，诊所与产科团队负责治疗和孕期管理；律师则根据相关司法辖区规划亲权和出生文件。具体顺序会因胚胎状态、供卵安排、诊所准备、匹配、州法律与保险而变化。孕达负责信息整理与多方衔接，医疗、法律、保险和托管决定由相应合格专业人士作出。',
+      '两位爸爸的代孕路径通常包括供卵、IVF 与妊娠代孕。两位准父亲先与 IVF 诊所讨论遗传方案；经筛查的卵子捐赠者完成取卵后，诊所可使用其中一位父亲的精子，或在不同胚胎中分别使用两位父亲的精子完成受精与胚胎评估。之后进入妊娠载体筛查和匹配；妊娠载体不提供卵子。在开始用药或胚胎移植前，各方需要完成适用于个案的独立法律审核、保险分析，以及资金和托管规划。移植后，妊娠载体对自己的医疗照护拥有决定权，诊所与产科团队负责治疗和孕期管理；律师则根据相关司法辖区规划亲权和出生文件。具体顺序会因胚胎状态、供卵安排、诊所准备、匹配、州法律与保险而变化。Yunda Surrogacy 负责信息整理与多方衔接，医疗、法律、保险和托管决定由相应合格专业人士作出。',
     twoDadsBranchTitle: '移植前需要解决的五条规划分支',
     twoDadsBranches: [
       {
@@ -579,7 +579,7 @@ const translations = {
     faqs: [
       {
         q: 'LGBTQ+ 伴侣可以在加州通过代孕成为父母吗？',
-        a: '可以。加州因亲权路径相对友好、第三方辅助生殖专业资源成熟，而常被 LGBTQ+ 准父母选择。具体法律步骤取决于家庭结构、胚胎、居住地和时间线，因此孕达会协调合格法律专业人士，网站内容不作为法律建议。',
+        a: '可以。加州因亲权路径相对友好、第三方辅助生殖专业资源成熟，而常被 LGBTQ+ 准父母选择。具体法律步骤取决于家庭结构、胚胎、居住地和时间线，因此 Yunda Surrogacy 会协调合格法律专业人士，网站内容不作为法律建议。',
       },
       {
         q: '单身准父母可以通过代孕成为父母吗？',
@@ -603,24 +603,24 @@ const translations = {
       },
       {
         q: '加州 LGBTQ+ 或男同志代孕费用是多少？',
-        a: '费用会因 IVF 需求、供卵或供精、代孕妈妈相关费用、法律工作、保险审核、托管、旅行和机构协调而不同。详细预算请查看孕达费用指南。',
+        a: '费用会因 IVF 需求、供卵或供精、代孕妈妈相关费用、法律工作、保险审核、托管、旅行和机构协调而不同。详细预算请查看 Yunda Surrogacy 费用指南。',
       },
       {
         q: '男同志代孕保险需要注意什么？',
-        a: '保险审核应在移植规划最终确定前完成。保险覆盖问题可能影响预算、代孕妈妈匹配准备和时间线。孕达可协调保险审核相关信息，具体覆盖范围应由合格保险专业人士确认。',
+        a: '保险审核应在移植规划最终确定前完成。保险覆盖问题可能影响预算、代孕妈妈匹配准备和时间线。Yunda Surrogacy 可协调保险审核相关信息，具体覆盖范围应由合格保险专业人士确认。',
       },
       {
         q: '国际 LGBTQ+ 或单身准父母需要额外规划吗？',
         a: '通常需要。国际家庭应提前规划旅行时间、翻译、出生文件、护照或国籍问题，以及跨时区沟通。不同国家要求不同。',
       },
       {
-        q: '孕达是否支持洛杉矶、湾区和旧金山的同性伴侣代孕？',
-        a: '孕达支持正在比较加州 LGBTQ+ 与同性伴侣代孕方案的准父母，包括研究洛杉矶、湾区、旧金山、圣何塞和南加州相关路径的家庭。你的具体路径取决于诊所、法律团队、保险审核、代孕妈妈匹配和个人时间线。',
+        q: 'Yunda Surrogacy 是否支持洛杉矶、湾区和旧金山的同性伴侣代孕？',
+        a: 'Yunda Surrogacy 支持正在比较加州 LGBTQ+ 与同性伴侣代孕方案的准父母，包括研究洛杉矶、湾区、旧金山、圣何塞和南加州相关路径的家庭。你的具体路径取决于诊所、法律团队、保险审核、代孕妈妈匹配和个人时间线。',
       },
     ],
     finalTitle: '准备好了解你的成家路径了吗？',
     finalBody:
-      '告诉我们你是男同志伴侣、女同志伴侣、同性准父母、单身准父母还是国际家庭。孕达会在你正式确定诊所、捐赠者、代孕妈妈匹配或法律时间线前，帮助你梳理下一步该问的问题。',
+      '告诉我们你是男同志伴侣、女同志伴侣、同性准父母、单身准父母还是国际家庭。Yunda Surrogacy 会在你正式确定诊所、捐赠者、代孕妈妈匹配或法律时间线前，帮助你梳理下一步该问的问题。',
     finalCta: '预约私密咨询',
   },
 }
@@ -810,7 +810,7 @@ useHead(() => ({
       <SeoTrustNote
         :updated="locale === 'zh' ? '最后更新：2026年8月31日' : 'Last updated: August 31, 2026'"
         :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
-        :note="locale === 'zh' ? '本页说明 LGBTQ+ 和单身准父母的代孕规划路径。孕达提供教育、协调、双语沟通和个案管理支持；法律、医疗、保险、托管和 IVF 决定应由相应专业人士确认。' : 'This page explains planning considerations for LGBTQ+ and single intended parents. Yunda provides education, coordination, bilingual communication, and case-management support; legal, medical, insurance, escrow, and IVF decisions should be confirmed with the relevant professionals.'"
+        :note="locale === 'zh' ? '本页说明 LGBTQ+ 和单身准父母的代孕规划路径。Yunda Surrogacy 提供教育、协调、双语沟通和个案管理支持；法律、医疗、保险、托管和 IVF 决定应由相应专业人士确认。' : 'This page explains planning considerations for LGBTQ+ and single intended parents. Yunda Surrogacy provides education, coordination, bilingual communication, and case-management support; legal, medical, insurance, escrow, and IVF decisions should be confirmed with the relevant professionals.'"
         :sources="[
           { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
           { label: locale === 'zh' ? '加州保障指南' : 'California protection guide', href: localePath('/surrogacy-protection-california') },

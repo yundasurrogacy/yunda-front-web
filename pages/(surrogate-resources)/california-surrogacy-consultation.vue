@@ -17,12 +17,12 @@ const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 
 const pageTitle = computed(() => tt(
-  'California Surrogacy Consultation | Yunda USA',
+  'California Surrogacy Consultation | Yunda Surrogacy',
   '加州代孕咨询｜Yunda Surrogacy 美国代孕机构｜费用明细透明',
 ))
 
 const pageDescription = computed(() => tt(
-  'California surrogacy consultation for Chinese-speaking and international intended parents covering agency scope, cost planning, matching questions, professional handoffs, and case coordination.',
+  'California surrogacy consultation for Chinese-speaking and international intended parents: agency scope, cost planning, matching and case coordination.',
   '面向中文与国际准父母的加州代孕咨询，说明机构范围、费用规划、匹配问题、专业方衔接与个案协调。',
 ))
 
@@ -162,7 +162,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('Where is your team based? Do you support Los Angeles locally?', '你们是哪里团队？是否有洛杉矶本地支持？'),
-    a: tt('Yunda coordinates assisted-reproduction services for international families with bilingual project support.', '孕达为国际家庭提供辅助生殖项目协调与双语项目支持。'),
+    a: tt('Yunda Surrogacy coordinates assisted-reproduction services for international families with bilingual project support.', 'Yunda Surrogacy 为国际家庭提供辅助生殖项目协调与双语项目支持。'),
   },
   {
     q: tt('How do you screen surrogates? How reliable is the process?', '代母/代孕妈妈怎么筛选？靠谱不靠谱怎么判断？'),
@@ -234,7 +234,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   service: {
     name: tt('California Surrogacy Consultation', '加州代孕咨询'),
     description: tt(
-      'Yunda provides education, coordination, bilingual communication, and case-management support for surrogate screening and matching, cost planning, professional handoffs, and process timelines. Clinics, attorneys, insurance professionals, and escrow providers make or confirm decisions within their own fields.',
+      'Yunda Surrogacy provides education, coordination, bilingual communication, and case-management support for surrogate screening and matching, cost planning, professional handoffs, and process timelines. Clinics, attorneys, insurance professionals, and escrow providers make or confirm decisions within their own fields.',
       'Yunda Surrogacy围绕代孕妈妈筛查与匹配、费用规划、专业方衔接和流程时间线提供教育、协调、双语沟通与个案管理支持。诊所、律师、保险专业人士和托管机构分别在各自领域作出或确认专业决定。',
     ),
     serviceType: tt('California surrogacy consultation services', '加州代孕咨询服务'),
@@ -298,7 +298,7 @@ useHead(() => ({
               {{ tt('California Surrogacy Consultation | U.S. Agency (Chinese Support)', '加州代孕咨询｜美国代孕机构（中文顾问）') }}
             </h1>
             <p class="text-4.5 leading-relaxed">
-              {{ tt('Choosing a California surrogacy agency starts with written scope, screening standards, professional handoffs, communication, cost categories, and a plan for changes. Yunda Surrogacy provides education, bilingual communication, case management, and coordination across surrogate screening, IVF-clinic handoffs, independent legal review, insurance questions, escrow planning, and parentage timelines. Clinics, attorneys, insurance professionals, and escrow providers make their own professional decisions.', '选择加州代孕机构时，应先确认书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和个案变化时的处理方式。Yunda Surrogacy 提供教育、双语沟通、个案管理，并协调代孕妈妈筛查、IVF 诊所衔接、独立法律审阅、保险问题、托管规划和亲权时间线。诊所、律师、保险专业人士和托管机构分别作出各自的专业决定。') }}
+              {{ tt('Choosing a ', '选择') }}<NuxtLink :to="localePath('/')" class="text-[var(--primary-brown)] underline">{{ tt('California surrogacy agency', '加州代孕机构') }}</NuxtLink>{{ tt(' starts with written scope, screening standards, professional handoffs, communication, cost categories, and a plan for changes. Yunda Surrogacy provides education, bilingual communication, case management, and coordination across surrogate screening, IVF-clinic handoffs, independent legal review, insurance questions, escrow planning, and parentage timelines. Clinics, attorneys, insurance professionals, and escrow providers make their own professional decisions.', '时，应先确认书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和个案变化时的处理方式。Yunda Surrogacy 提供教育、双语沟通、个案管理，并协调代孕妈妈筛查、IVF 诊所衔接、独立法律审阅、保险问题、托管规划和亲权时间线。诊所、律师、保险专业人士和托管机构分别作出各自的专业决定。') }}
             </p>
             <div class="grid gap-3 sm:grid-cols-3">
               <div
@@ -328,7 +328,7 @@ useHead(() => ({
           </div>
           <div class="rounded-6 bg-white/90 p-6 shadow-xl backdrop-blur">
             <div class="aspect-video w-full overflow-hidden rounded-4 bg-[var(--yunda-petal)]">
-              <img src="/images/pages/california-surrogacy-consultation/hero.jpg" :alt="tt('Yunda supporting a client at a California fertility clinic', '孕达在加州生殖诊所陪伴客户')" class="h-full w-full object-cover">
+              <img src="/images/pages/california-surrogacy-consultation/hero.jpg" :alt="tt('Yunda Surrogacy supporting a client at a California fertility clinic', 'Yunda Surrogacy 在加州生殖诊所陪伴客户')" class="h-full w-full object-cover">
             </div>
           </div>
         </div>
@@ -338,7 +338,7 @@ useHead(() => ({
     <SeoTrustNote
       :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
       :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
-      :note="tt('This page is for Chinese-speaking and international intended parents. Yunda provides education, coordination, bilingual communication, and case-management support; legal, medical, insurance, escrow, and IVF decisions should be confirmed with the relevant professionals.', '本页面向中文与国际准父母。孕达提供教育、协调、双语沟通和个案管理支持；法律、医疗、保险、托管和 IVF 决定应由相应专业人士确认。')"
+      :note="tt('This page is for Chinese-speaking and international intended parents. Yunda Surrogacy provides education, coordination, bilingual communication, and case-management support; legal, medical, insurance, escrow, and IVF decisions should be confirmed with the relevant professionals.', '本页面向中文与国际准父母。Yunda Surrogacy（孕达代孕）提供教育、协调、双语沟通和个案管理支持；法律、医疗、保险、托管和 IVF 决定应由相应专业人士确认。')"
       :sources="[
         { label: tt('Intended parent process', '准父母代孕流程'), href: localePath('/surrogacy-process') },
         { label: tt('Surrogacy cost guide', '代孕费用指南'), href: localePath('/surrogacy-cost') },
@@ -352,7 +352,7 @@ useHead(() => ({
       <div class="mx-auto max-w-260 px-5 lg:px-10">
         <div class="text-center">
           <h2 class="text-7 font-semibold lg:text-8" >
-            {{ tt('Yunda turns complex California surrogacy into a controllable, manageable plan', 'Yunda 在加州代孕咨询中，重点帮你把“复杂”变成“可控”') }}
+            {{ tt('Yunda Surrogacy turns complex California surrogacy into a controllable, manageable plan', 'Yunda Surrogacy 在加州代孕咨询中，重点帮你把“复杂”变成“可控”') }}
           </h2>
         </div>
         <div class="grid mt-10 gap-6 md:grid-cols-2">

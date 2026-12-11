@@ -81,7 +81,7 @@ const translations = {
   en: {
     metaTitle: 'Surrogacy Cost in California & the U.S. | Yunda Surrogacy',
     metaDesc:
-      'Surrogacy costs can vary widely, especially in California, depending on insurance, legal steps, medical factors, and surrogate compensation.',
+      'Surrogacy cost in California and the U.S.: a 2026 estimated program total of $142,750, with IVF clinic fees and newborn care separate. See the full breakdown.',
     breadcrumb: ['For Intended Parents', 'Surrogacy Cost'],
     hero: {
       title: 'Surrogacy Cost in California: How Much Does Surrogacy Cost in the U.S.?',
@@ -1385,6 +1385,11 @@ onUnmounted(() => {
                 </h3>
                 <p class="body-text mt-3 text-[var(--yunda-bark)]/86">
                   {{ card.content }}
+                </p>
+                <p v-if="card.id === 'compensation'" class="body-text mt-3 text-[var(--yunda-bark)]/86">
+                  <NuxtLink :to="localePath('/surrogate-compensation')" class="underline">
+                    {{ locale === 'zh' ? '查看代孕妈妈补偿指南' : 'See the surrogate compensation guide' }}
+                  </NuxtLink>
                 </p>
               </div>
             </article>
