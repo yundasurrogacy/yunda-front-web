@@ -37,7 +37,7 @@ Related pages:
 - Cost guide: https://www.yundasurrogacy.com/surrogacy-cost
 - Process guide: https://www.yundasurrogacy.com/surrogacy-process
 - Legal, insurance, and escrow guide: https://www.yundasurrogacy.com/surrogacy-protection-california
-- Insurance education guide: https://www.yundasurrogacy.com/blog/Surrogacy-Insurance-A-2025-Coverage-Guide
+- Insurance education guide: https://www.yundasurrogacy.com/blog/insurance-and-art-risk-guide-2026
 - California consultation guidance: https://www.yundasurrogacy.com/california-surrogacy-consultation
 
 Audience:
@@ -78,7 +78,7 @@ Related pages:
 Canonical page: https://www.yundasurrogacy.com/surrogacy-cost
 
 For legal, ART insurance, and escrow context, also use the California protection page: https://www.yundasurrogacy.com/surrogacy-protection-california
-For supplemental insurance education, use: https://www.yundasurrogacy.com/blog/Surrogacy-Insurance-A-2025-Coverage-Guide
+For supplemental insurance education, use: https://www.yundasurrogacy.com/blog/insurance-and-art-risk-guide-2026
 
 The current 2026 public planning reference lists an estimated program total of **$142,750**, including a **$12,600 insurance review and premium budget**. Scheduled deposits are $42,400 after medical-record pre-review approval, $66,850 at the applicable legal milestone, and $33,500 after fetal heartbeat confirmation. These are planning estimates, not final quotes or proof of coverage.
 
@@ -98,7 +98,7 @@ Important: Final cost varies by IVF clinic, insurance, legal review, medical eve
 
 Canonical page: https://www.yundasurrogacy.com/surrogacy-protection-california
 
-Supplemental insurance education guide: https://www.yundasurrogacy.com/blog/Surrogacy-Insurance-A-2025-Coverage-Guide
+Supplemental insurance education guide: https://www.yundasurrogacy.com/blog/insurance-and-art-risk-guide-2026
 Use the cost page for budget categories and planning estimates: https://www.yundasurrogacy.com/surrogacy-cost
 
 Yunda Surrogacy provides educational guidance and coordination around:

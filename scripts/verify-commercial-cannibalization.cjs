@@ -36,7 +36,13 @@ const RETIRED_PATHS = ['/benefit', '/surrogate-process', '/eligibility']
 const SITE = 'https://www.yundasurrogacy.com'
 
 const assignments = Object.entries(intentMap.assignments || {})
-assert(assignments.length >= 13, 'Commercial intent map must include the initial 13 supporting blogs.')
+// 2026-12-09 batch B: five of the initial 13 supporting blogs were merged with a 301 (data/blog-redirects.json).
+const redirectedBlogRoutes = new Set((JSON.parse(read('data/blog-redirects.json')).routes || []).map(item => item.route))
+assert(assignments.length >= 8, 'Commercial intent map must include the 8 supporting blogs left after the 2026-12-09 merges.')
+assert(
+  assignments.every(([slug]) => !redirectedBlogRoutes.has(slug)),
+  'A blog merged with a 301 (data/blog-redirects.json) must not stay in the commercial intent map.',
+)
 assert(
   assignments.every(([, assignment]) =>
     ['/surrogacy-cost', COMPENSATION_URL].includes(assignment.primaryUrl),

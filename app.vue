@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import blogNoindex from '~/data/blog-noindex.json'
 import zhMissingBlogs from '~/data/zh-missing-blogs.json'
 import { buildOrganizationSchema, buildWebsiteSchema } from '~/utils/schema'
 
@@ -16,6 +17,16 @@ const zhMissingBlogRoutes = new Set<string>(
   (zhMissingBlogs as { signalReliable?: boolean, routes?: string[] }).signalReliable === false
     ? []
     : ((zhMissingBlogs as { routes?: string[] }).routes ?? []),
+)
+
+/**
+ * Blog paths whose English page is noindex (data/blog-noindex.json). hreflang may
+ * only point at indexable pages, so these posts declare no alternates.
+ */
+const enNoindexBlogPaths = new Set<string>(
+  (blogNoindex.routes as Array<{ route: string, locales?: string[] }>)
+    .filter(item => (item.locales || ['en', 'zh']).includes('en'))
+    .map(item => `/blog/${item.route}`),
 )
 
 interface SocialMeta {
@@ -304,6 +315,9 @@ const hreflangLinks = computed(() => {
   // 仅移除严格的 /zh 语言前缀，避免误匹配 /zhejiang 等路径
   const localizedPath = path.replace(/^\/zh(?=\/|$)/, '') || '/'
   const basePath = localizedPath === '/' ? '/' : localizedPath.replace(/\/+$/, '')
+
+  if (enNoindexBlogPaths.has(basePath))
+    return []
 
   // 生成英文和中文版本的 URL
   const enUrl = `${baseUrl.value}${basePath}`

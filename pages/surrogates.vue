@@ -118,11 +118,11 @@ const relatedPerformanceLinks = computed(() => [
     image: '/images/pages/benefit/hero.jpg',
   },
   {
-    to: '/blog/Surrogate-Salary-Benefits-2025-Key-Facts-Every-Surrogate-Should-Know',
-    title: tt('Surrogate Salary & Benefits Key Facts', '代孕妈妈薪酬与福利重点'),
-    description: tt('A high-performing article that answers common pay, benefit, and expectation questions.', '表现较好的文章，集中回答薪酬、福利和预期问题。'),
-    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761318068774-uvro4j.jpg',
-    date: tt('October 24, 2025', '2025年10月24日'),
+    to: '/blog/First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared',
+    title: tt('First-Time vs. Experienced Surrogate Pay', '首次与有经验代孕妈妈的补偿比较'),
+    description: tt('How experience, medical history and the written agreement shape a surrogate compensation package.', '经验、病史和书面协议如何影响代孕补偿方案。'),
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761377387541-apezqc.jpg',
+    date: tt('October 25, 2025', '2025年10月25日'),
   },
   {
     to: '/blog/How-to-Become-a-Surrogate-Step-by-Step-Guide',
@@ -237,7 +237,7 @@ useHead(() => ({
       <section class="hub-shell hub-section">
         <div class="section-heading">
           <p class="eyebrow">
-            {{ tt('Current URLs stay unchanged', '现有 URL 不变') }}
+            {{ tt('Guides for surrogates', '代孕妈妈指南') }}
           </p>
           <h2>{{ tt('Explore surrogate resources', '浏览代孕妈妈相关页面') }}</h2>
         </div>

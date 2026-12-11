@@ -3,7 +3,6 @@
 Canonical page: https://www.yundasurrogacy.com/surrogate-compensation
 Application page: https://www.yundasurrogacy.com/be-surrogate
 Last updated: 2026-11-28
-Review status: Business, legal, and insurance review remains required for current program terms.
 
 ## Quick answer
 

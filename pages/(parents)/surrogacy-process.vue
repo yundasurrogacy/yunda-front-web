@@ -447,6 +447,14 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         answer: [{ type: 'text', text: 'IVF surrogacy, also called gestational surrogacy, means an embryo is created through IVF and transferred to a gestational surrogate. The surrogate carries the pregnancy but is not genetically related to the baby.' }],
       },
       {
+        q: 'What is a surrogate, and how is gestational surrogacy different from traditional surrogacy?',
+        answer: [
+          { type: 'text', text: 'A surrogate carries a pregnancy for intended parents. In gestational surrogacy, the path described on this page, an embryo created through IVF with the intended parents’ or donors’ eggs and sperm is transferred to the surrogate, who is not the genetic parent of the child. Traditional surrogacy does not use IVF and relies on the carrier’s own egg, so she is genetically related to the child; ASRM notes that this raises distinct legal and ethical questions. Read more in our ' },
+          { type: 'link', text: 'traditional surrogacy guide', to: '/blog/What-Is-Traditional-Surrogacy--Understanding-How-It-Works-Today' },
+          { type: 'text', text: '.' },
+        ],
+      },
+      {
         q: 'How does IVF work with surrogacy?',
         answer: [
           { type: 'text', text: 'In a surrogacy journey, IVF creates or uses embryos before the surrogate completes a transfer cycle. The common sequence is embryo planning, surrogate screening, legal clearance, transfer, pregnancy test, heartbeat confirmation, and pregnancy monitoring. See the full ' },
@@ -698,6 +706,14 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         q: '什么是 IVF 代孕？',
         answer: [{ type: 'text', text: 'IVF 代孕，也叫妊娠代孕，指通过 IVF 创建胚胎并移植给妊娠代孕妈妈。代孕妈妈负责怀孕和分娩，但与宝宝没有遗传关系。' }],
+      },
+      {
+        q: '什么是代孕妈妈？妊娠代孕和传统代孕有什么区别？',
+        answer: [
+          { type: 'text', text: '代孕妈妈为准父母孕育孩子。本页介绍的是妊娠代孕：用准父母或捐赠者的卵子和精子通过 IVF 建立胚胎，再移植给代孕妈妈，她不是孩子的遗传学母亲。传统代孕不经过 IVF，而是使用代孕者本人的卵子，因此她与孩子有遗传关系；ASRM 指出这会带来不同的法律和伦理问题。可继续阅读' },
+          { type: 'link', text: '传统代孕说明', to: '/blog/What-Is-Traditional-Surrogacy--Understanding-How-It-Works-Today' },
+          { type: 'text', text: '。' },
+        ],
       },
       {
         q: 'IVF 在代孕中怎么运作？',
@@ -1016,6 +1032,7 @@ useHead(() => ({
           { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
           { label: locale === 'zh' ? '准父母申请' : 'Intended parent application', href: localePath('/be-parents') },
           { label: locale === 'zh' ? 'ASRM 妊娠载体指南' : 'ASRM gestational carrier guidance', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+          { label: locale === 'zh' ? 'ASRM 美国妊娠载体政策' : 'ASRM gestational carrier policy', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
           { label: locale === 'zh' ? 'CDC ART 说明' : 'CDC ART overview', href: 'https://www.cdc.gov/art/about/index.html' },
           { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
         ]"

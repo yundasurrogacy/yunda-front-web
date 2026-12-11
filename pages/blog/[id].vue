@@ -1,10 +1,14 @@
 ﻿<script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import blogNoindex from '~/data/blog-noindex.json'
+import blogRedirects from '~/data/blog-redirects.json'
+import blogTrustData from '~/data/blog-trust.json'
 import { buildBlogPostingSchema, buildBreadcrumbListSchema, buildFAQPageSchema, buildWebPageSchema } from '~/utils/schema'
 import commercialIntentMap from '~/data/seo-commercial-intent-map.json'
 import AppFooter from '../../components/base/AppFooter.vue'
 import AppHeader from '../../components/base/AppHeader.vue'
+import BlogTrustBlock from '../../components/blog/BlogTrustBlock.vue'
 
 const { locale } = useI18n()
 const route = useRoute()
@@ -34,7 +38,7 @@ const blogCopyEn = {
     all: 'All',
     categoryRelatedToSurrogate: 'Surrogate Related',
     categoryRelatedToParents: 'Intended Parents Related',
-    categoryRelatedToBrand: 'Yunda Brand Related',
+    categoryRelatedToBrand: 'About Yunda Surrogacy',
     categoryRelatedToProcess: 'Surrogacy Process Related',
     categoryRelatedToLaw: 'Legal & Regulatory Related',
     categoryRelatedToIndustry: 'Industry News Related',
@@ -43,13 +47,21 @@ const blogCopyEn = {
     categoryRelatedToSuccess: 'Success Stories Related',
     categoryRelatedToPsychology: 'Psychology & Emotional Related',
   },
-  authorDefault: 'Yunda Team',
+  authorDefault: 'Yunda Surrogacy',
   tagsTitle: 'Related Tags',
   quickAnswersTitle: 'Quick answers',
   lastUpdatedLabel: 'Updated',
+  trust: {
+    sourcesTitle: 'Sources',
+    sourceChecked: 'checked',
+    reviewerTitle: 'Reviewed by',
+    reviewScope: 'Review scope',
+    reviewDate: 'Reviewed',
+    ymylDisclaimer: 'This article is general educational information, not medical, legal, tax or financial advice. Decisions belong to your treating clinic, your independent attorney or another licensed professional. Yunda Surrogacy provides education, coordination and case-management support.',
+  },
   relatedPostsEyebrow: 'Keep reading',
   relatedPostsTitle: 'Related Posts',
-  relatedPostsIntro: 'Continue with related Yunda guides that answer nearby questions and help you compare next steps.',
+  relatedPostsIntro: 'Continue with related Yunda Surrogacy guides that answer nearby questions and help you compare next steps.',
   readRelatedPost: 'Read article',
   backToTop: 'Back to top',
   loading: 'Loading...',
@@ -75,13 +87,21 @@ const blogCopyZh = {
     categoryRelatedToSuccess: '成功案例相关',
     categoryRelatedToPsychology: '心理情绪相关',
   },
-  authorDefault: '孕达团队',
+  authorDefault: 'Yunda Surrogacy（孕达代孕）',
   tagsTitle: '相关标签',
   quickAnswersTitle: '快速答案',
   lastUpdatedLabel: '更新于',
+  trust: {
+    sourcesTitle: '参考来源',
+    sourceChecked: '核查于',
+    reviewerTitle: '审阅人',
+    reviewScope: '审阅范围',
+    reviewDate: '审阅于',
+    ymylDisclaimer: '本文为一般性教育信息，不构成医疗、法律、税务或财务建议。相关决定应由您的主治诊所、您的独立律师或其他持牌专业人士作出。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持。',
+  },
   relatedPostsEyebrow: '继续阅读',
   relatedPostsTitle: '相关文章',
-  relatedPostsIntro: '继续阅读孕达相关指南，了解相近问题并比较下一步选择。',
+  relatedPostsIntro: '继续阅读 Yunda Surrogacy（孕达代孕）相关指南，了解相近问题并比较下一步选择。',
   readRelatedPost: '阅读文章',
   backToTop: '返回顶部',
   loading: '加载中...',
@@ -235,9 +255,13 @@ async function refreshBlogFromApi() {
 }
 
 const relatedPostsCacheKey = computed(() => `related-posts-${route.params.id}-${blogApiLang.value}-${blog.value?.category || 'all'}`)
+// Posts merged with a 301 (batch B, 2026-12-09) must never be linked as related posts.
+const redirectedBlogRouteSet = new Set(
+  ((blogRedirects as { routes?: Array<{ route: string }> }).routes ?? []).map(item => item.route),
+)
 const relatedPostsQuery = computed(() => ({
   page: 1,
-  limit: 8,
+  limit: 12,
   lang: blogApiLang.value,
   ...(blog.value?.category ? { category: blog.value.category } : {}),
 }))
@@ -437,6 +461,201 @@ const isZhContentEmpty = computed(() => {
   return !blog.value.content?.trim()
 })
 
+/**
+ * Editorial noindex list (data/blog-noindex.json): posts kept out of the index
+ * until their content is ready. The XML and HTML sitemap generators read the
+ * same list, so the page is also left out of both sitemaps.
+ */
+const noindexBlogEntries = (blogNoindex.routes || []) as Array<{ route: string, locales?: string[] }>
+const isEditorialNoindex = computed(() => {
+  const slug = String(blog.value?.route_id || route.params.id || '').trim()
+  const language = locale.value === 'zh' ? 'zh' : 'en'
+  return noindexBlogEntries.some(item => item.route === slug && (item.locales || ['en', 'zh']).includes(language))
+})
+
+/**
+ * Blog trust data (data/blog-trust.json), keyed by route_id:
+ *   { "<route_id>": { "contentCheckedDate": "YYYY-MM-DD", "ymyl": true,
+ *     "sources": [{ "label": "…", "url": "https://…", "checked": "YYYY-MM-DD" }],
+ *     "review": null | { "name", "role", "credential", "scope", "date", "url" } } }
+ *   (review.url, if given, is an absolute https URL to the reviewer's profile)
+ * A missing route or key means "no data". Invalid values are dropped, never
+ * guessed. scripts/verify-blog-trust.cjs applies the same rules to the build.
+ */
+interface BlogTrustSource {
+  label: string
+  url: string
+  checked: string
+}
+
+interface BlogTrustReview {
+  name: string
+  role: string
+  credential: string
+  scope: string
+  date: string
+  url: string
+}
+
+interface BlogTrust {
+  contentCheckedDate: string
+  ymyl: boolean
+  sources: BlogTrustSource[]
+  review: BlogTrustReview | null
+}
+
+function toIsoDate(value: unknown): string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return ''
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : ''
+}
+
+function toTrimmedString(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+function toRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null
+}
+
+function normalizeBlogTrust(raw: unknown): BlogTrust {
+  const record = toRecord(raw) || {}
+  const sources = (Array.isArray(record.sources) ? record.sources : [])
+    .map((source) => {
+      const item = toRecord(source) || {}
+      return {
+        label: toTrimmedString(item.label),
+        url: toTrimmedString(item.url),
+        checked: toIsoDate(item.checked),
+      }
+    })
+    .filter(source => source.label && /^https?:\/\//i.test(source.url))
+  const review = toRecord(record.review)
+  const reviewName = toTrimmedString(review?.name)
+  const reviewUrl = toTrimmedString(review?.url)
+
+  return {
+    contentCheckedDate: toIsoDate(record.contentCheckedDate),
+    ymyl: record.ymyl === true,
+    sources,
+    review: review && reviewName
+      ? {
+          name: reviewName,
+          role: toTrimmedString(review.role),
+          credential: toTrimmedString(review.credential),
+          scope: toTrimmedString(review.scope),
+          date: toIsoDate(review.date),
+          url: /^https?:\/\//i.test(reviewUrl) ? reviewUrl : '',
+        }
+      : null,
+  }
+}
+
+const blogTrust = computed(() => {
+  const slug = String(blog.value?.route_id || route.params.id || '').trim()
+  return normalizeBlogTrust((blogTrustData as Record<string, unknown>)[slug])
+})
+
+/**
+ * TM-5: CMS categories that are YMYL. 医疗健康相关 is a variant spelling of the
+ * medical category in the CMS; 保险与融资相关 covers insurance and financing posts.
+ * Any other post opts in with "ymyl": true in data/blog-trust.json.
+ */
+const ymylCategories = new Set(['医学健康相关', '医疗健康相关', '法律法规相关', '保险与融资相关'])
+const isYmylBlog = computed(() =>
+  blogTrust.value.ymyl || ymylCategories.has(String(blog.value?.category || '').trim()),
+)
+
+/**
+ * TM-2: the visible "Updated" date and dateModified come only from an explicit
+ * content check in data/blog-trust.json. The CMS updated_at changes on every
+ * metadata write, so it is never used as a freshness signal.
+ */
+const blogDateModified = computed(() => blogTrust.value.contentCheckedDate || blog.value?.created_at || '')
+
+/**
+ * Named staff authors with a real author page, keyed by the lowercased
+ * reference_author. Only these render as a Person. Empty until the client
+ * confirms author attribution (ticket TM-1).
+ */
+const staffAuthorPages: Record<string, { name: string, path: string }> = {}
+
+/**
+ * TM-1: brand aliases (yunda, Yunda Team, 孕达团队 …), empty values and any
+ * other name that is not a staff author resolve to the Organization
+ * "Yunda Surrogacy". Story posts keep their Organization authorship.
+ */
+const blogAuthor = computed(() => {
+  const rawName = String(blog.value?.reference_author || '').trim().replace(/\s+/g, ' ')
+  const staffAuthor = storyCoverAlt.value ? undefined : staffAuthorPages[rawName.toLowerCase()]
+
+  if (staffAuthor) {
+    return {
+      displayName: staffAuthor.name,
+      schema: {
+        '@type': 'Person',
+        'name': staffAuthor.name,
+        'url': `${resolvedSiteUrl.value}${localePath(staffAuthor.path)}`,
+      },
+    }
+  }
+
+  return {
+    displayName: blogCopy.value.authorDefault,
+    schema: {
+      '@type': 'Organization',
+      '@id': `${resolvedSiteUrl.value}/#organization`,
+      'name': 'Yunda Surrogacy',
+      'url': resolvedSiteUrl.value,
+      'logo': `${resolvedSiteUrl.value}/images/shared/brand/logo.png`,
+    },
+  }
+})
+
+function formatIsoDate(value: string): string {
+  if (!value)
+    return ''
+
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString(locale.value === 'zh' ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+const blogTrustBlock = computed(() => {
+  const copy = blogCopy.value.trust
+  const review = blogTrust.value.review
+
+  return {
+    sources: blogTrust.value.sources.map(source => ({
+      ...source,
+      checkedText: formatIsoDate(source.checked),
+    })),
+    review: review ? { ...review, dateText: formatIsoDate(review.date) } : null,
+    disclaimer: isYmylBlog.value ? copy.ymylDisclaimer : '',
+    labels: copy,
+  }
+})
+
+const blogReviewedBySchema = computed(() => {
+  const review = blogTrust.value.review
+  if (!review)
+    return undefined
+
+  return {
+    '@type': 'Person',
+    'name': review.name,
+    'jobTitle': review.role || undefined,
+    'url': review.url || undefined,
+    'hasCredential': review.credential
+      ? { '@type': 'EducationalOccupationalCredential', 'name': review.credential }
+      : undefined,
+  }
+})
+
 interface ExtractedFAQ {
   question: string
   answer: string
@@ -522,8 +741,9 @@ function getBlogSeoTitle(blogData: Blog | null): string {
       || ''
   }
 
+  // English pages never fall back to the Chinese SEO title; an empty English
+  // field falls through to the English post title in buildLocalizedSeoTitle.
   return blogData.en_seo_title
-    || blogData.seo_title
     || ''
 }
 
@@ -548,14 +768,11 @@ function getBlogMetaSource(blogData: Blog | null): string {
       || ''
   }
 
+  // English pages never fall back to Chinese description sources.
   return blogData.en_seo_description
-    || blogData.seo_description
     || blogData.en_meta_description
     || blogData.en_excerpt
     || htmlToPlainText(blogData.en_content || '')
-    || blogData.meta_description
-    || blogData.excerpt
-    || htmlToPlainText(blogData.content || '')
     || ''
 }
 
@@ -739,14 +956,14 @@ function isCurrentBlogPost(blogData: Blog): boolean {
 
 const relatedPosts = computed(() =>
   (relatedPostsData.value?.blogs || [])
-    .filter(post => !isCurrentBlogPost(post))
+    .filter(post => !isCurrentBlogPost(post) && !redirectedBlogRouteSet.has(String(post.route_id || post.id || '').trim()))
     .map(post => ({
       id: post.id,
       title: getBlogTitle(post),
       excerpt: getBlogExcerpt(post, 120),
       categoryLabel: getCategoryName(post.category),
       coverImgUrl: post.cover_img_url,
-      date: formatDate(post.created_at || post.updated_at),
+      date: formatDate(post.created_at),
       detailPath: getBlogDetailPath(post),
     }))
     .filter(post => post.title && post.detailPath)
@@ -776,9 +993,9 @@ const conversionCopy = computed(() => ({
   ctaButton: 'Intended Parent Inquiry',
   ctaSecondary: 'Surrogate Candidate Inquiry',
   relatedTitle: 'Related guides',
-  trustTitle: 'Why readers contact Yunda',
+  trustTitle: 'Why readers contact Yunda Surrogacy',
   finalCtaTitle: 'Ready to send your inquiry?',
-  finalCtaBody: 'Use this guide to prepare better questions, then submit the intended parent or surrogate candidate inquiry form so Yunda can understand your situation and follow up with the right next step.',
+  finalCtaBody: 'Use this guide to prepare better questions, then submit the intended parent or surrogate candidate inquiry form so Yunda Surrogacy can understand your situation and follow up with the right next step.',
   noToc: 'Sections will appear when the article uses headings.',
 }))
 
@@ -972,6 +1189,26 @@ const currentBlogUrl = computed(() => {
 })
 const currentBlogImage = computed(() => blog.value?.cover_img_url || `${resolvedSiteUrl.value}${fallbackBlogImage}`)
 
+// TM-4: sources from data/blog-trust.json first (with their labels), then any
+// other external links found in the article body.
+const blogCitationSchema = computed(() => {
+  const sourceUrls = new Set(blogTrust.value.sources.map(source => source.url))
+
+  return [
+    ...blogTrust.value.sources.map(source => ({
+      '@type': 'CreativeWork',
+      'name': source.label,
+      'url': source.url,
+    })),
+    ...structuredBlogContent.value.citations
+      .filter(url => !sourceUrls.has(url))
+      .map(url => ({
+        '@type': 'CreativeWork',
+        'url': url,
+      })),
+  ]
+})
+
 const blogPostingSchema = computed(() => {
   if (!blog.value)
     return null
@@ -985,9 +1222,8 @@ const blogPostingSchema = computed(() => {
   const blogId = `${resolvedSiteUrl.value}${localePath('/blog')}#blog`
   const organizationId = `${resolvedSiteUrl.value}/#organization`
   const websiteId = `${resolvedSiteUrl.value}/#website`
-  const authorName = blog.value.reference_author || blogCopy.value.authorDefault
 
-  return buildBlogPostingSchema({
+  const postingSchema = buildBlogPostingSchema({
     title: buildLocalizedBlogTitle(blog.value),
     description: buildLocalizedBlogDescription(blog.value, 155),
     articleBody: structuredBlogContent.value.articleBody,
@@ -995,11 +1231,8 @@ const blogPostingSchema = computed(() => {
     url: localizedBlogUrl,
     baseUrl,
     locale: locale.value,
-    author: authorName,
-    authorType: storyCoverAlt.value || authorName === blogCopy.value.authorDefault ? 'Organization' : 'Person',
     datePublished: blog.value.created_at,
-    dateModified: blog.value.updated_at,
-    citation: structuredBlogContent.value.citations,
+    dateModified: blogDateModified.value,
     keywords: uniqueValues([
       ...(blog.value.tags ? blog.value.tags.split('|').map(tag => tag.trim()).filter(Boolean) : []),
       ...structuredBlogContent.value.headings.slice(0, 4),
@@ -1013,6 +1246,14 @@ const blogPostingSchema = computed(() => {
     websiteId,
     includeContext: false,
   })
+
+  // The shared builder only knows a name and a type; the full author entity
+  // (TM-1) and the labelled citations (TM-4) are set here.
+  return {
+    ...postingSchema,
+    author: blogAuthor.value.schema,
+    ...(blogCitationSchema.value.length ? { citation: blogCitationSchema.value } : {}),
+  }
 })
 
 const currentBlogTitle = computed(() => buildLocalizedSeoTitle(blog.value))
@@ -1071,10 +1312,14 @@ const blogStructuredData = computed(() => {
     mainEntity: {
       '@id': `${pageUrl}#article`,
     },
-    dateModified: blog.value.updated_at,
+    dateModified: blogDateModified.value,
+    // TM-3: reviewedBy (a WebPage property) only from a real review record.
+    reviewedBy: blogReviewedBySchema.value,
     locale: locale.value,
   })
-  const { '@context': _webpageContext, ...webpageNode } = webpageSchema
+  const { '@context': _webpageContext, ...webpagePart } = webpageSchema
+  const reviewDate = blogTrust.value.review?.date
+  const webpageNode = reviewDate ? { ...webpagePart, lastReviewed: reviewDate } : webpagePart
   const faqSchema = citableFaqs.value.length
     ? buildFAQPageSchema({
         baseUrl,
@@ -1108,7 +1353,7 @@ useHead(() => ({
   meta: [
     // noindex for Chinese blog pages that have no Chinese body content yet.
     // Removed automatically once `blog.value.content` is non-empty on next deploy.
-    ...(isZhContentEmpty.value
+    ...(isZhContentEmpty.value || isEditorialNoindex.value
       ? [{ name: 'robots', content: 'noindex,follow' }]
       : []),
     {
@@ -1141,7 +1386,7 @@ useHead(() => ({
     },
     {
       property: 'article:modified_time',
-      content: blog.value?.updated_at || blog.value?.created_at || '',
+      content: blogDateModified.value,
     },
     {
       name: 'twitter:card',
@@ -1272,11 +1517,15 @@ useHead(() => (blogStructuredData.value
             <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[var(--yunda-bark)]/72">
               <span class="inline-flex items-center gap-2">
                 <Icon name="lucide:user-round" class="h-4 w-4 text-[var(--yunda-maple)]" />
-                {{ blog.reference_author || blogCopy.authorDefault }}
+                <span data-blog-trust="byline">{{ blogAuthor.displayName }}</span>
               </span>
               <span v-if="blog.created_at" class="inline-flex items-center gap-2">
                 <Icon name="lucide:calendar-days" class="h-4 w-4 text-[var(--yunda-maple)]" />
                 {{ formatDate(blog.created_at) }}
+              </span>
+              <span v-if="blogTrust.contentCheckedDate" class="inline-flex items-center gap-2" data-blog-trust="updated">
+                <Icon name="lucide:search-check" class="h-4 w-4 text-[var(--yunda-maple)]" />
+                <span>{{ blogCopy.lastUpdatedLabel }} <time :datetime="blogTrust.contentCheckedDate">{{ formatIsoDate(blogTrust.contentCheckedDate) }}</time></span>
               </span>
             </div>
           </div>
@@ -1356,6 +1605,14 @@ useHead(() => (blogStructuredData.value
                   {{ blogCopy.detailNoContent }}
                 </div>
               </div>
+
+              <BlogTrustBlock
+                v-if="blogTrustBlock.sources.length || blogTrustBlock.review || blogTrustBlock.disclaimer"
+                :sources="blogTrustBlock.sources"
+                :review="blogTrustBlock.review"
+                :disclaimer="blogTrustBlock.disclaimer"
+                :labels="blogTrustBlock.labels"
+              />
 
               <section v-if="storyCoverAlt" class="mt-8 flex flex-wrap gap-3">
                 <NuxtLink to="/be-surrogate?step=1" class="yunda-type-button rounded-full bg-[var(--yunda-bark)] px-5 py-3 text-[var(--yunda-petal)]">
@@ -1858,8 +2115,14 @@ useHead(() => (blogStructuredData.value
 
 :deep(.prose th),
 :deep(.prose td) {
+  min-width: 7.5rem;
   border: 1px solid color-mix(in srgb, var(--yunda-bark) 16%, transparent);
   padding: 0.75rem 0.9rem;
+  /* The article shell breaks long words anywhere; inside table cells that split
+     names letter by letter on mobile, so cells wrap at word boundaries and the
+     table scrolls sideways inside .prose instead. */
+  overflow-wrap: normal;
+  word-break: normal;
   text-align: left;
   vertical-align: top;
 }

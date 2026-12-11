@@ -242,7 +242,7 @@ useHead(() => ({
       <section class="hub-shell hub-section">
         <div class="section-heading">
           <p class="eyebrow">
-            {{ tt('Current URLs stay unchanged', '现有 URL 不变') }}
+            {{ tt('Guides for intended parents', '准父母指南') }}
           </p>
           <h2>{{ tt('Explore intended parent resources', '浏览准父母相关页面') }}</h2>
         </div>

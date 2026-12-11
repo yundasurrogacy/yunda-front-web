@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import blogRedirects from '~/data/blog-redirects.json'
 import zhMissingBlogs from '~/data/zh-missing-blogs.json'
 import { buildBlogListSchema, buildWebPageSchema } from '~/utils/schema'
 import AppFooter from '../../components/base/AppFooter.vue'
@@ -389,10 +390,17 @@ const zhMissingBlogRouteSet = new Set(
   ((zhMissingBlogs as { routes?: string[] }).routes ?? []).map(routePath => routePath.replace(/\/+$/, '')),
 )
 
+// Posts merged into another page with a 301 (data/blog-redirects.json) are never listed.
+const redirectedBlogRouteSet = new Set(
+  ((blogRedirects as { routes?: Array<{ route: string }> }).routes ?? []).map(item => item.route),
+)
+
 function isAvailableInCurrentLocale(blog: Blog): boolean {
+  const slug = String(blog.route_id || blog.id || '').trim()
+  if (redirectedBlogRouteSet.has(slug))
+    return false
   if (locale.value !== 'zh')
     return true
-  const slug = String(blog.route_id || blog.id || '').trim()
   return !zhMissingBlogRouteSet.has(`/zh/blog/${slug}`)
 }
 

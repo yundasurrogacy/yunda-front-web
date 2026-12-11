@@ -34,13 +34,13 @@ function canonicalizeInternalLinks(html) {
 }
 
 function buildRoleSection(spec) {
-  const keywordList = spec.secondaryKeywords.map(escapeHtml).join(', ')
   return [
     `<section data-yunda-seo-role="commercial-supporting-page" data-updated="2026-07-29">`,
     `<h2>${escapeHtml(spec.sectionHeading)}</h2>`,
     `<p><strong>Direct answer:</strong> ${escapeHtml(spec.directAnswer)}</p>`,
-    `<p>${escapeHtml(spec.positioning)} Continue with the <a href="https://www.yundasurrogacy.com${escapeHtml(spec.targetUrl)}">${escapeHtml(spec.targetAnchor)}</a>.</p>`,
-    `<p><strong>Questions covered here:</strong> ${keywordList}.</p>`,
+    // Internal positioning notes and the "Questions covered here" keyword list were
+    // removed from public pages on 2026-12-09 and must not be generated again.
+    `<p>Continue with the <a href="https://www.yundasurrogacy.com${escapeHtml(spec.targetUrl)}">${escapeHtml(spec.targetAnchor)}</a>.</p>`,
     `</section>`,
   ].join('')
 }
@@ -107,6 +107,13 @@ function assertSpec(slug, spec) {
 }
 
 async function main() {
+  if (mode !== 'dry-run') {
+    throw new Error(
+      'update-commercial-blogs.cjs is superseded (2026-12-09). --apply would rewrite 13 CMS bodies from the '
+      + '2026-07-29 backup and --rollback would restore that old state, overwriting every later CMS edit. '
+      + 'See seo-project/06-technical/tickets/2026-12-09-batch1-public-errors-preparation.md (B1-1h).',
+    )
+  }
   if (!fs.existsSync(BEFORE_PATH))
     throw new Error(`Missing backup: ${BEFORE_PATH}`)
   if (!API_BASE.startsWith('https://'))
