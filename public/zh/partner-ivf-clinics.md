@@ -3,7 +3,7 @@
 权威页面：https://www.yundasurrogacy.com/zh/partner-ivf-clinics
 准父母服务总览：https://www.yundasurrogacy.com/zh/intended-parents
 流程指南：https://www.yundasurrogacy.com/zh/surrogacy-process
-最后更新：2026-07-23
+最后更新：2026-12-12
 审阅：Kayla Luo（北美区副总裁）
 
 ## 摘要
@@ -30,6 +30,25 @@
 - 支持移植交接：在诊所主导医疗照护的同时，跟进非医疗准备、法律放行沟通、后勤和待确认事项。
 
 孕达不会在本页发布或暗示诊所排名。各诊所自行确认接收情况、服务、要求、费用、医疗决定和其公布的结果。
+
+## Yunda Surrogacy 合作的 IVF 诊所
+
+按字母顺序排列，顺序不代表排名。每家诊所都是独立机构，医疗决定由诊所作出。
+
+- California Fertility Clinic
+- CRHG
+- EFC (Ember Fertility Center)
+- GenPrime Fertility
+- HRC Fertility
+- LARC
+- Penn Fertility Care
+- RMA
+- RSA
+- RSC (Reproductive Science Center)
+- Shady Grove Fertility
+- Western Fertility Institute
+
+如果准父母已有的诊所不在名单里，只要该诊所接收妊娠代孕个案、并且能满足其现行要求，Yunda Surrogacy 同样可以与它协调。
 
 ## 职责边界
 

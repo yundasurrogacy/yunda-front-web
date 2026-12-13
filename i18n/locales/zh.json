@@ -29,7 +29,7 @@
     "blog": "博客",
     "resources": "资源与媒体",
     "startConsultation": "预约咨询",
-    "costGuide": "费用指南",
+    "costGuide": "代孕费用",
     "processGuide": "准父母流程",
     "legalInsuranceEscrow": "法律、保险与托管",
     "eggDonationGuide": "卵子捐赠指南",
@@ -48,11 +48,14 @@
     "spermDonorProcess": "捐精流程",
     "spermDonorCompensation": "捐精补偿",
     "ivfClinicPartners": "合作 IVF 诊所",
+    "californiaConsultation": "加州代孕咨询",
     "applyAsSurrogate": "申请成为代孕妈妈",
     "requirementsGuide": "资格要求",
     "compensationGuide": "补偿与福利",
     "surrogateProcessGuide": "代孕妈妈流程",
     "screeningGuide": "筛查流程",
+    "surrogateCalifornia": "加州代孕妈妈",
+    "surrogateSouthernCalifornia": "南加州代孕妈妈",
     "benefitsSupport": "福利与支持",
     "referralProgram": "推荐计划",
     "phone": "电话：",
@@ -79,7 +82,12 @@
       "item1": "$50,000 基础补偿与预估 $11,000 福利支持方案",
       "item2": "法律、医疗、保险等第三方服务费用",
       "item3": "所有款项通过信托账户分阶段支付，安全透明",
-      "description4": "我们为每位客户提供清晰的费用结构与个性化预算建议，让您在每一步都安心踏实，专注迎接新生命的到来。"
+      "description4": "我们为每位客户提供清晰的费用结构与个性化预算建议，让您在每一步都安心踏实，专注迎接新生命的到来。",
+      "linksPrefix": "查看完整的",
+      "costLinkText": "代孕费用明细",
+      "linksMiddle": "，或阅读 ",
+      "lgbtqLinkText": "LGBTQ+ 与单身父母代孕指南",
+      "linksSuffix": "。"
     },
     "globalSupportSection": {
       "title": "全球支持，助力每一个家庭",
@@ -88,18 +96,27 @@
     },
     "ourServicesSection": {
       "title": "我们的服务",
-      "description": "每段代孕旅程都独一无二。在孕达，我们将以专业指引与持续陪伴，陪您走过旅程中的每一步。"
+      "description": "每段代孕旅程都独一无二。在 Yunda Surrogacy（孕达代孕），我们将以专业指引与持续陪伴，陪您走过旅程中的每一步。"
     },
     "parentsSurrogatesSection": {
       "parentsCta": "开启您的育儿之旅",
       "surrogateTitle": "从首次申请到胚胎移植",
-      "surrogateSubtitle": "代孕母的代孕流程",
-      "surrogateIntro": "正在考虑成为代孕母？您值得一条清晰、受尊重的路径。在孕达，旅程的每一阶段都有个性化支持，包括：",
+      "surrogateSubtitle": "代孕妈妈流程",
+      "surrogateIntro": "正在考虑成为代孕妈妈？您值得一条清晰、受尊重的路径。在 Yunda Surrogacy（孕达代孕），旅程的每一阶段都有个性化支持，包括：",
       "surrogateBullet1": "与您自主选择的意向父母匹配",
       "surrogateBullet2": "法律协调与胚胎移植环节支持",
       "surrogateBullet3": "$50,000 基础补偿与预估 $11,000 福利支持方案",
       "surrogateOutro": "全程您还将获得专属项目经理、营养与心理咨询支持、以及日常关怀跟进——让您能够安心、清晰、有温度地向前推进。",
-      "surrogateCta": "了解代孕路径"
+      "guideLinksPrefix": "申请前，可先阅读",
+      "guideRequirementsLinkText": "代孕妈妈要求",
+      "guideLinksAnd": "与",
+      "guideCompensationLinkText": "代孕妈妈补偿",
+      "guideLinksMiddle": "指南，或查看地区指南：",
+      "guideCaliforniaLinkText": "在加州成为代孕妈妈",
+      "guideLinksAndLocal": "、",
+      "guideSoCalLinkText": "南加州代孕妈妈",
+      "guideLinksSuffix": "。",
+      "surrogateCta": "查看代孕妈妈流程"
     },
     "googleReviewsSection": {
       "title": "客户心声",
@@ -121,22 +138,22 @@
     "journeySection": {
       "title1": "从计划到新生",
       "title2": "——准父母的代孕四步旅程",
-      "description": "在孕达，我们始终相信，每一段成为父母的旅程都值得被认真对待。我们以全程陪伴与专业支持，为您护航，从最初的沟通到宝宝的诞生。",
+      "description": "在 Yunda Surrogacy（孕达代孕），我们始终相信，每一段成为父母的旅程都值得被认真对待。我们以全程陪伴与专业支持，为您护航，从最初的沟通到宝宝的诞生。",
       "step1": {
         "title": "前期咨询与周期规划",
         "description": "一对一深入了解您的背景、需求与时间安排，协助制定专属周期计划，并推荐合适的IVF诊所与医生。"
       },
       "step2": {
-        "title": "代母匹配与医疗审核",
-        "description": "根据您的偏好推荐代母档案，安排视频面试，确认匹配后协助完成体检与医疗清关，确保符合移植要求。"
+        "title": "代孕妈妈匹配与医疗审核",
+        "description": "根据您的偏好推荐代孕妈妈档案，安排视频面试，确认匹配后协助完成体检与医疗清关，确保符合移植要求。"
       },
       "step3": {
         "title": "法律流程与胚胎移植",
-        "description": "由孕达的法律团队起草并审核合同，处理亲子权判决流程。代母同步启动用药周期，完成胚胎移植。"
+        "description": "合同由各方的独立律师起草和审核，亲权判决流程也由律师办理，Yunda Surrogacy 负责协调时间和文件。代孕妈妈同步启动用药周期，在诊所的医疗监督下完成胚胎移植。"
       },
       "step4": {
         "title": "孕期管理与宝宝诞生",
-        "description": "孕期中，代母获得情绪与健康双重支持。项目经理团队提供每周汇报、处理突发状况，直到宝宝顺利出生并交接到您怀中。"
+        "description": "孕期中，代孕妈妈获得情绪与健康双重支持。项目经理团队提供每周汇报、处理突发状况，直到宝宝顺利出生并交接到您怀中。"
       }
     },
     "legalExpertiseSection": {
@@ -145,20 +162,29 @@
       "advisor": "Judith Hoechst - 法律顾问"
     },
     "statsSection": {
-      "chooseUsTitle": "为何选择孕达",
-      "chooseUsParagraph1": "孕达是覆盖全美合法代孕州的专业跨境代孕机构。",
-      "chooseUsParagraph2": "依托可靠的生殖医疗、法律与保险合作伙伴网络，我们为准父母与代孕母提供个性化的全流程支持。",
+      "h1": "立足加州的美国代孕机构，用心关怀代孕妈妈与准父母",
+      "chooseUsTitle": "为何选择 Yunda Surrogacy",
+      "chooseUsParagraph1": "Yunda Surrogacy（孕达代孕）为美国和国际准父母提供美国代孕全程的中英双语沟通、协调与个案管理支持，服务覆盖全美合法代孕州。",
+      "chooseUsParagraph2": "依托可靠的生殖医疗、法律与保险合作伙伴网络，我们为准父母与代孕妈妈提供个性化的全流程支持。",
+      "chooseUsParagraph2Prefix": "依托可靠的生殖医疗、法律与保险合作伙伴网络，我们为",
+      "chooseUsParagraph2ParentsLinkText": "准父母",
+      "chooseUsParagraph2Middle": "与",
+      "chooseUsParagraph2SurrogatesLinkText": "代孕妈妈",
+      "chooseUsParagraph2Suffix": "提供个性化的全流程支持。",
       "advantagesTitle": "我们的优势",
-      "advantage1a": "— 服务家庭",
-      "advantage1b": "遍及全球",
-      "advantage2a": "— 完整 IVF 与代孕旅程",
-      "advantage2b": "圆满落地",
-      "advantage3a": "— 第三方辅助生殖领域",
-      "advantage3b": "多年实战经验",
+      "advantage1a": "— 已服务 ",
+      "advantage1b": "300+ 个家庭",
+      "advantage1c": "，遍及全球",
+      "advantage2a": "— 已完成 ",
+      "advantage2b": "150+ 段完整 IVF 与代孕旅程",
+      "advantage2c": "",
+      "advantage3a": "— 第三方辅助生殖领域 ",
+      "advantage3b": "5 年经验",
       "advantage3c": "",
-      "advantage4a": "— ",
-      "advantage4b": "客户满意度",
-      "advantage4c": "多年来保持稳定"
+      "advantage4a": "— 客户满意度 ",
+      "advantage4b": "9.5 分",
+      "advantage4c": "（满分 10 分）",
+      "cta": "预约私密咨询"
     },
     "surrogateCareSection": {
       "title": "代孕妈妈关怀",
@@ -1051,13 +1077,13 @@
       "surrogacyJourney": "代孕流程",
       "eligibility": "资格要求",
       "surrogateReferral": "代孕母推荐计划",
-      "partnerClinics": "合作的IVF医院",
+      "partnerClinics": "合作 IVF 诊所",
       "screening": "我们的筛查流程",
       "benefits": "薪酬与福利",
       "surrogateResources": "代孕妈妈指南",
       "surrogateConsultation": "加州/洛杉矶代孕咨询",
-      "surrogateCalifornia": "加州代孕妈妈要求",
-      "surrogateMother": "申请前准备",
+      "surrogateCalifornia": "在加州成为代孕妈妈",
+      "surrogateMother": "南加州代孕妈妈",
       "surrogateProcess": "移植与法律步骤",
       "surrogateCompensation": "付款与托管说明",
       "surrogateRequirements": "代孕要求",
@@ -1065,17 +1091,17 @@
       "intendedParentsGuide": "准父母",
       "overview": "总览",
       "startConsultation": "预约咨询",
-      "costGuide": "费用指南",
-      "processGuide": "流程指南",
+      "costGuide": "代孕费用",
+      "processGuide": "代孕流程",
       "legalInsuranceEscrow": "法律、保险与托管",
       "californiaConsultation": "加州咨询指导",
       "eggDonationGuide": "卵子捐赠指南",
       "surrogatePath": "代孕妈妈路径",
       "applyAsSurrogate": "申请成为代孕妈妈",
       "requirements": "资格要求",
-      "journeyGuide": "旅程指南",
+      "journeyGuide": "代孕妈妈流程",
       "compensationBenefits": "补偿与福利",
-      "screeningGuide": "筛查指南",
+      "screeningGuide": "筛查流程",
       "referralProgram": "推荐计划",
       "surrogateSupportingGuides": "代孕妈妈补充指南",
       "eligibilityOverview": "快速资格自查"
@@ -1556,7 +1582,7 @@
         },
         "languages": {
           "label": "主要语言（选择所有适用选项）",
-          "note": "孕达的主要服务语言是英语，但我们有讲普通话的顾问和可用的翻译人员在您的整个旅程中支持您——包括与您的代母沟通。",
+          "note": "Yunda Surrogacy 的主要服务语言是英语，但我们有讲普通话的顾问和可用的翻译人员在您的整个旅程中支持您——包括与您的代孕妈妈沟通。",
           "options": {
             "english": "英语",
             "mandarin": "普通话",
@@ -1602,8 +1628,8 @@
             "surrogacyOnly": "仅代孕",
             "eggDonorOnly": "仅捐卵（不含代孕，由合作机构Everie Egg Donation提供）",
             "thirdPartySurrogate": "仅捐卵（与第三方代孕机构合作）",
-            "bringYourOwnSurrogate": "自带代母",
-            "bringYourOwnSurrogateEgg": "自带代母+捐卵服务",
+            "bringYourOwnSurrogate": "自带代孕妈妈",
+            "bringYourOwnSurrogateEgg": "自带代孕妈妈+捐卵服务",
             "notSure": "暂不确定，需要建议"
           }
         },

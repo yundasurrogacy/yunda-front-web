@@ -10,10 +10,10 @@ authoritative workflow:
 
 Last synchronized source:
 
-- SOP source modified: `2026-07-15 10:20:51` (Asia/Shanghai project context)
+- SOP source modified: `2026-12-10 16:42:46` (Asia/Shanghai project context)
 - SOP SHA-256:
-  `6d966d5781657919c3f8f1d12da777490c40c7f457c2378fce57babf89f43ba7`
-- Agent synchronization date: `2026-07-23`
+  `8c927a7d41be448022b2c1ead5e227620a4031fae6fed40f61be12230111d3bd`
+- Agent synchronization date: `2026-12-10`
 
 Read the relevant stage and its acceptance criteria before starting material
 SEO work. If these instructions conflict with an ad hoc implementation choice,
@@ -62,7 +62,27 @@ Use this sequence unless the user narrows the task to a specific stage:
 11. Authority, backlinks, brand/entity consistency, GEO, reporting, and ongoing
     iteration.
 
-## Codex run protocol
+Stage numbers give the default order, not strict serial execution (SOP section
+2.0):
+
+- After kickoff, product research, competitor research, the baseline, and the
+  audit may run in parallel. Freeze the baseline first, as soon as access
+  exists, and do not change live pages before it is saved.
+- Critical issues, and High issues likely to cause material traffic or
+  conversion loss within two weeks, go straight from the audit to technical
+  remediation without waiting for keyword, architecture, or strategy work. The
+  fast track still needs its own preparation summary, `开始优化`, a pre-fix
+  snapshot, release checks, and a rollback plan, and it fixes the issue only.
+- Stages that SOP section 2.0 marks as able to run in parallel may share one
+  preparation summary and one `开始优化`. The summary must state each stage's
+  scope, deliverables, acceptance criteria, third-party sources, and cost cap
+  separately. Stages with a sequential dependency may not be combined, and
+  the Critical fast track is always prepared and approved on its own.
+- GEO measurement, technical GEO, and on-page GEO are not held behind Gate 4
+  (SOP section 2.11). Gate 4 governs link acquisition, outreach, and budget
+  increases only.
+
+## Claude run protocol
 
 For every SEO-related request:
 
@@ -94,7 +114,7 @@ publishing, outreach, link acquisition, or changes to external systems.
 ## Mandatory stage-start approval
 
 Before executing any SOP stage, enter a preparation-only state first. In this
-state, Codex must:
+state, Claude must:
 
 1. Identify the current SOP stage and applicable gate.
 2. Inventory and organize the existing documents, evidence, prior deliverables,
@@ -104,7 +124,7 @@ state, Codex must:
    method, and files likely to be affected.
 5. Present the ordered next actions for the stage.
 
-Preparation does not authorize optimization. During this state, Codex may
+Preparation does not authorize optimization. During this state, Claude may
 perform read-only inspection and may organize or update planning/status
 documentation, but must not begin the stage's optimization work. In particular,
 do not change production code, page copy, metadata, schema, URLs, internal
@@ -116,12 +136,17 @@ the user to explicitly enter:
 
 `开始优化`
 
-Only that approval starts execution of the prepared SOP stage. Approval applies
-only to the currently prepared stage and its stated scope. Before moving to a
-new SOP stage, repeat the preparation process and wait for a new `开始优化`
-approval. If the scope, affected files, or intended outcome changes materially
-during execution, pause, update the preparation summary, and request
-`开始优化` again.
+Only that approval starts execution. Approval applies only to the stage or
+stages listed in the preparation summary and to their stated scope. One
+preparation summary may cover several stages only when SOP section 2.0 marks
+them as able to run in parallel; each stage is still executed, validated, and
+handed off separately. If the user names stage numbers after `开始优化`, only
+those stages are approved. Before moving to a stage that was not in the
+approved summary, repeat the preparation process and wait for a new
+`开始优化` approval. If the scope, affected files, or intended outcome of a
+stage changes materially during execution, pause that stage, update the
+preparation summary, and request `开始优化` again; other approved stages may
+continue.
 
 ## Stage gates
 
@@ -240,6 +265,8 @@ route durable deliverables according to the SOP:
 - `06-technical/`: implementation tickets and pre/post-release checks.
 - `07-authority/`: backlink, brand mention, partner, and digital PR records.
 - `08-reporting/`: weekly, monthly, and quarterly reports.
+- `09-geo/`: GEO prompt library, brand fact sheet, raw AI-answer runs, and
+  the GEO tracker (SOP section 2.11).
 
 Do not overwrite raw crawl or external API snapshots. Include a collection date
 in the file name or metadata. Each task has one directly responsible owner,

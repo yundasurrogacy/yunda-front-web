@@ -44,30 +44,30 @@ interface SocialMeta {
 const socialMetaByPath: Record<string, SocialMeta> = {
   '/': {
     title: {
-      en: 'Yunda Surrogacy | California Surrogacy Agency',
-      zh: '孕达代孕｜加州代孕机构',
+      en: 'Yunda Surrogacy | California Surrogacy Agency for Intended Parents',
+      zh: '美国代孕全流程服务机构 - 孕达代孕',
     },
     description: {
-      en: 'Yunda supports intended parents and surrogates with matching, IVF coordination, legal steps, insurance review, escrow planning, and bilingual care.',
-      zh: '孕达为准父母和代孕妈妈提供匹配、IVF 协调、法律步骤、保险审核、托管规划和双语支持。',
+      en: 'Yunda Surrogacy supports intended parents and surrogates with matching, IVF coordination, legal steps, insurance review, escrow planning, and bilingual care.',
+      zh: 'Yunda Surrogacy（孕达代孕）为准父母和代孕妈妈提供匹配、IVF 协调、法律步骤、保险审核、托管规划和双语支持。',
     },
     image: '/images/pages/home/hero.webp',
   },
   '/intended-parents': {
     title: {
-      en: 'For Intended Parents | Surrogacy Guides from Yunda',
+      en: 'For Intended Parents | Surrogacy Guides from Yunda Surrogacy',
       zh: '准父母代孕指南｜孕达代孕',
     },
     description: {
-      en: 'Explore Yunda guides for intended parents, including consultation, cost, process, legal protection, egg donation, IVF coordination, and LGBTQ support.',
-      zh: '查看孕达准父母指南，了解咨询、费用、流程、法律保障、捐卵、IVF 协调和 LGBTQ 支持。',
+      en: 'Explore Yunda Surrogacy guides for intended parents: consultation, cost, process, legal protection, egg donation, IVF coordination and LGBTQ+ support.',
+      zh: '查看 Yunda Surrogacy 准父母指南，了解咨询、费用、流程、法律保障、捐卵、IVF 协调和 LGBTQ 支持。',
     },
     image: '/images/pages/home/hero.webp',
   },
   '/be-parents': {
     title: {
-      en: 'Surrogacy for Intended Parents | Private Guidance from Yunda',
-      zh: '准父母代孕咨询｜孕达私密指导',
+      en: 'Surrogacy for Intended Parents | Private Guidance from Yunda Surrogacy',
+      zh: '准父母代孕咨询｜Yunda Surrogacy 私密指导',
     },
     description: {
       en: 'Start with private surrogacy guidance for matching, IVF clinic coordination, legal steps, insurance, escrow, and bilingual support.',
@@ -77,7 +77,7 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-cost': {
     title: {
-      en: 'Surrogacy Cost in California & the U.S. | Yunda',
+      en: 'Surrogacy Cost in California & the U.S. | Yunda Surrogacy',
       zh: '美国与加州代孕费用｜孕达代孕',
     },
     description: {
@@ -88,7 +88,7 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-process': {
     title: {
-      en: 'Surrogacy Process & Timeline for Parents | Yunda',
+      en: 'Surrogacy Process Step by Step for Intended Parents | Yunda Surrogacy',
       zh: '准父母代孕流程与时间线｜孕达代孕',
     },
     description: {
@@ -99,8 +99,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogacy-protection-california': {
     title: {
-      en: 'California Surrogacy Protection | Legal, Escrow & Insurance',
-      zh: '加州代孕保障｜法律、托管与保险',
+      en: 'California Surrogacy Laws, Escrow & Insurance | Yunda Surrogacy',
+      zh: '加州代孕法律、托管与保险指南 | Yunda Surrogacy',
     },
     description: {
       en: 'Review California-focused surrogacy protection, including legal coordination, escrow payment timing, insurance planning, and parentage milestones.',
@@ -108,10 +108,21 @@ const socialMetaByPath: Record<string, SocialMeta> = {
     },
     image: '/images/pages/surrogate-process/hero.jpg',
   },
+  '/california-surrogacy-consultation': {
+    title: {
+      en: 'International Surrogacy in the USA | Yunda Surrogacy',
+      zh: '加州代孕咨询｜Yunda Surrogacy 美国代孕机构｜费用明细透明',
+    },
+    description: {
+      en: 'International surrogacy in the USA with Yunda Surrogacy, a California agency: English and Mandarin coordination, a $142,750 planning estimate and timeline.',
+      zh: '面向中文与国际准父母的加州代孕咨询，说明机构范围、费用规划、匹配问题、专业方衔接与个案协调。',
+    },
+    image: '/images/pages/california-surrogacy-consultation/hero.jpg',
+  },
   '/egg-donation': {
     title: {
-      en: 'Egg Donor Surrogacy Guide for Intended Parents | Yunda',
-      zh: '捐卵代孕指南：准父母的供卵与 IVF 规划｜孕达',
+      en: 'Egg Donor Surrogacy Guide for Intended Parents | Yunda Surrogacy',
+      zh: '捐卵代孕指南：准父母的供卵与 IVF 规划｜Yunda Surrogacy',
     },
     description: {
       en: 'Understand egg donor surrogacy, screening, fresh vs. frozen eggs, IVF coordination, costs, timelines, and next steps for intended parents across the U.S.',
@@ -121,19 +132,19 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/partner-ivf-clinics': {
     title: {
-      en: 'IVF Clinic Coordination for Surrogacy | Yunda',
+      en: 'IVF Clinic Coordination for Surrogacy | Yunda Surrogacy',
       zh: '代孕 IVF 诊所协调与合作诊所｜孕达代孕',
     },
     description: {
-      en: 'Already have an IVF clinic—or need help evaluating one? See how Yunda coordinates clinic records, surrogate screening, legal clearance, and transfer timing.',
-      zh: '已有 IVF 诊所，或仍在选择诊所？了解孕达如何衔接诊所资料、代孕妈妈筛查、法律放行与移植排期。',
+      en: 'Already have an IVF clinic, or need help evaluating one? See how Yunda Surrogacy coordinates clinic records, surrogate screening, legal clearance and timing.',
+      zh: '已有 IVF 诊所，或仍在选择诊所？了解 Yunda Surrogacy 如何衔接诊所资料、代孕妈妈筛查、法律放行与移植排期。',
     },
     image: '/images/pages/partner-ivf-clinics/hero.jpg',
   },
   '/single-parents-lgbtq': {
     title: {
-      en: 'LGBTQ+ and Single Parent Surrogacy | Yunda',
-      zh: 'LGBTQ+ 与单身父母代孕｜孕达',
+      en: 'LGBTQ+ and Single Parent Surrogacy | Yunda Surrogacy',
+      zh: 'LGBTQ+ 与单身父母代孕｜Yunda Surrogacy',
     },
     description: {
       en: 'Explore inclusive surrogacy guidance for LGBTQ+ couples and single intended parents, including donor planning, legal coordination, and matching.',
@@ -143,12 +154,12 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogates': {
     title: {
-      en: 'For Surrogates | Pay, Requirements & Journey | Yunda',
-      zh: '代孕妈妈指南｜补偿、要求与旅程｜孕达',
+      en: 'For Surrogates | Pay, Requirements & Journey | Yunda Surrogacy',
+      zh: '代孕妈妈指南｜补偿、要求与旅程｜Yunda Surrogacy',
     },
     description: {
-      en: 'Explore Yunda surrogate guides for application, requirements, journey, compensation, screening, referral, transfer steps, and California eligibility.',
-      zh: '查看孕达代孕妈妈指南，了解申请、要求、旅程、补偿、筛查、推荐、移植步骤和加州资格。',
+      en: 'Explore Yunda Surrogacy’s surrogate guides for application, requirements, journey, compensation, screening, referral and California eligibility.',
+      zh: '查看 Yunda Surrogacy 代孕妈妈指南，了解申请、要求、旅程、补偿、筛查、推荐、移植步骤和加州资格。',
     },
     image: '/images/pages/benefit/hero.jpg',
   },
@@ -165,8 +176,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/surrogate-requirements': {
     title: {
-      en: 'Surrogate Requirements & Qualifications | Yunda',
-      zh: '代孕妈妈要求与资格｜孕达',
+      en: 'Surrogate Requirements & Qualifications Before You Apply | Yunda Surrogacy',
+      zh: '代孕妈妈要求与资格：申请前先看 | Yunda Surrogacy',
     },
     description: {
       en: 'Review surrogate requirements, including age, pregnancy history, health, lifestyle, support system, screening, legal clearance, and next steps.',
@@ -176,8 +187,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/journey': {
     title: {
-      en: 'Surrogate Journey: Application to Birth | Yunda',
-      zh: '代孕妈妈旅程：从申请到分娩｜孕达',
+      en: 'Surrogate Process Step by Step: Application to Birth | Yunda Surrogacy',
+      zh: '代孕妈妈流程分步指南：从申请到分娩 | Yunda Surrogacy',
     },
     description: {
       en: 'Follow the surrogate journey from application and screening to matching, legal clearance, embryo transfer, pregnancy monitoring, birth, and postpartum support.',
@@ -185,10 +196,10 @@ const socialMetaByPath: Record<string, SocialMeta> = {
     },
     image: '/images/pages/journey/hero.jpg',
   },
-  '/benefit': {
+  '/surrogate-compensation': {
     title: {
-      en: 'Surrogate Pay, Benefits & Support | Yunda',
-      zh: '代孕妈妈补偿、福利与支持｜孕达',
+      en: 'Surrogate Compensation in the U.S. | Pay & Benefits',
+      zh: '美国代孕补偿 | 代孕妈妈能获得多少补偿？',
     },
     description: {
       en: 'Understand surrogate pay, benefits, allowances, reimbursements, escrow protection, insurance planning, and support throughout the journey.',
@@ -198,8 +209,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/screening': {
     title: {
-      en: 'Surrogate Screening Process After You Apply | Yunda',
-      zh: '代孕妈妈申请后的筛查流程｜孕达',
+      en: 'Surrogate Screening Process After You Apply | Yunda Surrogacy',
+      zh: '代孕妈妈申请后的筛查流程｜Yunda Surrogacy',
     },
     description: {
       en: 'Learn what happens after you apply to be a surrogate, including medical records review, psychological screening, insurance checks, and clearance steps.',
@@ -209,12 +220,12 @@ const socialMetaByPath: Record<string, SocialMeta> = {
   },
   '/referral': {
     title: {
-      en: 'Surrogate Referral Program | Bonuses & Eligibility | Yunda',
-      zh: '代孕妈妈推荐计划｜奖金与资格｜孕达',
+      en: 'Surrogate Referral Program | Bonuses & Eligibility | Yunda Surrogacy',
+      zh: '代孕妈妈推荐计划｜奖金与资格｜Yunda Surrogacy',
     },
     description: {
-      en: 'Refer a potential surrogate to Yunda and learn about referral eligibility, review steps, bonus milestones, timing, and support from the team.',
-      zh: '向孕达推荐潜在代孕妈妈，了解推荐资格、审核步骤、奖金节点、时间安排和团队支持。',
+      en: 'Refer a potential surrogate to Yunda Surrogacy and learn about referral eligibility, review steps, bonus milestones, timing, and support from the team.',
+      zh: '向 Yunda Surrogacy 推荐潜在代孕妈妈，了解推荐资格、审核步骤、奖金节点、时间安排和团队支持。',
     },
     image: '/images/pages/benefit/hero.jpg',
   },
@@ -224,8 +235,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
       zh: '资源与媒体中心｜孕达代孕',
     },
     description: {
-      en: 'Browse Yunda resources, blog guides, media updates, social stories, and contact paths for intended parents, surrogates, and egg donation planning.',
-      zh: '浏览孕达资源、博客指南、媒体更新、社交动态，以及准父母、代孕妈妈和捐卵规划的联系入口。',
+      en: 'Browse Yunda Surrogacy resources, blog guides, media updates, social stories, and contact paths for intended parents, surrogates, and egg donation planning.',
+      zh: '浏览 Yunda Surrogacy 资源、博客指南、媒体更新、社交动态，以及准父母、代孕妈妈和捐卵规划的联系入口。',
     },
     image: '/images/pages/resources/hero.webp',
   },
@@ -246,8 +257,8 @@ const socialMetaByPath: Record<string, SocialMeta> = {
       zh: '代孕博客｜孕达代孕知识中心',
     },
     description: {
-      en: 'Read Yunda guides on surrogacy cost, process, requirements, compensation, legal basics, IVF coordination, and family-building stories.',
-      zh: '阅读孕达关于代孕费用、流程、要求、补偿、法律基础、IVF 协调和家庭建立故事的指南。',
+      en: 'Read Yunda Surrogacy guides on surrogacy cost, process, requirements, compensation, legal basics, IVF coordination, and family-building stories.',
+      zh: '阅读 Yunda Surrogacy 关于代孕费用、流程、要求、补偿、法律基础、IVF 协调和家庭建立故事的指南。',
     },
     image: '/images/pages/home/hero.webp',
   },
@@ -266,8 +277,8 @@ const canonicalUrl = computed(() => {
 })
 const defaultOgTitle = computed(() =>
   locale.value === 'zh'
-    ? '孕达代孕｜加州准父母代孕机构'
-    : 'Yunda Surrogacy ｜California Surrogacy Agency for Intended Parents',
+    ? 'Yunda Surrogacy（孕达代孕）| 加州准父母代孕机构'
+    : 'Yunda Surrogacy | California Surrogacy Agency for Intended Parents',
 )
 const defaultOgDescription = computed(() =>
   locale.value === 'zh'

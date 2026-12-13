@@ -13,7 +13,7 @@ const openFeatureIndex = ref(0)
 const tt = computed(() => locale.value.startsWith('zh')
   ? {
       title: '我们的与众不同',
-      introduction: '从了解流程到安排下一步，Yunda Surrogacy（孕达代孕）为准父母与代母提供沟通、协调和个案管理支持。',
+      introduction: '从了解流程到安排下一步，Yunda Surrogacy（孕达代孕）为准父母与代孕妈妈提供沟通、协调和个案管理支持。',
       imageAlt: 'Yunda Surrogacy 团队参加 ASRM 会议',
       items: [
         { title: '清晰的流程协调', descriptionPrefix: '我们协助整理资料、沟通匹配偏好并跟进下一步安排。阅读', descriptionLinkText: '代孕流程中的真实经历', descriptionSuffix: '，了解协调如何融入旅程。实际进度取决于各方意愿、筛选结果及独立专业机构的安排。', link: '/blog/a-meaningful-step-toward-another-familys-dream' },
@@ -27,10 +27,10 @@ const tt = computed(() => locale.value.startsWith('zh')
       introduction: 'From understanding the process to planning the next step, Yunda Surrogacy supports intended parents and surrogates with communication, coordination, and case management.',
       imageAlt: 'Yunda Surrogacy team at ASRM',
       items: [
-        { title: 'Clear Process Coordination', descriptionPrefix: 'We help organize information, discuss matching preferences, and follow up on next steps. Read', descriptionLinkText: 'one surrogate’s experience of the process', descriptionSuffix: ' to see how coordination can fit into a journey. Timing depends on mutual preferences, screening results, and the schedules of independent professionals.', link: '/blog/a-meaningful-step-toward-another-familys-dream' },
+        { title: 'Clear Process Coordination', descriptionPrefix: 'We help organize information, discuss matching preferences, and follow up on next steps. Read ', descriptionLinkText: 'one surrogate’s experience of the process', descriptionSuffix: ' to see how coordination can fit into a journey. Timing depends on mutual preferences, screening results, and the schedules of independent professionals.', link: '/blog/a-meaningful-step-toward-another-familys-dream' },
         { title: 'Cost And Role Transparency', descriptionPrefix: 'Understand the stages, scope of support, and read', descriptionLinkText: 'a story from an experienced carrier', descriptionSuffix: '. Specific fees, third-party charges, and payment terms are set out in the relevant agreements and provider information.', link: '/blog/a-new-beginning-with-experience-behind-her' },
-        { title: 'Support Shaped Around You', descriptionPrefix: 'We listen to your family circumstances, communication preferences, and journey goals. Read', descriptionLinkText: 'a story about communication and trust', descriptionSuffix: ' to see how support can shape the experience. Independent clinics and medical professionals handle medical assessments and treatment plans.', link: '/blog/choosing-trust-along-the-way' },
-        { title: 'Coordination With Professionals', descriptionPrefix: 'We help connect you with clinics, independent attorneys, insurance professionals, and escrow providers. Read', descriptionLinkText: 'how appointment coordination can work in practice', descriptionSuffix: ' while each provider remains responsible for its own professional advice and services.', link: '/blog/a-gift-that-goes-beyond-one-moment' },
+        { title: 'Support Shaped Around You', descriptionPrefix: 'We listen to your family circumstances, communication preferences, and journey goals. Read ', descriptionLinkText: 'a story about communication and trust', descriptionSuffix: ' to see how support can shape the experience. Independent clinics and medical professionals handle medical assessments and treatment plans.', link: '/blog/choosing-trust-along-the-way' },
+        { title: 'Coordination With Professionals', descriptionPrefix: 'We help connect you with clinics, independent attorneys, insurance professionals, and escrow providers. Read ', descriptionLinkText: 'how appointment coordination can work in practice', descriptionSuffix: ' while each provider remains responsible for its own professional advice and services.', link: '/blog/a-gift-that-goes-beyond-one-moment' },
       ],
     })
 

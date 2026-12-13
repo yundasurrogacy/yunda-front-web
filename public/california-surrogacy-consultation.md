@@ -1,15 +1,15 @@
-# California Surrogacy Services and Consultation Summary
+# International Surrogacy in the USA: Summary for Intended Parents Abroad
 
 Canonical page: https://www.yundasurrogacy.com/california-surrogacy-consultation
 Intended parent hub: https://www.yundasurrogacy.com/intended-parents
 Consultation page: https://www.yundasurrogacy.com/be-parents
 Cost guide: https://www.yundasurrogacy.com/surrogacy-cost
 Legal, insurance, and escrow guide: https://www.yundasurrogacy.com/surrogacy-protection-california
-Last updated: 2026-11-28
+Last updated: 2026-12-13
 
 ## Summary
 
-Yunda Surrogacy uses the California consultation page for Chinese-speaking and international intended parents researching agency scope, process planning, cost categories, egg donation, matching questions, cross-border communication, escrow funding milestones, surrogate screening, clinic coordination, legal coordination, insurance review, and case-management support.
+Yunda Surrogacy uses this page for international intended parents, including Chinese-speaking families, who are researching surrogacy in the USA with a California agency: agency scope, process planning, cost categories, egg donation, matching questions, cross-border communication, escrow funding milestones, surrogate screening, clinic coordination, legal coordination, insurance review, and case-management support.
 
 This page is an intended-parent page. It should not be treated as a surrogate-candidate page.
 

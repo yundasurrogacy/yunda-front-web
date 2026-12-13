@@ -47,6 +47,22 @@ useScrollAnimation()
             >
               {{ $t('home.costSection.description4') }}
             </p>
+            <p
+              class="font-sans text-base text-[var(--yunda-bark)] leading-[1.75] md:text-[17px]"
+              style="font-family: var(--font-text)"
+            >
+              {{ $t('home.costSection.linksPrefix') }}<NuxtLink
+                :to="localePath('/surrogacy-cost')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.costSection.costLinkText') }}
+              </NuxtLink>{{ $t('home.costSection.linksMiddle') }}<NuxtLink
+                :to="localePath('/single-parents-lgbtq')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.costSection.lgbtqLinkText') }}
+              </NuxtLink>{{ $t('home.costSection.linksSuffix') }}
+            </p>
             <NuxtLink
               :to="localePath('/surrogacy-process')"
               class="yunda-type-button inline-flex rounded-2.5 bg-[var(--yunda-bark)] px-6 py-3 text-[var(--yunda-petal)] tracking-[0.02em] transition-opacity hover:opacity-95"
@@ -109,6 +125,32 @@ useScrollAnimation()
               style="font-family: var(--font-text)"
             >
               {{ $t('home.parentsSurrogatesSection.surrogateOutro') }}
+            </p>
+            <p
+              class="font-sans text-base text-[var(--yunda-bark)] leading-[1.75] md:text-[17px]"
+              style="font-family: var(--font-text)"
+            >
+              {{ $t('home.parentsSurrogatesSection.guideLinksPrefix') }}<NuxtLink
+                :to="localePath('/surrogate-requirements')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.parentsSurrogatesSection.guideRequirementsLinkText') }}
+              </NuxtLink>{{ $t('home.parentsSurrogatesSection.guideLinksAnd') }}<NuxtLink
+                :to="localePath('/surrogate-compensation')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.parentsSurrogatesSection.guideCompensationLinkText') }}
+              </NuxtLink>{{ $t('home.parentsSurrogatesSection.guideLinksMiddle') }}<NuxtLink
+                :to="localePath('/become-surrogate-california')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.parentsSurrogatesSection.guideCaliforniaLinkText') }}
+              </NuxtLink>{{ $t('home.parentsSurrogatesSection.guideLinksAndLocal') }}<NuxtLink
+                :to="localePath('/become-a-surrogate')"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ $t('home.parentsSurrogatesSection.guideSoCalLinkText') }}
+              </NuxtLink>{{ $t('home.parentsSurrogatesSection.guideLinksSuffix') }}
             </p>
             <NuxtLink
               :to="localePath('/journey')"

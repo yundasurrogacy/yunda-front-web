@@ -35,7 +35,13 @@ const copy = computed(() => (locale.value === 'zh'
   ? {
       label: 'BLOG & NEWS',
       title: '最新博客与行业动态',
-      subtitle: '浏览孕达最新发布的代孕知识、流程指南与真实案例。',
+      subtitle: '浏览 Yunda Surrogacy 最新发布的代孕知识、流程指南与真实案例。',
+      guideLinks: [
+        { before: '可以先读这三篇：', text: '如何比较美国代孕机构', to: '/blog/What-Are-the-Top-Surrogacy-Agencies-in-the-United-States' },
+        { before: '、', text: '加州代孕机构比较', to: '/blog/Best-Surrogacy-Agencies-in-California-2026' },
+        { before: '、', text: '如何在加州寻找代孕妈妈', to: '/blog/how-to-find-a-surrogate-in-california' },
+      ],
+      guideLinksSuffix: '。',
       allCategory: '全部',
       readMore: '阅读文章',
       viewAll: '查看全部博客',
@@ -47,6 +53,12 @@ const copy = computed(() => (locale.value === 'zh'
       label: 'BLOG & NEWS',
       title: 'Latest Blog & News',
       subtitle: 'Explore fresh surrogacy insights, practical guides, and real stories from our team.',
+      guideLinks: [
+        { before: 'Start with our guides on ', text: 'how to compare U.S. surrogacy agencies', to: '/blog/What-Are-the-Top-Surrogacy-Agencies-in-the-United-States' },
+        { before: ', ', text: 'how California surrogacy agencies compare', to: '/blog/Best-Surrogacy-Agencies-in-California-2026' },
+        { before: ', and ', text: 'how to find a surrogate in California', to: '/blog/how-to-find-a-surrogate-in-california' },
+      ],
+      guideLinksSuffix: '.',
       allCategory: 'All',
       readMore: 'Read Article',
       viewAll: 'View All Blogs',
@@ -58,7 +70,7 @@ const copy = computed(() => (locale.value === 'zh'
 const categoryMapEn: Record<string, string> = {
   代孕妈妈相关: 'Surrogate Related',
   准父母相关: 'Intended Parents',
-  孕达品牌相关: 'Yunda Brand',
+  孕达品牌相关: 'Yunda Surrogacy Brand',
   代孕流程相关: 'Process',
   法律法规相关: 'Legal & Policy',
   行业动态相关: 'Industry News',
@@ -361,6 +373,16 @@ function getDetailPath(post: BlogItem): string {
           </h2>
           <p class="mt-3 max-w-3xl font-sans text-base text-[var(--yunda-bark)]/90 leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
             {{ copy.subtitle }}
+          </p>
+          <p class="mt-3 max-w-3xl font-sans text-base text-[var(--yunda-bark)]/90 leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
+            <template v-for="link in copy.guideLinks" :key="link.to">
+              {{ link.before }}<NuxtLink
+                :to="localePath(link.to)"
+                class="underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ link.text }}
+              </NuxtLink>
+            </template>{{ copy.guideLinksSuffix }}
           </p>
         </div>
 

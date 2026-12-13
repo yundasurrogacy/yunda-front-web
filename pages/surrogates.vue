@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildBreadcrumbListSchema, buildItemListSchema, buildWebPageSchema } from '~/utils/schema'
@@ -23,13 +24,34 @@ const pageDescription = computed(() => tt(
   '了解 Yunda Surrogacy 为代孕妈妈准备的资格、补偿、筛查、流程、保障与申请指南。',
 ))
 
-const dateModified = '2026-06-30'
+const dateModified = '2026-12-11'
 const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 
 const directAnswer = computed(() => tt(
-  'Yunda\'s surrogate hub helps women decide whether to explore gestational surrogacy by organizing the questions that matter most before applying: basic eligibility, pay and benefits, screening, legal protection, insurance review, escrow payment timing, matching, embryo transfer, pregnancy support, and referral options. The hub is educational and does not replace medical, legal, psychological, or insurance review. A candidate can use it to understand what Yunda reviews first, what licensed professionals confirm later, and which guide to read before submitting an application or referring someone they care about.',
-  '孕达代孕妈妈 Hub 帮助女性在申请前判断是否适合继续了解妊娠代孕，集中整理最重要的问题：基础资格、补偿与福利、筛查、法律保护、保险审核、托管付款时间、匹配、胚胎移植、孕期支持和推荐方式。本 Hub 属于教育内容，不替代医疗、法律、心理或保险审核。候选人可以用它了解孕达先看哪些条件、后续由哪些持证专业人士确认，以及在提交申请或推荐朋友前应该先阅读哪篇指南。',
+  'The Yunda Surrogacy surrogate hub helps women decide whether to explore gestational surrogacy by organizing the questions that matter most before applying: basic eligibility, pay and benefits, screening, legal protection, insurance review, escrow payment timing, matching, embryo transfer, pregnancy support, and referral options. The hub is educational and does not replace medical, legal, psychological, or insurance review. A candidate can use it to understand what Yunda Surrogacy reviews first, what licensed professionals confirm later, and which guide to read before submitting an application or referring someone they care about.',
+  'Yunda Surrogacy（孕达代孕）代孕妈妈指南页帮助女性在申请前判断是否适合继续了解妊娠代孕，集中整理最重要的问题：基础资格、补偿与福利、筛查、法律保护、保险审核、托管付款时间、匹配、胚胎移植、孕期支持和推荐方式。本页属于教育内容，不替代医疗、法律、心理或保险审核。候选人可以用它了解 Yunda Surrogacy 先看哪些条件、后续由哪些持证专业人士确认，以及在提交申请或推荐朋友前应该先阅读哪篇指南。',
 ))
+
+/**
+ * 2026-12-12 版式改版：首屏导语和主按钮在首屏、决策路径和结尾行动条里复用，所以从模板挪到这里。
+ * 文字和改版前一字不差（中文导语里“指南”后面的空格也保留）。
+ */
+const heroLead = computed(() => tt('Use this hub to understand eligibility, compensation, screening, the full journey, and the support system before you apply.', '通过这份指南 了解资格、补偿、筛查、完整流程与支持体系，再决定是否开始申请。'))
+const primaryCta = computed(() => tt('Start Application', '开始申请'))
+
+/** 编号补成两位（01–08），只用于装饰性数字 */
+function pad(n: number) {
+  return String(n).padStart(2, '0')
+}
+
+/**
+ * 把一句标题在某个词前面切成两段，模板里每段是一个不拆行的 inline-block，换行只发生在两段之间
+ * （中文标题不会把“如何”拆到两行）。只影响换行位置：两段拼起来就是原文；找不到这个词时整句原样返回。
+ */
+function splitBefore(text: string, word: string) {
+  const at = text.indexOf(word)
+  return at > 0 ? [text.slice(0, at), text.slice(at)] : [text]
+}
 
 const decisionSteps = computed(() => [
   {
@@ -42,74 +64,76 @@ const decisionSteps = computed(() => [
   },
   {
     title: tt('3. Understand who confirms what', '3. 分清谁来确认什么'),
-    body: tt('Yunda can coordinate and explain the journey; clinics, psychologists, attorneys, and insurance professionals confirm approval, documents, and safeguards.', '孕达负责协调和说明流程；诊所、心理专家、律师和保险专业人士负责确认批准、文件和保障。'),
+    body: tt('Yunda Surrogacy can coordinate and explain the journey; clinics, psychologists, attorneys, and insurance professionals confirm approval, documents, and safeguards.', 'Yunda Surrogacy 负责协调和说明流程；诊所、心理专家、律师和保险专业人士负责确认批准、文件和保障。'),
   },
 ])
 
+/**
+ * 决策步骤的标题拆成编号（“1.”）和文字两段，模板里把编号单独放大。
+ * 两段中间加一个空格拼起来，就是原来的标题；decisionSteps 本身不改。
+ */
+const decisionStepParts = computed(() => decisionSteps.value.map((step) => {
+  const parts = step.title.match(/^(\d+\.)\s*(\S.*)$/)
+  return {
+    title: step.title,
+    num: parts?.[1] ?? '',
+    name: parts?.[2] ?? step.title,
+    body: step.body,
+  }
+}))
+
 const trustPoints = computed(() => [
-  tt('Clear candidate-first language that avoids treating surrogates as a transaction.', '使用尊重候选人的语言，避免把代孕妈妈交易化。'),
-  tt('Visible links to eligibility, screening, compensation, journey, and legal/transfer details.', '清晰链接到资格、筛查、补偿、旅程以及法律/移植细节。'),
-  tt('Trust note clarifies that final approval depends on professional review, not website copy.', '信任说明明确最终批准取决于专业审核，而不是网页文案。'),
+  tt('Your application is private and not a commitment.', '申请是私密的，也不代表承诺。'),
+  tt('Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review and insurance review.', '最终资格取决于产科病历、诊所医学许可、心理筛查、法律审核和保险审核。'),
+  tt('Yunda Surrogacy explains and coordinates; clinics, mental-health professionals, attorneys and insurance professionals confirm decisions in their own fields.', 'Yunda Surrogacy 负责说明和协调；诊所、心理专业人士、律师和保险专业人士在各自领域作出确认。'),
 ])
 
 const guideLinks = computed(() => [
   {
-    title: tt('Start Your Application', '开始代孕申请'),
-    description: tt('Begin the application path and learn what the first step looks like.', '了解申请入口和第一步需要准备什么。'),
+    title: tt('Apply to Be a Surrogate', '申请成为代孕妈妈'),
+    description: tt('The application starts with a private eligibility review of your health history, pregnancy experience, timeline and preferences. There is no obligation to move forward, and your progress is saved automatically so you can return later. For qualified surrogates the page lists $50,000 in base compensation plus an estimated $11,000 in support benefits; amounts depend on eligibility and agreement terms.', '申请从私密的资格评估开始，了解你的健康情况、怀孕经历、时间安排和偏好。提交并不代表必须继续，进度会自动保存，可以稍后回来填写。页面为符合条件的代孕妈妈列出 $50,000 基础补偿和预估 $11,000 的福利支持；金额取决于资格和协议条款。'),
     to: '/be-surrogate',
     tag: tt('Apply', '申请'),
   },
   {
-    title: tt('Check If You Qualify', '确认是否符合资格'),
-    description: tt('Review age, health, pregnancy history, lifestyle, and screening requirements.', '查看年龄、健康、孕产史、生活方式和筛查要求。'),
+    title: tt('Surrogate Requirements and Qualifications', '代孕妈妈要求与资格'),
+    description: tt('Yunda Surrogacy generally reviews candidates who are 21 to 38 years old, have a BMI under 32, have had at least one full-term pregnancy with no major complications, and are U.S. citizens or permanent residents. Age and BMI are subject to clinic review. Final eligibility depends on OB records, clinic medical clearance, psychological screening, and legal and insurance review.', 'Yunda Surrogacy 一般审核年龄 21–38 岁、BMI 低于 32、至少有一次足月妊娠且无重大并发症、为美国公民或永久居民的候选人。年龄和 BMI 以诊所审核为准。最终资格取决于产科病历、诊所医学许可、心理筛查，以及法律和保险审核。'),
     to: '/surrogate-requirements',
     tag: tt('Eligibility', '资格'),
   },
   {
-    title: tt('See Pay & Benefits', '查看补偿与福利'),
-    description: tt('Understand base pay, benefits, reimbursements, escrow timing, and protections.', '了解基础补偿、福利、报销、托管付款时间和保障。'),
-    to: '/benefit',
-    tag: tt('Key Guide', '重点'),
+    title: tt('Surrogate Compensation: Pay and Benefits', '代孕妈妈补偿：报酬与福利'),
+    description: tt('A complete pay package can include base compensation, allowances, approved reimbursements, medical event payments and escrow-managed milestones. The 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support. This is an estimate for review, not a universal rate or guaranteed offer; final amounts follow the written agreement.', '完整的补偿方案可以包括基础补偿、津贴、获批报销、医疗事件付款和通过托管按节点发放的款项。2026 年客户费用说明列出 $50,000 基础补偿，另有预估 $11,000 的福利支持。这是供参考的预估，不是统一标准，也不是保证的报价；最终金额以书面协议为准。'),
+    to: '/surrogate-compensation',
+    tag: tt('Compensation', '补偿'),
   },
   {
-    title: tt('Understand the Journey', '了解代孕旅程'),
-    description: tt('Get a practical overview of what the surrogate journey feels like day to day.', '了解代孕旅程中每个阶段的实际体验。'),
+    title: tt('The Surrogate Process Step by Step', '代孕妈妈流程分步说明'),
+    description: tt('The surrogate process usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning and postpartum follow-up. Most journeys run about 16–18 months from application to postpartum check-ins. Every journey is different, so your timing may not match exactly.', '代孕妈妈流程通常包括咨询、医学与心理筛查、匹配、独立法律审阅、保险与托管规划、胚胎移植准备、孕期协调、分娩规划和产后回访。从申请到产后回访通常约 16–18 个月。每位代孕妈妈的旅程都不同，具体时间可能因人而异。'),
     to: '/journey',
     tag: tt('Journey', '旅程'),
   },
   {
-    title: tt('Prepare for Screening', '准备筛查流程'),
-    description: tt('Learn how medical, psychological, background, and records review fit together.', '了解医疗、心理、背景和病历审核如何衔接。'),
+    title: tt('Surrogate Screening: What Happens After You Apply', '代孕妈妈筛查：申请之后的步骤'),
+    description: tt('After you apply, the team first reviews your pregnancy history, general health background, lifestyle and basic surrogate criteria. Next steps may include medical screening, a psychological evaluation with a licensed mental health professional and a background check; a fertility clinic then reviews your medical information and decides. Screening is a careful review to make sure surrogacy is safe and appropriate for you.', '提交申请后，团队先查看你的孕产史、基本健康情况、生活方式和基础条件。接下来可能包括医学筛查、由持证心理健康专业人士进行的心理评估和背景调查，之后由生殖诊所审核你的医疗资料并作出决定。筛查是一次细致的审核，为的是确认代孕对你安全、合适。'),
     to: '/screening',
     tag: tt('Screening', '筛查'),
   },
   {
-    title: tt('Review Payment & Escrow Details', '查看付款与托管说明'),
-    description: tt('Review payment schedules, escrow handling, reimbursements, and compensation details.', '查看付款时间、托管安排、报销项目和补偿细节。'),
-    to: '/surrogate-compensation',
-    tag: tt('Details', '细节'),
-  },
-  {
-    title: tt('Review Transfer & Legal Steps', '查看移植与法律步骤'),
-    description: tt('Review the detailed IVF transfer, legal agreement, and milestone coordination steps.', '查看 IVF 移植、法律协议和关键节点协调的详细说明。'),
-    to: '/surrogate-process',
-    tag: tt('Specialized', '专题'),
-  },
-  {
-    title: tt('Refer a Candidate', '推荐候选人'),
-    description: tt('Learn how referrals work and how rewards are structured for qualified candidates.', '了解推荐流程以及合格候选人的奖励安排。'),
+    title: tt('Surrogate Referral Program', '代孕妈妈推荐计划'),
+    description: tt('Refer an eligible gestational carrier to Yunda Surrogacy. Standard referrals receive $5,000 in California or $3,000 in other qualifying states after the referred carrier completes final legal clearance and the program requirements are met. The referrer must be named on her initial application. A referral alone does not guarantee qualification or payment.', '向 Yunda Surrogacy 推荐符合条件的妊娠代孕妈妈。被推荐人完成最终法律确认并符合推荐计划要求后，标准推荐奖励为加州 $5,000、其他符合条件的州 $3,000。推荐人姓名须出现在被推荐人的首次申请中。推荐本身不代表申请人一定获批，也不代表一定获得奖励。'),
     to: '/referral',
     tag: tt('Referral', '推荐'),
   },
   {
-    title: tt('Prepare Before You Apply', '申请前准备'),
-    description: tt('Read a broader guide for women considering becoming a surrogate.', '阅读适合正在考虑成为代孕妈妈的完整指南。'),
+    title: tt('Southern California Surrogate Guide', '南加州代孕妈妈指南'),
+    description: tt('For women in Southern California, including Los Angeles, Orange County, San Diego and the Inland Empire. The page walks through the surrogate process, basic requirements (age 21–38 and BMI under 32, both subject to clinic review) and pay: the 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 benefits and support package. Most journeys run about 16–18 months.', '面向南加州的女性，包括洛杉矶、橙县、圣地亚哥和内陆帝国。页面介绍代孕妈妈流程、基本要求（年龄 21–38 岁、BMI 低于 32，均以诊所审核为准）和补偿：2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案。多数旅程约 16–18 个月。'),
     to: '/become-a-surrogate',
-    tag: tt('Guide', '指南'),
+    tag: tt('Southern California', '南加州'),
   },
   {
-    title: tt('Review California Requirements', '查看加州代孕妈妈要求'),
-    description: tt('Understand California-specific surrogate expectations, process, and support.', '了解加州代孕妈妈相关的要求、流程与支持。'),
+    title: tt('Become a Surrogate in California', '在加州成为代孕妈妈'),
+    description: tt('The statewide guide for California. Programs commonly review prior pregnancy and delivery history, health information, lifestyle and support circumstances; the page lists age 21–38 and BMI under 32, subject to clinic review. The 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 benefits and support package. Final amounts depend on eligibility, approved items, actual costs and the written agreement.', '加州全州指南。项目通常会审核既往妊娠与分娩经历、健康资料、生活方式和支持环境；页面列出年龄 21–38 岁、BMI 低于 32，均以诊所审核为准。2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案。最终金额取决于资格、获批项目、实际费用和书面协议。'),
     to: '/become-surrogate-california',
     tag: tt('California', '加州'),
   },
@@ -124,7 +148,7 @@ const schemaItems = computed(() => guideLinks.value.map((item, index) => ({
 
 const relatedPerformanceLinks = computed(() => [
   {
-    to: '/benefit',
+    to: '/surrogate-compensation',
     title: tt('Surrogate Pay & Benefits', '代孕补偿与福利'),
     description: tt('The primary compensation and benefits guide for women comparing whether surrogacy fits their family.', '适合正在判断代孕是否适合家庭安排的女性重点阅读。'),
     image: '/images/pages/benefit/hero.jpg',
@@ -190,349 +214,1302 @@ useHead(() => ({
 <template>
   <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
-    <main class="hub-page">
-      <section class="hub-hero">
-        <div class="hub-shell">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <NuxtLink :to="localePath('/')">
-              {{ tt('Home', '首页') }}
-            </NuxtLink>
-            <span aria-hidden="true">/</span>
-            <span>{{ tt('For Surrogates', '代孕妈妈指南') }}</span>
-          </nav>
-
-          <div class="hero-grid">
-            <div>
-              <p class="eyebrow">
-                {{ tt('Surrogate Hub', '代孕妈妈 Hub') }}
-              </p>
-              <h1>{{ tt('For Surrogates', '代孕妈妈指南') }}</h1>
-              <p class="hero-copy">
-                {{ tt('Use this hub to understand eligibility, compensation, screening, the full journey, and the support system before you apply.', '通过这个 Hub 了解资格、补偿、筛查、完整流程与支持体系，再决定是否开始申请。') }}
-              </p>
-              <div class="hero-actions">
-                <NuxtLink :to="localePath('/be-surrogate')" class="primary-action">
-                  {{ tt('Start Application', '开始申请') }}
-                </NuxtLink>
-                <NuxtLink :to="localePath('/benefit')" class="secondary-action">
-                  {{ tt('View Pay & Benefits', '查看补偿与福利') }}
-                </NuxtLink>
-              </div>
+    <!-- 面包屑改用共用组件（原来写在首屏里）：显示的文字和首页链接不变；ipg-crumbs 让它和版心对齐（样式在 ip-guide.css） -->
+    <BreadcrumbNav
+      class="ipg-crumbs"
+      :items="[{ label: tt('For Surrogates', '代孕妈妈指南') }]"
+    />
+    <main class="ipg hb">
+      <!-- 首屏（2026-12-12 改版）：深色整幅。左边眉标、特大号 H1、导语和两个按钮；右边是八篇指南的目录，点一下跳到下面对应的一行 -->
+      <!-- 目录里的名称沿用每篇指南的标签（guideLinks 的 tag），不是新文字 -->
+      <section class="ipg-band ipg-band--ink hb-hero">
+        <div class="ipg-wrap hb-hero__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ tt('Surrogate Hub', '代孕妈妈指南') }}
+            </p>
+            <h1 class="ipg-h1 hb-hero__title">
+              {{ tt('For Surrogates', '代孕妈妈指南') }}
+            </h1>
+            <p class="ipg-lead hb-hero__lead hb-phrase">
+              {{ heroLead }}
+            </p>
+            <div class="ipg-btn-row hb-hero__actions">
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                {{ primaryCta }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/surrogate-compensation')" class="ipg-btn ipg-btn--ghost">
+                {{ tt('View Pay & Benefits', '查看补偿与福利') }}
+              </NuxtLink>
             </div>
+            <!-- 按钮旁的安心说明：复用决策路径里已有的第一条说明（trustPoints[0]），不是新文字 -->
+            <p class="hb-hero__note">
+              {{ trustPoints[0] }}
+            </p>
+          </div>
 
+          <nav class="hb-index" :aria-label="tt('Guides for surrogates', '代孕妈妈指南')">
+            <ol class="hb-index__list">
+              <li v-for="(item, index) in guideLinks" :key="`index-${item.to}`">
+                <a :href="`#guide-${index + 1}`" class="hb-index__link">
+                  <span class="hb-index__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                  <span class="hb-index__name">{{ item.tag }}</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 审阅说明细带：样式见 ip-guide.css 的 .ipg-trust，组件参数不变 -->
+      <div class="ipg-trust ipg-wrap">
+        <SeoTrustNote
+          :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :note="tt('This hub explains surrogate eligibility, pay, screening, and support in plain language. Final approval depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页用清晰语言说明代孕妈妈资格、补偿、筛查和支持。最终批准取决于产科病历、诊所医学清关、心理筛查、法律审核、保险审核和项目要求。')"
+          :sources="[
+            { label: tt('Requirements', '资格要求'), href: localePath('/surrogate-requirements') },
+            { label: tt('Pay and benefits', '补偿与福利'), href: localePath('/surrogate-compensation') },
+            { label: tt('Screening guide', '筛查指南'), href: localePath('/screening') },
+            { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+          ]"
+        />
+      </div>
+
+      <!-- 直接答案：左边眉标 + H2，右边一段大号导语（首字放大），不再包在卡片里 -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap hb-answer">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ tt('Direct answer', '直接答案') }}
+            </p>
+            <!-- 中文标题在“如何”前面分成两段，段内不拆行；英文是一整段，照常换行。标题文字不变 -->
+            <h2 class="ipg-h2 hb-answer__title">
+              <span
+                v-for="part in splitBefore(tt('How should surrogate candidates use this hub?', '代孕候选人应该如何使用这份指南？'), '如何')"
+                :key="part"
+                class="hb-keep"
+              >{{ part }}</span>
+            </h2>
+          </div>
+          <p class="ipg-reading hb-answer__lead">
+            {{ directAnswer }}
+          </p>
+        </div>
+      </section>
+
+      <!-- 指南目录：一篇一行，编号 + 标签 + 标题 + 完整摘要 + 箭头；第一行（申请）做成白色面板，是主入口 -->
+      <!-- 每行的链接去向和链接里的文字（标签、标题、摘要）都和改版前一样；编号和箭头是装饰，放在链接外面 -->
+      <section class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap">
+          <div class="hb-guides__head">
+            <p class="ipg-eyebrow">
+              {{ tt('Guides for surrogates', '代孕妈妈指南') }}
+            </p>
+            <h2 class="ipg-h2 hb-guides__title">
+              {{ tt('Explore surrogate resources', '浏览代孕妈妈相关页面') }}
+            </h2>
+          </div>
+
+          <ol class="hb-dir">
+            <li
+              v-for="(item, index) in guideLinks"
+              :id="`guide-${index + 1}`"
+              :key="item.to"
+              class="hb-row"
+              :class="{ 'hb-row--lead': index === 0 }"
+            >
+              <span class="ipg-num hb-row__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+              <NuxtLink :to="localePath(item.to)" class="hb-row__link">
+                <span class="ipg-chip hb-row__tag">{{ item.tag }}</span>
+                <h3 class="ipg-h3 hb-row__title">
+                  <span class="hb-row__title-text">{{ item.title }}</span>
+                </h3>
+                <p class="ipg-body hb-row__text">
+                  {{ item.description }}
+                </p>
+              </NuxtLink>
+              <span class="hb-row__arrow" aria-hidden="true" />
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 决策路径：深色通栏，三步横排，标题里的编号（1. 2. 3.）单独放大成镂空数字；三条说明放进压在色带下边缘的白色面板 -->
+      <!-- 面板里第一条说明旁边再给一次主按钮（文字和去向同首屏） -->
+      <section class="ipg-band ipg-band--ink hb-path">
+        <div class="ipg-wrap">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ tt('Decision path', '决策路径') }}
+            </p>
+            <h2 class="ipg-h2 hb-path__title hb-phrase">
+              {{ tt('Use the hub to lower uncertainty before applying', '申请前先用这份指南 降低不确定性') }}
+            </h2>
+          </div>
+
+          <ol class="hb-steps">
+            <li v-for="step in decisionStepParts" :key="step.title" class="hb-step">
+              <!-- 两个 span 之间的空格要留着：拼起来就是原来的标题（“1. Check fit before forms”） -->
+              <h3 class="hb-step__title">
+                <span class="hb-step__num">{{ step.num }}</span> <span class="hb-step__name">{{ step.name }}</span>
+              </h3>
+              <p class="ipg-body hb-step__body">
+                {{ step.body }}
+              </p>
+            </li>
+          </ol>
+
+          <div class="ipg-panel hb-notes">
+            <div>
+              <p class="hb-notes__statement hb-phrase">
+                {{ trustPoints[0] }}
+              </p>
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary hb-notes__btn">
+                {{ primaryCta }}
+              </NuxtLink>
+            </div>
+            <ul class="ipg-checklist hb-notes__list">
+              <li v-for="point in trustPoints.slice(1)" :key="point">
+                {{ point }}
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <SeoTrustNote
-        :updated="tt('Last updated: June 30, 2026', '最后更新：2026年6月30日')"
-        :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
-        :note="tt('This hub explains surrogate eligibility, pay, screening, and support in plain language. Final approval depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本 Hub 用清晰语言说明代孕妈妈资格、补偿、筛查和支持。最终批准取决于产科病历、诊所医学清关、心理筛查、法律审核、保险审核和项目要求。')"
-        :sources="[
-          { label: tt('Requirements', '资格要求'), href: localePath('/surrogate-requirements') },
-          { label: tt('Pay and benefits', '补偿与福利'), href: localePath('/benefit') },
-          { label: tt('Screening guide', '筛查指南'), href: localePath('/screening') },
-          { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
-        ]"
-      />
-
-      <section class="hub-shell answer-section">
-        <div class="answer-card">
-          <p class="eyebrow">
-            {{ tt('Direct answer', '直接答案') }}
-          </p>
-          <h2>{{ tt('How should surrogate candidates use this hub?', '代孕候选人应该如何使用这个 Hub？') }}</h2>
-          <p>{{ directAnswer }}</p>
-        </div>
-      </section>
-
-      <section class="hub-shell hub-section">
-        <div class="section-heading">
-          <p class="eyebrow">
-            {{ tt('Guides for surrogates', '代孕妈妈指南') }}
-          </p>
-          <h2>{{ tt('Explore surrogate resources', '浏览代孕妈妈相关页面') }}</h2>
-        </div>
-
-        <div class="card-grid">
-          <NuxtLink
-            v-for="item in guideLinks"
-            :key="item.to"
-            :to="localePath(item.to)"
-            class="guide-card"
-          >
-            <span>{{ item.tag }}</span>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.description }}</p>
-          </NuxtLink>
-        </div>
-      </section>
-
-      <section class="hub-shell decision-section">
-        <div class="section-heading">
-          <p class="eyebrow">
-            {{ tt('Decision path', '决策路径') }}
-          </p>
-          <h2>{{ tt('Use the hub to lower uncertainty before applying', '申请前先用这个 Hub 降低不确定性') }}</h2>
-        </div>
-        <div class="decision-grid">
-          <article v-for="item in decisionSteps" :key="item.title" class="decision-card">
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.body }}</p>
-          </article>
-        </div>
-        <div class="trust-strip" aria-label="Trust signals">
-          <p v-for="point in trustPoints" :key="point">
-            {{ point }}
-          </p>
-        </div>
-      </section>
-
+      <!-- 延伸阅读：组件和参数不变，只把底色改成透明（露出页面的奶油色，和上面面板下方连成一片） -->
       <RelatedGuides
+        class="hb-related"
         :title="tt('Next: Pay, Eligibility, and Application Prep', '下一步：补偿、资格与申请准备')"
         :intro="tt('If you are considering becoming a surrogate, start with pay and benefits, then review eligibility and the application path before submitting your information.', '如果你正在考虑成为代孕妈妈，建议先了解补偿与福利，再确认资格要求和申请流程。')"
         :links="relatedPerformanceLinks"
       />
+
+      <!-- 结尾行动条（新增）：深色通栏，复用首屏的眉标、导语和主按钮，没有新文字和新标题 -->
+      <section class="ipg-band ipg-band--ink hb-close">
+        <span class="ipg-rings hb-close__rings" aria-hidden="true" />
+        <div class="ipg-wrap hb-close__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ tt('Surrogate Hub', '代孕妈妈指南') }}
+            </p>
+            <p class="hb-close__line hb-phrase">
+              {{ heroLead }}
+            </p>
+          </div>
+          <div class="ipg-btn-row">
+            <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+              {{ primaryCta }}
+            </NuxtLink>
+          </div>
+        </div>
+      </section>
     </main>
     <AppFooter />
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.hub-page {
-  font-family: var(--font-text);
+/*
+ * 代孕妈妈指南总览页专用样式（2026-12-12 改版：“是一份目录，不是一篇文章”）。
+ * 共用版式来自 ip-guide.css（ipg-），这里只放本页的 hb- 类。
+ * 对共用类的覆盖：
+ * - .ipg-eyebrow：12px → 13px（本轮要求小标签不小于 13px）；
+ * - .ipg-h1 / .ipg-h2 / .ipg-h3 / .ipg-body / .ipg-lead：加 text-wrap；
+ * - .ipg-num：中文页也用 Cormorant 数字；
+ * - .hb-hero__title：在 .ipg-h1 的基础上单独定特大字号；
+ * - .hb-row__tag：.ipg-chip 改成大写、加字距的小标签；
+ * - .hb-dir .hb-row：锚点让位改为 104 / 128px（共用样式的 150 / 170px 是给吸顶目录留的，本页没有）；
+ * - .hb-path：深色色带的底色改成“上深下透明”，overflow 改回 visible，让白色面板压在色带下边缘上；
+ * - .hb-notes__list：.ipg-checklist 的行距改成细线分隔；.hb-notes__btn 的焦点框改回深色（面板是浅色底）；
+ * - .hb-related：RelatedGuides 的底色改成透明。
+ * 动效都写在最下面的 @media (prefers-reduced-motion: no-preference) 里；不支持或关闭动效时，页面是完整的静态版。
+ */
+.ipg-eyebrow {
+  font-size: 13px;
 }
 
-.hub-shell {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
+.ipg-h1,
+.ipg-h2,
+.ipg-h3 {
+  text-wrap: balance;
 }
 
-.hub-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 96px 0 72px;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(169, 108, 66, 0.22), transparent 34%),
-    radial-gradient(circle at 88% 18%, rgba(191, 201, 191, 0.42), transparent 32%),
-    linear-gradient(135deg, rgba(251, 240, 218, 0.96), rgba(255, 255, 255, 0.72));
+/* 正文段落避免末行只剩一两个字（不支持的浏览器照常换行） */
+.ipg-body,
+.ipg-lead {
+  text-wrap: pretty;
 }
 
-.breadcrumb {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 36px;
-  font-size: 0.9rem;
-  color: rgba(39, 31, 24, 0.72);
+/* 镂空编号在中英文里都用 Cormorant，中文页的数字字形和英文页一致 */
+.ipg-num {
+  font-family: 'Cormorant', var(--font-display);
 }
 
-.breadcrumb a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* 中文的大字句子只在标点和空格处换行；放不下时仍允许任意处换行，不会溢出 */
+:lang(zh) .hb-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.hero-grid {
-  max-width: 820px;
+/* 标题里不拆行的一段（见 splitBefore） */
+.hb-keep {
+  display: inline-block;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--yunda-maple);
+/* ---------- 首屏 ---------- */
+.hb-hero {
+  padding-block: 44px 52px;
+  isolation: isolate;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
+/* 右上角一团很淡的枫色光，首屏只有这一层装饰 */
+.hb-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 90% at 100% 0%, rgba(193, 124, 69, 0.3), transparent 72%);
+  pointer-events: none;
 }
 
-h1 {
-  max-width: 760px;
-  margin: 0;
-  font-size: clamp(2.6rem, 7vw, 5.6rem);
-  line-height: 0.96;
-  font-weight: 600;
-}
-
-.hero-copy {
-  max-width: 680px;
-  margin-top: 24px;
-  font-size: 1.12rem;
-  line-height: 1.8;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 32px;
-}
-
-.primary-action,
-.secondary-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border-radius: 999px;
-  padding: 0 22px;
-  font-weight: 800;
-}
-
-.primary-action {
-  background: var(--yunda-bark);
-  color: var(--yunda-petal);
-}
-
-.secondary-action {
-  border: 1px solid rgba(39, 31, 24, 0.28);
-  background: rgba(255, 255, 255, 0.62);
-}
-
-.hub-section {
-  padding: 56px 0 72px;
-}
-
-.answer-section {
-  padding: 48px 0 12px;
-}
-
-.answer-card,
-.decision-card,
-.trust-strip {
-  border: 1px solid rgba(39, 31, 24, 0.1);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 30px rgba(39, 31, 24, 0.06);
-}
-
-.answer-card {
-  padding: 28px;
-}
-
-.answer-card h2 {
-  margin: 0;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-}
-
-.answer-card p:last-child {
-  max-width: 880px;
-  margin: 16px 0 0;
-  font-size: 1.04rem;
-  line-height: 1.75;
-  color: rgba(39, 31, 24, 0.82);
-}
-
-.section-heading {
-  max-width: 720px;
-  margin-bottom: 28px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-}
-
-.card-grid {
+.hb-hero__grid {
   display: grid;
-  gap: 16px;
+  gap: 40px;
 }
 
-.guide-card {
-  display: block;
-  border: 1px solid rgba(39, 31, 24, 0.1);
-  border-radius: 22px;
-  padding: 22px;
-  background: rgba(255, 255, 255, 0.78);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+/* 特大号标题：桌面上英文排成 For / Surrogates 两行。英文字母左侧有字面留白，往左收一点，和眉标的细线对齐 */
+.hb-hero__title {
+  margin-top: 18px;
+  margin-left: -0.04em;
+  font-size: clamp(54px, 15.4vw, 92px);
+  line-height: 0.94;
+  letter-spacing: -0.022em;
 }
 
-.guide-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(169, 108, 66, 0.38);
-  box-shadow: 0 18px 36px rgba(39, 31, 24, 0.09);
+:lang(zh) .hb-hero__title {
+  margin-left: 0;
+  font-size: clamp(44px, 13.6vw, 76px);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
 }
 
-.guide-card span {
-  display: inline-flex;
-  margin-bottom: 18px;
-  border-radius: 999px;
-  padding: 5px 10px;
-  background: rgba(169, 108, 66, 0.12);
-  color: var(--yunda-maple);
-  font-size: 0.76rem;
-  font-weight: 800;
+.hb-hero__lead {
+  max-width: 34em;
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.hb-hero__actions {
+  margin-top: 28px;
+}
+
+/* 按钮下的安心说明：前面一个枫色小锁（CSS 画的，装饰） */
+.hb-hero__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(250, 241, 224, 0.8);
+  text-wrap: balance;
+}
+
+/* 小锁对齐第一行文字（手机上这句可能折成两行） */
+.hb-hero__note::before {
+  content: '';
+  flex: none;
+  width: 13px;
+  height: 15px;
+  margin-top: 4px;
+  background: var(--ipg-accent-on-dark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Crect x='1' y='6.5' width='11' height='7.5' rx='1.6' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Cpath d='M3.6 6.5V4.4a2.9 2.9 0 0 1 5.8 0v2.1' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Crect x='1' y='6.5' width='11' height='7.5' rx='1.6' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Cpath d='M3.6 6.5V4.4a2.9 2.9 0 0 1 5.8 0v2.1' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* ---------- 首屏右侧：八篇指南的目录 ---------- */
+.hb-index {
+  border-top: 1px solid rgba(227, 178, 135, 0.55);
+}
+
+.hb-index__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.hb-index__link {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  min-height: 56px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--ipg-line-light);
+  color: var(--ipg-cream);
+}
+
+.hb-index__num {
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ipg-accent-on-dark);
+  font-variant-numeric: lining-nums;
+}
+
+.hb-index__name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+:lang(zh) .hb-index__name {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* 行尾向下的小箭头（CSS 画的，不进页面文字）；手机上两列太窄，不显示 */
+.hb-index__link::after {
+  content: '';
+  display: none;
+  width: 14px;
+  height: 10px;
+  background: var(--ipg-accent-on-dark);
+  opacity: 0.6;
+  transform: rotate(90deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.hb-index__link:hover .hb-index__name,
+.hb-index__link:focus-visible .hb-index__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.hb-index__link:hover::after,
+.hb-index__link:focus-visible::after {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .hb-index__list {
+    column-gap: 32px;
+  }
+
+  .hb-index__link {
+    grid-template-columns: 34px minmax(0, 1fr) 14px;
+    column-gap: 12px;
+  }
+
+  .hb-index__link::after {
+    display: block;
+  }
+
+  .hb-index__name {
+    font-size: 23px;
+  }
+
+  :lang(zh) .hb-index__name {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-hero {
+    padding-block: 72px 84px;
+  }
+
+  .hb-hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: end;
+  }
+
+  .hb-hero__title {
+    max-width: 5.6em;
+    margin-top: 26px;
+    font-size: clamp(100px, 9.4vw, 138px);
+  }
+
+  :lang(zh) .hb-hero__title {
+    max-width: none;
+    font-size: clamp(72px, 7vw, 102px);
+  }
+
+  .hb-hero__lead {
+    margin-top: 26px;
+  }
+
+  .hb-hero__actions {
+    margin-top: 34px;
+  }
+
+  .hb-index__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hb-index__link {
+    grid-template-columns: 44px minmax(0, 1fr) 14px;
+    min-height: 54px;
+  }
+
+  .hb-index__num {
+    font-size: 19px;
+  }
+
+  .hb-index__name {
+    font-size: 26px;
+  }
+
+  :lang(zh) .hb-index__name {
+    font-size: 21px;
+  }
+}
+
+/* ---------- 直接答案 ---------- */
+.hb-answer {
+  display: grid;
+  gap: 26px;
+}
+
+.hb-answer__title {
+  margin-top: 16px;
+}
+
+.hb-answer__lead {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(60, 36, 21, 0.9);
+  text-wrap: pretty;
+}
+
+/* 首字放大：只在英文页用（中文段落以 Yunda 开头，不做首字下沉）。手机占两行，桌面占三行 */
+:lang(en) .hb-answer__lead::first-letter {
+  float: left;
+  margin: 0.07em 0.07em 0 0;
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 3.9em;
+  font-weight: 600;
+  line-height: 0.78;
+  color: var(--ipg-accent);
+}
+
+/* 支持 initial-letter 的浏览器由它来定大小和对齐，比浮动更准 */
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  :lang(en) .hb-answer__lead::first-letter {
+    float: none;
+    margin: 0 0.1em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-answer {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .hb-answer__lead {
+    padding-top: 8px;
+    font-size: 21px;
+    line-height: 1.72;
+  }
+
+  :lang(en) .hb-answer__lead::first-letter {
+    font-size: 5.9em;
+  }
+
+  @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+    :lang(en) .hb-answer__lead::first-letter {
+      font-size: inherit;
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+    }
+  }
+}
+
+/* ---------- 指南目录 ---------- */
+.hb-guides__head {
+  margin-bottom: 30px;
+}
+
+.hb-guides__title {
+  margin-top: 16px;
+}
+
+/* 每一行是一个三列网格：编号、链接（占满整行）、箭头。编号和箭头叠在链接上面，不拦点击，所以整行都能点 */
+.hb-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 44px;
+  column-gap: 12px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+.hb-row:last-child {
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+/* 本页没有吸顶目录：跳到某一行时只让出固定页头（手机 80px、桌面 100px）再加一点间距 */
+.hb-dir .hb-row {
+  scroll-margin-top: 104px;
+}
+
+.hb-row__num,
+.hb-row__arrow {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  align-self: start;
+  pointer-events: none;
+}
+
+.hb-row__num {
+  grid-column: 1;
+  margin-top: 28px;
+  font-size: 40px;
+}
+
+.hb-row__arrow {
+  grid-column: 3;
+  width: 44px;
+  height: 44px;
+  margin-top: 22px;
+  border: 1px solid var(--ipg-line-strong);
+  border-radius: 50%;
+}
+
+.hb-row__arrow::before,
+.hb-row__arrow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+}
+
+/* 平时：描边圆里一个枫色箭头 */
+.hb-row__arrow::after {
+  background: var(--ipg-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / 17px 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / 17px 12px no-repeat;
+}
+
+/* 悬停或聚焦：实心圆 + 白色箭头盖在上面（这一层只是装饰，平时透明；缩放入场写在动效区） */
+.hb-row__arrow::before {
+  z-index: 1;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / 17px 12px no-repeat;
+  opacity: 0;
+}
+
+.hb-row__link {
+  position: relative;
+  z-index: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 44px;
+  grid-template-rows: minmax(48px, auto);
+  column-gap: 12px;
+  padding-block: 20px 28px;
+  color: inherit;
+}
+
+/* 悬停时整行泛起的一层白 */
+.hb-row__link::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.66);
+  opacity: 0;
+}
+
+.hb-row__tag {
+  grid-column: 2;
+  align-self: center;
+  justify-self: start;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+:lang(zh) .hb-row__tag {
   letter-spacing: 0.08em;
 }
 
-.guide-card h3 {
-  margin: 0;
-  font-size: 1.35rem;
+.hb-row__title {
+  grid-column: 1 / -1;
+  margin-top: 14px;
 }
 
-.guide-card p {
-  margin: 10px 0 0;
+/* 标题下的细线：悬停时从左到右画出来 */
+.hb-row__title-text {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+}
+
+/* 平板上整行很宽，摘要限制在阅读宽度内 */
+.hb-row__text {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+  margin-top: 10px;
+}
+
+/* 悬停、聚焦，或从首屏目录跳到这一行（:target）时，整行泛白，箭头变实心；跳转后读者能看出自己落在哪一行 */
+.hb-row:hover .hb-row__link::before,
+.hb-row:focus-within .hb-row__link::before,
+.hb-row:target .hb-row__link::before {
+  opacity: 1;
+}
+
+/* 键盘聚焦：焦点框画在那层白底的边上（圆角、比文字宽一圈），不用链接自己的直角框 */
+.hb-row:not(.hb-row--lead) .hb-row__link:focus-visible {
+  outline: none;
+}
+
+.hb-row:not(.hb-row--lead) .hb-row__link:focus-visible::before {
+  outline: 2px solid var(--ipg-maple-deep);
+}
+
+.hb-row:hover .hb-row__title-text,
+.hb-row:focus-within .hb-row__title-text {
+  background-size: 100% 1px;
+}
+
+.hb-row:hover .hb-row__arrow::before,
+.hb-row:focus-within .hb-row__arrow::before,
+.hb-row:target .hb-row__arrow::before {
+  opacity: 1;
+}
+
+/* 第一行（申请）：白色面板，是整份目录的主入口 */
+.hb-row--lead {
+  margin-bottom: 14px;
+  padding-inline: 20px;
+  border-top: 0;
+  border-radius: var(--ipg-radius);
+  background: #fff;
+  box-shadow: var(--ipg-shadow);
+}
+
+.hb-row--lead + .hb-row {
+  border-top: 0;
+}
+
+/* 悬停时加深的一层阴影（平时透明） */
+.hb-row--lead::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 34px 70px rgba(42, 26, 16, 0.16);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 链接盖住面板的左右内边距，面板边上也能点 */
+.hb-row--lead .hb-row__link {
+  margin-inline: -20px;
+  padding-inline: 20px;
+  padding-block: 24px 28px;
+  border-radius: var(--ipg-radius);
+}
+
+.hb-row--lead .hb-row__link::before {
+  display: none;
+}
+
+.hb-row--lead .hb-row__num {
+  margin-top: 32px;
+}
+
+.hb-row--lead .hb-row__arrow {
+  margin-top: 26px;
+  border-color: transparent;
+  box-shadow: 0 12px 26px rgba(168, 101, 47, 0.3);
+}
+
+.hb-row--lead .hb-row__arrow::before {
+  opacity: 1;
+}
+
+.hb-row--lead .hb-row__title {
+  font-size: 27px;
+}
+
+:lang(zh) .hb-row--lead .hb-row__title {
+  font-size: 23px;
+}
+
+.hb-row--lead:hover::after,
+.hb-row--lead:focus-within::after,
+.hb-row--lead:target::after {
+  opacity: 1;
+}
+
+/* 平板（640–1023px）：编号单独一栏，标签、标题和摘要排在编号右边的同一栏里，像一份目录；右边不再空出一大块 */
+@media (min-width: 640px) {
+  .hb-row,
+  .hb-row__link {
+    grid-template-columns: 72px minmax(0, 1fr) 44px;
+    column-gap: 20px;
+  }
+
+  .hb-row__num {
+    margin-top: 24px;
+    font-size: 48px;
+  }
+
+  .hb-row__title,
+  .hb-row__text {
+    grid-column: 2;
+  }
+
+  .hb-row--lead {
+    padding-inline: 28px;
+  }
+
+  .hb-row--lead .hb-row__link {
+    margin-inline: -28px;
+    padding-inline: 28px;
+  }
+}
+
+/* 桌面：编号 | 标签 + 标题 | 摘要 | 箭头 */
+@media (min-width: 1024px) {
+  .hb-guides__head {
+    margin-bottom: 44px;
+  }
+
+  .hb-row {
+    grid-template-columns: 88px minmax(0, 1fr) 56px;
+    column-gap: 36px;
+  }
+
+  .hb-dir .hb-row {
+    scroll-margin-top: 128px;
+  }
+
+  .hb-row__num {
+    margin-top: 30px;
+    font-size: 56px;
+  }
+
+  .hb-row__arrow {
+    width: 56px;
+    height: 56px;
+    margin-top: 32px;
+  }
+
+  .hb-row__link {
+    grid-template-columns: 88px minmax(0, 5fr) minmax(0, 7fr) 56px;
+    grid-template-rows: auto 1fr;
+    column-gap: 36px;
+    padding-block: 32px 36px;
+  }
+
+  .hb-row__link::before {
+    inset: 0 -24px;
+  }
+
+  .hb-row__tag {
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .hb-row__title {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 14px;
+  }
+
+  .hb-row__text {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
+
+  .hb-row--lead {
+    margin-bottom: 20px;
+    padding-inline: 20px;
+    margin-inline: -20px;
+  }
+
+  .hb-row--lead .hb-row__link {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    padding-block: 40px 44px;
+  }
+
+  .hb-row--lead .hb-row__num {
+    margin-top: 36px;
+    font-size: 72px;
+  }
+
+  .hb-row--lead .hb-row__arrow {
+    margin-top: 40px;
+  }
+
+  .hb-row--lead .hb-row__title {
+    font-size: 36px;
+    line-height: 1.12;
+  }
+
+  :lang(zh) .hb-row--lead .hb-row__title {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+}
+
+/* 宽屏：面板向两侧各伸出 32px，面板里的编号、标题、摘要和下面各行对齐 */
+@media (min-width: 1320px) {
+  .hb-row--lead {
+    margin-inline: -32px;
+    padding-inline: 32px;
+  }
+
+  .hb-row--lead .hb-row__link {
+    margin-inline: -32px;
+    padding-inline: 32px;
+  }
+}
+
+/* ---------- 决策路径 ---------- */
+/* 色带下面 108px 是透明的（露出页面的奶油色），白色面板压在这条边上 */
+.hb-path {
+  padding-bottom: 28px;
+  overflow: visible;
+  background: linear-gradient(to bottom, var(--ipg-ink) calc(100% - 108px), transparent calc(100% - 108px));
+}
+
+.hb-path__title {
+  max-width: 17em;
+  margin-top: 16px;
+}
+
+.hb-steps {
+  position: relative;
+  display: grid;
+  margin-top: 30px;
+}
+
+.hb-step {
+  position: relative;
+  padding-block: 26px 28px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.hb-step__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* 标题里的编号（1. 2. 3.）：镂空大数字，是标题文字的一部分，不是装饰 */
+.hb-step__num {
+  display: block;
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 76px;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ipg-accent-on-dark);
+  font-variant-numeric: lining-nums;
+}
+
+.hb-step__name {
+  display: block;
+  margin-top: 14px;
+  font-size: 25px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:lang(zh) .hb-step__name {
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.hb-step__body {
+  max-width: 68ch;
+  margin-top: 10px;
+}
+
+/* 三条说明：白色面板。左边第一条放大，下面是主按钮；右边另外两条 */
+.hb-notes {
+  display: grid;
+  gap: 26px;
+  margin-top: 14px;
+  padding: 28px 22px 26px;
+}
+
+.hb-notes__statement {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+:lang(zh) .hb-notes__statement {
+  font-size: 23px;
+  line-height: 1.45;
+}
+
+.hb-notes__btn {
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* 面板是浅色底：焦点框用深色，不沿用深色色带里的浅色焦点框 */
+.hb-notes__btn:focus-visible {
+  outline-color: var(--ipg-maple-deep);
+}
+
+.hb-notes__list {
+  gap: 0;
+  border-top: 2px solid var(--ipg-bark);
+  font-size: 16px;
   line-height: 1.65;
-  color: rgba(39, 31, 24, 0.78);
+  color: rgba(60, 36, 21, 0.88);
 }
 
-.decision-section {
-  padding: 0 0 72px;
+.hb-notes__list > li {
+  padding-block: 16px;
 }
 
-.decision-grid {
-  display: grid;
-  gap: 16px;
+.hb-notes__list > li + li {
+  border-top: 1px solid var(--ipg-line);
 }
 
-.decision-card {
-  padding: 22px;
+.hb-notes__list > li::before {
+  top: calc(16px + 0.2em);
 }
 
-.decision-card h3 {
-  margin: 0;
-  font-size: 1.28rem;
-}
-
-.decision-card p {
-  margin: 10px 0 0;
-  line-height: 1.7;
-  color: rgba(39, 31, 24, 0.78);
-}
-
-.trust-strip {
-  display: grid;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 18px;
-}
-
-.trust-strip p {
-  margin: 0;
-  font-weight: 700;
-  line-height: 1.55;
-}
-
-@media (min-width: 768px) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 640px) {
+  .hb-notes {
+    padding: 34px 32px 30px;
   }
 
-  .decision-grid,
-  .trust-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hb-notes__btn {
+    width: auto;
   }
 }
 
-@media (min-width: 1100px) {
-  .card-grid {
+/* 平板和桌面：三步横排，上面一条贯穿的细线，每步起点一个圆点 */
+@media (min-width: 900px) {
+  .hb-path {
+    background: linear-gradient(to bottom, var(--ipg-ink) calc(100% - 124px), transparent calc(100% - 124px));
+  }
+
+  .hb-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    margin-top: 52px;
+  }
+
+  .hb-steps::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ipg-accent-on-dark), rgba(227, 178, 135, 0.22));
+    transform-origin: left center;
+  }
+
+  .hb-step {
+    padding-block: 40px 0;
+    border-top: 0;
+  }
+
+  .hb-step::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--ipg-accent-on-dark);
+    box-shadow: 0 0 0 7px var(--ipg-ink);
+  }
+
+  .hb-step__num {
+    font-size: 112px;
+  }
+
+  .hb-step__name {
+    margin-top: 20px;
+  }
+
+  .hb-notes {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: 0;
+    margin-top: 60px;
+    padding: 40px 44px;
+  }
+
+  .hb-notes__statement {
+    padding-right: 44px;
+    font-size: 34px;
+  }
+
+  :lang(zh) .hb-notes__statement {
+    font-size: 27px;
+  }
+
+  .hb-notes__btn {
+    margin-top: 26px;
+  }
+
+  .hb-notes__list {
+    padding-left: 44px;
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hb-steps {
+    column-gap: 64px;
+  }
+
+  .hb-step__num {
+    font-size: 132px;
+  }
+
+  .hb-step__name {
+    font-size: 30px;
+  }
+
+  :lang(zh) .hb-step__name {
+    font-size: 24px;
+  }
+
+  .hb-notes {
+    margin-top: 72px;
+    padding: 48px 56px;
+  }
+
+  .hb-notes__statement {
+    padding-right: 56px;
+    font-size: 40px;
+    line-height: 1.12;
+  }
+
+  :lang(zh) .hb-notes__statement {
+    font-size: 30px;
+    line-height: 1.4;
+  }
+
+  .hb-notes__list {
+    padding-left: 56px;
+    font-size: 16.5px;
+  }
+}
+
+/* ---------- 延伸阅读：只改底色 ---------- */
+.hb-related {
+  background: transparent;
+}
+
+/* ---------- 结尾行动条 ---------- */
+/* 同心圆只在桌面显示：手机和平板上文字占满整行，圆弧会压在字上 */
+.hb-close__rings {
+  display: none;
+  top: 50%;
+  right: -270px;
+  transform: translateY(-50%);
+}
+
+.hb-close__grid {
+  position: relative;
+  display: grid;
+  gap: 26px;
+}
+
+.hb-close__line {
+  max-width: 24em;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:lang(zh) .hb-close__line {
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  .hb-close__rings {
+    display: block;
+  }
+
+  .hb-close__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 72px;
+  }
+
+  .hb-close__line {
+    margin-top: 20px;
+    font-size: 40px;
+    line-height: 1.14;
+  }
+
+  :lang(zh) .hb-close__line {
+    font-size: 30px;
+    line-height: 1.45;
+  }
+}
+
+/* ---------- 动效（渐进增强） ----------
+ * 页面的基础状态是完整可见的；下面的规则只在系统没有要求“减少动态效果”时生效。
+ * 只动 opacity、transform / translate 和 background-size（标题下划线），不改变布局。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hb-index__link::after {
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .hb-row__link::before,
+  .hb-row--lead::after {
+    transition: opacity 0.3s ease;
+  }
+
+  .hb-row__title-text {
+    transition: background-size 0.4s ease;
+  }
+
+  .hb-row__arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .hb-row__arrow::before {
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s ease;
+  }
+
+  .hb-row--lead {
+    transition: translate 0.3s ease;
+  }
+
+  /* 位移类的悬停反馈只在这里出现；减少动态效果时只有颜色和底色变化，不会跳动 */
+  .hb-index__link:hover::after,
+  .hb-index__link:focus-visible::after {
+    transform: rotate(90deg) translateX(3px);
+  }
+
+  .hb-row:hover .hb-row__arrow,
+  .hb-row:focus-within .hb-row__arrow {
+    transform: translateX(4px);
+  }
+
+  /* 实心圆从小放大到原尺寸（首行一直是实心，不缩放） */
+  .hb-row:not(.hb-row--lead) .hb-row__arrow::before {
+    transform: scale(0.72);
+  }
+
+  .hb-row:hover .hb-row__arrow::before,
+  .hb-row:focus-within .hb-row__arrow::before,
+  .hb-row:target .hb-row__arrow::before {
+    transform: none;
+  }
+
+  .hb-row--lead:hover,
+  .hb-row--lead:focus-within {
+    translate: 0 -3px;
+  }
+
+  /* 结尾的同心圆缓慢起伏（14 秒一个来回，只在桌面显示，不在正文后面） */
+  .hb-close__rings {
+    animation: hb-breathe 14s ease-in-out infinite alternate;
+  }
+
+  /* 随滚动出现：只在支持 animation-timeline: view() 的浏览器里生效，其他浏览器直接显示内容 */
+  @supports (animation-timeline: view()) {
+    /* 每一行露出 170px 时就已完全显示，行再高也不会在屏幕下半截一直半透明 */
+    .hb-row,
+    .hb-step {
+      animation: hb-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 170px;
+    }
+
+    /* 三步依次出现 */
+    .hb-step:nth-child(2) {
+      animation-range: entry 40px entry 210px;
+    }
+
+    .hb-step:nth-child(3) {
+      animation-range: entry 80px entry 250px;
+    }
+
+    /* 决策路径上方的细线从左到右画出来 */
+    .hb-steps::before {
+      animation: hb-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 4% cover 38%;
+    }
+  }
+}
+
+@keyframes hb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hb-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hb-breathe {
+  from {
+    transform: translateY(-50%) scale(1);
+  }
+
+  to {
+    transform: translateY(-50%) scale(1.06);
   }
 }
 </style>

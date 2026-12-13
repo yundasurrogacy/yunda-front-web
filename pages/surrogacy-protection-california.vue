@@ -3,9 +3,12 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import VideoPlayer from '@/components/base/VideoPlayer.vue'
 import VideoPlayerWithCover from '@/components/base/VideoPlayerWithCover.vue'
+import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas, buildVideoObjectSchema } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -29,11 +32,11 @@ const videoResources = {
 const translations = {
   zh: {
     meta: {
-      title: '加州代孕保护指南 | 法律、托管和保险 | 孕达代孕',
+      title: '加州代孕法律、托管与保险指南 | Yunda Surrogacy',
       description: '了解加州代孕中的法律协调、ART/IVF、代孕妈妈保险、保险审查与托管付款。内容基于 2026 费用规划口径，实际承保和费用以保单、协议、账单及专业审核为准。',
     },
     hero: {
-      title: '代孕保护详解',
+      title: '加州代孕法律、托管与保险详解',
       subtitle: '法律、托管和保险 — 聚焦加州',
       description: '面向准父母和代孕者的加州代孕法律、ART、保险与托管协调教育说明。',
       cta: '预约免费咨询',
@@ -83,10 +86,39 @@ const translations = {
       sanDiego: '圣地亚哥',
       bayArea: '湾区',
     },
+    // 2026-12-12（第三轮第 9 项，用户批准）：总览视频色带的短标签
+    overviewLabel: '完整介绍视频（37 分钟）',
     cta: {
       title: '获取加州法律路线图',
       subtitle: '更愿意电话沟通？致电我们：+1 (626) 563-8656',
       button: '预约免费咨询',
+    },
+    // 2026-12-12：产前命令是/否矩阵（竞品对标第 6 项，用户批准，律师已确认法律要点）。
+    // 内容按加州家庭法第 7960、7962 条条文写（FindLaw 版本，截至 2026-01-01），每条标出款项。
+    pbo: {
+      eyebrow: '加州家庭法第 7962 条',
+      title: '哪些家庭可以在加州申请产前命令（PBO）？',
+      intro: '加州家庭法第 7962 条允许在孩子出生前提起亲子关系诉讼。妊娠代孕协议符合该条要求时，第 7962 条第 (f) 款规定法院应作出判决或命令，确认准父母的亲权，可在出生前或出生后作出。依照第 7960 条第 (c) 款，准父母可以是已婚或未婚人士。',
+      columns: ['家庭情况', '能否申请产前命令', '法条依据'],
+      yes: '可以',
+      rows: [
+        { family: '已婚异性伴侣', note: '第 7960 条第 (c) 款：准父母指已婚或未婚的个人。' },
+        { family: '未婚异性伴侣', note: '同一定义：婚姻状况不影响适用。' },
+        { family: '同性伴侣（已婚或未婚）', note: '第 7962 条使用“准父母”（一位或多位）的表述，不区分性别。' },
+        { family: '单身准父母', note: '第 7962 条适用于“一位或多位准父母”，一位准父母也可以申请。' },
+        { family: '与孩子没有基因关系（使用捐赠的卵子、精子或胚胎）', note: '第 7962 条不要求基因关系；第 (a)(2) 项要求协议写明是否使用捐赠的卵子、精子或胚胎。' },
+        { family: '住在加州以外或美国以外的准父母', note: '法条没有居住地要求。第 7962 条第 (e) 款允许在预计分娩地、准父母或代孕妈妈住所地、协议签署地或医疗程序所在地的县提起诉讼。' },
+      ],
+      requirementsTitle: '每个家庭的协议都要满足的条件',
+      requirements: [
+        '书面协议，写明签署日期、卵子/精子/胚胎的来源、准父母身份，以及代孕妈妈和新生儿医疗费用的支付方式（第 7962 条第 (a) 款）。',
+        '签署前，代孕妈妈和准父母各自由独立执业律师代理（第 7962 条第 (b) 款）。',
+        '签名经过公证，或以签署地认可的同等方式见证（第 7962 条第 (c) 款）。',
+        '协议全部签署完成之前，不进行胚胎移植，也不开始为移植使用注射药物（第 7962 条第 (d) 款）。',
+        '协议副本提交到亲子关系诉讼中，各方在伪证罪处罚下声明已遵守该条规定（第 7962 条第 (e) 款）。',
+        '能证明合规时，法院直接作出判决，无需再开庭；除非法院或一方有善意、合理的理由认为协议或律师声明未依法签署（第 7962 条第 (f) 款）。',
+      ],
+      note: '来源：加州家庭法第 7960 条和第 7962 条（条文截至 2026 年 1 月 1 日）。本表概括法条内容，供规划参考，不构成法律意见。申请地点、时间和文件由各家庭的律师确认。',
     },
     faq: {
       title: '常见问题',
@@ -124,11 +156,11 @@ const translations = {
   },
   en: {
     meta: {
-      title: 'Surrogacy Protection in California | Legal, Escrow & Insurance | Yunda Surrogacy',
-      description: 'Learn how California surrogacy planning coordinates legal steps, ART/IVF, gestational-carrier insurance, insurance review, and escrow. The 2026 cost framework is for planning, while actual coverage and costs depend on the policy, agreement, bills, and professional review.',
+      title: 'California Surrogacy Laws, Escrow & Insurance | Yunda Surrogacy',
+      description: 'California surrogacy laws, escrow and insurance explained for intended parents: legal steps, agreement review, escrow payments and insurance checks.',
     },
     hero: {
-      title: 'Surrogacy Protection Explained',
+      title: 'California Surrogacy Laws, Escrow and Insurance Explained',
       subtitle: 'Legal, Escrow & Insurance — California Focus',
       description: 'California-focused educational guidance for intended parents and gestational carriers on legal, ART, insurance, and escrow coordination.',
       cta: 'Book a Free Consultation',
@@ -178,10 +210,39 @@ const translations = {
       sanDiego: 'San Diego',
       bayArea: 'Bay Area',
     },
+    // 2026-12-12 (round 3 item 9, approved): short label for the overview video band
+    overviewLabel: 'Full overview video (37 min)',
     cta: {
       title: 'Get a California Legal Roadmap',
       subtitle: 'Prefer to talk? Call us: +1 (626) 563-8656',
       button: 'Book a Free Consultation',
+    },
+    // 2026-12-12: pre-birth order yes/no matrix (benchmark item 6, approved; attorneys confirmed the legal points).
+    // Written from California Family Code §7960 and §7962 (FindLaw copy, current as of 2026-01-01), with subdivisions cited.
+    pbo: {
+      eyebrow: 'California Family Code §7962',
+      title: 'Who Can Get a Pre-Birth Order in California?',
+      intro: 'California Family Code §7962 lets a parentage action be filed before the baby is born. When the gestational carrier agreement meets the statute’s requirements, §7962(f) directs the court to issue a judgment or order establishing the intended parents’ parentage, before or after birth. Under §7960(c), an intended parent may be married or unmarried.',
+      columns: ['Family situation', 'Pre-birth order available?', 'What the statute says'],
+      yes: 'Yes',
+      rows: [
+        { family: 'Married opposite-sex couple', note: '§7960(c) defines an intended parent as an individual, married or unmarried.' },
+        { family: 'Unmarried opposite-sex couple', note: 'Same definition: marital status does not change eligibility.' },
+        { family: 'Same-sex couple, married or unmarried', note: '§7962 refers to “the intended parent or parents” and does not distinguish by sex.' },
+        { family: 'Single intended parent', note: '§7962 applies to “the intended parent or parents,” so one intended parent can file.' },
+        { family: 'No genetic link to the baby (donor eggs, sperm or embryos)', note: '§7962 does not require a genetic link. §7962(a)(2) has the agreement state whether donated eggs, sperm or embryos are used.' },
+        { family: 'Intended parents who live outside California or the U.S.', note: 'The statute sets no residency requirement. §7962(e) allows filing in the county where the baby is expected to be born, where the intended parents or the surrogate live, where the agreement is signed, or where the medical procedures take place.' },
+      ],
+      requirementsTitle: 'What Every Family’s Agreement Needs',
+      requirements: [
+        'A written agreement that states the date it was signed, where the eggs, sperm or embryos come from, who the intended parents are, and how the surrogate’s and newborn’s medical costs will be paid (§7962(a)).',
+        'Separate, independent licensed attorneys for the surrogate and for the intended parents before signing (§7962(b)).',
+        'Signatures notarized or witnessed by an equivalent method (§7962(c)).',
+        'No embryo transfer, and no injectable medication for it, until the agreement is fully signed (§7962(d)).',
+        'A copy of the agreement lodged in the parentage action, with declarations under penalty of perjury that the parties complied with the statute (§7962(e)).',
+        'With proof of compliance, the court issues the judgment without a further hearing, unless there is a good-faith, reasonable belief that the agreement or attorney declarations were not properly executed (§7962(f)).',
+      ],
+      note: 'Source: California Family Code §7960 and §7962 (text current as of January 1, 2026). This table summarizes the statute for planning and is not legal advice. Each family’s attorney confirms where to file, timing and documents.',
     },
     faq: {
       title: 'Frequently Asked Questions',
@@ -225,6 +286,64 @@ const t = computed(() => {
   return translations[lang]
 })
 
+// 2026-12-12（第三轮第 1 项，用户批准）：视频、封面与主题重新配对。原来按编号 1–4 直接对应，
+// 但视频文件和封面图的内容并不按这个编号排列。2026-12-12 从每个视频截帧核对字幕：
+//   1.mp4 = 保险（39 秒），2.mp4 = 托管付款流程（37 秒），3.mp4 = 标准代孕协议要点（2 分 13 秒），4.mp4 = 各州流程差异（3 分 24 秒）；
+//   cover-1 = 各州差异，cover-2 = 托管，cover-3 = 保险，cover-4 = 协议。
+// 证据：seo-project/06-technical/release-checks/2026-12-11-layout-redesign-3-pages/round3-review/legal-video-evidence/
+// 模板（topicSections）和 VideoObject（protectionVideos）都从这里取，保证两处一致。
+const topicMedia = [
+  { video: videoResources.video4, cover: videoResources.cover1, duration: 'PT3M24S' }, // 主题 1：各州要求
+  { video: videoResources.video3, cover: videoResources.cover4, duration: 'PT2M13S' }, // 主题 2：代孕协议
+  { video: videoResources.video2, cover: videoResources.cover2, duration: 'PT37S' }, // 主题 3：托管
+  { video: videoResources.video1, cover: videoResources.cover3, duration: 'PT39S' }, // 主题 4：保险
+] as const
+
+// 2026-12-11 版式重做：四个主题版块的模板数据。文字取自 module1–4，视频和封面取自上面的 topicMedia。
+const topicSections = computed(() => [
+  {
+    id: 'legal-by-state',
+    title: t.value.module1.title,
+    content: t.value.module1.content,
+    video: topicMedia[0].video,
+    cover: topicMedia[0].cover,
+  },
+  {
+    id: 'surrogacy-agreement',
+    title: t.value.module2.title,
+    content: t.value.module2.content,
+    video: topicMedia[1].video,
+    cover: topicMedia[1].cover,
+  },
+  {
+    id: 'escrow-payments',
+    title: t.value.module3.title,
+    content: t.value.module3.content,
+    video: topicMedia[2].video,
+    cover: topicMedia[2].cover,
+  },
+  {
+    id: 'insurance-review',
+    title: t.value.module4.title,
+    content: t.value.module4.content,
+    video: topicMedia[3].video,
+    cover: topicMedia[3].cover,
+  },
+])
+
+// 城市行：首屏和结尾咨询各出现一次（原来出现五次）。模板里先写 California，再接这四个城市，文字与原来相同
+const cityNames = computed(() => [
+  t.value.cities.losAngeles,
+  t.value.cities.orangeCounty,
+  t.value.cities.sanDiego,
+  t.value.cities.bayArea,
+])
+
+// 两位数编号 01–04，只作装饰，模板里标 aria-hidden
+function pad(value: number) {
+  return String(value).padStart(2, '0')
+}
+
 const protectionTopics = computed(() => [
   {
     name: t.value.module1.title,
@@ -248,37 +367,41 @@ const protectionVideos = computed(() => [
   {
     name: t.value.module1.title,
     description: t.value.module1.content,
-    contentUrl: videoResources.video1,
-    thumbnailUrl: videoResources.cover1,
+    contentUrl: topicMedia[0].video,
+    thumbnailUrl: topicMedia[0].cover,
+    duration: topicMedia[0].duration,
   },
   {
     name: t.value.module2.title,
     description: t.value.module2.content,
-    contentUrl: videoResources.video2,
-    thumbnailUrl: videoResources.cover2,
+    contentUrl: topicMedia[1].video,
+    thumbnailUrl: topicMedia[1].cover,
+    duration: topicMedia[1].duration,
   },
   {
     name: t.value.module3.title,
     description: t.value.module3.content,
-    contentUrl: videoResources.video3,
-    thumbnailUrl: videoResources.cover3,
+    contentUrl: topicMedia[2].video,
+    thumbnailUrl: topicMedia[2].cover,
+    duration: topicMedia[2].duration,
   },
   {
     name: t.value.module4.title,
     description: t.value.module4.content,
-    contentUrl: videoResources.video4,
-    thumbnailUrl: videoResources.cover4,
+    contentUrl: topicMedia[3].video,
+    thumbnailUrl: topicMedia[3].cover,
+    duration: topicMedia[3].duration,
   },
 ])
 const relatedPerformanceLinks = computed(() => [
   {
-    to: '/blog/Best-Surrogacy-Agencies-in-California-2026',
-    title: locale.value === 'zh' ? '2026 加州最佳代孕机构对比' : 'Best Surrogacy Agencies in California (2026)',
+    to: '/blog/Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract',
+    title: locale.value === 'zh' ? '加州代孕合法吗？' : 'Is Surrogacy Legal in California?',
     description: locale.value === 'zh'
-      ? 'GSC 高曝光内容，适合继续比较加州机构、费用、匹配和信任因素。'
-      : 'High-impression GSC content for comparing California agencies, cost, matching, and trust factors.',
-    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1767943885302-ntsmc8.png',
-    date: locale.value === 'zh' ? '2025年12月25日' : 'December 25, 2025',
+      ? '签署代孕合同前，加州法律是怎么规定的。'
+      : 'What California law says before you sign a surrogacy contract.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1781519722067-x9rey3.png',
+    date: locale.value === 'zh' ? '2026年6月15日' : 'June 15, 2026',
   },
   {
     to: '/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents',
@@ -305,12 +428,12 @@ const coreServicePageSchemas = computed(() => {
   return buildCoreServicePageSchemas({
     baseUrl: siteUrl.value || undefined,
     path: '/surrogacy-protection-california',
-    name: isZh ? '加州代孕法律、保险与托管保护指南' : 'Surrogacy Protection Explained',
+    name: isZh ? '加州代孕法律、保险与托管保护指南' : 'California Surrogacy Laws, Escrow and Insurance Explained',
     description: t.value.meta.description,
     about: isZh ? '加州妊娠代孕法律、托管、流程与保险说明' : 'California gestational surrogacy protection, escrow, legal process, and insurance guidance',
     audience: isZh ? '准父母和代孕妈妈' : 'Intended parents and gestational carriers',
     inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-    dateModified: '2026-11-28',
+    dateModified: '2026-12-12',
     reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
     service: {
       name: isZh ? '加州妊娠代孕保护说明' : 'California Gestational Surrogacy Protection Guidance',
@@ -372,278 +495,959 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--yunda-petal)]">
+  <div class="ipg pc">
     <AppHeader />
+    <!-- 2026-12-12：ipg-crumbs 让面包屑条融入页面（样式在 ip-guide.css），组件本身不改 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { to: '/intended-parents', label: locale === 'zh' ? '准父母' : 'For Intended Parents' },
         { label: locale === 'zh' ? '法律、保险与托管' : 'Legal, Insurance & Escrow' },
       ]"
     />
 
-    <!-- Hero Section -->
-    <section class="relative bg-[var(--yunda-bark)] py-16 text-[var(--yunda-petal)] lg:py-24">
-      <div class="mx-auto max-w-1200px px-4 lg:px-6">
-        <div class="text-center">
-          <h1 class="mb-4 text-6 font-semibold italic lg:text-10" >
-            {{ t.hero.title }}
-          </h1>
-          <h2 class="mb-6 text-4 font-semibold lg:text-6" >
-            {{ t.hero.subtitle }}
-          </h2>
-          <p class="mx-auto mb-8 max-w-966px text-base text-[var(--yunda-petal)] leading-relaxed lg:text-lg" style="font-family: var(--font-text)">
-            {{ t.hero.description }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <SeoTrustNote
-      :updated="locale === 'zh' ? '最后更新：2026年11月28日' : 'Last updated: November 28, 2026'"
-      :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
-      :note="locale === 'zh' ? '本页由 Yunda Surrogacy（孕达代孕）提供加州代孕法律、ART、托管和保险协调的教育说明。Yunda Surrogacy 不是律师事务所、保险公司、医疗机构、IVF 诊所或托管公司，具体法律、医疗、保险和付款安排应由相应专业人士依据个案确认。' : 'This page provides Yunda Surrogacy educational guidance on California surrogacy legal, ART, escrow, and insurance coordination. Yunda Surrogacy is not a law firm, insurance company, medical provider, IVF clinic, or escrow company. Specific legal, medical, insurance, and payment arrangements should be confirmed by the relevant professionals for each case.'"
-      :sources="[
-        { label: locale === 'zh' ? '代孕流程' : 'Surrogacy process', href: localePath('/surrogacy-process') },
-        { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
-        { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
-        { label: locale === 'zh' ? '加州 DMHC APL 25-021' : 'California DMHC APL 25-021', href: 'https://www.dmhc.ca.gov/Portals/0/Docs/OPL/APL25-021ImplementationofSenateBill729%282024%29-REVISED%2810_5_2026%29.pdf' },
-        { label: 'HealthCare.gov', href: 'https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/' },
-        { label: 'ASRM', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
-        { label: locale === 'zh' ? '免责声明' : 'Disclaimer', href: localePath('/disclaimer') },
-      ]"
-    />
-
-    <!-- Scannable planning guide -->
-    <section class="bg-[var(--yunda-petal)] pb-12 lg:pb-16">
-      <div class="mx-auto max-w-1200px px-4 lg:px-6">
-        <div class="mx-auto max-w-966px text-center">
-          <h2 class="mb-4 text-5 text-[var(--yunda-bark)] font-semibold lg:text-6">
-            {{ t.reviewGuide.title }}
-          </h2>
-          <p class="text-base text-[var(--yunda-bark)]/80 leading-relaxed" style="font-family: var(--font-text)">
-            {{ t.reviewGuide.intro }}
-          </p>
-        </div>
-        <div class="grid grid-cols-1 mt-8 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <article
-            v-for="item in t.reviewGuide.items"
-            :key="item.title"
-            class="rounded-lg bg-white p-6 shadow-sm"
-          >
-            <h3 class="mb-3 text-xl text-[var(--yunda-bark)] font-semibold">
-              {{ item.title }}
-            </h3>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ item.body }}
+    <main>
+      <!-- 首屏：深色通栏；左边眉标、H1、导语、咨询按钮和城市行，右边是四项核对的目录（2026-12-11 版式重做） -->
+      <section class="ipg-band ipg-band--ink pc-hero">
+        <span class="ipg-rings pc-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap pc-hero__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ t.hero.subtitle }}
             </p>
-          </article>
-        </div>
-      </div>
-    </section>
+            <h1 class="ipg-h1 pc-hero__title">
+              {{ t.hero.title }}
+            </h1>
+            <p class="ipg-lead pc-hero__lead">
+              {{ t.hero.description }}
+            </p>
+            <div class="ipg-btn-row pc-hero__actions">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ t.hero.cta }}
+                <Icon name="radix-icons:arrow-right" class="pc-icon" />
+              </NuxtLink>
+            </div>
+            <ul class="pc-cities pc-hero__cities">
+              <li class="pc-cities__state">
+                <Icon name="lucide:map-pin" class="pc-cities__pin" />
+                California
+              </li>
+              <li v-for="city in cityNames" :key="city" class="ipg-chip">
+                {{ city }}
+              </li>
+            </ul>
+          </div>
 
-    <!-- Promotional Video Section -->
-    <section class="bg-[var(--yunda-petal)] py-16 lg:py-24">
-      <div class="mx-auto max-w-1200px px-4 lg:px-6">
-        <div class="overflow-hidden rounded-2xl shadow-xl">
-          <VideoPlayer
-            video-src="https://qiniu-resources.weweknow.com/yundasurrogacy-1/static/Yunda-Feature12_8adjustments.mp4"
-            :autoplay="false"
-            :loop="false"
-            :muted="false"
-            :controls="true"
-            poster="/videos/video-default-poster.webp"
-            video-type="video/mp4"
-            background-color="transparent"
+          <div class="ipg-frame">
+            <nav class="ipg-panel pc-index" :aria-label="t.reviewGuide.title">
+              <p class="ipg-label">
+                {{ t.reviewGuide.title }}
+              </p>
+              <ol class="pc-index__list">
+                <li v-for="(item, index) in t.reviewGuide.items" :key="item.title">
+                  <a :href="`#check-${index + 1}`" class="pc-index__link">
+                    <span class="pc-index__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                    <span class="pc-index__title">{{ item.title }}</span>
+                    <Icon name="radix-icons:arrow-down" class="pc-index__arrow" />
+                  </a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 审阅说明细带：样式见 ip-guide.css 的 .ipg-trust；2026-12-12 加审阅人头像和简介链接 -->
+      <div class="ipg-trust">
+        <div class="ipg-wrap">
+          <SeoTrustNote
+            :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
+            :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+            reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
+            reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
+            :reviewer-href="`${localePath('/about')}#kayla-luo`"
+            :note="locale === 'zh' ? '本页由 Yunda Surrogacy（孕达代孕）提供加州代孕法律、ART、托管和保险协调的教育说明。Yunda Surrogacy 不是律师事务所、保险公司、医疗机构、IVF 诊所或托管公司，具体法律、医疗、保险和付款安排应由相应专业人士依据个案确认。' : 'This page provides Yunda Surrogacy educational guidance on California surrogacy legal, ART, escrow, and insurance coordination. Yunda Surrogacy is not a law firm, insurance company, medical provider, IVF clinic, or escrow company. Specific legal, medical, insurance, and payment arrangements should be confirmed by the relevant professionals for each case.'"
+            :sources="[
+              { label: locale === 'zh' ? '代孕流程' : 'Surrogacy process', href: localePath('/surrogacy-process') },
+              { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
+              { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
+              { label: locale === 'zh' ? '加州 DMHC APL 25-021' : 'California DMHC APL 25-021', href: 'https://www.dmhc.ca.gov/Portals/0/Docs/OPL/APL25-021ImplementationofSenateBill729%282024%29-REVISED%2810_5_2026%29.pdf' },
+              { label: 'HealthCare.gov', href: 'https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/' },
+              { label: 'ASRM', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+              { label: locale === 'zh' ? '免责声明' : 'Disclaimer', href: localePath('/disclaimer') },
+            ]"
           />
         </div>
       </div>
-    </section>
 
-    <!-- Video Modules -->
-    <section class="py-12 lg:py-16">
-      <div class="mx-auto max-w-1200px px-4 lg:px-6">
-        <!-- Module 1: Left Text, Right Video -->
-        <div class="grid grid-cols-1 mb-16 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div>
-            <h2 class="mb-4 text-4 text-[var(--yunda-bark)] font-semibold lg:text-5" >
-              {{ t.module1.title }}
+      <!-- 四项核对：标题区 + 一张白色面板，细线分成四格；每格带锚点，供首屏目录跳转 -->
+      <section id="checks" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2 pc-balance">
+              {{ t.reviewGuide.title }}
             </h2>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ t.module1.content }}
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
-              <span>California</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.losAngeles }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.orangeCounty }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.sanDiego }}</span>
-            </div>
-          </div>
-          <div>
-            <VideoPlayerWithCover
-              :video-src="videoResources.video1"
-              :cover-src="videoResources.cover1"
-            />
-          </div>
-        </div>
-
-        <!-- Module 2: Right Text, Left Video -->
-        <div class="grid grid-cols-1 mb-16 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div class="order-2 lg:order-1">
-            <VideoPlayerWithCover
-              :video-src="videoResources.video2"
-              :cover-src="videoResources.cover2"
-            />
-          </div>
-          <div class="order-1 lg:order-2">
-            <h2 class="mb-4 text-4 text-[var(--yunda-bark)] font-semibold lg:text-5" >
-              {{ t.module2.title }}
-            </h2>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ t.module2.content }}
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
-              <span>California</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.losAngeles }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.orangeCounty }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.sanDiego }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.bayArea }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Module 3: Left Text, Right Video -->
-        <div class="grid grid-cols-1 mb-16 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div>
-            <h2 class="mb-4 text-4 text-[var(--yunda-bark)] font-semibold lg:text-5" >
-              {{ t.module3.title }}
-            </h2>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ t.module3.content }}
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
-              <span>California</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.losAngeles }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.orangeCounty }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.sanDiego }}</span>
-            </div>
-          </div>
-          <div>
-            <VideoPlayerWithCover
-              :video-src="videoResources.video3"
-              :cover-src="videoResources.cover3"
-            />
-          </div>
-        </div>
-
-        <!-- Module 4: Right Text, Left Video -->
-        <div class="grid grid-cols-1 mb-16 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div class="order-2 lg:order-1">
-            <VideoPlayerWithCover
-              :video-src="videoResources.video4"
-              :cover-src="videoResources.cover4"
-            />
-          </div>
-          <div class="order-1 lg:order-2">
-            <h2 class="mb-4 text-4 text-[var(--yunda-bark)] font-semibold lg:text-5" >
-              {{ t.module4.title }}
-            </h2>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ t.module4.content }}
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-sm text-[var(--yunda-bark)]" style="font-family: var(--font-text)">
-              <span>California</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.losAngeles }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.orangeCounty }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.sanDiego }}</span>
-              <span>·</span>
-              <span class="text-[var(--yunda-bark)]">{{ t.cities.bayArea }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="bg-[var(--yunda-petal)] py-12 lg:py-16">
-      <div class="mx-auto max-w-1200px px-4 lg:px-6">
-        <h2 class="mb-4 text-center text-5 text-[var(--yunda-bark)] font-semibold lg:text-6" >
-          {{ t.faq.title }}
-        </h2>
-        <p class="mx-auto mb-8 max-w-3xl text-center text-base text-[var(--yunda-bark)]/80 leading-relaxed" style="font-family: var(--font-text)">
-          {{ locale === 'zh' ? '以下回答概括加州代孕中常见的法律、亲权、托管和 ART 保险问题。具体法律、保险和医疗决定应由相应专业人士确认。' : 'These answers summarize common legal, parentage, escrow, and ART insurance questions in California surrogacy. Specific legal, insurance, and medical decisions should be confirmed by the relevant professionals.' }}
-        </p>
-        <div class="mx-auto max-w-800px space-y-6">
-          <div
-            v-for="(item, index) in t.faq.items"
-            :key="index"
-            class="rounded-lg bg-white p-6 shadow-sm"
-          >
-            <h3 class="mb-3 text-xl text-[var(--yunda-bark)] font-semibold" >
-              {{ item.question }}
-            </h3>
-            <p class="text-[var(--yunda-bark)] leading-relaxed" style="font-family: var(--font-text)">
-              {{ item.answer }}
+            <p class="ipg-lead pc-intro">
+              {{ t.reviewGuide.intro }}
             </p>
           </div>
+          <ol class="ipg-panel pc-checks__grid">
+            <li
+              v-for="(item, index) in t.reviewGuide.items"
+              :id="`check-${index + 1}`"
+              :key="item.title"
+              class="pc-check"
+            >
+              <span class="ipg-num ipg-num--sm" aria-hidden="true">{{ pad(index + 1) }}</span>
+              <h3 class="ipg-h3 pc-check__title">
+                {{ item.title }}
+              </h3>
+              <p class="ipg-body pc-check__body">
+                {{ item.body }}
+              </p>
+            </li>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CTA Section -->
-    <section class="bg-[var(--yunda-bark)] py-12 lg:py-16">
-      <div class="mx-auto max-w-1200px px-4 text-center lg:px-6">
-        <h2 class="mb-4 text-5 text-white font-semibold lg:text-6" >
-          {{ t.cta.title }}
-        </h2>
-        <p class="mb-8 text-lg text-white/90" style="font-family: var(--font-text)">
-          {{ t.cta.subtitle }}
-        </p>
-        <NuxtLink
-          :to="localePath('/be-parents')"
-          class="inline-block rounded-2.5 bg-[var(--primary-brown)] px-8 py-4 text-lg text-[var(--yunda-petal)] font-semibold shadow-[inset_-2px_-2px_1px_rgba(255,255,255,0.3)] backdrop-blur-5 transition-opacity hover:opacity-90"
-          style="font-family: var(--font-text)"
+      <!-- 四个主题：编号 + H2 + 正文放在阅读栏；视频加错位描边框、左右交替；桌面端视频吸附，手机端视频在正文之前 -->
+      <template v-for="(topic, index) in topicSections" :key="topic.id">
+        <section
+          :id="topic.id"
+          class="ipg-band"
+          :class="index % 2 === 0 ? 'ipg-band--paper' : 'ipg-band--cream'"
         >
-          {{ t.cta.button }}
-        </NuxtLink>
-        <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm text-white/90" style="font-family: var(--font-text)">
-          <span>California</span>
-          <span>·</span>
-          <span class="text-white">{{ t.cities.losAngeles }}</span>
-          <span>·</span>
-          <span class="text-white">{{ t.cities.orangeCounty }}</span>
-          <span>·</span>
-          <span class="text-white">{{ t.cities.sanDiego }}</span>
-          <span>·</span>
-          <span class="text-white">{{ t.cities.bayArea }}</span>
-        </div>
-      </div>
-    </section>
+          <div class="ipg-wrap pc-topic" :class="{ 'pc-topic--flip': index % 2 === 1 }">
+            <div class="pc-topic__head">
+              <span class="ipg-num" aria-hidden="true">{{ pad(index + 1) }}</span>
+              <h2 class="ipg-h2 pc-topic__title">
+                {{ topic.title }}
+              </h2>
+            </div>
+            <div class="pc-topic__media">
+              <div class="ipg-frame" :class="{ 'ipg-frame--left': index % 2 === 1 }">
+                <div class="pc-video">
+                  <VideoPlayerWithCover :video-src="topic.video" :cover-src="topic.cover" />
+                </div>
+              </div>
+            </div>
+            <div class="pc-topic__body ipg-reading">
+              <p class="ipg-body">
+                {{ topic.content }}
+              </p>
+              <!-- 2026-12-10：托管一节第一次提到代孕妈妈补偿，给代孕妈妈读者一条去补偿页的入口（清单 B2） -->
+              <p v-if="index === 2" class="ipg-body pc-topic__more">
+                <template v-if="locale === 'zh'">
+                  想了解代孕妈妈补偿，请看<NuxtLink :to="localePath('/surrogate-compensation')" class="ipg-inline-link">代孕妈妈补偿指南</NuxtLink>。
+                </template>
+                <template v-else>
+                  For how surrogate pay is structured, see the <NuxtLink :to="localePath('/surrogate-compensation')" class="ipg-inline-link">surrogate compensation guide</NuxtLink>.
+                </template>
+              </p>
+              <p v-if="index === 3" class="ipg-body pc-topic__more">
+                <template v-if="locale === 'zh'">
+                  更多保险问题，请看 <NuxtLink :to="localePath('/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide')" class="ipg-inline-link">IVF 与代孕保险指南</NuxtLink>。
+                </template>
+                <template v-else>
+                  For more on coverage questions, see the <NuxtLink :to="localePath('/blog/insurance-and-art-risk-guide-2026')" class="ipg-inline-link">surrogacy insurance and ART risk guide</NuxtLink>.
+                </template>
+              </p>
+            </div>
+          </div>
+        </section>
 
-    <RelatedGuides
-      :title="locale === 'zh' ? '继续了解加州法律、保险与诊所安排' : 'Continue With California Legal, Insurance, and Clinic Planning'"
-      :intro="locale === 'zh' ? '加州代孕保障通常会同时涉及法律文件、亲权安排、保险审查、托管账户和 IVF 诊所协调。以下内容适合继续深入。' : 'California surrogacy protection often involves contracts, parentage, insurance review, escrow, and IVF clinic coordination. These reads continue that planning path.'"
-      :links="relatedPerformanceLinks"
-    />
+        <!-- 产前命令是/否矩阵（2026-12-12）：放在第 2 个主题（协议内容）之后；文字见 translations 的 pbo，按家庭法第 7960、7962 条写 -->
+        <section v-if="index === 1" id="pre-birth-order" class="ipg-band ipg-band--sand pc-pbo">
+          <div class="ipg-wrap">
+            <div class="ipg-head pc-pbo__head">
+              <div>
+                <p class="ipg-eyebrow">
+                  {{ t.pbo.eyebrow }}
+                </p>
+                <h2 class="ipg-h2 pc-balance pc-pbo__title">
+                  {{ t.pbo.title }}
+                </h2>
+              </div>
+              <p class="ipg-lead pc-intro">
+                {{ t.pbo.intro }}
+              </p>
+            </div>
+            <div class="ipg-panel pc-pbo__panel">
+              <table class="pc-pbo__table">
+                <thead>
+                  <tr>
+                    <th v-for="column in t.pbo.columns" :key="column" scope="col">
+                      {{ column }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in t.pbo.rows" :key="row.family">
+                    <th scope="row" class="pc-pbo__family">
+                      {{ row.family }}
+                    </th>
+                    <td class="pc-pbo__answer">
+                      <span class="pc-pbo__yes"><span class="pc-pbo__tick" aria-hidden="true" />{{ t.pbo.yes }}</span>
+                    </td>
+                    <td class="pc-pbo__note">
+                      {{ row.note }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pc-pbo__reqs">
+              <h3 class="ipg-h3">
+                {{ t.pbo.requirementsTitle }}
+              </h3>
+              <ol class="pc-pbo__list">
+                <li v-for="(item, itemIndex) in t.pbo.requirements" :key="itemIndex">
+                  <span class="pc-pbo__num" aria-hidden="true">{{ pad(itemIndex + 1) }}</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ol>
+            </div>
+            <p class="ipg-small pc-pbo__source">
+              {{ t.pbo.note }}
+            </p>
+          </div>
+        </section>
+      </template>
+
+      <!-- 总览视频：放在四个主题之后。2026-12-12 加短标签；封面换成视频第 625 秒的一帧（原来是橙粉色占位图） -->
+      <section class="ipg-band ipg-band--ink pc-overview">
+        <div class="ipg-wrap">
+          <p class="ipg-eyebrow pc-overview__label">
+            {{ t.overviewLabel }}
+          </p>
+          <div class="ipg-frame pc-overview__frame">
+            <div class="pc-video">
+              <VideoPlayer
+                video-src="https://qiniu-resources.weweknow.com/yundasurrogacy-1/static/Yunda-Feature12_8adjustments.mp4"
+                :autoplay="false"
+                :loop="false"
+                :muted="false"
+                :controls="true"
+                poster="/images/pages/surrogacy-protection-california/overview-poster.webp"
+                video-type="video/mp4"
+                background-color="transparent"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 常见问题：桌面端左边标题和导语吸附，右边是原生 details（答案始终在 HTML 里，第一条默认展开） -->
+      <section id="faq" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap pc-faq">
+          <div class="pc-faq__head">
+            <h2 class="ipg-h2 pc-balance">
+              {{ t.faq.title }}
+            </h2>
+            <p class="ipg-lead pc-intro pc-faq__intro">
+              {{ locale === 'zh' ? '以下回答概括加州代孕中常见的法律、亲权、托管和 ART 保险问题。具体法律、保险和医疗决定应由相应专业人士确认。' : 'These answers summarize common legal, parentage, escrow, and ART insurance questions in California surrogacy. Specific legal, insurance, and medical decisions should be confirmed by the relevant professionals.' }}
+            </p>
+          </div>
+          <div>
+            <details
+              v-for="(item, index) in t.faq.items"
+              :key="index"
+              class="ipg-faq"
+              :open="index === 0"
+            >
+              <summary>
+                <h3 class="ipg-faq__q">
+                  {{ item.question }}
+                </h3>
+                <span class="ipg-faq__icon" aria-hidden="true" />
+              </summary>
+              <div class="ipg-faq__a">
+                <p class="ipg-body ipg-reading">
+                  {{ item.answer }}
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 信任证明带：四个数字 + 机构 logo（共用组件，2026-12-12）；SeedTrust、Clarity Trust 是托管公司，ART Risk 是保险 -->
+      <IpgProofBand tone="sand" />
+
+      <!-- 结尾咨询：深色通栏 + 同心圆；城市行第二次出现 -->
+      <section class="ipg-band ipg-band--ink pc-cta">
+        <span class="ipg-rings pc-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap pc-cta__inner">
+          <h2 class="ipg-h2 pc-balance">
+            {{ t.cta.title }}
+          </h2>
+          <p class="ipg-lead pc-cta__lead pc-balance">
+            {{ t.cta.subtitle }}
+          </p>
+          <div class="ipg-btn-row pc-cta__actions">
+            <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+              {{ t.cta.button }}
+              <Icon name="radix-icons:arrow-right" class="pc-icon" />
+            </NuxtLink>
+          </div>
+          <ul class="pc-cities pc-cta__cities">
+            <li class="pc-cities__state">
+              <Icon name="lucide:map-pin" class="pc-cities__pin" />
+              California
+            </li>
+            <li v-for="city in cityNames" :key="city" class="ipg-chip">
+              {{ city }}
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 延伸阅读：组件和参数不变，只调底色 -->
+      <div class="pc-related">
+        <!-- 2026-12-12：related-guides--editorial 换成新版卡片样式（样式在 ip-guide.css），组件本身不改 -->
+        <RelatedGuides
+          class="related-guides--editorial"
+          :title="locale === 'zh' ? '继续了解加州法律、保险与诊所安排' : 'Continue With California Legal, Insurance, and Clinic Planning'"
+          :intro="locale === 'zh' ? '加州代孕保障通常会同时涉及法律文件、亲权安排、保险审查、托管账户和 IVF 诊所协调。以下内容适合继续深入。' : 'California surrogacy protection often involves contracts, parentage, insurance review, escrow, and IVF clinic coordination. These reads continue that planning path.'"
+          :links="relatedPerformanceLinks"
+        />
+      </div>
+    </main>
 
     <AppFooter />
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.shadow-inner-white-soft {
-  box-shadow: -2px -2px 1px rgba(255, 255, 255, 0.5) inset;
+/*
+ * /surrogacy-protection-california 页面专用版式（2026-12-11 重做）
+ * 共用的 ipg- 类在 assets/css/ip-guide.css；这里只放本页布局和少量覆盖。
+ * 对共用组件（SeoTrustNote、VideoPlayer、VideoPlayerWithCover、RelatedGuides）只改外边距和底色，或在外面包一层。
+ */
+
+/* ---------- 通用 ---------- */
+.pc-balance {
+  text-wrap: balance;
+}
+
+.pc-intro {
+  color: rgba(60, 36, 21, 0.82);
+}
+
+.pc-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 首屏 ---------- */
+.pc-hero {
+  padding-block: 56px 72px;
+}
+
+.pc-hero__rings {
+  display: none;
+}
+
+.pc-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 48px;
+}
+
+.pc-hero__title {
+  margin-top: 22px;
+  text-wrap: balance;
+}
+
+.pc-hero__lead {
+  max-width: 34em;
+  margin-top: 24px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.pc-hero__actions {
+  margin-top: 34px;
+}
+
+.pc-hero__cities {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+@media (min-width: 1024px) {
+  .pc-hero {
+    padding-block: 96px 112px;
+  }
+
+  .pc-hero__rings {
+    display: block;
+    top: -250px;
+    right: -170px;
+  }
+
+  .pc-hero__grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    column-gap: 80px;
+    align-items: center;
+  }
+}
+
+/* 城市行：首屏和结尾咨询各出现一次。州名带定位图标，城市用标签；换行时不会出现行首的分隔点 */
+.pc-cities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-cities__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ipg-accent-on-dark);
+}
+
+.pc-cities__pin {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+/* 共用 ipg-chip 是 13px，这里放大到 14px，城市名更易读 */
+.pc-cities .ipg-chip {
+  padding: 6px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* 手机：州名单独一行，四个城市排成两列，不会剩一个标签孤零零地换到下一行 */
+@media (max-width: 639px) {
+  .pc-cities {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .pc-cities__state {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+  }
+
+  .pc-cities .ipg-chip {
+    justify-content: center;
+  }
+
+  .pc-cta__cities .pc-cities__state {
+    justify-self: center;
+  }
+}
+
+/* 首屏右侧：四项核对的目录，链接到下面四格 */
+.pc-index {
+  padding: 28px 24px 10px;
+}
+
+.pc-index__list {
+  margin-top: 18px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+.pc-index__list > li + li {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.pc-index__link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 12px;
+  color: var(--ipg-bark);
+  transition: color 0.2s ease;
+}
+
+.pc-index__link:hover {
+  color: var(--ipg-accent);
+}
+
+.pc-index__link:focus-visible {
+  outline-color: var(--ipg-maple-deep);
+}
+
+.pc-index__num {
+  flex: none;
+  min-width: 30px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums;
+}
+
+.pc-index__title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:lang(zh) .pc-index__title {
+  font-size: 20px;
+}
+
+.pc-index__arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ipg-accent);
+  transition: transform 0.2s ease;
+}
+
+.pc-index__link:hover .pc-index__arrow {
+  transform: translateY(3px);
+}
+
+/* 平板宽度：目录排成两列，面板不会又宽又空 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pc-index__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .pc-index__list > li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pc-index {
+    padding: 36px 36px 14px;
+  }
+
+  .pc-index__title {
+    font-size: 26px;
+  }
+
+  :lang(zh) .pc-index__title {
+    font-size: 22px;
+  }
+}
+
+/* ---------- 四项核对：一张面板，细线分四格 ---------- */
+.pc-check .ipg-num,
+.pc-topic__head .ipg-num {
+  display: block;
+}
+
+.pc-checks__grid {
+  display: grid;
+}
+
+.pc-check {
+  padding: 30px 24px 34px;
+}
+
+.pc-check + .pc-check {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.pc-check__title {
+  margin-top: 16px;
+}
+
+.pc-check__body {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .pc-checks__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-check {
+    padding: 44px 48px 48px;
+  }
+
+  .pc-check:nth-child(2) {
+    border-top: 0;
+  }
+
+  .pc-check:nth-child(even) {
+    border-left: 1px solid var(--ipg-line);
+  }
+}
+
+/* ---------- 四个主题 ---------- */
+.pc-topic {
+  display: grid;
+  row-gap: 32px;
+}
+
+.pc-topic__title {
+  margin-top: 18px;
+  text-wrap: balance;
+}
+
+.pc-topic__more {
+  margin-top: 18px;
+}
+
+/* 视频外层：圆角裁切 + 阴影（组件本身不改） */
+.pc-video {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-ink);
+  box-shadow: var(--ipg-shadow);
+}
+
+@media (min-width: 1024px) {
+  .pc-topic {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 88px;
+    row-gap: 28px;
+  }
+
+  .pc-topic__head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pc-topic__body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* 视频跨两行并吸附，长正文旁边不留空洞 */
+  .pc-topic__media {
+    position: sticky;
+    top: 180px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 83px;
+  }
+
+  .pc-topic--flip {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .pc-topic--flip .pc-topic__head,
+  .pc-topic--flip .pc-topic__body {
+    grid-column: 2;
+  }
+
+  .pc-topic--flip .pc-topic__media {
+    grid-column: 1;
+  }
+}
+
+/* ---------- 总览视频：去掉 VideoPlayer 自带的内边距；标签与视频左缘对齐 ---------- */
+.pc-overview__label {
+  display: flex;
+  max-width: 960px;
+  margin: 0 auto 22px;
+}
+
+.pc-overview__frame {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.pc-overview :deep(section) {
+  padding: 0 !important;
+}
+
+.pc-overview :deep(section > div) {
+  padding-inline: 0;
+}
+
+/* ---------- 常见问题：桌面端两栏，左边标题吸附 ---------- */
+.pc-faq {
+  display: grid;
+  gap: 36px;
+}
+
+.pc-faq__intro {
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .pc-faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 88px;
+    align-items: start;
+  }
+
+  .pc-faq__head {
+    position: sticky;
+    top: 180px;
+  }
+}
+
+/* ---------- 结尾咨询 ---------- */
+.pc-cta {
+  text-align: center;
+}
+
+.pc-cta__rings {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pc-cta__inner {
+  position: relative;
+}
+
+.pc-cta__lead {
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.pc-cta__actions {
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.pc-cta__cities {
+  justify-content: center;
+  margin-top: 44px;
+}
+
+/* ---------- 延伸阅读（RelatedGuides）：只改底色 ---------- */
+/* ---------- 中文排版 ---------- */
+/* 标题只在空格和标点处换行，避免把“风险”这类词拆到两行；过长时仍可断开，不会溢出 */
+:lang(zh) .pc-hero__title,
+:lang(zh) .pc-balance,
+:lang(zh) .pc-topic__title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 手机上 27px 时最长的一段（13 个字）比 350px 宽 1px，主题标题收到 26px */
+:lang(zh) .pc-topic__title {
+  font-size: 26px;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .pc-topic__title {
+    font-size: 38px;
+  }
+
+  /* 共用样式里中文问题一律 18px，桌面端放大到 20px */
+  :lang(zh) .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* ---------- 窄屏：错位描边框收小，离屏幕边缘留出空隙 ---------- */
+@media (max-width: 639px) {
+  .ipg-frame::before {
+    transform: translate(10px, 10px);
+  }
+
+  .ipg-frame--left::before {
+    transform: translate(-10px, 10px);
+  }
+}
+
+/* ---------- 产前命令是/否矩阵（2026-12-12）：桌面端三列表格，手机端每行一张卡片 ---------- */
+.pc-pbo__head {
+  align-items: start;
+}
+
+.pc-pbo__panel {
+  padding: 6px 28px 10px;
+}
+
+.pc-pbo__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pc-pbo__table thead th {
+  padding: 18px 20px 14px 0;
+  border-bottom: 1px solid var(--ipg-line-strong);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+:lang(zh) .pc-pbo__table thead th {
+  letter-spacing: 0.08em;
+}
+
+.pc-pbo__table tbody th,
+.pc-pbo__table tbody td {
+  padding: 22px 20px 22px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pc-pbo__table tbody tr + tr > * {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.pc-pbo__family {
+  width: 30%;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-bark);
+}
+
+:lang(zh) .pc-pbo__family {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.pc-pbo__answer {
+  width: 18%;
+  white-space: nowrap;
+}
+
+.pc-pbo__yes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 6px;
+  border-radius: 999px;
+  background: rgba(193, 124, 69, 0.12);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ipg-accent);
+}
+
+.pc-pbo__tick {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+.pc-pbo__note {
+  padding-right: 0 !important;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(60, 36, 21, 0.82);
+}
+
+.pc-pbo__reqs {
+  margin-top: 56px;
+}
+
+.pc-pbo__list {
+  display: grid;
+  margin-top: 20px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.pc-pbo__list > li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ipg-line);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.pc-pbo__num {
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
+  color: var(--ipg-maple-deep);
+}
+
+.pc-pbo__source {
+  max-width: 82ch;
+  margin-top: 28px;
+}
+
+@media (min-width: 900px) {
+  .pc-pbo__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pc-pbo__panel {
+    padding: 4px 20px;
+  }
+
+  .pc-pbo__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pc-pbo__table,
+  .pc-pbo__table tbody,
+  .pc-pbo__table tr,
+  .pc-pbo__table th,
+  .pc-pbo__table td {
+    display: block;
+    width: auto;
+  }
+
+  .pc-pbo__table tbody tr {
+    padding: 18px 0;
+  }
+
+  .pc-pbo__table tbody tr + tr {
+    border-top: 1px solid var(--ipg-line);
+  }
+
+  .pc-pbo__table tbody tr + tr > * {
+    border-top: 0;
+  }
+
+  .pc-pbo__table tbody th,
+  .pc-pbo__table tbody td {
+    padding: 0;
+  }
+
+  .pc-pbo__answer,
+  .pc-pbo__note {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pc-index__link,
+  .pc-index__arrow {
+    transition: none;
+  }
+
+  .pc-index__link:hover .pc-index__arrow {
+    transform: none;
+  }
 }
 </style>

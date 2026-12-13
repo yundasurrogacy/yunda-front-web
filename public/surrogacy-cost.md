@@ -1,7 +1,7 @@
 # Surrogacy Cost Summary
 
 Canonical page: https://www.yundasurrogacy.com/surrogacy-cost
-Last updated: 2026-11-28
+Last updated: 2026-12-12
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary
@@ -17,6 +17,8 @@ The customer-approved 2026 estimate lists an **estimated program total of $142,7
 - **$42,400** after medical-record pre-review approval.
 - **$66,850** after the legal documents become effective and are notarized.
 - **$33,500** after fetal heartbeat confirmation.
+
+Share of the $142,750 estimate, calculated from the itemized 2026 figures and rounded: surrogate compensation and estimated support $61,000 (43%), agency service fee $50,000 (35%), insurance review and premiums $12,600 (9%), legal and parentage services $8,750 (6%), screening and pregnancy-stage coordination $8,400 (6%: psychological evaluation $2,500, surrogate background investigation $900, pregnancy-stage coordination $5,000), and trust account management $2,000 (1%).
 
 The source separately describes a **$20,000 reserve in two $10,000 deposits** for screening, transfer, and pregnancy-related expenses; reserve use and reconciliation follow the estimate and written agreement. The amounts are planning estimates, not a guaranteed quote. Selected legal, medical, and insurance-related third-party costs are included as shown in the estimate. Actual-cost reimbursements, IVF clinic fees, newborn medical care, medical events, and agreement terms may change the final amount.
 
@@ -101,6 +103,24 @@ Start with the current **$142,750** program planning estimate, then add separate
 ### Is the $142,750 amount a financing quote?
 
 No. It is the current 2026 planning estimate shown on the cost page. Financing interest and fees, insurance coverage, clinic charges, medical events, and final accounting can change the amount a family needs.
+
+## Cost Questions
+
+### How much does a surrogate cost?
+
+For intended parents, the cost of working with a surrogate covers the whole program; her compensation is one part of it. Yunda Surrogacy's 2026 program planning estimate is $142,750. It includes a $50,000 agency service fee, $50,000 in base surrogate compensation plus an estimated $11,000 support package, legal fees, insurance review and premiums, and trust account management. IVF clinic fees and newborn medical care are separate. The estimate is for planning and is not a fixed quote.
+
+### How much does a surrogate mother charge?
+
+In Yunda Surrogacy's 2026 estimate, base surrogate compensation is $50,000, with an estimated $11,000 support package. Case-dependent items are listed separately, such as $10,000 for twins and $5,000 for a C-section. Final amounts depend on the match and the written agreement. Compensation is one part of the $142,750 program estimate.
+
+### Are IVF clinic and donor egg costs included?
+
+No. IVF clinic fees are not included and are set by your clinic. Donor egg costs are not included either; donor-program or egg-bank fees and related clinic charges are separate and should be itemized by the clinic or donor program.
+
+## International Intended Parents
+
+Yunda Surrogacy works with intended parents in the United States and abroad. The $142,750 planning estimate and the three payments of $42,400, $66,850 and $33,500 are the same figures shown in the guide for international intended parents (https://www.yundasurrogacy.com/california-surrogacy-consultation). If you live outside the United States, plan separately for travel, translation and document timing. Have any insurance plan from your home country reviewed, because an international policy does not automatically replace the surrogate's U.S. health plan. Citizenship, passport and immigration rules vary by country and must be confirmed by licensed legal professionals.
 
 ## Related Topics
 

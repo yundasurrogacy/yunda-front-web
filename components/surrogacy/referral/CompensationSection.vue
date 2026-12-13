@@ -27,7 +27,7 @@ const benefitColumns = computed(() => [0, 4].map(start => Array.from({ length: 4
       <p class="referral-fine-print referral-processing">
         {{ $t('surrogacyReferral.compensationSection.processing') }}
       </p>
-      <NuxtLink class="referral-text-link" :to="localePath('/benefit')">
+      <NuxtLink class="referral-text-link" :to="localePath('/surrogate-compensation')">
         {{ $t('surrogacyReferral.compensationSection.link') }} <span aria-hidden="true">→</span>
       </NuxtLink>
     </div>

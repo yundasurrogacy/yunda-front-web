@@ -1633,7 +1633,7 @@ function scrollToPageTop() {
               </li>
             </ul>
             <NuxtLink
-              :to="localePath('/eligibility')"
+              :to="localePath('/surrogate-requirements')"
               class="mt-6 inline-flex rounded-2 bg-[var(--yunda-bark)] px-6 py-2.5 text-4 text-[var(--yunda-petal)] font-semibold transition hover:opacity-90"
             >
               {{ t.landing.learnMore }}
@@ -1652,7 +1652,7 @@ function scrollToPageTop() {
               </li>
             </ul>
             <NuxtLink
-              :to="localePath('/benefit')"
+              :to="localePath('/surrogate-compensation')"
               class="mt-6 inline-flex rounded-2 bg-[var(--yunda-bark)] px-6 py-2.5 text-4 text-[var(--yunda-petal)] font-semibold transition hover:opacity-90"
             >
               {{ t.landing.learnMore }}

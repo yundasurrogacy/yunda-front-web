@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
@@ -17,10 +18,8 @@ const PAGE_ASSETS = {
 
 interface AfterApplyCard {
   num: string
-  tone: 'sage' | 'cream'
   title: string
   paragraphs: string[]
-  expandable?: boolean
   bulletsLabel?: string
   bullets?: string[]
 }
@@ -32,7 +31,7 @@ const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$
 
 const translations = {
   en: {
-    seoTitle: 'Surrogate Screening Process After You Apply | Yunda',
+    seoTitle: 'Surrogate Screening Process After You Apply | Yunda Surrogacy',
     seoDescription:
       'Learn what happens after you apply to become a surrogate: medical screening, psychological evaluation, background check, and clinic clearance.',
     heroTitle: 'Surrogate Screening Process: What Happens After You Apply',
@@ -56,8 +55,6 @@ const translations = {
     afterApplySections: [
       {
         num: '01',
-        tone: 'sage',
-        expandable: true,
         title: 'We Review Your Application First',
         paragraphs: [
           'After you apply to become a surrogate, our team starts by reviewing the information you shared. We look at your pregnancy history, general health background, lifestyle, and basic surrogate criteria.',
@@ -73,8 +70,6 @@ const translations = {
       },
       {
         num: '02',
-        tone: 'sage',
-        expandable: true,
         title: 'Screening Helps Protect Your Health and Readiness',
         paragraphs: [
           'Surrogate screening is not meant to feel intimidating. It is a careful review that helps make sure surrogacy is safe and appropriate for you before moving forward.',
@@ -90,7 +85,6 @@ const translations = {
       },
       {
         num: '03',
-        tone: 'cream',
         title: 'We Help You Move Toward Clinic Clearance',
         paragraphs: [
           'Once the screening steps are completed, a fertility clinic reviews your medical information and decides.',
@@ -99,7 +93,6 @@ const translations = {
       },
       {
         num: '04',
-        tone: 'cream',
         title: 'Psychological Evaluation and Emotional Readiness',
         paragraphs: [
           'A licensed mental health professional may talk with you about your motivation, family support, boundaries, communication style, and comfort with the journey.',
@@ -107,7 +100,6 @@ const translations = {
       },
       {
         num: '05',
-        tone: 'cream',
         title: 'Background Check and Clinic Clearance',
         paragraphs: [
           'A background check supports a safe and responsible journey, Clinic clearance comes from the fertility clinic after reviewing medical records, exams, lab results, and follow-up details.',
@@ -228,8 +220,6 @@ const translations = {
     afterApplySections: [
       {
         num: '01',
-        tone: 'sage',
-        expandable: true,
         title: '我们先审核你的申请',
         paragraphs: [
           '在你提交代孕申请后，团队会先审阅你提供的信息，包括妊娠史、整体健康状况、生活方式以及基础代孕条件。',
@@ -245,8 +235,6 @@ const translations = {
       },
       {
         num: '02',
-        tone: 'sage',
-        expandable: true,
         title: '筛查旨在保护你的健康与准备度',
         paragraphs: [
           '代孕筛查并非为了让你感到压力，而是一次审慎评估，确保在继续推进前，代孕对你而言是安全且合适的。',
@@ -262,16 +250,14 @@ const translations = {
       },
       {
         num: '03',
-        tone: 'cream',
         title: '我们协助你走向诊所放行',
         paragraphs: [
           '完成各项筛查后，生殖诊所会审阅你的医学资料并作出判断。',
-          '有时诊所会要求补充病历或随访检查，孕达会说明所需内容并协助你做好准备。',
+          '有时诊所会要求补充病历或随访检查，Yunda Surrogacy 会说明所需内容并协助你做好准备。',
         ],
       },
       {
         num: '04',
-        tone: 'cream',
         title: '心理评估与情感准备',
         paragraphs: [
           '持证心理健康专业人士可能会与你讨论动机、家庭支持、边界、沟通方式，以及对整个旅程的舒适度。',
@@ -279,7 +265,6 @@ const translations = {
       },
       {
         num: '05',
-        tone: 'cream',
         title: '背景调查与诊所放行',
         paragraphs: [
           '背景调查有助于营造安全、负责任的旅程环境。诊所放行则来自生殖诊所在审阅病历、体检、化验与随访结果后的医学确认。',
@@ -365,7 +350,7 @@ const translations = {
       },
       {
         q: '如果诊所要求补充病历或随访检查怎么办？',
-        a: '补充要求很常见，并不一定代表有问题。孕达会说明所需内容并协助你做好准备。',
+        a: '补充要求很常见，并不一定代表有问题。Yunda Surrogacy 会说明所需内容并协助你做好准备。',
       },
       {
         q: '代孕筛查流程一般需要多久？',
@@ -422,23 +407,6 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   },
 }))
 
-const afterApplyExpanded = ref([true, true])
-
-const afterApplyTopCards = computed(() => c.value.afterApplySections.slice(0, 2))
-const afterApplyBottomCards = computed(() => c.value.afterApplySections.slice(2, 5))
-
-const faqRows = computed(() => {
-  const rows: typeof c.value.faqItems[] = []
-  const items = c.value.faqItems
-  for (let i = 0; i < items.length; i += 2)
-    rows.push(items.slice(i, i + 2))
-  return rows
-})
-
-function toggleAfterApplyCard(index: number) {
-  afterApplyExpanded.value[index] = !afterApplyExpanded.value[index]
-}
-
 useHead(() => ({
   title: c.value.seoTitle,
   meta: [{ name: 'description', content: c.value.seoDescription }],
@@ -455,564 +423,1336 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="screening-page min-h-screen text-[var(--yunda-bark)]">
+  <div class="ipg sc">
     <AppHeader />
+    <!-- 面包屑（2026-12-12 新增）：ipg-crumbs 让面包屑条和版心对齐（样式在 ip-guide.css），组件本身不改 -->
+    <BreadcrumbNav
+      class="ipg-crumbs"
+      :items="[
+        { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
+        { label: locale === 'zh' ? '筛查流程' : 'Our Screening Process' },
+      ]"
+    />
 
     <main>
-      <!-- 第一屏：左文案 + 右灰蓝面板（照片与 01/02/03 白卡同在面板内，对照 screen-01 稿） -->
-      <section class="screening-hero screening-hero-spacing relative isolate w-full overflow-hidden">
-        <div aria-hidden="true" class="screening-hero-blob screening-hero-blob--left pointer-events-none absolute blur-3xl" />
-        <div aria-hidden="true" class="screening-hero-blob screening-hero-blob--right pointer-events-none absolute blur-3xl" />
+      <!-- 首屏（2026-12-12 改版）：深色通栏。标题横贯整行；下面是三个阶段的编号条，再往下左边导语和按钮、中间“本页你将了解”、右边带描边框的照片 -->
+      <!-- 照片仍是首屏优先加载的图（useHead 里有 preload），不要移出首屏，也不要改成懒加载 -->
+      <section class="ipg-band ipg-band--ink sc-hero">
+        <div class="ipg-wrap sc-hero__grid">
+          <div class="sc-hero__head">
+            <p class="ipg-eyebrow">
+              {{ locale === 'zh' ? '代孕妈妈' : 'For Surrogates' }}
+            </p>
+            <h1 class="ipg-h1 sc-hero__title sc-phrase">
+              {{ c.heroTitle }}
+            </h1>
+          </div>
 
-        <div class="screening-section-inner relative z-10 mx-auto max-w-[1400px]">
-          <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-            <div class="lg:pr-4">
-              <h1 class="max-w-[620px] font-display text-[36px] font-semibold leading-[1.08] lg:text-[50px]">
-                  {{ c.heroTitle }}
-                </h1>
-              <p class="mt-5 max-w-[600px] text-[16px] text-[var(--yunda-bark)]/90 leading-[1.8] lg:mt-6 lg:text-[18px]" style="font-family: var(--font-text)">
-                  {{ c.heroSubtitle }}
-                </p>
-              <div class="screening-hero-onpage mt-7 max-w-[600px] rounded-[20px] px-5 py-5 lg:mt-8 lg:px-6 lg:py-6">
-                <p class="text-[17px] font-bold lg:text-[19px]" style="font-family: var(--font-text)">
-                    {{ c.onPageTitle }}
-                  </p>
-                <ul class="mt-3.5 grid gap-3">
-                    <li
-                      v-for="(item, index) in c.onPageItems"
-                    :key="`onpage-${index}`"
-                    class="flex items-start gap-3 text-[15px] text-[var(--yunda-bark)] leading-[1.72] lg:text-[16px]"
-                      style="font-family: var(--font-text)"
-                  >
-                    <span class="screening-hero-check mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full">
-                      <Icon name="radix-icons:check" class="h-3 w-3 text-white" />
-                    </span>
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
-                </div>
-              <div class="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
-                <NuxtLink
-                  :to="localePath('/be-surrogate')"
-                  class="yunda-type-button inline-flex min-h-[56px] w-full items-center justify-center rounded-[6px] bg-[var(--yunda-bark)] px-8 py-3.5 text-[var(--yunda-petal)] tracking-[0.02em] shadow-sm transition-opacity hover:opacity-95 sm:min-w-[240px] sm:w-auto"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ c.primaryCta }}
-                </NuxtLink>
-                <a
-                  href="#after-apply"
-                  class="yunda-type-button inline-flex min-h-[56px] w-full items-center justify-center border-2 border-[var(--yunda-bark)] rounded-[6px] bg-white px-8 py-3.5 text-[var(--yunda-bark)] tracking-[0.02em] transition-colors hover:border-[var(--yunda-maple)] hover:bg-[color-mix(in_srgb,var(--yunda-maple)_14%,var(--yunda-petal)_86%)] sm:min-w-[240px] sm:w-auto"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ c.secondaryCta }}
-                </a>
-              </div>
-              </div>
+          <!-- 三个阶段：原来照片下面的三张小卡，文字不变 -->
+          <ol class="sc-rail">
+            <li v-for="step in c.heroSteps" :key="step.num" class="sc-rail__item">
+              <span class="ipg-num ipg-num--sm" aria-hidden="true">
+                {{ step.num }}
+              </span>
+              <span class="sc-rail__label">
+                {{ step.label }}
+              </span>
+            </li>
+          </ol>
 
-            <div class="screening-hero-panel w-full rounded-[24px] px-4 py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
-                  <img
-                :src="PAGE_ASSETS.hero"
-                    :alt="c.heroTitle"
-                class="w-full rounded-[18px] object-cover object-[center_32%] aspect-[5/6] sm:aspect-[6/7]"
-                    loading="eager"
-                fetchpriority="high"
-                    decoding="async"
-              >
-              <div class="mt-4 grid grid-cols-3 gap-2.5 sm:mt-5 sm:gap-3">
-                <div
-                  v-for="step in c.heroSteps"
-                  :key="step.num"
-                  class="screening-hero-step rounded-[14px] px-2 py-3.5 text-center sm:px-3 sm:py-4"
-                >
-                  <p class="screening-step-num font-display text-[30px] font-semibold leading-none sm:text-[36px]">
-                    {{ step.num }}
-                  </p>
-                  <p class="mt-2 text-[11px] font-semibold leading-[1.35] text-[var(--yunda-bark)] sm:text-[12px] lg:text-[13px]" style="font-family: var(--font-text)">
-                    {{ step.label }}
-                  </p>
-                </div>
-              </div>
+          <div class="sc-hero__copy">
+            <p class="ipg-lead sc-hero__lead">
+              {{ c.heroSubtitle }}
+            </p>
+            <div class="ipg-btn-row sc-hero__actions">
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                {{ c.primaryCta }}
+              </NuxtLink>
+              <a href="#after-apply" class="ipg-btn ipg-btn--ghost">
+                {{ c.secondaryCta }}
+              </a>
             </div>
+          </div>
+
+          <div class="sc-hero__learn">
+            <p class="ipg-label">
+              {{ c.onPageTitle }}
+            </p>
+            <ul class="ipg-checklist sc-hero__checks">
+              <li v-for="(item, index) in c.onPageItems" :key="`onpage-${index}`">
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="ipg-frame sc-hero__frame">
+            <img
+              :src="PAGE_ASSETS.hero"
+              :alt="c.heroTitle"
+              width="487"
+              height="559"
+              class="ipg-photo sc-hero__photo"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            >
           </div>
         </div>
       </section>
 
-      <!-- 第二屏：screen-02/03 稿 — 上 2 灰绿大卡 + 下 3 米色小卡；01/02 列表默认展开 -->
-      <section id="after-apply" class="screening-section screening-section-warm scroll-mt-28 w-full">
-        <div class="screening-section-inner mx-auto max-w-[1400px]">
-          <h2 class="screening-section-title font-display text-[32px] font-semibold leading-[1.1] lg:text-[42px]">
-            {{ c.afterApplyTitle }}
-          </h2>
+      <!-- 申请之后：左边标题和申请按钮（桌面端吸顶），右边 01–05 竖向时间线；01、02 的清单直接展开，不再折叠 -->
+      <section id="after-apply" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap sc-after">
+          <div class="sc-after__aside">
+            <h2 class="ipg-h2">
+              {{ c.afterApplyTitle }}
+            </h2>
+            <!-- 页面中段再给一次主行动：沿用首屏主按钮的文字和去向 -->
+            <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary sc-after__cta">
+              {{ c.primaryCta }}
+            </NuxtLink>
+          </div>
 
-          <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-            <article
-              v-for="(card, index) in afterApplyTopCards"
-              :key="`after-top-${card.num}`"
-              class="screening-after-card screening-after-card--sage flex min-h-[460px] flex-col rounded-[24px] px-6 py-7 sm:px-7 sm:py-8"
-            >
-              <span class="screening-after-num inline-flex h-[34px] w-[34px] items-center justify-center rounded-full text-[12px] font-bold tracking-wide text-white">
+          <ol class="sc-steps">
+            <li v-for="card in c.afterApplySections" :key="`after-${card.num}`" class="sc-step sc-reveal">
+              <span class="ipg-num sc-step__num" aria-hidden="true">
                 {{ card.num }}
               </span>
-              <h3 class="mt-4 font-display text-[24px] font-semibold leading-[1.2] lg:text-[28px]">
-                {{ card.title }}
-              </h3>
-              <div class="mt-4 space-y-4">
+              <div>
+                <h3 class="ipg-h3 sc-step__title">
+                  {{ card.title }}
+                </h3>
                 <p
                   v-for="(paragraph, pi) in card.paragraphs"
-                  :key="`after-top-p-${card.num}-${pi}`"
-                  class="font-display text-[15px] leading-[1.78] text-[var(--yunda-bark)] lg:text-[16px]"
+                  :key="`after-p-${card.num}-${pi}`"
+                  class="ipg-body sc-step__p"
                 >
                   {{ paragraph }}
                 </p>
-            </div>
-
-              <div v-if="card.expandable" class="mt-auto flex flex-col pt-6">
-                <button
-                  type="button"
-                  class="flex w-full items-center justify-between gap-4 text-left"
-                  :aria-expanded="afterApplyExpanded[index]"
-                  @click="toggleAfterApplyCard(index)"
-                >
-                  <span class="font-display text-[16px] font-semibold text-[var(--yunda-bark)] lg:text-[17px]">
+                <div v-if="card.bullets?.length" class="sc-step__list">
+                  <p class="sc-step__label">
                     {{ card.bulletsLabel }}
-                  </span>
-                  <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center font-display text-[20px] leading-none text-[var(--yunda-bark)]/65">
-                    {{ afterApplyExpanded[index] ? '−' : '+' }}
-                  </span>
-                </button>
-                <div class="mt-4 border-t border-[var(--yunda-bark)]/18" />
-                <ul
-                  v-if="afterApplyExpanded[index]"
-                  class="mt-4 grid gap-2.5"
-                >
-                  <li
-                    v-for="(bullet, bi) in card.bullets"
-                    :key="`after-top-bullet-${index}-${bi}`"
-                    class="flex items-start gap-2.5 font-display text-[14px] leading-[1.7] text-[var(--yunda-bark)] lg:text-[15px]"
-                  >
-                    <span class="mt-[9px] h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--yunda-bark)]/45" />
-                    <span>{{ bullet }}</span>
-                  </li>
-                </ul>
-              </div>
-                      </article>
-            </div>
-
-          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
-                    <article
-              v-for="card in afterApplyBottomCards"
-              :key="`after-bottom-${card.num}`"
-              class="screening-after-card screening-after-card--cream rounded-[24px] px-6 py-7 sm:px-7 sm:py-8"
-            >
-              <span class="screening-after-num inline-flex h-[34px] w-[34px] items-center justify-center rounded-full text-[12px] font-bold tracking-wide text-white">
-                {{ card.num }}
-              </span>
-              <h3 class="mt-4 font-display text-[22px] font-semibold leading-[1.2] lg:text-[26px]">
-                          {{ card.title }}
-              </h3>
-              <div class="mt-4 space-y-4">
-                <p
-                  v-for="(paragraph, pi) in card.paragraphs"
-                  :key="`after-bottom-p-${card.num}-${pi}`"
-                  class="font-display text-[15px] leading-[1.78] text-[var(--yunda-bark)] lg:text-[16px]"
-                >
-                  {{ paragraph }}
-                        </p>
-                      </div>
-                    </article>
-                  </div>
-                  </div>
-      </section>
-
-      <!-- 第三屏：screen-04 稿 — 左灰绿文案卡 + 右米色「What we look at」白条列表，无配图 -->
-      <section class="screening-section w-full bg-white">
-        <div class="screening-section-inner mx-auto max-w-[1400px]">
-          <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-            <article class="screening-protect-left flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <p class="screening-eyebrow text-[11px] font-bold tracking-[0.24em] uppercase lg:text-[12px]" style="font-family: var(--font-text)">
-                {{ c.protectEyebrow }}
-              </p>
-              <h2 class="mt-4 font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.protectTitle }}
-              </h2>
-              <p class="mt-5 font-display text-[15px] leading-[1.8] text-[var(--yunda-bark)] lg:mt-6 lg:text-[17px]">
-                {{ c.protectBody }}
-                    </p>
-                  </article>
-
-            <article class="screening-protect-right flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <h2 class="font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.protectListTitle }}
-              </h2>
-              <ul class="mt-6 grid flex-1 gap-3 lg:mt-8 lg:gap-3.5">
-                <li
-                  v-for="(item, index) in c.protectList"
-                  :key="`protect-${index}`"
-                  class="rounded-[14px] bg-white px-5 py-4 font-display text-[15px] leading-[1.55] text-[var(--yunda-bark)] lg:px-6 lg:py-[18px] lg:text-[16px]"
-                >
-                  {{ item }}
-                </li>
-              </ul>
-                </article>
-              </div>
-            </div>
-      </section>
-
-      <!-- 第四屏：screen-05 稿 — 左奶油文案 + 右陶土橙列表 -->
-      <section class="screening-section screening-section-warm w-full">
-        <div class="screening-section-inner mx-auto max-w-[1400px]">
-          <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-            <article class="screening-medical-left flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <p class="screening-eyebrow text-[11px] font-bold tracking-[0.24em] uppercase lg:text-[12px]" style="font-family: var(--font-text)">
-                {{ c.medicalEyebrow }}
-              </p>
-              <h2 class="mt-4 font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.medicalTitle }}
-                </h2>
-              <p class="mt-5 font-display text-[15px] leading-[1.8] lg:mt-6 lg:text-[17px]">
-                {{ c.medicalBody }}
-              </p>
-            </article>
-            <article class="screening-medical-right flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <h2 class="font-display text-[28px] font-semibold leading-[1.12] text-white lg:text-[36px]">
-                {{ c.protectListTitle }}
-              </h2>
-              <ul class="mt-6 grid flex-1 gap-3 lg:mt-8 lg:gap-3.5">
-                <li
-                  v-for="(item, index) in c.medicalList"
-                  :key="`medical-${index}`"
-                  class="screening-orange-pill rounded-[14px] px-5 py-4 font-display text-[15px] leading-[1.55] lg:px-6 lg:py-[18px] lg:text-[16px]"
-                >
-                      {{ item }}
-                </li>
-              </ul>
-                  </article>
+                  </p>
+                  <ul class="ipg-checklist sc-step__checks">
+                    <li v-for="(bullet, bi) in card.bullets" :key="`after-bullet-${card.num}-${bi}`">
+                      {{ bullet }}
+                    </li>
+                  </ul>
                 </div>
               </div>
-      </section>
-
-      <!-- 第五屏：screen-06 稿 — 左橄榄卡文案 + 右奶油白条列表 -->
-      <section class="screening-section w-full bg-white">
-        <div class="screening-section-inner mx-auto max-w-[1400px]">
-          <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-            <article class="screening-testing-left flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <p class="screening-eyebrow screening-eyebrow--on-dark text-[11px] font-bold tracking-[0.24em] uppercase lg:text-[12px]" style="font-family: var(--font-text)">
-                {{ c.testingEyebrow }}
-              </p>
-              <h2 class="mt-4 font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.testingTitle }}
-                </h2>
-              <p class="mt-5 font-display text-[15px] leading-[1.8] lg:mt-6 lg:text-[17px]">
-                {{ c.testingBody }}
-                    </p>
-                  </article>
-            <article class="screening-testing-right flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <h2 class="font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.testingListTitle }}
-              </h2>
-              <ul class="mt-6 grid flex-1 gap-3 lg:mt-8 lg:gap-3.5">
-                <li
-                  v-for="(item, index) in c.testingList"
-                  :key="`testing-${index}`"
-                  class="rounded-[14px] bg-white px-5 py-4 font-display text-[15px] leading-[1.55] lg:px-6 lg:py-[18px] lg:text-[16px]"
-                >
-                  {{ item }}
-                </li>
-              </ul>
-            </article>
-                </div>
-              </div>
-      </section>
-
-      <!-- 第六 + 第七屏：screen-07/08 稿 — 同暖色底；FAQ 为圆角深棕卡（非全宽通栏） -->
-      <section class="screening-section screening-section-warm screening-section--last scroll-mt-28 w-full">
-        <div class="screening-section-inner mx-auto max-w-[1400px]">
-          <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-            <article class="screening-help-left flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <p class="screening-eyebrow text-[11px] font-bold tracking-[0.24em] uppercase lg:text-[12px]" style="font-family: var(--font-text)">
-                {{ c.helpEyebrow }}
-              </p>
-              <h2 class="mt-4 font-display text-[28px] font-semibold leading-[1.12] lg:text-[36px]">
-                {{ c.helpTitle }}
-                </h2>
-              <p class="mt-5 font-display text-[15px] leading-[1.8] lg:mt-6 lg:text-[17px]">
-                {{ c.helpBody }}
-                      </p>
-                    </article>
-            <article class="screening-help-right flex flex-col rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-              <h2 class="font-display text-[28px] font-semibold leading-[1.12] text-white lg:text-[36px]">
-                {{ c.helpListTitle }}
-              </h2>
-              <ul class="mt-6 grid flex-1 gap-3 lg:mt-8 lg:gap-3.5">
-                <li
-                  v-for="(item, index) in c.helpList"
-                  :key="`help-${index}`"
-                  class="screening-orange-pill screening-orange-pill--help rounded-[14px] px-5 py-4 font-display text-[15px] leading-[1.55] lg:px-6 lg:py-[18px] lg:text-[16px]"
-                >
-                          {{ item }}
-                      </li>
-              </ul>
-            </article>
-            </div>
-
-          <article
-            id="faq"
-            class="screening-faq-card mt-10 rounded-[24px] px-7 py-8 sm:px-8 sm:py-9 lg:mt-12 lg:px-10 lg:py-10"
-          >
-            <h2 class="screening-faq-title font-display text-[32px] font-semibold leading-[1.1] lg:text-[42px]">
-                  {{ c.faqTitle }}
-                </h2>
-            <div class="mt-6 lg:mt-8">
-              <template
-                v-for="(row, rowIndex) in faqRows"
-                :key="`faq-row-${rowIndex}`"
-              >
-                <div
-                  v-if="rowIndex > 0"
-                  class="screening-faq-divider"
-                          aria-hidden="true"
-                />
-                <div class="grid gap-10 py-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-0 lg:py-10 xl:gap-x-20">
-                  <article
-                    v-for="(item, colIndex) in row"
-                    :key="`faq-${rowIndex}-${colIndex}`"
-                    class="max-w-[640px]"
-                  >
-                    <h3 class="font-display text-[18px] font-semibold leading-[1.35] lg:text-[22px]">
-                      {{ item.q }}
-                    </h3>
-                    <p class="mt-3 font-display text-[15px] leading-[1.78] opacity-92 lg:mt-4 lg:text-[16px]">
-                      {{ item.a }}
-                    </p>
-                  </article>
-                </div>
-              </template>
-              </div>
-            <p class="mt-2 text-[14px] leading-[1.7] opacity-80" style="font-family: var(--font-text)">
-              {{ c.faqSourceIntro }}
-              <a :href="ASRM_GC_RECOMMENDATIONS_URL" target="_blank" rel="noopener noreferrer" class="underline underline-offset-3">{{ c.faqSourceLabel }}</a>
-            </p>
-          </article>
+            </li>
+          </ol>
         </div>
       </section>
+
+      <!-- 审慎的筛查流程：灰绿色带。左边眉标、标题和放大的说明，右边白色面板里的清单（桌面端面板上沿压到上一个色带） -->
+      <section class="ipg-band ipg-band--sage">
+        <div class="ipg-wrap sc-protect">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ c.protectEyebrow }}
+            </p>
+            <h2 class="ipg-h2 sc-title">
+              {{ c.protectTitle }}
+            </h2>
+            <p class="sc-protect__statement">
+              {{ c.protectBody }}
+            </p>
+          </div>
+          <div class="ipg-panel sc-protect__panel sc-reveal">
+            <h3 class="ipg-h3">
+              {{ c.protectListTitle }}
+            </h3>
+            <ul class="ipg-checklist sc-ruled">
+              <li v-for="(item, index) in c.protectList" :key="`protect-${index}`">
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 医学筛查 1：浅色带，左文右清单（粗顶线加细分隔线，不用卡片；清单用衬线大字，和上一节面板里的小字清单区分开） -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap sc-split">
+          <div class="sc-split__copy">
+            <p class="ipg-eyebrow">
+              {{ c.medicalEyebrow }}
+            </p>
+            <h2 class="ipg-h2 sc-title">
+              {{ c.medicalTitle }}
+            </h2>
+            <p class="ipg-lead sc-split__body">
+              {{ c.medicalBody }}
+            </p>
+          </div>
+          <div class="sc-ledger sc-reveal">
+            <h3 class="ipg-h3 sc-ledger__label">
+              {{ c.protectListTitle }}
+            </h3>
+            <ul class="ipg-checklist sc-ruled sc-ruled--display">
+              <li v-for="(item, index) in c.medicalList" :key="`medical-${index}`">
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 医学筛查 2：深色带，桌面端清单在左、文字在右（和上一段左右相反） -->
+      <section class="ipg-band ipg-band--ink sc-testing">
+        <div class="ipg-wrap sc-split sc-split--flip">
+          <div class="sc-split__copy">
+            <p class="ipg-eyebrow">
+              {{ c.testingEyebrow }}
+            </p>
+            <h2 class="ipg-h2 sc-title">
+              {{ c.testingTitle }}
+            </h2>
+            <p class="ipg-lead sc-split__body">
+              {{ c.testingBody }}
+            </p>
+          </div>
+          <div class="sc-ledger sc-reveal">
+            <h3 class="ipg-h3">
+              {{ c.testingListTitle }}
+            </h3>
+            <ul class="ipg-checklist sc-ruled">
+              <li v-for="(item, index) in c.testingList" :key="`testing-${index}`">
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 医学筛查 3：标题和说明在上，五条协助事项在下排成一行（平板三条加两条，手机单列） -->
+      <section class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap">
+          <div class="ipg-head sc-help__head">
+            <div>
+              <p class="ipg-eyebrow">
+                {{ c.helpEyebrow }}
+              </p>
+              <h2 class="ipg-h2 sc-title">
+                {{ c.helpTitle }}
+              </h2>
+            </div>
+            <p class="ipg-lead">
+              {{ c.helpBody }}
+            </p>
+          </div>
+          <h3 class="ipg-h3">
+            {{ c.helpListTitle }}
+          </h3>
+          <ul class="sc-help">
+            <li v-for="(item, index) in c.helpList" :key="`help-${index}`" class="sc-help__item sc-reveal">
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 常见问题：单列，原生 details，第一条默认展开，九条答案都在服务端 HTML 里；问题仍是 H3，放在 summary 里 -->
+      <section id="faq" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap sc-faq">
+          <h2 class="ipg-h2 sc-faq__title">
+            {{ c.faqTitle }}
+          </h2>
+          <div>
+            <details
+              v-for="(item, index) in c.faqItems"
+              :key="`faq-${index}`"
+              class="ipg-faq"
+              :open="index === 0"
+            >
+              <summary>
+                <h3 class="ipg-faq__q">
+                  {{ item.q }}
+                </h3>
+                <span class="ipg-faq__icon" aria-hidden="true" />
+              </summary>
+              <p class="ipg-faq__a ipg-body">
+                {{ item.a }}
+              </p>
+            </details>
+            <p class="ipg-small sc-faq__source">
+              {{ c.faqSourceIntro }}
+              <a :href="ASRM_GC_RECOMMENDATIONS_URL" target="_blank" rel="noopener noreferrer" class="ipg-inline-link">{{ c.faqSourceLabel }}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结尾行动条（2026-12-12 新增）：深色带加同心圆。没有新文案：眉标和句子是“审慎的筛查流程”一节的原句（放在按钮旁作安心说明），按钮沿用首屏主按钮 -->
+      <div class="ipg-band ipg-band--ink sc-close">
+        <span class="ipg-rings sc-close__rings" aria-hidden="true" />
+        <div class="ipg-wrap sc-close__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ c.protectEyebrow }}
+            </p>
+            <p class="sc-close__statement">
+              {{ c.protectBody }}
+            </p>
+          </div>
+          <div class="ipg-btn-row">
+            <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+              {{ c.primaryCta }}
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
     </main>
 
     <AppFooter />
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
 /*
- * Screening 改版配色（对照 screen-01~07 稿）
- * 与全站 --yunda-* 并存，本页优先用 --screen-* 避免和 Petal/Maple 偏差
+ * 筛查流程页专用样式（2026-12-12 改版）。共用版式来自 ip-guide.css（ipg-），这里只放本页的 sc- 类。
+ * 对共用类的覆盖：
+ * - .ipg-eyebrow / .ipg-label：12px → 13px（本轮要求小标签不小于 13px）；
+ * - .ipg-h1 / .ipg-h2 / .ipg-h3 / .ipg-body / .ipg-lead：加 text-wrap；.ipg-num：中文页也用 Cormorant 数字；
+ * - #after-apply、#faq 的锚点让位改为 104 / 124px（共用样式是 150 / 170px，为吸顶目录预留，本页没有）；
+ * - .sc-hero__title：在 .ipg-h1 的基础上单独定字号；.sc-hero__photo：.ipg-photo 的裁切位置；
+ * - .sc-hero__checks、.sc-step__checks、.sc-ruled：调整 .ipg-checklist 的分栏、行距和分隔线；
+ * - .sc-ruled--display：医学筛查一节的清单改用衬线大字；.sc-ledger__label：这一节的清单标题（H3）改成小号粗体标签样式；
+ * - 手机和平板上中文 .ipg-h2 随屏宽在 22–27px 之间取值（共用样式固定 27px），避免长标题在词中间断行；
+ * - .sc-faq 里给问题行加悬停状态。
+ * 动效都写在文件末尾的 prefers-reduced-motion: no-preference 里；滚动相关的动效再包一层 @supports (animation-timeline: view())。
  */
-.screening-page {
-  /*
-   * 屏间间距：对齐 journey/resources 的 py-14 lg:py-20 节奏，
-   * 但仅用单边 padding-top 叠放，避免两屏各写一遍 pb+pt 导致中间过空。
-   */
-  --screen-px: 1.5rem;
-  --screen-px-lg: 3rem;
-  /* AppHeader 固定栏已有 h-20/h-25 占位，勿再叠 pt-24 量级 */
-  --screen-hero-pt: 1.5rem;
-  --screen-hero-pt-lg: 2rem;
-  --screen-gap: 2.5rem;
-  --screen-gap-lg: 3.5rem;
-  --screen-faq-pb: 2.5rem;
-  --screen-faq-pb-lg: 3.5rem;
-  --screen-title-gap: 1.75rem;
-  --screen-title-gap-lg: 2.25rem;
-  --screen-bg: #ffffff;
-  --screen-bg-warm: #fdfbf7;
-  --screen-cream: #f9f1e7;
-  --screen-cream-step: #fff5eb;
-  --screen-cream-pale: #fef5e7;
-  --screen-cream-soft: #fdf2e6;
-  --screen-cream-help: #fdf5e9;
-  --screen-panel: #e1e8e8;
-  --screen-sage: #cbd5d0;
-  --screen-olive-protect: #b5bdb5;
-  --screen-olive-testing: #b5b38f;
-  --screen-accent: #d27d46;
-  --screen-accent-deep: #d47b41;
-  --screen-accent-step: #c88a54;
-  --screen-accent-eyebrow: #c88e5d;
-  --screen-accent-pill: #e09b6c;
-  --screen-accent-pill-help: #e29b6e;
-  --screen-check: #b5c09b;
-  background: var(--screen-bg);
+.ipg-eyebrow,
+.ipg-label {
+  font-size: 13px;
 }
 
-.screening-hero {
-  background: var(--screen-bg);
+.ipg-h1,
+.ipg-h2,
+.ipg-h3 {
+  text-wrap: balance;
 }
 
-.screening-hero-spacing {
-  padding-top: var(--screen-hero-pt);
-  padding-bottom: 0;
+/* 正文段落避免末行只剩一两个字（不支持的浏览器照常换行） */
+.ipg-body,
+.ipg-lead {
+  text-wrap: pretty;
 }
 
-.screening-section-inner {
-  padding-left: var(--screen-px);
-  padding-right: var(--screen-px);
+/* 镂空编号在中英文里都用 Cormorant，中文页的数字字形和英文页一致 */
+.ipg-num {
+  font-family: 'Cormorant', var(--font-display);
 }
 
-/* 自第二屏起：仅 top 留白，屏与屏之间只计一次 gap */
-.screening-section {
-  padding-top: var(--screen-gap);
-  padding-bottom: 0;
+/* 中文标题只在标点和空格处换行；放不下时仍允许任意处换行，不会溢出 */
+:lang(zh) .sc-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.screening-section-title {
-  margin-bottom: var(--screen-title-gap);
+/* 手机上中文 H2 随屏宽略缩（390px 宽约 25.7px，最大仍是共用样式的 27px），
+   让 13 个字的“生殖诊所可能要求体检或化验”排成一行，不在“要求”中间断开 */
+@media (max-width: 1023px) {
+  :lang(zh) .ipg-h2 {
+    font-size: clamp(22px, 6.6vw, 27px);
+  }
 }
 
-.screening-section--last {
-  padding-bottom: var(--screen-faq-pb);
+/* 本页没有吸顶目录：锚点跳转只让出固定页头（手机 80px、桌面 100px）再加一点间距 */
+#after-apply,
+#faq {
+  scroll-margin-top: 104px;
 }
 
-.screening-faq-card {
-  background: var(--yunda-bark);
-  color: var(--yunda-petal);
+@media (min-width: 768px) {
+  #after-apply,
+  #faq {
+    scroll-margin-top: 124px;
+  }
+}
+
+/* 眉标下面的 H2 */
+.sc-title {
+  margin-top: 16px;
+}
+
+/* ---------- 首屏 ---------- */
+.sc-hero {
+  padding-block: 40px 60px;
+}
+
+/* 深色带里的暖色光晕：首屏在照片一侧，检查安排一节在清单一侧，结尾在按钮一侧 */
+.sc-hero::before,
+.sc-testing::before,
+.sc-close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(56% 64% at 90% 86%, rgba(193, 124, 69, 0.2), transparent 72%);
+  pointer-events: none;
+}
+
+.sc-testing::before {
+  background: radial-gradient(48% 70% at 4% 100%, rgba(193, 124, 69, 0.16), transparent 72%);
+}
+
+.sc-close::before {
+  background: radial-gradient(44% 90% at 92% 50%, rgba(193, 124, 69, 0.18), transparent 72%);
+}
+
+.sc-testing > .ipg-wrap {
+  position: relative;
+}
+
+.sc-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+
+.sc-hero__title {
+  margin-top: 16px;
+  font-size: 37px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+:lang(zh) .sc-hero__title {
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* 三个阶段的编号条：上下细线，三列之间竖线；第三个阶段名最长，多给一点宽度 */
+.sc-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  border-block: 1px solid var(--ipg-line-light);
+}
+
+/* 顶线上的一道强调色（页面载入时从左向右画出，见文件末尾） */
+.sc-rail::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ipg-accent-on-dark), rgba(227, 178, 135, 0) 85%);
+  transform-origin: left center;
+}
+
+.sc-rail__item {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px 8px 18px 0;
+}
+
+.sc-rail__item + .sc-rail__item {
+  padding-left: 12px;
+  border-left: 1px solid var(--ipg-line-light);
+}
+
+.sc-rail__item:last-child {
+  padding-right: 0;
+}
+
+.sc-rail__label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ipg-cream);
+  overflow-wrap: break-word;
+}
+
+:lang(zh) .sc-rail__label {
+  font-size: 15px;
+}
+
+.sc-hero__lead {
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.sc-hero__actions {
+  margin-top: 26px;
+}
+
+.sc-hero__learn {
+  padding-top: 24px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.sc-hero__checks {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(250, 241, 224, 0.92);
+}
+
+.sc-hero__frame {
+  margin: 4px 14px 14px 0;
+  aspect-ratio: 5 / 6;
+}
+
+.sc-hero__frame::before {
+  transform: translate(14px, 14px);
+  border-color: rgba(227, 178, 135, 0.75);
+}
+
+.sc-hero__photo {
+  object-position: center 32%;
+}
+
+@media (min-width: 640px) {
+  .sc-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+      'head head'
+      'rail rail'
+      'copy copy'
+      'learn photo';
+    column-gap: 40px;
+    row-gap: 32px;
+    align-items: start;
+  }
+
+  .sc-hero__head {
+    grid-area: head;
+  }
+
+  .sc-rail {
+    grid-area: rail;
+  }
+
+  .sc-hero__copy {
+    grid-area: copy;
+  }
+
+  .sc-hero__learn {
+    grid-area: learn;
+  }
+
+  .sc-hero__frame {
+    grid-area: photo;
+    margin-top: 0;
+  }
+
+  .sc-hero__title {
+    font-size: 48px;
+  }
+
+  :lang(zh) .sc-hero__title {
+    font-size: 38px;
+  }
+
+  .sc-hero__lead {
+    max-width: 38em;
+  }
+
+  .sc-rail__item {
+    padding: 20px 16px 22px 0;
+  }
+
+  .sc-rail__item + .sc-rail__item {
+    padding-left: 22px;
+  }
+
+  .sc-rail__label {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  :lang(zh) .sc-rail__label {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+}
+
+/* 小桌面（1024–1279px）：标题横贯；左栏编号条、导语、按钮和四条要点，右栏照片 */
+@media (min-width: 1024px) {
+  .sc-hero {
+    padding-block: 60px 88px;
+  }
+
+  .sc-hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'head head'
+      'rail photo'
+      'copy photo'
+      'learn photo';
+    column-gap: 56px;
+    row-gap: 36px;
+  }
+
+  .sc-hero__title {
+    margin-top: 22px;
+    font-size: 60px;
+    line-height: 1.03;
+  }
+
+  :lang(zh) .sc-hero__title {
+    font-size: 48px;
+    line-height: 1.25;
+  }
+
+  .sc-hero__checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .sc-hero__frame {
+    margin: 0 16px 16px 0;
+  }
+
+  .sc-hero__frame::before {
+    transform: translate(16px, 16px);
+  }
+}
+
+/* 宽屏：编号条下面分三栏，导语和按钮、四条要点、照片（照片从编号条顶线开始） */
+@media (min-width: 1280px) {
+  .sc-hero__grid {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 3.5fr) minmax(0, 4fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'head head head'
+      'rail rail photo'
+      'copy learn photo';
+    column-gap: 48px;
+    row-gap: 40px;
+  }
+
+  .sc-hero__title {
+    font-size: 70px;
+  }
+
+  :lang(zh) .sc-hero__title {
+    font-size: 56px;
+  }
+
+  /* 三个阶段名都排在一行 */
+  .sc-rail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .sc-rail__label {
+    font-size: 23px;
+  }
+
+  :lang(zh) .sc-rail__label {
+    font-size: 20px;
+  }
+
+  .sc-hero__actions {
+    margin-top: 30px;
+  }
+
+  /* 两个按钮在这一栏里并排放得下 */
+  .sc-hero__actions .ipg-btn {
+    padding-inline: 20px;
+  }
+
+  .sc-hero__learn {
+    padding: 2px 0 2px 28px;
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line-light);
+  }
+
+  .sc-hero__checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 申请之后：时间线 ---------- */
+.sc-after {
+  display: grid;
+  gap: 36px;
+}
+
+/* 手机和平板：标题、时间线、按钮依次排；桌面端左栏整体吸顶 */
+.sc-after__aside {
+  display: contents;
+}
+
+.sc-after__cta {
+  order: 3;
+}
+
+.sc-steps {
+  order: 2;
+  position: relative;
+  display: grid;
+  gap: 44px;
+  padding-left: 30px;
+}
+
+/* 贯穿五步的竖线 */
+.sc-steps::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: linear-gradient(var(--ipg-line-strong) 92%, transparent);
+}
+
+.sc-step {
+  position: relative;
+}
+
+/* 竖线上的圆点，与编号对齐 */
+.sc-step::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: -30px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ipg-maple);
+  box-shadow: 0 0 0 6px var(--ipg-paper);
+}
+
+.sc-step__num {
+  display: block;
+}
+
+.sc-step__title {
+  margin-top: 14px;
+}
+
+.sc-step__p {
+  margin-top: 12px;
+}
+
+/* 01、02 两步的清单：细线隔开，小标题加勾选清单 */
+.sc-step__list {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.sc-step__label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:lang(zh) .sc-step__label {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.sc-step__checks {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+  .sc-after__cta {
+    justify-self: start;
+  }
+
+  .sc-step__checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+/* 平板和桌面：编号在竖线左边，内容在右边 */
+@media (min-width: 768px) {
+  .sc-steps {
+    gap: 56px;
+    padding-left: 0;
+  }
+
+  .sc-steps::before {
+    top: 10px;
+    left: 100px;
+  }
+
+  .sc-step {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 52px;
+    align-items: start;
+  }
+
+  .sc-step::before {
+    top: 12px;
+    left: 95px;
+    box-shadow: 0 0 0 7px var(--ipg-paper);
+  }
+
+  .sc-step__title {
+    margin-top: 0;
+  }
 }
 
 @media (min-width: 1024px) {
-  .screening-hero-spacing {
-    padding-top: var(--screen-hero-pt-lg);
+  .sc-after {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    column-gap: 64px;
+    align-items: start;
   }
 
-  .screening-section-inner {
-    padding-left: var(--screen-px-lg);
-    padding-right: var(--screen-px-lg);
+  .sc-after__aside {
+    display: block;
+    position: sticky;
+    top: 132px;
   }
 
-  .screening-section {
-    padding-top: var(--screen-gap-lg);
+  .sc-after__cta {
+    margin-top: 32px;
   }
 
-  .screening-section-title {
-    margin-bottom: var(--screen-title-gap-lg);
+  .sc-steps {
+    gap: 64px;
   }
 
-  .screening-section--last {
-    padding-bottom: var(--screen-faq-pb-lg);
+  .sc-steps::before {
+    left: 112px;
+  }
+
+  .sc-step {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .sc-step::before {
+    top: 14px;
+    left: 107px;
+  }
+
+  .sc-step__title {
+    font-size: 28px;
+  }
+
+  :lang(zh) .sc-step__title {
+    font-size: 23px;
   }
 }
 
-.screening-hero-blob {
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--screen-cream) 88%, transparent);
+/* ---------- 审慎的筛查流程 ---------- */
+.sc-protect {
+  display: grid;
+  gap: 36px;
 }
 
-.screening-hero-blob--left {
-  top: -5rem;
-  left: -6rem;
-  height: 220px;
-  width: 220px;
+.sc-protect__statement {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
-.screening-hero-blob--right {
-  top: 0;
-  right: -5rem;
-  height: 260px;
-  width: 260px;
+:lang(zh) .sc-protect__statement {
+  font-size: 19px;
+  line-height: 1.75;
 }
 
-.screening-section-warm {
-  background: var(--screen-bg-warm);
+.sc-protect__panel {
+  padding: 28px 24px 12px;
 }
 
-.screening-hero-onpage {
-  background: var(--screen-cream);
+/* 带分隔线的勾选清单（面板和右栏清单共用） */
+.sc-ruled {
+  gap: 0;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.screening-hero-check {
-  background: var(--screen-check);
+.sc-ruled > li {
+  padding-block: 15px;
 }
 
-.screening-hero-panel {
-  background: var(--screen-panel);
-  box-shadow: 0 16px 40px rgba(46, 38, 31, 0.07);
+.sc-ruled > li + li {
+  border-top: 1px solid var(--ipg-line);
 }
 
-.screening-hero-step {
-  background: var(--screen-cream-step);
-  box-shadow: 0 6px 16px rgba(46, 38, 31, 0.05);
+.sc-ruled > li::before {
+  top: calc(15px + 0.14em);
 }
 
-.screening-step-num {
-  color: var(--screen-accent-step);
+/* 医学筛查一节：清单是衬线大字，清单标题（H3，级别和文字不变）反过来用小号粗体标签样式 */
+.sc-ledger__label {
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--ipg-accent);
 }
 
-.screening-eyebrow {
-  color: var(--screen-accent);
+/* 医学筛查一节的清单：衬线大字，行距放宽；勾选圆点对齐第一行的中线（行高 1.3，所以是 0.65em） */
+.sc-ruled.sc-ruled--display {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.screening-eyebrow--on-dark {
-  color: var(--screen-accent-step);
+.sc-ruled.sc-ruled--display > li {
+  padding-block: 17px;
+  padding-left: 38px;
 }
 
-.screening-after-card--sage {
-  background: var(--screen-sage);
+.sc-ruled.sc-ruled--display > li::before {
+  top: calc(17px + 0.65em - 10px);
 }
 
-.screening-after-card--cream {
-  background: var(--screen-cream);
+:lang(zh) .sc-ruled.sc-ruled--display {
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-.screening-after-num {
-  background: var(--screen-accent);
+:lang(zh) .sc-ruled.sc-ruled--display > li::before {
+  top: calc(17px + 0.8em - 10px);
 }
 
-.screening-protect-left {
-  background: var(--screen-olive-protect);
+@media (min-width: 1024px) {
+  .sc-ruled.sc-ruled--display {
+    font-size: 24px;
+  }
+
+  .sc-ruled.sc-ruled--display > li {
+    padding-block: 19px;
+    padding-left: 44px;
+  }
+
+  .sc-ruled.sc-ruled--display > li::before {
+    top: calc(19px + 0.65em - 10px);
+  }
+
+  :lang(zh) .sc-ruled.sc-ruled--display {
+    font-size: 20px;
+  }
+
+  :lang(zh) .sc-ruled.sc-ruled--display > li::before {
+    top: calc(19px + 0.8em - 10px);
+  }
 }
 
-.screening-protect-right {
-  background: var(--screen-cream-pale);
+@media (min-width: 1024px) {
+  .sc-protect {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 80px;
+    align-items: start;
+  }
+
+  .sc-protect__statement {
+    margin-top: 26px;
+    font-size: 31px;
+    line-height: 1.36;
+  }
+
+  :lang(zh) .sc-protect__statement {
+    font-size: 23px;
+    line-height: 1.8;
+  }
+
+  /* 面板上沿压进上一个色带 48px（色带上内边距 88px） */
+  .sc-protect__panel {
+    margin-top: -136px;
+    padding: 40px 40px 22px;
+  }
+
+  .sc-ruled {
+    font-size: 16.5px;
+  }
 }
 
-.screening-medical-left {
-  background: var(--screen-cream-pale);
+/* ---------- 医学筛查：左右两栏 ---------- */
+.sc-split {
+  display: grid;
+  gap: 32px;
 }
 
-.screening-medical-right {
-  background: var(--screen-accent);
+.sc-split__body {
+  margin-top: 18px;
 }
 
-.screening-orange-pill {
-  background: var(--screen-accent-pill);
-  color: #ffffff;
+.sc-ledger {
+  padding-top: 22px;
+  border-top: 2px solid var(--ipg-bark);
 }
 
-.screening-testing-left {
-  background: var(--screen-olive-testing);
+.sc-testing .sc-split__body {
+  color: rgba(250, 241, 224, 0.86);
 }
 
-.screening-testing-right {
-  background: var(--screen-cream-soft);
+.sc-testing .sc-ledger {
+  border-top-color: var(--ipg-accent-on-dark);
 }
 
-.screening-help-left {
-  background: var(--screen-cream-help);
+.sc-testing .sc-ruled {
+  color: rgba(250, 241, 224, 0.92);
 }
 
-.screening-help-right {
-  background: var(--screen-accent-deep);
+.sc-testing .sc-ruled > li + li {
+  border-top-color: var(--ipg-line-light);
 }
 
-.screening-orange-pill--help {
-  background: var(--screen-accent-pill-help);
+@media (min-width: 1024px) {
+  .sc-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 96px;
+    align-items: start;
+  }
+
+  .sc-split--flip .sc-split__copy {
+    order: 2;
+  }
+
+  .sc-split__body {
+    margin-top: 22px;
+  }
+
+  .sc-ledger {
+    margin-top: 8px;
+    padding-top: 28px;
+  }
 }
 
-.screening-faq-title {
-  margin-bottom: 0;
-  color: var(--yunda-petal);
+/* ---------- 我们帮你理解每一步：宽屏五条一行，平板和小桌面三加二，手机单列 ---------- */
+.sc-help__head {
+  margin-bottom: 36px;
 }
 
-.screening-faq-divider {
-  height: 1px;
-  width: 100%;
-  background: color-mix(in srgb, var(--yunda-petal) 28%, transparent);
+.sc-help {
+  display: grid;
+  margin-top: 14px;
+  border-top: 2px solid var(--ipg-bark);
+}
+
+.sc-help__item {
+  position: relative;
+  padding: 16px 0 16px 34px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.sc-help__item + .sc-help__item {
+  border-top: 1px solid var(--ipg-line);
+}
+
+/* 勾选圆点（与 .ipg-checklist 相同的图形） */
+.sc-help__item::before {
+  content: '';
+  position: absolute;
+  top: calc(16px + 0.14em);
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+/* 平板：六格网格，前三条各占两格、后两条各占三格，两行都排满，不留空格 */
+@media (min-width: 640px) {
+  .sc-help {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 28px;
+    border-top: 0;
+  }
+
+  .sc-help__item,
+  .sc-help__item + .sc-help__item {
+    grid-column: span 2;
+    padding: 58px 0 26px;
+    border-top: 2px solid var(--ipg-bark);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .sc-help__item:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  :lang(zh) .sc-help__item {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .sc-help__item::before {
+    top: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sc-help__head {
+    margin-bottom: 48px;
+  }
+
+  .sc-help {
+    column-gap: 32px;
+    margin-top: 18px;
+  }
+
+  :lang(zh) .sc-help__item {
+    font-size: 19px;
+  }
+}
+
+/* 宽屏（1280px 起）五条排成一行；1024–1279px 每栏太窄，英文会折成三行，仍用上面的三加二 */
+@media (min-width: 1280px) {
+  .sc-help {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .sc-help__item,
+  .sc-help__item + .sc-help__item,
+  .sc-help__item:nth-child(n + 4) {
+    grid-column: auto;
+    padding: 60px 0 0;
+  }
+}
+
+/* ---------- 常见问题 ---------- */
+.sc-faq {
+  display: grid;
+  gap: 28px;
+}
+
+.sc-faq .ipg-faq__q {
+  flex: 1;
+  min-width: 0;
+}
+
+.sc-faq .ipg-faq > summary:hover .ipg-faq__q {
+  color: var(--ipg-accent);
+}
+
+.sc-faq .ipg-faq > summary:hover .ipg-faq__icon {
+  border-color: var(--ipg-maple);
+}
+
+.sc-faq__source {
+  margin-top: 22px;
+}
+
+@media (min-width: 1024px) {
+  .sc-faq {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .sc-faq__title {
+    position: sticky;
+    top: 132px;
+  }
+}
+
+/* ---------- 结尾行动条 ---------- */
+/* 同心圆只在 1280px 起显示，圆心在屏幕右缘外，只露出按钮周围的弧线；
+   左缘离文字至少 20px（含缓慢漂移的 14px），不会在文字后面移动 */
+.sc-close__rings {
+  display: none;
+  top: 50%;
+  right: -320px;
+  margin-top: -310px;
+}
+
+.sc-close__grid {
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+
+.sc-close__statement {
+  max-width: 24em;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+/* 中文句子较短，pretty 在中文里不处理末行孤字，改用 balance 让各行长度接近 */
+:lang(zh) .sc-close__statement {
+  font-size: 20px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+@media (min-width: 1280px) {
+  .sc-close__rings {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sc-close__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 72px;
+    align-items: center;
+  }
+
+  .sc-close__statement {
+    margin-top: 22px;
+    font-size: 38px;
+    line-height: 1.24;
+  }
+
+  /* 桌面端中文放宽到 26 个字，balance 后排成两行（每行约 24 字），不再缩成三行窄栏 */
+  :lang(zh) .sc-close__statement {
+    max-width: 26em;
+    font-size: 27px;
+    line-height: 1.65;
+  }
+}
+
+/* ---------- 动效（渐进增强） ----------
+ * 默认状态下所有内容都完整可见；下面的规则只在用户没有要求减少动效时生效。
+ * 滚动相关的动效只用 animation-timeline: view()，不支持的浏览器直接显示静态页面。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* 首屏：编号条顶线从左向右画出；照片后面的描边框滑到错位位置 */
+  .sc-rail::before {
+    animation: sc-draw-x 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  .sc-hero__frame::before {
+    animation: sc-frame-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+
+  /* 结尾：同心圆缓慢起伏 */
+  .sc-close__rings {
+    animation: sc-drift 18s ease-in-out infinite alternate;
+  }
+
+  /* 常见问题：悬停时问题文字变色的过渡 */
+  .sc-faq .ipg-faq__q {
+    transition: color 0.2s ease;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* 时间线：强调色竖线随滚动向下画出（静态竖线仍在下面） */
+    .sc-steps::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      bottom: 0;
+      left: 4.5px;
+      width: 2px;
+      background: var(--ipg-maple);
+      transform-origin: center top;
+      animation: sc-draw-y linear both;
+      animation-timeline: view(55% 35%);
+    }
+
+    /* 竖线画到某一步时，这一步的圆点放大到位 */
+    .sc-step::before {
+      animation: sc-dot linear both;
+      animation-timeline: view(55% 35%);
+      animation-range: cover 0% cover 110px;
+    }
+
+    /* 各块进入视口时上移并淡入（滚过 260px 完成） */
+    .sc-reveal {
+      animation: sc-rise linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 260px;
+    }
+
+    /* 五条协助事项排成一行时（平板起）依次出现；手机上竖排，按各自位置自然先后出现 */
+    @media (min-width: 640px) {
+      .sc-help__item:nth-child(2) {
+        animation-range: cover 30px cover 290px;
+      }
+
+      .sc-help__item:nth-child(3) {
+        animation-range: cover 60px cover 320px;
+      }
+
+      .sc-help__item:nth-child(4) {
+        animation-range: cover 90px cover 350px;
+      }
+
+      .sc-help__item:nth-child(5) {
+        animation-range: cover 120px cover 380px;
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 768px) {
+      .sc-steps::after {
+        top: 10px;
+        left: 99.5px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sc-steps::after {
+        left: 111.5px;
+      }
+    }
+  }
+}
+
+@keyframes sc-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sc-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes sc-frame-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes sc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes sc-dot {
+  from {
+    opacity: 0.35;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes sc-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-14px, 10px) scale(1.05);
+  }
 }
 </style>

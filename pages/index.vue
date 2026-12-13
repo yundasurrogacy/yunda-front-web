@@ -8,6 +8,7 @@ import CommitmentSection from '../components/home/CommitmentSection.vue'
 import GcInformationSection from '../components/home/GcInformationSection.vue'
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection.vue'
 import HeroSection from '../components/home/HeroSection.vue'
+import HomeFaqSection from '../components/home/HomeFaqSection.vue'
 import OurServicesSection from '../components/home/OurServicesSection.vue'
 import StatsSection from '../components/home/StatsSection.vue'
 import WhatSetsUsApartSection from '../components/home/WhatSetsUsApartSection.vue'
@@ -38,7 +39,7 @@ const journeySteps = computed(() => [
 const professionalServiceSchema = computed(() => buildProfessionalServiceSchema({
   name: 'Yunda Surrogacy',
   description: locale.value.startsWith('zh')
-    ? '从了解流程到安排下一步，Yunda Surrogacy（孕达代孕）为准父母与代母提供沟通、协调和个案管理支持。'
+    ? '从了解流程到安排下一步，Yunda Surrogacy（孕达代孕）为准父母与代孕妈妈提供沟通、协调和个案管理支持。'
     : 'From understanding the process to planning the next step, Yunda Surrogacy supports intended parents and surrogates with communication, coordination, and case management.',
   serviceType: 'Surrogacy agency services',
   areaServed: ['California', 'United States', 'International intended parents'],
@@ -181,6 +182,7 @@ useHead(() => {
       </div>
     </section>
     <GoogleReviewsSection />
+    <HomeFaqSection />
     <BlogNewsSection />
     <AppFooter />
   </div>

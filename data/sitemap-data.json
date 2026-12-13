@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:18:38.493Z",
+  "generatedAt": "2026-12-13T14:51:56.013Z",
   "sections": {
     "en": [
       {
@@ -48,11 +48,11 @@
           },
           {
             "href": "/surrogacy-cost",
-            "label": "Cost Guide"
+            "label": "Surrogacy Cost"
           },
           {
             "href": "/surrogacy-process",
-            "label": "Process Guide"
+            "label": "Surrogacy Process"
           },
           {
             "href": "/surrogacy-protection-california",
@@ -60,7 +60,7 @@
           },
           {
             "href": "/california-surrogacy-consultation",
-            "label": "California Consultation Guidance"
+            "label": "International Surrogacy in the USA"
           },
           {
             "href": "/egg-donation",
@@ -109,11 +109,11 @@
           },
           {
             "href": "/journey",
-            "label": "Journey Guide"
+            "label": "Surrogate Process"
           },
           {
-            "href": "/benefit",
-            "label": "Compensation & Benefits"
+            "href": "/surrogate-compensation",
+            "label": "Pay & Compensation"
           },
           {
             "href": "/screening",
@@ -129,24 +129,12 @@
         "title": "Detailed Surrogate Guides",
         "links": [
           {
-            "href": "/surrogate-process",
-            "label": "Transfer & Legal Steps"
-          },
-          {
-            "href": "/surrogate-compensation",
-            "label": "Payment & Escrow Details"
+            "href": "/become-surrogate-california",
+            "label": "Become a Surrogate in California"
           },
           {
             "href": "/become-a-surrogate",
-            "label": "Before You Apply"
-          },
-          {
-            "href": "/become-surrogate-california",
-            "label": "California Requirements"
-          },
-          {
-            "href": "/eligibility",
-            "label": "Quick Eligibility Check"
+            "label": "Southern California Surrogates"
           }
         ]
       },
@@ -565,11 +553,11 @@
           },
           {
             "href": "/zh/surrogacy-cost",
-            "label": "费用指南"
+            "label": "代孕费用"
           },
           {
             "href": "/zh/surrogacy-process",
-            "label": "流程指南"
+            "label": "代孕流程"
           },
           {
             "href": "/zh/surrogacy-protection-california",
@@ -626,10 +614,10 @@
           },
           {
             "href": "/zh/journey",
-            "label": "旅程指南"
+            "label": "代孕妈妈流程"
           },
           {
-            "href": "/zh/benefit",
+            "href": "/zh/surrogate-compensation",
             "label": "补偿与福利"
           },
           {
@@ -646,24 +634,12 @@
         "title": "代孕妈妈补充指南",
         "links": [
           {
-            "href": "/zh/surrogate-process",
-            "label": "移植与法律步骤"
-          },
-          {
-            "href": "/zh/surrogate-compensation",
-            "label": "付款与托管说明"
+            "href": "/zh/become-surrogate-california",
+            "label": "在加州成为代孕妈妈"
           },
           {
             "href": "/zh/become-a-surrogate",
-            "label": "申请前准备"
-          },
-          {
-            "href": "/zh/become-surrogate-california",
-            "label": "加州代孕妈妈要求"
-          },
-          {
-            "href": "/zh/eligibility",
-            "label": "快速资格自查"
+            "label": "南加州代孕妈妈"
           }
         ]
       },

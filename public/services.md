@@ -69,10 +69,9 @@ Yunda Surrogacy helps surrogate candidates understand and coordinate:
 Related pages:
 
 - Surrogate requirements: https://www.yundasurrogacy.com/surrogate-requirements
-- Surrogate compensation and benefits: https://www.yundasurrogacy.com/benefit
+- Surrogate compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
 - Surrogate journey guide: https://www.yundasurrogacy.com/journey
 - Surrogate screening guide: https://www.yundasurrogacy.com/screening
-- Payment and escrow details: https://www.yundasurrogacy.com/surrogate-compensation
 
 ## Cost and Payment Planning
 

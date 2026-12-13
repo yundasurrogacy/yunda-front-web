@@ -4,7 +4,7 @@
  */
 export const translations = {
   en: {
-    seoTitle: 'Apply to Become a Surrogate in California | Yunda',
+    seoTitle: 'Apply to Become a Surrogate in California | Yunda Surrogacy',
     seoDescription: 'Apply to become a surrogate in California through a clear, private step-by-step form. Share your details securely and start with support.',
     pageTitle: 'Surrogates Application (Step by Step)',
     validationRequired: 'Please complete all required fields in this section.',
@@ -26,7 +26,7 @@ export const translations = {
     btnNext: 'Next',
     btnPrev: 'Back',
     btnSaveDraft: 'Save Draft',
-    btnSubmit: 'Submit Application',
+    btnSubmit: 'Submit application',
     draftSaved: 'Draft saved. You can continue later.',
     loadDraftFailed: 'Failed to load draft.',
     submitSuccess: 'Application submitted successfully.',
@@ -269,7 +269,7 @@ export const translations = {
       ],
       guidesLabel: 'Explore surrogate guides',
       guides: [
-        { label: 'Surrogacy Process Guide', description: 'Understand the steps from screening to birth.' },
+        { label: 'Surrogate Process Guide', description: 'Understand the steps from screening to birth.' },
         { label: 'Surrogacy Requirements', description: 'Review eligibility before you apply.' },
         { label: 'Surrogacy Pay & Compensation', description: 'Explore base pay, benefits, and conditions.' },
       ],
@@ -288,7 +288,7 @@ export const translations = {
         'how your information is handled with care and privacy',
       ],
       heroPillars: 'Professionalism. Transparency. Warmth. Protection.',
-      trustBlurb: 'Yunda supports assisted-reproduction journeys with coordinated services, clear communication, and respect for every family.',
+      trustBlurb: 'Yunda Surrogacy supports assisted-reproduction journeys with coordinated services, clear communication, and respect for every family.',
       ctaBecomeSurrogate: 'Become a Surrogate',
       shortsTitle: 'Become a Surrogate With Trusted, Compassionate Support',
       shortsIntro: 'At Yunda Surrogacy, support isn\'t just a promise—it\'s a team effort.',
@@ -331,7 +331,7 @@ export const translations = {
     },
   },
   zh: {
-    seoTitle: '在加州申请成为代孕妈妈 | Yunda',
+    seoTitle: '在加州申请成为代孕妈妈 | Yunda Surrogacy',
     seoDescription: '通过清晰、私密的分步表单申请在加州成为代孕妈妈。安全提交你的信息，并在支持下开始。',
     pageTitle: '代孕母申请表（分步填写）',
     validationRequired: '请完成本部分所有必填项。',
@@ -372,7 +372,7 @@ export const translations = {
       uploadPhotosUploading: '照片上传中…',
       uploadPhotosFailed: '照片上传失败，请重试。',
       finalConsent: {
-        text: '我同意提交本人的个人信息，并接受孕达通过邮件、短信、电话或邮寄形式发送的服务更新和信息。我已知悉隐私政策，并了解我可以随时选择退出订阅。',
+        text: '我同意提交本人的个人信息，并接受 Yunda Surrogacy 通过邮件、短信、电话或邮寄形式发送的服务更新和信息。我已知悉隐私政策，并了解我可以随时选择退出订阅。',
         disclaimer: '您的所有信息将被严格保密，不会被出售或提供给任何第三方。',
       },
     },
@@ -596,7 +596,7 @@ export const translations = {
       ],
       guidesLabel: '了解代孕妈妈指南',
       guides: [
-        { label: '代孕流程指南', description: '了解从筛查到分娩的各个步骤。' },
+        { label: '代孕妈妈流程指南', description: '了解从筛查到分娩的各个步骤。' },
         { label: '代孕妈妈资格要求', description: '申请前先了解基本资格。' },
         { label: '代孕报酬与补偿', description: '了解基础补偿、福利及适用条件。' },
       ],
@@ -615,7 +615,7 @@ export const translations = {
         '你的信息如何被谨慎、私密地处理',
       ],
       heroPillars: '专业 · 透明 · 温暖 · 保障',
-      trustBlurb: '孕达通过项目协调、清晰沟通与尊重，为每个家庭提供辅助生殖旅程支持。',
+      trustBlurb: 'Yunda Surrogacy 通过项目协调、清晰沟通与尊重，为每个家庭提供辅助生殖旅程支持。',
       ctaBecomeSurrogate: '成为代孕妈妈',
       shortsTitle: '在可信赖、有温度的支持下成为代孕妈妈',
       shortsIntro: '在孕达代孕，支持不只是承诺，更是整个团队的共同行动。',

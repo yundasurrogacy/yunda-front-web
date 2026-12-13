@@ -5,7 +5,7 @@
 咨询页面：https://www.yundasurrogacy.com/zh/be-parents
 费用指南：https://www.yundasurrogacy.com/zh/surrogacy-cost
 法律、保险和托管指南：https://www.yundasurrogacy.com/zh/surrogacy-protection-california
-最后更新：2026-06-29
+最后更新：2026-12-13
 审阅：Kayla Luo（北美区副总裁）
 
 ## 摘要

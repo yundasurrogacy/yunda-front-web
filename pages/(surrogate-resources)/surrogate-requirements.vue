@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 // Vue composables are auto-imported in Nuxt 3
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
+
+const ASRM_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 useScrollAnimation()
 
@@ -18,14 +22,14 @@ const ASSET = '/images/surrogate-requirements/redesign'
 
 const pageTitle = computed(() =>
   tt(
-    'Surrogate Requirements & Qualifications Before You Apply | Yunda',
-    '代孕妈妈要求与资格：申请前先看 | Yunda',
+    'Surrogate Requirements & Qualifications Before You Apply | Yunda Surrogacy',
+    '代孕妈妈要求与资格：申请前先看 | Yunda Surrogacy',
   ),
 )
 const pageDescription = computed(() =>
   tt(
-    'Review surrogate requirements and qualifications before you apply: age, BMI, birth history, health, screening, and support.',
-    '申请前先了解代孕妈妈要求与资格：年龄、BMI、分娩史、健康、筛查与支持。',
+    'Yunda Surrogacy surrogate requirements: age 21–38, BMI under 32, at least one full-term pregnancy, U.S. citizen or permanent resident. See if you may qualify.',
+    'Yunda Surrogacy（孕达代孕）代孕妈妈要求：年龄 21–38 岁、BMI 低于 32、至少一次足月妊娠、美国公民或永久居民。申请前先看你是否符合条件。',
   ),
 )
 
@@ -63,54 +67,99 @@ const sections = computed(() => [
   { id: 'medical-lifestyle', label: tt('Medical & Lifestyle', '医疗与生活方式') },
   { id: 'disqualify', label: tt('Disqualification Section', '不符合情况') },
   { id: 'process', label: tt('Screening Steps', '筛查步骤') },
+  { id: 'how-to-apply', label: tt('How to Apply', '如何申请') },
   { id: 'before-apply', label: tt('Before You Apply', '申请之前') },
   { id: 'compensation', label: tt('Compensation & Support', '补偿与支持') },
   { id: 'faq', label: tt('FAQ', '常见问题') },
 ])
 
 const activeSection = ref(sections.value[0].id)
+const navScroller = ref<HTMLElement | null>(null)
 
+function pad(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+// 各版块的眉标沿用吸顶目录里的序号和名称，不新增文案
+function sectionMeta(id: string) {
+  const index = sections.value.findIndex(section => section.id === id)
+  return { num: pad(index + 1), label: sections.value[index]?.label || '' }
+}
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+// 跳转位置由 ip-guide.css 的 scroll-margin-top 让出固定页头和吸顶目录
 function scrollToSection(id: string) {
   const el = document.getElementById(id)
   if (el)
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
 }
 
-function handleScroll() {
-  const offsets = sections.value.map((section) => {
+// 当前版块 = 顶边已经越过吸顶目录下沿的最后一个锚点
+function updateActiveSection() {
+  const threshold = 200
+  let current = sections.value[0].id
+  for (const section of sections.value) {
     const element = document.getElementById(section.id)
-    if (!element)
-      return { id: section.id, distance: Number.POSITIVE_INFINITY }
-    const rect = element.getBoundingClientRect()
-    return { id: section.id, distance: Math.abs(rect.top - 160) }
-  })
-  activeSection.value = offsets.reduce((prev, current) => (current.distance < prev.distance ? current : prev)).id
+    if (element && element.getBoundingClientRect().top <= threshold)
+      current = section.id
+  }
+  activeSection.value = current
 }
+
+let scrollFrame = 0
+
+function handleScroll() {
+  if (scrollFrame)
+    return
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = 0
+    updateActiveSection()
+  })
+}
+
+// 手机上目录横向滚动时，让当前项保持可见
+watch(activeSection, (id) => {
+  const scroller = navScroller.value
+  const item = scroller?.querySelector<HTMLElement>(`[data-anchor="${id}"]`)
+  if (!scroller || !item || scroller.scrollWidth <= scroller.clientWidth)
+    return
+  const offset = item.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+  const inset = Number.parseFloat(getComputedStyle(scroller).paddingLeft) || 20
+  scroller.scrollTo({ left: scroller.scrollLeft + offset - inset, behavior: scrollBehavior() })
+})
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
-  handleScroll()
+  window.addEventListener('resize', handleScroll, { passive: true })
+  updateActiveSection()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', handleScroll)
+  if (scrollFrame)
+    window.cancelAnimationFrame(scrollFrame)
 })
 
-const heroBadges = computed(() => [
-  { icon: `${ASSET}/s1-3.png`, label: tt('Age', '年龄') },
-  { icon: `${ASSET}/s1-4.png`, label: tt('Health', '健康') },
-  { icon: `${ASSET}/s1-5.png`, label: tt('Support', '支持') },
-  { icon: `${ASSET}/s1-6.png`, label: tt('Screening readiness', '筛查准备') },
+// 首屏下沿「私密资格审核」后面的四个主题（原来各配一个小图标，2026-12-12 改版去掉图标）
+const reviewTopics = computed(() => [
+  tt('Age', '年龄'),
+  tt('Health', '健康'),
+  tt('Support', '支持'),
+  tt('Screening readiness', '筛查准备'),
 ])
 
 const quickEligibilityCards = computed(() => [
   {
     icon: `${ASSET}/s3-1.png`,
-    title: tt('Core Surrogacy Requirements', '核心代孕要求'),
+    title: tt('Core Surrogate Requirements', '核心代孕妈妈要求'),
     items: [
-      tt('Age 21–39 for most Yunda surrogate candidates, subject to clinic review.', '年龄 21–39 岁（多数孕达候选人范围，以诊所审核为准）。'),
-      tt('At least one prior full-term birth with healthy OB records.', '至少一次健康足月分娩及产科记录。'),
-      tt('BMI within the clinic range for gestational surrogacy screening.', 'BMI 在诊所妊娠代孕筛查范围内。'),
+      tt('Age 21–38 for most Yunda Surrogacy surrogate candidates, subject to clinic review.', '年龄 21–38 岁（多数孕达代孕候选人范围，以诊所审核为准）。'),
+      tt('At least one full-term pregnancy with no major complications.', '至少一次足月顺产或剖腹产史，无重大妊娠并发症。'),
+      tt('BMI under 32, subject to clinic review.', 'BMI 低于 32，以诊所审核为准。'),
       tt('No smoking, vaping, or drug use.', '不吸烟、不电子烟、不使用毒品。'),
       tt('Reliable transportation and a stable schedule.', '交通可靠且日程稳定。'),
       tt('These are baseline surrogate requirements and surrogate qualifications, not a final approval decision.', '以上是基础代孕要求与资格，不代表最终批准。'),
@@ -120,7 +169,7 @@ const quickEligibilityCards = computed(() => [
     icon: `${ASSET}/s3-2.png`,
     title: tt('Citizenship & Location', '国籍与居住地'),
     items: [
-      tt('U.S. citizens or U.S. Residents accepted by the program may be reviewed.', '美国公民或项目接受的美国居民可进入审核。'),
+      tt('U.S. citizens or permanent residents may be reviewed.', '美国公民或永久居民可进入审核。'),
       tt('You live in a state where clinics and attorneys can support the process.', '居住在诊所与律师可支持流程的州。'),
       tt('You can travel for screening and embryo transfer when needed.', '可在需要时出行完成筛查与胚胎移植。'),
       tt('State rules and logistics are part of the requirements for surrogate candidates.', '州法规与执行条件也是候选人要求的一部分。'),
@@ -148,40 +197,82 @@ const quickEligibilityCards = computed(() => [
   },
 ])
 
+// 2026-12-09：由 /eligibility 并入的「基础要求」清单。年龄、BMI、身份、分娩史四项以申请页文案（pages/be-surrogate/_/translation.ts 的 ifYouAreItems）为准，用户当日确认；
+// 「无犯罪记录」一项与本页不一致，未搬（见工单）。
+const basicRequirementsLead = computed(() => tt(
+  'To support a healthy and secure journey, our surrogate requirements start with a few minimum standards. If you’re asking what are the requirements to be a surrogate, here are the basics:',
+  '为保障旅程健康且安全，我们会先看几项最低标准。如果你在问“成为代孕妈妈需要什么条件”，这里是核心基础：',
+))
+const basicRequirementItems = computed(() => [
+  tt('Be 21 to 38 years old, subject to clinic review', '年龄 21–38 岁，以诊所审核为准'),
+  tt('Have a BMI under 32', 'BMI 低于 32'),
+  tt('Have had at least one full-term pregnancy, with no major complications', '至少有一次足月顺产或剖腹产史，无重大妊娠并发症'),
+  tt('Live in a stable home with reliable support', '拥有稳定的家庭环境与可靠的支持系统'),
+  tt('Be a U.S. citizen or permanent resident', '为美国公民或永久居民'),
+  tt('Live a healthy lifestyle, including being a non-smoker', '生活方式健康，包括不吸烟'),
+])
+const basicRequirementsOutro = computed(() => tt(
+  'These requirements to be a surrogate help protect you, the baby, and the intended parents from the very beginning.',
+  '这些代孕妈妈要求从一开始就用于保护你、宝宝以及准父母。',
+))
+
+// 首屏清单里的年龄和 BMI 数字单独放大显示；只拆分渲染，文字和顺序不变
+const FIGURE_PATTERN = /(21 to 38|under 32|21–38|32)/
+
+function figureParts(text: string) {
+  return text
+    .split(FIGURE_PATTERN)
+    .filter(Boolean)
+    .map(part => ({ text: part, figure: FIGURE_PATTERN.test(part) }))
+}
+
 const medicalLifestyleCards = computed(() => [
   {
-    icon: `${ASSET}/s4-1.png`,
     title: tt('Reproductive History & Overall Health', '生育史与整体健康'),
     body: tt('You meet the surrogacy requirements best when you have at least one full-term birth and stable prenatal records. Clinics review C-section history, pregnancy complications, cycle regularity, and current health to confirm surrogate qualifications for gestational surrogacy.', '至少一次足月分娩并有稳定产检记录，最符合代孕要求。诊所会审核剖宫产史、妊娠并发症、月经规律与当前健康，以确认妊娠代孕资格。'),
-    cardBg: '#d7dfd9',
-    barBg: '#b9c8bf',
   },
   {
-    icon: `${ASSET}/s4-2.png`,
     title: tt('Medical Screening', '医学筛查'),
     body: tt('Your screening starts with OB records. The clinic reviews your pregnancy history and current health, then schedules medical exams for you and, when needed, your partner. Doctors decide whether you meet transfer criteria and issue medical clearance before matching.', '筛查从产科病历开始。诊所审核孕产史与当前健康，随后为你（必要时含伴侣）安排体检。医生判断是否符合移植标准，并在匹配前出具医疗清关。'),
-    cardBg: '#ecb48b',
-    barBg: '#cf8352',
   },
   {
-    icon: `${ASSET}/s4-3.png`,
     title: tt('Mental Health & Support', '心理健康与支持'),
     body: tt('You meet with a licensed therapist to review support, expectations, motivation, and stress management. This helps confirm that becoming a surrogate is emotionally and practically appropriate before the journey moves forward.', '你将与持证心理咨询师面谈，评估支持系统、期望、动机与压力管理，确认成为代孕妈妈在情感和实际层面都合适后再推进。'),
-    cardBg: '#cbcaa2',
-    barBg: '#a9a87d',
   },
 ])
 
+// 2026-12-09：并入 /eligibility 的「常见不符合因素」清单，与本页原有两张卡合成一份，不重复列。
+// BMI 用用户确认的「低于 32」；「抗抑郁药」「经济稳定」两项与本页不一致，未搬（见工单）。
 const disqualifyCards = computed(() => [
   {
-    icon: `${ASSET}/s5-1.png`,
+    tone: 'stop',
     title: tt('Possible Disqualifying Factors', '可能导致不通过的因素'),
-    body: tt('Possible disqualifying factors may include uncontrolled medical conditions, severe pregnancy complications, current nicotine or drug use, unsafe logistics, legal constraints, or clinic concerns after records review.', '可能包括未控制的疾病、严重妊娠并发症、当前使用尼古丁或药物、执行条件不安全、法律限制，或病历审核后诊所提出的顾虑。'),
+    lead: tt(
+      'If you’re asking what disqualifies you from being a surrogate, these are some common reasons someone may not qualify:',
+      '如果你在问“哪些情况会影响成为代孕妈妈”，以下是较常见的不符合原因：',
+    ),
+    items: [
+      tt('Never having given birth', '从未有过分娩经历'),
+      tt('Serious complications in previous pregnancies', '既往妊娠中出现过严重并发症'),
+      tt('Uncontrolled medical conditions', '未控制的疾病'),
+      tt('Current nicotine or drug use', '当前使用尼古丁或药物'),
+      tt('No steady support at home', '缺乏稳定的家庭支持'),
+      tt('Living in a state that restricts surrogacy (our team can help verify)', '居住在限制代孕的州（我们的团队可协助核实）'),
+      tt('Unsafe logistics or legal constraints', '执行条件不安全或存在法律限制'),
+      tt('Clinic concerns after records review', '病历审核后诊所提出顾虑'),
+    ],
   },
   {
-    icon: `${ASSET}/s5-2.png`,
+    tone: 'wait',
     title: tt('Temporary Delays', '临时延后'),
-    body: tt('Temporary delays may include breastfeeding, recent childbirth, recent tattoos or piercings, pending records, or BMI outside the clinic range.', '可能包括哺乳期、刚分娩、近期纹身或穿孔、病历待补，或 BMI 超出诊所范围。'),
+    lead: tt('Temporary delays may include:', '临时延后的情况可能包括：'),
+    items: [
+      tt('Breastfeeding', '哺乳期'),
+      tt('Recent childbirth', '刚分娩'),
+      tt('Recent tattoos or piercings', '近期纹身或穿孔'),
+      tt('Pending records', '病历待补'),
+      tt('BMI of 32 or higher', 'BMI 达到或超过 32'),
+    ],
   },
 ])
 
@@ -189,7 +280,7 @@ const processSteps = computed(() => [
   {
     icon: `${ASSET}/s6-1.png`,
     title: tt('Records Review & Medical Screening', '病历审核与医学筛查'),
-    text: tt('Yunda starts with your OB records. The clinic checks your pregnancy history and current health to confirm surrogate qualifications.', '孕达从产科病历开始，诊所核查孕产史与当前健康以确认资格。'),
+    text: tt('Yunda Surrogacy starts with your OB records. The clinic checks your pregnancy history and current health to confirm surrogate qualifications.', '孕达代孕从产科病历开始，诊所核查孕产史与当前健康以确认资格。'),
   },
   {
     icon: `${ASSET}/s6-2.png`,
@@ -218,6 +309,40 @@ const processSteps = computed(() => [
   },
 ])
 
+// 2026-12-09：由 /eligibility 并入的申请步骤（不含与本页不一致的数字标准和时长）。
+const applyFlowSteps = computed(() => [
+  tt('Apply', '申请'),
+  tt('Pre-Qualify', '预评估'),
+  tt('Consult', '咨询'),
+  tt('Screening', '筛查'),
+  tt('Match', '匹配'),
+  tt('Start the Journey', '开启旅程'),
+])
+
+const applySteps = computed(() => [
+  {
+    title: tt('Step 1 — Initial surrogate application', '步骤 1 — 初始申请'),
+    body: tt(
+      'To apply to be a surrogate, start with the surrogate application. This first step covers basic contact info, where you live, your pregnancy history, and a few health and lifestyle questions.',
+      '想申请成为代孕妈妈，先从代孕妈妈申请开始。第一步包括基础联系方式、居住地、既往妊娠经历，以及少量健康与生活方式问题。',
+    ),
+  },
+  {
+    title: tt('Step 2 — Secure follow-up and portal tasks', '步骤 2 — 安全补充与门户任务'),
+    body: tt(
+      'After your surrogate application, we’ll send secure next steps. This may include uploading records, confirming medications, and answering a few follow-up questions. These portal tasks help us review eligibility and guide you through the process to become a surrogate.',
+      '提交申请后，我们会发送后续的安全步骤。通常包括上传记录、确认用药信息，以及补充少量问题。这些门户任务有助于我们审核资格，并引导你完成成为代孕妈妈的流程。',
+    ),
+  },
+  {
+    title: tt('Step 3 — Consultation (your questions + your timeline)', '步骤 3 — 咨询沟通（你的问题 + 你的时间线）'),
+    body: tt(
+      'Next, you’ll have a consultation to talk through the journey, your support system, and what you can expect. We’ll review your goals, explain screening and matching, and make sure you feel comfortable before moving forward. This step keeps the process clear, respectful, and steady.',
+      '接下来会安排咨询，沟通旅程节奏、你的支持系统，以及你将会经历什么。我们会一起确认你的目标，说明筛查与匹配逻辑，并在你进入下一步前确保你感到舒适和安心。这一步让流程保持清晰、尊重且稳定。',
+    ),
+  },
+])
+
 const beforeApplyItems = computed(() => [
   {
     title: tt('Application Is Not a Commitment', '申请不代表承诺'),
@@ -229,7 +354,7 @@ const beforeApplyItems = computed(() => [
   },
   {
     title: tt('Your Information Is Reviewed Privately', '你的信息将被私密审核'),
-    body: tt('Yunda reviews your information for eligibility and next-step coordination. If you may qualify, a coordinator explains records review, screening, legal, insurance, escrow, and matching.', '孕达审核你的信息以评估资格并协调下一步。若可能符合条件，协调员会为你说明病历审核、筛查、法律、保险、托管与匹配。'),
+    body: tt('Yunda Surrogacy reviews your information for eligibility and next-step coordination. If you may qualify, a coordinator explains records review, screening, legal, insurance, escrow, and matching.', '孕达代孕审核你的信息以评估资格并协调下一步。若可能符合条件，协调员会为你说明病历审核、筛查、法律、保险、托管与匹配。'),
   },
 ])
 
@@ -240,7 +365,7 @@ const faqItems = computed(() => [
   },
   {
     question: tt('What are the surrogate qualifications for age, BMI, and birth history?', '年龄、BMI 和分娩史的资格标准是什么？'),
-    answer: tt('Yunda generally reviews candidates ages 21–39, at least one prior full-term birth, and BMI within the clinic range. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达一般审核 21–39 岁、至少一次足月分娩、BMI 在诊所范围内的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
+    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–38, at least one full-term pregnancy with no major complications, and BMI under 32. OB records, current health, medications, prior complications, and clinic guidance also matter.', '孕达代孕一般审核 21–38 岁、至少一次足月顺产或剖腹产史且无重大妊娠并发症、BMI 低于 32 的候选人。产科病历、当前健康、用药、既往并发症和诊所意见也很重要。'),
   },
   {
     question: tt('What can disqualify someone from becoming a surrogate?', '哪些情况会导致无法成为代孕妈妈？'),
@@ -252,13 +377,47 @@ const faqItems = computed(() => [
   },
   {
     question: tt('Do I have to be a U.S. citizen to meet surrogate requirements?', '必须是美国公民才符合代孕妈妈要求吗？'),
-    answer: tt('Yunda reviews U.S. citizens and U.S. residents accepted by the program. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达审核美国公民及项目接受的美国居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
+    answer: tt('Yunda Surrogacy reviews U.S. citizens and permanent residents. Your state, travel ability, identity or residency status, and legal logistics all affect whether you can move forward.', '孕达代孕审核美国公民及永久居民。所在州、出行能力、身份或居住状态及法律执行条件都会影响能否推进。'),
   },
   {
     question: tt('What happens after I start the surrogate application?', '开始申请后会发生什么？'),
-    answer: tt('Yunda privately reviews your information. If you may qualify, a coordinator follows up to explain OB records review, medical screening, psychological evaluation, legal coordination, insurance review, escrow payment protection, and matching.', '孕达会私密审核你的信息。若可能符合条件，协调员会跟进说明产科病历审核、医学筛查、心理评估、法律协调、保险审查、托管付款保障与匹配。'),
+    answer: tt('Yunda Surrogacy privately reviews your information. If you may qualify, a coordinator follows up to explain OB records review, medical screening, psychological evaluation, legal coordination, insurance review, escrow payment protection, and matching.', '孕达代孕会私密审核你的信息。若可能符合条件，协调员会跟进说明产科病历审核、医学筛查、心理评估、法律协调、保险审查、托管付款保障与匹配。'),
   },
 ])
+
+// 2026-12-09：由 /eligibility 并入的常见问题（只搬不含冲突数字的条目）。
+const mergedEligibilityFaqItems = computed(() => [
+  {
+    question: tt('What is the surrogate age limit?', '代孕妈妈年龄限制是多少？'),
+    answer: tt('Yunda Surrogacy generally reviews candidates ages 21–38. Most programs use a set age range because pregnancy risk changes over time. Your clinic will confirm eligibility based on age, health, and prior pregnancy history.', '孕达代孕一般审核 21–38 岁的候选人。多数项目会设置年龄范围，因为妊娠风险会随时间变化。最终是否符合资格，仍由诊所结合年龄、健康状况与既往妊娠史确认。'),
+  },
+  {
+    question: tt('Can I apply if I’m under 21?', '未满 21 岁可以申请吗？'),
+    answer: tt('Usually no. Age minimums exist to protect your health and support safer pregnancy outcomes.', '通常不可以。最低年龄门槛是为了更好保护你的健康，并支持更安全的妊娠结局。'),
+  },
+  {
+    question: tt('How many times can you be a surrogate?', '一个人最多可以做几次代孕妈妈？'),
+    answer: tt('There’s no single universal number. It depends on your overall pregnancy history, recovery, and the clinic’s medical assessment for another journey.', '没有统一的固定次数。需要根据你的整体妊娠史、恢复情况以及诊所对再次旅程的医学评估来判断。'),
+  },
+  {
+    question: tt('If I’ve had a C-section, can I still be a surrogate?', '如果我有剖宫产经历，还能做代孕妈妈吗？'),
+    answer: tt('Sometimes yes. Clinics look at how many C-sections you’ve had, how you healed, and whether your prior pregnancies were otherwise uncomplicated.', '有些情况下可以。诊所会重点评估剖宫产次数、恢复情况，以及既往妊娠是否总体平稳。'),
+  },
+  {
+    question: tt('What if I had complications in a past pregnancy?', '如果过去妊娠有并发症怎么办？'),
+    answer: tt('Serious prior complications can affect eligibility, because safety comes first. A records review helps the clinic decide what’s medically reasonable.', '严重既往并发症可能影响资格，因为安全始终是第一位。通过病历审核，诊所会判断医学上是否适合继续。'),
+  },
+  {
+    question: tt('How long should it be since my last pregnancy?', '距离上次妊娠多久更合适？'),
+    answer: tt('Clinics usually want enough recovery time before starting a new journey. The exact timing depends on your delivery and postpartum health.', '诊所通常希望有足够恢复时间后再开始新旅程。具体间隔需要结合你的分娩方式与产后恢复状况。'),
+  },
+  {
+    question: tt('What if I live in a state that restricts surrogacy?', '如果我住在限制代孕的州怎么办？'),
+    answer: tt('Some states have legal or practical barriers. Our team can help verify your state and explain your options before you apply.', '部分州在法律或实操上存在限制。我们的团队可以先帮你核实所在州，并在申请前说明可行选项。'),
+  },
+])
+
+const allFaqItems = computed(() => [...faqItems.value, ...mergedEligibilityFaqItems.value])
 
 const surrogateRequirementItemNames = [
   'Records Review & Medical Screening',
@@ -274,7 +433,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: '/surrogate-requirements',
   name: 'Surrogate Requirements & Qualifications: See If You May Qualify Before You Apply',
   description: pageDescription.value,
-  dateModified: '2026-07-28',
+  dateModified: '2026-12-10',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: 'Gestational carrier requirements and surrogate qualifications',
   audience: 'Potential gestational carriers / surrogate applicants',
@@ -291,7 +450,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
     { name: 'For Surrogates', url: '/surrogates' },
     { name: 'Surrogate Requirements', url: '/surrogate-requirements' },
   ],
-  faqs: faqItems.value,
+  faqs: allFaqItems.value,
   itemList: {
     name: 'Screening & Clearance Steps: IVF Surrogacy Process',
     items: [
@@ -320,157 +479,260 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen bg-white text-[var(--yunda-bark)]">
+  <div class="bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
+    <BreadcrumbNav
+      class="ipg-crumbs"
+      :items="[
+        { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
+        { label: locale === 'zh' ? '代孕妈妈资格要求' : 'Surrogate Requirements' },
+      ]"
+    />
 
-    <main>
-      <!-- Screen 1: Hero -->
-      <section class="w-full bg-white pb-14 pt-10 lg:pb-18 lg:pt-14">
-        <div class="mx-auto max-w-320 px-6 lg:px-10">
-          <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-            <div>
-              <h1 class="font-display text-[32px] text-[var(--yunda-bark)] font-semibold leading-[1.25] lg:text-[44px]">
+    <main class="ipg rq-page">
+      <!-- 首屏：深色通栏。左边标题、导语和按钮；右边浅色面板放六项基础要求（直接回答），下沿一行放「申请不代表承诺」的说明 -->
+      <section class="ipg-band ipg-band--ink rq-hero">
+        <span class="ipg-rings rq-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap">
+          <div class="rq-hero__grid">
+            <div class="rq-hero__copy">
+              <p class="ipg-eyebrow">
+                {{ locale === 'zh' ? '代孕妈妈' : 'For Surrogates' }}
+              </p>
+              <h1 class="ipg-h1 rq-hero__title rq-phrase">
                 {{ tt('Surrogate Requirements & Qualifications: See If You May Qualify Before You Apply', '代孕妈妈要求与资格：申请前先看你是否符合条件') }}
               </h1>
-              <p class="mt-6 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.85] lg:text-base">
-                {{ tt('Wondering whether you meet the surrogate requirements? Start here. This guide explains the surrogate qualifications and requirements Yunda reviews first, including age, prior birth history, BMI, health, lifestyle, U.S. status, screening readiness, and home support.', '想知道自己是否符合代孕妈妈要求？从这里开始。本指南解释孕达优先审核的代孕资格与要求，包括年龄、既往分娩史、BMI、健康、生活方式、美国身份、筛查准备度和家庭支持。') }}
+              <p class="ipg-lead rq-hero__lead">
+                {{ tt('Wondering whether you meet the surrogate requirements? Start here. This guide explains the surrogate qualifications and requirements Yunda Surrogacy reviews first, including age, prior birth history, BMI, health, lifestyle, U.S. status, screening readiness, and home support.', '想知道自己是否符合代孕妈妈要求？从这里开始。本指南解释孕达代孕优先审核的代孕资格与要求，包括年龄、既往分娩史、BMI、健康、生活方式、美国身份、筛查准备度和家庭支持。') }}
               </p>
-              <p class="mt-3 text-[15px] text-[var(--yunda-maple)] font-semibold leading-[1.7]">
-                {{ tt('Applying is private and not a commitment.', '申请是私密的，也不代表承诺。') }}
-              </p>
-              <div class="mt-8 flex items-stretch gap-4">
-                <NuxtLink
-                  :to="localePath('/be-surrogate')"
-                  class="inline-flex items-center justify-center rounded-[8px] bg-[var(--yunda-maple)] px-6 py-3.5 text-center text-sm text-white font-bold shadow-[0_12px_26px_rgba(193,124,69,0.24)] transition hover:-translate-y-0.5"
-                >
-                  {{ tt('Start My Private Eligibility Review', '开始我的私密资格审核') }}
-                </NuxtLink>
-                <a
-                  href="#quick-eligibility"
-                  class="inline-flex max-w-[220px] items-center justify-center border border-[var(--yunda-maple)] rounded-[8px] px-5 py-2 text-center text-sm text-[var(--yunda-maple)] font-bold leading-snug transition hover:bg-[var(--yunda-petal)]"
-                  @click.prevent="scrollToSection('quick-eligibility')"
-                >
-                  {{ tt('Take the 60-Second Qualification Check', '60 秒快速资格自测') }}
-                </a>
-              </div>
-            </div>
-            <div class="relative">
-              <img
-                :src="`${ASSET}/hero.png`"
-                :alt="tt('A surrogate candidate talking with a Yunda coordinator', '代孕候选人与孕达协调员交流')"
-                width="579"
-                height="679"
-                class="h-[380px] w-full object-cover lg:h-[460px]"
-              >
-              <div
-                class="pointer-events-none absolute inset-0"
-                aria-hidden="true"
-                style="background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0) 32%);"
-              />
-            </div>
-          </div>
-
-          <!-- Hero support strip -->
-          <div class="mt-10 rounded-[18px] bg-[var(--yunda-petal)] px-6 py-7 lg:px-10">
-            <div class="grid items-center gap-8 lg:grid-cols-2">
-              <div class="flex items-center gap-6 lg:border-r lg:border-[var(--yunda-bark)]/15 lg:pr-8">
-                <img :src="`${ASSET}/s1-1.png`" alt="" width="72" height="72" class="h-16 w-16 shrink-0 object-contain" aria-hidden="true">
-                <p class="text-[13.5px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8]">
-                  {{ tt('Submitting an application does not mean you are committing to a surrogacy journey. It simply helps Yunda review whether you may be a fit before records review, screening, legal coordination, insurance review, or matching begins.', '提交申请并不意味着你承诺开始代孕旅程，只是帮助孕达在病历审核、筛查、法律协调、保险审查或匹配开始前，先评估你是否合适。') }}
+              <div class="rq-hero__cta">
+                <div class="ipg-btn-row rq-hero__actions">
+                  <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                    {{ tt('Start My Private Eligibility Review', '开始我的私密资格审核') }}
+                  </NuxtLink>
+                  <a
+                    href="#quick-eligibility"
+                    class="ipg-btn ipg-btn--ghost"
+                    @click.prevent="scrollToSection('quick-eligibility')"
+                  >
+                    {{ tt('Take the 60-Second Qualification Check', '60 秒快速资格自测') }}
+                  </a>
+                </div>
+                <p class="rq-hero__assure">
+                  {{ tt('Applying is private and not a commitment.', '申请是私密的，也不代表承诺。') }}
                 </p>
               </div>
-              <div class="flex items-center gap-6">
-                <img :src="`${ASSET}/s1-2.png`" alt="" width="64" height="64" class="h-14 w-14 shrink-0 object-contain" aria-hidden="true">
-                <div>
-                  <p class="font-display text-lg text-[var(--yunda-bark)] font-semibold">
-                    {{ tt('Private eligibility review', '私密资格审核') }}
-                  </p>
-                  <div class="mt-4 flex flex-wrap items-start gap-x-5 gap-y-3">
-                    <template v-for="(badge, index) in heroBadges" :key="badge.label">
-                      <div class="flex flex-col items-center gap-2 text-center">
-                        <img :src="badge.icon" alt="" width="44" height="44" class="h-11 w-11 object-contain" aria-hidden="true">
-                        <span class="max-w-[92px] text-[13px] text-[var(--yunda-bark)] font-bold leading-tight">{{ badge.label }}</span>
-                      </div>
-                      <span v-if="index < heroBadges.length - 1" class="mt-5 hidden h-1 w-1 rounded-full bg-[var(--yunda-bark)]/40 sm:block" />
+            </div>
+
+            <!-- 2026-12-09 由 /eligibility 并入的「基础要求」清单；2026-12-12 从正文移到首屏面板 -->
+            <div class="ipg-panel rq-basics">
+              <p class="ipg-label">
+                {{ sectionMeta('quick-eligibility').label }}
+              </p>
+              <p class="rq-basics__lead">
+                {{ basicRequirementsLead }}
+              </p>
+              <ul class="rq-basics__list">
+                <li v-for="item in basicRequirementItems" :key="item">
+                  <template v-for="(part, partIndex) in figureParts(item)" :key="partIndex">
+                    <span v-if="part.figure" class="rq-basics__figure">{{ part.text }}</span>
+                    <template v-else>
+                      {{ part.text }}
                     </template>
-                  </div>
-                </div>
-              </div>
+                  </template>
+                </li>
+              </ul>
+              <p class="rq-basics__outro">
+                {{ basicRequirementsOutro }}
+              </p>
+            </div>
+          </div>
+
+          <div class="rq-assure">
+            <p class="rq-assure__note">
+              {{ tt('Submitting an application does not mean you are committing to a surrogacy journey. It simply helps Yunda Surrogacy review whether you may be a fit before records review, screening, legal coordination, insurance review, or matching begins.', '提交申请并不意味着你承诺开始代孕旅程，只是帮助孕达代孕在病历审核、筛查、法律协调、保险审查或匹配开始前，先评估你是否合适。') }}
+            </p>
+            <div class="rq-assure__review">
+              <p class="ipg-label">
+                {{ tt('Private eligibility review', '私密资格审核') }}
+              </p>
+              <ul class="rq-assure__topics">
+                <li v-for="topic in reviewTopics" :key="topic" class="ipg-chip">
+                  {{ topic }}
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Screen 2: Intro / Overview -->
-      <section id="intro" class="scroll-mt-40 w-full bg-[var(--yunda-petal)] py-12 lg:py-14">
-        <div class="mx-auto max-w-320 flex items-center gap-8 px-6 lg:px-10">
-          <div>
-            <p class="text-[15px] text-[var(--yunda-bark)] font-bold leading-[1.85] lg:text-base">
-              {{ tt('Most surrogate requirements begin with one practical question: is it safe and realistic for you to move into a full review?', '大多数代孕妈妈要求都始于一个实际问题：进入全面审核对你来说是否安全、可行？') }}
-            </p>
-            <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.85] lg:text-base">
-              {{ tt('Yunda reviews surrogate qualifications in stages. The first step looks at age, pregnancy history, BMI, current health, lifestyle, state logistics, transportation, home support, and appointment readiness. If the basics fit, the next step is a private application and OB records review before any commitment is made.', '孕达分阶段审核代孕资格。第一步查看年龄、孕产史、BMI、当前健康、生活方式、所在州执行条件、交通、家庭支持和就诊配合度。如果基础条件合适，下一步是私密申请与产科病历审核，之后才谈任何承诺。') }}
-            </p>
-          </div>
-        </div>
-      </section>
+      <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
+      <div class="ipg-trust ipg-wrap">
+        <SeoTrustNote
+          :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :note="tt('This page explains the surrogate requirements and qualifications Yunda Surrogacy reviews first. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页说明 Yunda Surrogacy（孕达代孕）最先审核的代孕妈妈要求与资格。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。')"
+          :sources="[
+            { label: tt('Surrogate process', '代孕妈妈流程'), href: localePath('/journey') },
+            { label: tt('Screening guide', '筛查指南'), href: localePath('/screening') },
+            { label: tt('Surrogate compensation', '代孕妈妈补偿'), href: localePath('/surrogate-compensation') },
+            { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: ASRM_URL },
+          ]"
+        />
+      </div>
 
-      <!-- Sticky section nav wraps screens 3-9 so it stops before the final CTA -->
-      <div class="relative">
-        <nav
-          class="sticky top-20 z-40 border-b border-[var(--yunda-bark)]/10 bg-[#efe7d2] md:top-25"
-          :aria-label="tt('Page sections', '页面目录')"
-        >
-          <div class="mx-auto max-w-320 overflow-x-auto px-4 lg:px-10">
-            <div class="flex min-w-max gap-2 py-3">
-              <button
-                v-for="item in sections"
-                :key="item.id"
-                type="button"
-                class="shrink-0 rounded-full px-4 py-2 text-sm whitespace-nowrap transition"
-                :class="activeSection === item.id
-                  ? 'bg-[var(--yunda-bark)] text-white font-semibold shadow-[0_6px_16px_rgba(61,42,31,0.18)]'
-                  : 'bg-[#c6c2a0] text-[var(--yunda-bark)] font-semibold hover:bg-[#b5b28c]'"
-                :aria-current="activeSection === item.id ? 'true' : undefined"
-                @click="scrollToSection(item.id)"
-              >
-                {{ item.label }}
-              </button>
-            </div>
+      <!-- 吸顶目录只在正文范围内吸顶，到结尾 CTA 前松开 -->
+      <div class="rq-body">
+        <nav class="ipg-nav" :aria-label="tt('Page sections', '页面目录')">
+          <div ref="navScroller" class="ipg-wrap ipg-nav__scroller rq-nav__scroller">
+            <ol class="ipg-nav__list rq-nav__list">
+              <li v-for="(item, index) in sections" :key="item.id">
+                <a
+                  :href="`#${item.id}`"
+                  class="ipg-nav__item"
+                  :class="{ 'ipg-nav__item--active': activeSection === item.id }"
+                  :aria-current="activeSection === item.id ? 'true' : undefined"
+                  :data-anchor="item.id"
+                  @click.prevent="scrollToSection(item.id)"
+                >
+                  <span class="ipg-nav__index" aria-hidden="true">
+                    {{ pad(index + 1) }}
+                  </span>
+                  {{ item.label }}
+                </a>
+              </li>
+            </ol>
           </div>
         </nav>
 
-        <!-- Screen 3: Quick Eligibility -->
-        <section id="quick-eligibility" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <div class="mx-auto max-w-4xl text-center">
-              <h2 class="font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
+        <!-- 01 概览：左边一句大字，右边一段导语 -->
+        <section id="intro" class="ipg-band ipg-band--paper ipg-band--tight">
+          <div class="ipg-wrap rq-intro">
+            <div>
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('intro').num }}</span>{{ sectionMeta('intro').label }}
+              </p>
+              <p class="rq-intro__statement rq-phrase">
+                {{ tt('Most surrogate requirements begin with one practical question: is it safe and realistic for you to move into a full review?', '大多数代孕妈妈要求都始于一个实际问题：进入全面审核对你来说是否安全、可行？') }}
+              </p>
+            </div>
+            <p class="ipg-lead ipg-reading rq-intro__body">
+              {{ tt('Yunda Surrogacy reviews surrogate qualifications in stages. The first step looks at age, pregnancy history, BMI, current health, lifestyle, state logistics, transportation, home support, and appointment readiness. If the basics fit, the next step is a private application and OB records review before any commitment is made.', '孕达代孕分阶段审核代孕资格。第一步查看年龄、孕产史、BMI、当前健康、生活方式、所在州执行条件、交通、家庭支持和就诊配合度。如果基础条件合适，下一步是私密申请与产科病历审核，之后才谈任何承诺。') }}
+            </p>
+          </div>
+        </section>
+
+        <!-- 02 快速资格：四组要求排成 2 × 2 编号网格，细线分隔 -->
+        <section id="quick-eligibility" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap">
+            <div class="rq-head">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('quick-eligibility').num }}</span>{{ sectionMeta('quick-eligibility').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2">
                 {{ tt('Surrogacy Requirements and Surrogate Qualifications', '代孕要求与代孕妈妈资格') }}
               </h2>
-              <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8] lg:text-base">
+              <p class="ipg-lead rq-head__lead">
                 {{ tt('Use this quick check to compare your situation with the surrogate requirements that usually receive the first review.', '用这份快速清单，对照通常最先审核的代孕妈妈要求，看看你的情况是否匹配。') }}
               </p>
             </div>
-            <div class="mt-10 grid gap-6 md:grid-cols-2">
-              <article
-                v-for="card in quickEligibilityCards"
+            <ul class="rq-groups">
+              <li
+                v-for="(card, index) in quickEligibilityCards"
                 :key="card.title"
-                class="rounded-[16px] bg-[#e8ece9] p-7 lg:p-8"
+                class="rq-group"
               >
-                <div class="flex items-center gap-4">
-                  <img :src="card.icon" :alt="card.title" width="52" height="52" class="h-13 w-13 shrink-0 object-contain">
-                  <h3 class="font-display text-xl text-[var(--yunda-bark)] font-semibold">
-                    {{ card.title }}
-                  </h3>
-                </div>
-                <ul class="mt-5 space-y-2.5">
-                  <li
-                    v-for="item in card.items"
-                    :key="item"
-                    class="flex items-start gap-2.5 text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.65]"
-                  >
-                    <span class="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-[var(--yunda-bark)]/70" />
-                    <span>{{ item }}</span>
+                <span class="ipg-num ipg-num--sm rq-group__num" aria-hidden="true">
+                  {{ pad(index + 1) }}
+                </span>
+                <h3 class="ipg-h3 rq-group__title">
+                  {{ card.title }}
+                </h3>
+                <ul class="ipg-list ipg-body rq-group__list">
+                  <li v-for="item in card.items" :key="item">
+                    {{ item }}
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            <div class="rq-regional">
+              <!-- 2026-12-09：带加州城市名的要求类查询由 /become-surrogate-california 承接 -->
+              <p class="ipg-callout rq-regional__item">
+                {{ tt('Applying from California?', '在加州申请？') }}
+                <NuxtLink :to="localePath('/become-surrogate-california')" class="ipg-inline-link rq-regional__link">
+                  {{ tt('See requirements, pay and support for becoming a surrogate in California', '查看在加州成为代孕妈妈的要求、补偿与支持') }}
+                </NuxtLink>
+              </p>
+              <!-- 2026-12-10：南加州城市的查询由 /become-a-surrogate 承接（映射方案决定 9、10） -->
+              <p class="ipg-callout rq-regional__item">
+                {{ tt('In Southern California?', '在南加州？') }}
+                <NuxtLink :to="localePath('/become-a-surrogate')" class="ipg-inline-link rq-regional__link">
+                  {{ tt('See becoming a surrogate in Southern California', '查看成为南加州代孕妈妈的本地指南') }}
+                </NuxtLink>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 医疗与生活方式：浅色底上三栏，栏间细线 -->
+        <section id="medical-lifestyle" class="ipg-band ipg-band--sage">
+          <div class="ipg-wrap">
+            <div class="ipg-head">
+              <div>
+                <p class="ipg-eyebrow">
+                  <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('medical-lifestyle').num }}</span>{{ sectionMeta('medical-lifestyle').label }}
+                </p>
+                <h2 class="ipg-h2 rq-h2">
+                  {{ tt('Medical and Lifestyle Requirements for Gestational Surrogacy', '妊娠代孕的医疗与生活方式要求') }}
+                </h2>
+              </div>
+              <p class="ipg-body">
+                {{ tt('Medical and lifestyle review helps clinics decide whether gestational surrogacy is safe to consider. Records, pregnancy history, BMI, medication needs, nicotine or drug use, mental health readiness, and home support all matter before clearance.', '医疗与生活方式审核帮助诊所判断是否适合考虑妊娠代孕。病历、孕产史、BMI、用药需求、尼古丁或药物使用、心理准备和家庭支持都会影响清关。') }}
+              </p>
+            </div>
+            <ul class="rq-cols">
+              <li v-for="card in medicalLifestyleCards" :key="card.title" class="rq-col">
+                <h3 class="ipg-h3">
+                  {{ card.title }}
+                </h3>
+                <p class="ipg-body rq-col__body">
+                  {{ card.body }}
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 04 不符合情况：左栏「可能不通过」，右栏「只是延后」，两栏用不同的底和标记区分 -->
+        <section id="disqualify" class="ipg-band ipg-band--paper">
+          <div class="ipg-wrap">
+            <div class="rq-head">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('disqualify').num }}</span>{{ sectionMeta('disqualify').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2">
+                {{ tt('What Can Disqualify You From Becoming a Surrogate', '哪些情况会导致无法成为代孕妈妈') }}
+              </h2>
+              <p class="ipg-lead rq-head__lead">
+                {{ tt('Some factors can prevent approval, while others only delay the process. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '有些因素会阻止批准，有些只是延后流程。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。') }}
+              </p>
+            </div>
+            <div class="rq-compare">
+              <article
+                v-for="card in disqualifyCards"
+                :key="card.title"
+                class="rq-compare__col"
+                :class="`rq-compare__col--${card.tone}`"
+              >
+                <h3 class="ipg-h3 rq-compare__title">
+                  {{ card.title }}
+                </h3>
+                <p class="ipg-body rq-compare__lead">
+                  {{ card.lead }}
+                </p>
+                <ul class="rq-compare__list">
+                  <li v-for="item in card.items" :key="item">
+                    {{ item }}
                   </li>
                 </ul>
               </article>
@@ -478,224 +740,182 @@ useHead(() => ({
           </div>
         </section>
 
-        <!-- Screen 4: Medical & Lifestyle -->
-        <section id="medical-lifestyle" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <div class="mx-auto max-w-4xl text-center">
-              <h2 class="font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
-                {{ tt('Medical and Lifestyle Requirements for Gestational Surrogacy', '妊娠代孕的医疗与生活方式要求') }}
-              </h2>
-              <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8] lg:text-base">
-                {{ tt('Medical and lifestyle review helps clinics decide whether gestational surrogacy is safe to consider. Records, pregnancy history, BMI, medication needs, nicotine or drug use, mental health readiness, and home support all matter before clearance.', '医疗与生活方式审核帮助诊所判断是否适合考虑妊娠代孕。病历、孕产史、BMI、用药需求、尼古丁或药物使用、心理准备和家庭支持都会影响清关。') }}
+        <!-- 05 筛查步骤：左边标题吸附，右边六步竖向时间线 -->
+        <section id="process" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap rq-process">
+            <div class="rq-process__head">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('process').num }}</span>{{ sectionMeta('process').label }}
               </p>
-            </div>
-            <div class="mt-10 grid gap-6 md:grid-cols-3">
-              <article
-                v-for="card in medicalLifestyleCards"
-                :key="card.title"
-                class="overflow-hidden rounded-[8px]"
-                :style="{ backgroundColor: card.cardBg }"
-              >
-                <div class="h-2 w-full" :style="{ backgroundColor: card.barBg }" />
-                <div class="p-7 lg:p-8">
-                  <img :src="card.icon" :alt="card.title" width="56" height="56" class="mx-auto h-14 w-14 object-contain">
-                  <h3 class="mt-4 text-center font-display text-xl text-[var(--yunda-bark)] font-semibold leading-snug">
-                    {{ card.title }}
-                  </h3>
-                  <p class="mt-4 text-[14.5px] text-[var(--yunda-bark)]/90 font-semibold leading-[1.85]">
-                    {{ card.body }}
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Screen 5: Disqualification -->
-        <section id="disqualify" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <div class="mx-auto max-w-4xl text-center">
-              <h2 class="font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
-                {{ tt('What Can Disqualify You From Becoming a Surrogate', '哪些情况会导致无法成为代孕妈妈') }}
+              <h2 class="ipg-h2 rq-h2">
+                {{ tt('What Happens After You Meet the Basic Surrogate Requirements', '满足基础代孕要求之后会发生什么') }}
               </h2>
-              <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8] lg:text-base">
-                {{ tt('Some factors can prevent approval, while others only delay the process. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '有些因素会阻止批准，有些只是延后流程。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。') }}
-              </p>
             </div>
-            <div class="mt-10 grid gap-6 md:grid-cols-2">
-              <article
-                v-for="card in disqualifyCards"
-                :key="card.title"
-                class="flex items-start gap-5 border border-[#e2d3ab] rounded-[12px] bg-[#fbf5e4] p-6 lg:p-7"
-              >
-                <img :src="card.icon" :alt="card.title" width="52" height="52" class="h-13 w-13 shrink-0 object-contain">
-                <div>
-                  <h3 class="font-display text-lg text-[var(--yunda-bark)] font-semibold">
-                    {{ card.title }}
-                  </h3>
-                  <p class="mt-2.5 text-[14px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
-                    {{ card.body }}
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Screen 6: Screening Steps -->
-        <section id="process" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <h2 class="text-center font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
-              {{ tt('What Happens After You Meet the Basic Surrogate Requirements', '满足基础代孕要求之后会发生什么') }}
-            </h2>
-            <div class="mt-10 grid gap-6 md:grid-cols-3 md:gap-x-8">
-              <article
-                v-for="(step, index) in processSteps"
-                :key="step.title"
-                class="relative flex items-start gap-5 border border-[#ede2ca] rounded-[14px] bg-[#fdf8ec] p-6"
-              >
-                <span
-                  v-if="index % 3 !== 2"
-                  class="absolute top-1/2 hidden w-8 border-t-2 border-[#cfc4a3] border-dashed md:block -right-8"
-                  aria-hidden="true"
-                />
-                <div class="flex shrink-0 flex-col items-center gap-4">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#b5b28a] text-[15px] text-[var(--yunda-bark)] font-bold">
-                    {{ index + 1 }}
-                  </span>
-                  <img :src="step.icon" :alt="step.title" width="44" height="44" class="h-11 w-11 object-contain">
-                </div>
-                <div>
-                  <h3 class="font-display text-[17px] text-[var(--yunda-bark)] font-semibold leading-snug">
-                    {{ step.title }}
-                  </h3>
-                  <p class="mt-2.5 text-[13.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.75]">
-                    {{ step.text }}
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Screen 7: Before You Apply -->
-        <section id="before-apply" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-              <div>
-                <h2 class="font-display text-[26px] text-[var(--yunda-maple)] font-semibold leading-tight lg:text-[30px]">
-                  {{ tt('Before You Apply to Be a Surrogate', '申请成为代孕妈妈之前') }}
-                </h2>
-                <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
-                  {{ tt('If the surrogate requirements look like a fit, the next step is a private application. It helps Yunda understand your surrogate qualifications before records review, screening, legal coordination, insurance review, escrow planning, or matching begins.', '如果这些代孕要求与你的情况匹配，下一步就是私密申请。它帮助孕达在病历审核、筛查、法律协调、保险审查、托管规划或匹配开始前了解你的资格。') }}
+            <ol class="ipg-timeline rq-timeline">
+              <li v-for="(step, index) in processSteps" :key="step.title">
+                <span class="ipg-node" aria-hidden="true">
+                  {{ index + 1 }}
+                </span>
+                <h3 class="ipg-h3 rq-timeline__title">
+                  {{ step.title }}
+                </h3>
+                <p class="ipg-body rq-timeline__body">
+                  {{ step.text }}
                 </p>
-                <div class="mt-6 border-t border-[var(--yunda-bark)]/60">
-                  <details
-                    v-for="item in beforeApplyItems"
-                    :key="item.title"
-                    class="group border-b border-[var(--yunda-bark)]/60"
-                  >
-                    <summary class="flex cursor-pointer items-center justify-between gap-4 list-none py-3.5">
-                      <span class="text-[15px] text-[var(--yunda-bark)] font-bold">{{ item.title }}</span>
-                      <span class="shrink-0 text-lg text-[var(--yunda-bark)] leading-none" aria-hidden="true">
-                        <span class="group-open:hidden">+</span>
-                        <span class="hidden group-open:inline">−</span>
-                      </span>
-                    </summary>
-                    <p class="pb-4 text-[14px] text-[var(--yunda-bark)]/85 font-semibold leading-[1.8]">
-                      {{ item.body }}
-                    </p>
-                  </details>
-                </div>
-                <div class="mt-8 flex flex-wrap gap-4">
-                  <NuxtLink
-                    :to="localePath('/be-surrogate')"
-                    class="inline-flex items-center justify-center rounded-[8px] bg-[var(--yunda-maple)] px-6 py-3 text-sm text-white font-bold shadow-[0_12px_26px_rgba(193,124,69,0.24)] transition hover:-translate-y-0.5"
-                  >
-                    {{ tt('Start My Private Application', '开始我的私密申请') }}
-                  </NuxtLink>
-                  <a
-                    href="#quick-eligibility"
-                    class="inline-flex items-center justify-center rounded-[8px] bg-[var(--yunda-maple)]/90 px-6 py-3 text-sm text-white font-bold transition hover:-translate-y-0.5 hover:bg-[var(--yunda-maple)]"
-                    @click.prevent="scrollToSection('quick-eligibility')"
-                  >
-                    {{ tt('Check Basic Qualifications First', '先自测基础资格') }}
-                  </a>
-                </div>
-              </div>
-              <div class="flex justify-center lg:justify-end">
-                <div class="relative h-[340px] w-[340px] lg:h-[400px] lg:w-[400px]">
-                  <div class="absolute inset-0 rounded-full from-[#eec49c] to-[var(--yunda-maple)] bg-gradient-to-br" />
-                  <img
-                    :src="`${ASSET}/before-apply.png`"
-                    :alt="tt('A surrogate receiving flowers', '代孕妈妈收到鲜花')"
-                    width="977"
-                    height="1024"
-                    class="absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)] rounded-full object-cover"
-                  >
-                </div>
-              </div>
-            </div>
+              </li>
+            </ol>
           </div>
         </section>
 
-        <!-- Screen 8: Compensation -->
-        <section id="compensation" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <div class="grid items-center gap-10 lg:grid-cols-[0.38fr_1fr] lg:gap-14">
-              <div class="mx-auto max-w-[300px] w-full">
-                <div class="border-2 border-[var(--yunda-maple)] rounded-[50%] bg-[#fdf3e3] px-8 py-12 text-center">
-                  <p class="font-display text-[34px] text-[var(--yunda-bark)] font-semibold leading-none lg:text-[38px]">
-                    $50,000 base compensation + estimated $11,000 support
+        <!-- 06 如何申请（2026-12-09 由 /eligibility 并入）：流程一行 + 三个大编号步骤 -->
+        <section id="how-to-apply" class="ipg-band ipg-band--sand">
+          <div class="ipg-wrap">
+            <div class="rq-head rq-head--wide">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('how-to-apply').num }}</span>{{ sectionMeta('how-to-apply').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2 rq-h2--apply rq-phrase">
+                {{ tt('Surrogate Application: How to Apply to Be a Surrogate (Step-by-Step)', '代孕妈妈申请：如何分步骤申请成为代孕妈妈') }}
+              </h2>
+            </div>
+            <ol class="rq-route" :aria-label="tt('Process at a glance', '流程一览')">
+              <li v-for="flowStep in applyFlowSteps" :key="flowStep">
+                {{ flowStep }}
+              </li>
+            </ol>
+            <ol class="rq-steps">
+              <li v-for="(step, index) in applySteps" :key="step.title" class="rq-step">
+                <span class="ipg-num rq-step__num" aria-hidden="true">
+                  {{ index + 1 }}
+                </span>
+                <h3 class="ipg-h3 rq-step__title">
+                  {{ step.title }}
+                </h3>
+                <p class="ipg-body rq-step__body">
+                  {{ step.body }}
+                </p>
+              </li>
+            </ol>
+            <p class="ipg-body rq-related">
+              {{ tt('Related pages:', '相关页面：') }}
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-inline-link">
+                {{ tt('Apply now', '立即申请') }}
+              </NuxtLink>{{ tt(',', '、') }}
+              <NuxtLink :to="localePath('/screening')" class="ipg-inline-link">
+                {{ tt('Screening guide', '筛查指南') }}
+              </NuxtLink>{{ tt(', and', '以及') }}
+              <NuxtLink :to="localePath('/journey')" class="ipg-inline-link">
+                {{ tt('surrogate process overview', '代孕妈妈流程总览') }}
+              </NuxtLink>{{ tt('.', '。') }}
+            </p>
+          </div>
+        </section>
+
+        <!-- 07 申请之前：三点直接展开，右边带描边框的照片 -->
+        <section id="before-apply" class="ipg-band ipg-band--paper">
+          <div class="ipg-wrap rq-before">
+            <div>
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('before-apply').num }}</span>{{ sectionMeta('before-apply').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2">
+                {{ tt('Before You Apply to Be a Surrogate', '申请成为代孕妈妈之前') }}
+              </h2>
+              <p class="ipg-lead rq-before__lead">
+                {{ tt('If the surrogate requirements look like a fit, the next step is a private application. It helps Yunda Surrogacy understand your surrogate qualifications before records review, screening, legal coordination, insurance review, escrow planning, or matching begins.', '如果这些代孕要求与你的情况匹配，下一步就是私密申请。它帮助孕达代孕在病历审核、筛查、法律协调、保险审查、托管规划或匹配开始前了解你的资格。') }}
+              </p>
+              <ul class="rq-points">
+                <li v-for="item in beforeApplyItems" :key="item.title" class="rq-point">
+                  <p class="rq-point__title">
+                    {{ item.title }}
                   </p>
-                  <p class="mt-3 text-[13px] text-[var(--yunda-bark)] font-bold leading-snug tracking-wide uppercase">
-                    {{ tt('Total Compensation Package', '总补偿方案') }}
+                  <p class="ipg-body">
+                    {{ item.body }}
                   </p>
-                </div>
-              </div>
-              <div class="relative">
-                <img
-                  :src="`${ASSET}/s8-1.png`"
-                  alt=""
-                  width="52"
-                  height="52"
-                  class="absolute h-13 w-13 object-contain -right-1 -top-2 lg:-top-4"
-                  aria-hidden="true"
+                </li>
+              </ul>
+              <div class="ipg-btn-row rq-before__actions">
+                <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                  {{ tt('Start My Private Application', '开始我的私密申请') }}
+                </NuxtLink>
+                <a
+                  href="#quick-eligibility"
+                  class="ipg-btn ipg-btn--ghost"
+                  @click.prevent="scrollToSection('quick-eligibility')"
                 >
-                <h2 class="pr-16 font-display text-[26px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[30px]">
-                  {{ tt('Compensation, Protection, and Support', '补偿、保障与支持') }}
-                </h2>
-                <p class="mt-5 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
-                  {{ tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, state logistics, and program requirements.', '符合条件的候选人可通过孕达获得 $50,000 基础补偿 + 预估 $11,000 福利支持方案。具体金额取决于资格、协议条款、医疗事件、获批报销、州执行条件和项目要求。') }}
-                </p>
-                <p class="mt-4 text-[15px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.85]">
-                  {{ tt('Compensation and reimbursements are handled through clear agreement terms and escrow or trust account coordination. Legal protection, insurance review, and dedicated support are explained before the journey moves forward.', '补偿与报销通过清晰的协议条款和托管/信托账户协调处理。法律保障、保险审查与专属支持会在旅程推进前讲清楚。') }}
-                </p>
+                  {{ tt('Check Basic Qualifications First', '先自测基础资格') }}
+                </a>
               </div>
+            </div>
+            <div class="ipg-frame rq-before__frame">
+              <img
+                :src="`${ASSET}/before-apply.png`"
+                :alt="tt('A surrogate receiving flowers', '代孕妈妈收到鲜花')"
+                width="977"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                class="ipg-photo rq-before__photo"
+              >
             </div>
           </div>
         </section>
 
-        <!-- Screen 9: FAQ -->
-        <section id="faq" class="scroll-mt-40 w-full bg-white py-16 lg:py-22">
-          <div class="mx-auto max-w-320 px-6 lg:px-10">
-            <h2 class="text-center font-display text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight lg:text-[34px]">
-              {{ tt('Surrogate Requirements FAQ', '代孕妈妈要求常见问题') }}
-            </h2>
-            <div class="mt-10 grid items-start gap-x-6 gap-y-4 md:grid-cols-2">
+        <!-- 08 补偿与支持：左边白色面板放大号金额，右边标题和两段说明 -->
+        <section id="compensation" class="ipg-band ipg-band--sky">
+          <div class="ipg-wrap rq-comp">
+            <div class="rq-comp__head">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('compensation').num }}</span>{{ sectionMeta('compensation').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2">
+                {{ tt('Compensation, Protection, and Support', '补偿、保障与支持') }}
+              </h2>
+            </div>
+            <div class="ipg-panel rq-comp__panel">
+              <!-- 金额这一句只拆成几个 span 做排版，文字和顺序不变；span 之间的空格要留着，所以写在同一行 -->
+              <p class="rq-comp__sum">
+                <span class="rq-comp__line"><span class="ipg-figure ipg-figure--xl rq-comp__break">$50,000</span> <span class="rq-comp__unit">base compensation</span></span> <span class="rq-comp__line rq-comp__line--plus"><span class="rq-comp__break"><span class="rq-comp__plus">+</span> <span class="rq-comp__unit">estimated</span></span> <span class="ipg-figure ipg-figure--lg">$11,000</span> <span class="rq-comp__unit">support</span></span>
+              </p>
+              <p class="ipg-label rq-comp__label">
+                {{ tt('Total Compensation Package', '总补偿方案') }}
+              </p>
+            </div>
+            <div class="rq-comp__text">
+              <p class="ipg-body">
+                {{ tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda Surrogacy. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, state logistics, and program requirements.', '符合条件的候选人可通过孕达代孕获得 $50,000 基础补偿 + 预估 $11,000 福利支持方案。具体金额取决于资格、协议条款、医疗事件、获批报销、州执行条件和项目要求。') }}
+              </p>
+              <p class="ipg-body">
+                {{ tt('Compensation and reimbursements are handled through clear agreement terms and escrow or trust account coordination. Legal protection, insurance review, and dedicated support are explained before the journey moves forward.', '补偿与报销通过清晰的协议条款和托管/信托账户协调处理。法律保障、保险审查与专属支持会在旅程推进前讲清楚。') }}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 常见问题：单栏原生 details，答案始终在服务端 HTML 里，第一条默认展开 -->
+        <section id="faq" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap ipg-wrap--narrow">
+            <div class="rq-faq__head">
+              <p class="ipg-eyebrow">
+                <span class="rq-eyebrow__num" aria-hidden="true">{{ sectionMeta('faq').num }}</span>{{ sectionMeta('faq').label }}
+              </p>
+              <h2 class="ipg-h2 rq-h2">
+                {{ tt('Surrogate Requirements FAQ', '代孕妈妈要求常见问题') }}
+              </h2>
+            </div>
+            <div class="rq-faq">
               <details
-                v-for="(item, index) in faqItems"
+                v-for="(item, index) in allFaqItems"
                 :key="item.question"
-                class="group"
+                class="ipg-faq"
+                :open="index === 0"
               >
-                <summary class="flex cursor-pointer items-center justify-between gap-4 list-none border border-[#ddceab] rounded-[8px] bg-[#fbf3e0] px-5 py-3.5">
-                  <span class="text-[14px] text-[var(--yunda-bark)] font-bold leading-snug">{{ index + 1 }}.{{ item.question }}</span>
-                  <span class="shrink-0 text-lg text-[var(--yunda-bark)] leading-none" aria-hidden="true">
-                    <span class="group-open:hidden">+</span>
-                    <span class="hidden group-open:inline">−</span>
-                  </span>
+                <summary>
+                  <span class="rq-faq__num">{{ index + 1 }}.</span>
+                  <span class="ipg-faq__q">{{ item.question }}</span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
                 </summary>
-                <p class="mt-1.5 border border-[#ece0c4] rounded-[8px] bg-[#fdf9ee] px-5 py-4 text-[13.5px] text-[var(--yunda-bark)]/88 font-semibold leading-[1.8]">
+                <p class="ipg-faq__a ipg-body">
                   {{ item.answer }}
                 </p>
               </details>
@@ -704,28 +924,36 @@ useHead(() => ({
         </section>
       </div>
 
-      <!-- Screen 10: Final CTA -->
-      <section class="w-full bg-[#3a2a20] px-6 py-16 text-center lg:py-20">
-        <div class="mx-auto max-w-4xl">
-          <h2 class="font-display text-[28px] text-white font-semibold leading-tight lg:text-[34px]">
-            {{ tt('Ready to Review Your Surrogate Qualifications?', '准备好审核你的代孕资格了吗？') }}
-          </h2>
-          <p class="mx-auto mt-5 max-w-3xl text-[14px] text-white/90 font-semibold leading-[1.9] lg:text-[15px]">
-            {{ tt('If these surrogate requirements match your situation, start a private application. We will review your information, explain next steps, and help you decide whether becoming a surrogate is the right path for you.', '如果这些代孕要求与你的情况匹配，就开始一次私密申请。我们会审核你的信息、说明后续步骤，并帮助你判断成为代孕妈妈是否适合你。') }}
-          </p>
-          <div class="mt-8 flex flex-wrap justify-center gap-4">
-            <NuxtLink
-              :to="localePath('/be-surrogate')"
-              class="inline-flex items-center justify-center rounded-[8px] bg-[var(--yunda-maple)] px-6 py-3 text-sm text-white font-bold transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(0,0,0,0.3)]"
+      <!-- 结尾行动条：深色底，左文右图（原首屏照片移到这里，懒加载） -->
+      <section class="ipg-band ipg-band--ink rq-cta">
+        <span class="ipg-rings rq-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap rq-cta__grid">
+          <div>
+            <h2 class="ipg-h2">
+              {{ tt('Ready to Review Your Surrogate Qualifications?', '准备好审核你的代孕资格了吗？') }}
+            </h2>
+            <p class="ipg-lead rq-cta__lead">
+              {{ tt('If these surrogate requirements match your situation, start a private application. We will review your information, explain next steps, and help you decide whether becoming a surrogate is the right path for you.', '如果这些代孕要求与你的情况匹配，就开始一次私密申请。我们会审核你的信息、说明后续步骤，并帮助你判断成为代孕妈妈是否适合你。') }}
+            </p>
+            <div class="ipg-btn-row rq-cta__actions">
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                {{ tt('Start My Private Application', '开始我的私密申请') }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/journey')" class="ipg-btn ipg-btn--ghost">
+                {{ tt('Explore the Surrogate Journey', '了解代孕妈妈旅程') }}
+              </NuxtLink>
+            </div>
+          </div>
+          <div class="ipg-frame rq-cta__frame">
+            <img
+              :src="`${ASSET}/hero.png`"
+              :alt="tt('A surrogate candidate talking with a Yunda Surrogacy coordinator', '代孕候选人与孕达代孕协调员交流')"
+              width="579"
+              height="679"
+              loading="lazy"
+              decoding="async"
+              class="ipg-photo rq-cta__photo"
             >
-              {{ tt('Start My Private Application', '开始我的私密申请') }}
-            </NuxtLink>
-            <NuxtLink
-              :to="localePath('/journey')"
-              class="inline-flex items-center justify-center border border-white/70 rounded-[8px] px-6 py-3 text-sm text-white font-bold transition hover:-translate-y-0.5 hover:bg-white/10"
-            >
-              {{ tt('Explore the Surrogate Journey', '了解代孕妈妈旅程') }}
-            </NuxtLink>
           </div>
         </div>
       </section>
@@ -734,3 +962,1167 @@ useHead(() => ({
     <AppFooter />
   </div>
 </template>
+
+<style src="@/assets/css/ip-guide.css"></style>
+
+<style scoped>
+/*
+ * /surrogate-requirements 页面样式（2026-12-12 版式重做）
+ * 共用版式在 assets/css/ip-guide.css（ipg-），这里只写本页的 rq- 组合。
+ * 覆盖共用样式的地方：
+ * - 首屏 H1 桌面端收到 54px（中文 46px）：标题较长，用共用的 62px 会排到五行；
+ * - .ipg-timeline 的竖线改成只画到最后一个节点（共用样式画到列表底部）；
+ * - 窄屏把 .ipg-frame 的错位描边收到 10px，不贴屏幕边；
+ * - 首屏下沿的 .ipg-chip 字重、底色按深色底微调；
+ * - 中文页的大号金额和编号优先用 Cormorant 数字，与英文页一致。
+ */
+
+/* ---------- 通用 ---------- */
+:is(.ipg-h1, .ipg-h2, .ipg-h3, .rq-intro__statement) {
+  text-wrap: balance;
+}
+
+:is(.ipg-lead, .ipg-body, .ipg-faq__q) {
+  text-wrap: pretty;
+}
+
+/* 带冒号的中文标题在标点处换行（放不下时才在字间断开）；没有标点的中文标题不加，交给 balance 平分两行 */
+:lang(zh) .rq-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(zh) :is(.ipg-figure, .ipg-num, .ipg-node, .ipg-nav__index, .rq-basics__figure, .rq-faq__num, .rq-comp__plus) {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+/* 手机和平板上眉标、小标签放到 13px（共用样式是 12px），字距略收，最长的一条仍排一行 */
+@media (max-width: 1023px) {
+  :is(.ipg-eyebrow, .ipg-label) {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+  }
+
+  :lang(zh) :is(.ipg-eyebrow, .ipg-label) {
+    letter-spacing: 0.1em;
+  }
+}
+
+.rq-eyebrow__num {
+  font-variant-numeric: lining-nums;
+}
+
+.rq-eyebrow__num::after {
+  content: '\00B7';
+  margin-left: 14px;
+}
+
+.rq-h2 {
+  margin-top: 16px;
+}
+
+.rq-head {
+  max-width: 860px;
+  margin-bottom: 36px;
+}
+
+.rq-head--wide {
+  max-width: 980px;
+}
+
+.rq-head__lead {
+  max-width: 40em;
+  margin-top: 18px;
+  color: rgba(60, 36, 21, 0.86);
+}
+
+@media (min-width: 1024px) {
+  .rq-h2 {
+    margin-top: 20px;
+  }
+
+  .rq-head {
+    margin-bottom: 56px;
+  }
+
+  .rq-head__lead {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 639px) {
+  .ipg-frame::before {
+    transform: translate(10px, 10px);
+  }
+}
+
+/* ---------- 吸顶目录 ---------- */
+/* 英文九项在桌面端一行放不下，可以横向滚动；右缘渐隐提示后面还有内容 */
+.rq-nav__scroller {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 56px), transparent);
+}
+
+.rq-nav__list {
+  padding-right: 40px;
+}
+
+@media (min-width: 1024px) {
+  .rq-nav__scroller {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent);
+  }
+
+  .rq-nav__list {
+    gap: 0;
+  }
+
+  .rq-nav__list .ipg-nav__item {
+    padding-inline: 12px;
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.rq-hero {
+  padding-block: 44px 0;
+}
+
+.rq-hero__rings {
+  display: none;
+}
+
+.rq-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 40px;
+}
+
+.rq-hero__title {
+  margin-top: 18px;
+}
+
+/* H1 较长：手机端英文收到 34px（四行），中文收到 28px（两行，在冒号处换行） */
+@media (max-width: 639px) {
+  .rq-hero__title {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  :lang(zh) .rq-hero__title {
+    font-size: 28px;
+    line-height: 1.35;
+  }
+}
+
+.rq-hero__lead {
+  max-width: 36em;
+  margin-top: 18px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.rq-hero__cta {
+  margin-top: 28px;
+}
+
+/* 「申请是私密的」紧挨按钮，前面的小锁是 CSS 画的 */
+.rq-hero__assure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ipg-accent-on-dark);
+}
+
+.rq-hero__assure::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Crect x='1.5' y='7.5' width='13' height='9' rx='2' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='12' r='1.2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Crect x='1.5' y='7.5' width='13' height='9' rx='2' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='12' r='1.2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+@media (min-width: 1024px) {
+  .rq-hero {
+    padding-block: 76px 0;
+  }
+
+  .rq-hero__rings {
+    display: block;
+    top: -270px;
+    right: -190px;
+  }
+
+  .rq-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 468px);
+    column-gap: 72px;
+    align-items: center;
+  }
+
+  .rq-hero__title {
+    margin-top: 22px;
+    font-size: 54px;
+    line-height: 1.06;
+  }
+
+  :lang(zh) .rq-hero__title {
+    font-size: 46px;
+    line-height: 1.3;
+  }
+
+  .rq-hero__lead {
+    margin-top: 24px;
+  }
+
+  .rq-hero__cta {
+    margin-top: 34px;
+  }
+
+  /* 桌面端两颗按钮上下排，宽度取较长的一颗 */
+  .rq-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content;
+    max-width: 100%;
+  }
+}
+
+/* 小桌面（1024–1279）：左栏较窄，H1 再收一档 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .rq-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    column-gap: 56px;
+  }
+
+  .rq-hero__title {
+    font-size: 46px;
+  }
+
+  :lang(zh) .rq-hero__title {
+    font-size: 40px;
+  }
+}
+
+/* 六项基础要求面板 */
+.rq-basics {
+  padding: 26px 20px 24px;
+}
+
+.rq-basics__lead {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(60, 36, 21, 0.8);
+}
+
+.rq-basics__list {
+  margin-top: 18px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.rq-basics__list > li {
+  position: relative;
+  padding: 12px 0 12px 34px;
+  border-bottom: 1px solid var(--ipg-line);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.rq-basics__list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+.rq-basics__figure {
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 1.65em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+.rq-basics__outro {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(60, 36, 21, 0.78);
+}
+
+@media (min-width: 640px) {
+  .rq-basics {
+    padding: 34px 36px 32px;
+  }
+}
+
+/* 平板：清单排两栏，面板不至于太高 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rq-basics__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rq-basics__lead,
+  .rq-basics__outro {
+    font-size: 15px;
+  }
+}
+
+/* 首屏下沿：申请不代表承诺 + 私密资格审核的四个主题 */
+.rq-assure {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  margin-top: 40px;
+  padding-block: 26px 40px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.rq-assure__note {
+  max-width: 64ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(250, 241, 224, 0.8);
+}
+
+.rq-assure__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rq-assure__topics > .ipg-chip {
+  padding: 6px 14px;
+  font-size: 14px;
+  background: rgba(227, 178, 135, 0.16);
+  color: #f0cfae;
+}
+
+@media (min-width: 1024px) {
+  .rq-assure {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 468px);
+    column-gap: 72px;
+    align-items: start;
+    margin-top: 64px;
+    padding-block: 30px 48px;
+  }
+
+  .rq-assure__note {
+    font-size: 15px;
+  }
+}
+
+/* ---------- 01 概览 ---------- */
+.rq-intro {
+  display: grid;
+  gap: 20px;
+}
+
+.rq-intro__statement {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+}
+
+:lang(zh) .rq-intro__statement {
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1023px) {
+  :lang(zh) .rq-intro__statement {
+    word-break: normal;
+  }
+}
+
+.rq-intro__body {
+  color: rgba(60, 36, 21, 0.86);
+}
+
+@media (min-width: 1024px) {
+  .rq-intro {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: end;
+  }
+
+  .rq-intro__statement {
+    margin-top: 20px;
+    font-size: 36px;
+  }
+
+  :lang(zh) .rq-intro__statement {
+    font-size: 30px;
+  }
+
+  .rq-intro__body {
+    font-size: 17.5px;
+    line-height: 1.75;
+  }
+}
+
+/* ---------- 02 快速资格：2 × 2 编号网格 ---------- */
+.rq-groups {
+  display: grid;
+  border-bottom: 1px solid var(--ipg-line-strong);
+}
+
+.rq-group {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  padding-block: 28px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.rq-group__list {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+}
+
+.rq-regional {
+  display: grid;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.rq-regional__item {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.rq-regional__link {
+  display: block;
+  width: fit-content;
+  padding-block: 10px 9px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .rq-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rq-group {
+    align-content: start;
+    column-gap: 20px;
+    padding: 36px 40px 40px 0;
+  }
+
+  .rq-group:nth-child(even) {
+    padding-right: 0;
+    padding-left: 40px;
+    border-left: 1px solid var(--ipg-line);
+  }
+
+  .rq-regional {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 80px;
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rq-group__list {
+    grid-column: 2;
+  }
+}
+
+/* ---------- 03 医疗与生活方式：三栏细线 ---------- */
+.rq-cols {
+  display: grid;
+}
+
+.rq-col {
+  position: relative;
+  padding-block: 26px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.rq-col::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--ipg-maple);
+}
+
+.rq-col__body {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .rq-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+
+  .rq-col {
+    padding-block: 32px 0;
+  }
+
+  .rq-col__body {
+    margin-top: 16px;
+  }
+}
+
+/* ---------- 04 不符合情况：两栏对照 ---------- */
+.rq-compare {
+  display: grid;
+  gap: 20px;
+}
+
+.rq-compare__col {
+  padding: 28px 22px 26px;
+  border-radius: var(--ipg-radius);
+}
+
+.rq-compare__col--stop {
+  background: #fff;
+  box-shadow: var(--ipg-shadow);
+}
+
+.rq-compare__col--wait {
+  border: 1px solid var(--ipg-line-strong);
+  background: rgba(243, 230, 203, 0.45);
+}
+
+.rq-compare__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rq-compare__title::before {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.rq-compare__col--stop .rq-compare__title::before {
+  background: var(--ipg-bark)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.6 3.6l4.8 4.8M8.4 3.6 3.6 8.4' fill='none' stroke='%23faf1e0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 18px no-repeat;
+}
+
+.rq-compare__col--wait .rq-compare__title::before {
+  border: 1.5px solid var(--ipg-maple-deep);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.8V6l2.1 1.4' fill='none' stroke='%23a8652f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+}
+
+.rq-compare__lead {
+  margin-top: 14px;
+}
+
+.rq-compare__list {
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+.rq-compare__list > li {
+  position: relative;
+  padding: 12px 0 12px 32px;
+  border-bottom: 1px solid var(--ipg-line);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.rq-compare__list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.rq-compare__col--stop .rq-compare__list > li::before {
+  border: 1.5px solid var(--ipg-bark);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.8 3.8l4.4 4.4M8.2 3.8 3.8 8.2' fill='none' stroke='%233c2415' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+
+.rq-compare__col--wait .rq-compare__list > li::before {
+  border: 1.5px solid var(--ipg-maple-deep);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 3V6l2 1.3' fill='none' stroke='%23a8652f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+
+@media (min-width: 640px) {
+  .rq-compare__col {
+    padding: 36px 36px 32px;
+  }
+
+  .rq-compare__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+}
+
+/* 宽屏并排：左栏 8 项排两列，右栏 5 项排一列，两栏高度接近 */
+@media (min-width: 1200px) {
+  .rq-compare {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+  }
+
+  /* 两栏等高：较矮一栏的清单拉满面板，行高平均分配，底部不留空 */
+  .rq-compare__col {
+    display: flex;
+    flex-direction: column;
+    padding: 44px 44px 40px;
+  }
+
+  .rq-compare__list {
+    flex: 1;
+  }
+
+  .rq-compare__col--wait .rq-compare__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rq-compare__col--wait .rq-compare__list > li {
+    display: flex;
+    align-items: center;
+  }
+
+  .rq-compare__col--wait .rq-compare__list > li::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* ---------- 05 筛查步骤：竖向时间线 ---------- */
+.rq-process {
+  display: grid;
+  gap: 36px;
+}
+
+/* 竖线只画到最后一个节点 */
+.rq-timeline::before {
+  display: none;
+}
+
+.rq-timeline > li {
+  padding-bottom: 34px;
+}
+
+.rq-timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.rq-timeline > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: -4px;
+  left: 19.5px;
+  width: 1px;
+  background: var(--ipg-line-strong);
+}
+
+.rq-timeline__title {
+  padding-top: 4px;
+}
+
+.rq-timeline__body {
+  max-width: 34em;
+  margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .rq-process {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 88px;
+    align-items: start;
+  }
+
+  .rq-process__head {
+    position: sticky;
+    top: 188px;
+  }
+
+  .rq-timeline > li {
+    padding-bottom: 40px;
+    padding-left: 68px;
+  }
+}
+
+/* ---------- 06 如何申请：流程一行 + 三个大编号 ---------- */
+/* 中文 H2 手机端收到 26px，冒号后的半句正好排一行 */
+@media (max-width: 639px) {
+  :lang(zh) .rq-h2--apply {
+    font-size: 26px;
+  }
+}
+
+.rq-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  padding-block: 16px;
+  border-block: 1px solid var(--ipg-line-strong);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.rq-route > li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rq-route > li:not(:last-child)::after {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 10px;
+  margin-inline: 12px;
+  background: var(--ipg-maple-deep);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 5h16M12.5 1 16.5 5 12.5 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 5h16M12.5 1 16.5 5 12.5 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.rq-steps {
+  display: grid;
+  margin-top: 8px;
+}
+
+.rq-step {
+  padding-block: 30px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.rq-step__num {
+  display: block;
+  font-size: 76px;
+  line-height: 0.82;
+}
+
+/* 不用 balance：否则英文「follow-up」会在连字符处断开 */
+.rq-step__title {
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+
+.rq-step__body {
+  margin-top: 10px;
+}
+
+.rq-step:last-child {
+  border-bottom: 0;
+}
+
+.rq-related {
+  padding-top: 22px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.rq-related .ipg-inline-link {
+  position: relative;
+  font-weight: 700;
+}
+
+/* 点击区域上下各补 11px（合计 44px），外观不变 */
+.rq-related .ipg-inline-link::after {
+  content: '';
+  position: absolute;
+  inset: -11px -3px;
+}
+
+@media (min-width: 900px) {
+  .rq-route {
+    font-size: 15px;
+  }
+
+  .rq-route > li:not(:last-child)::after {
+    margin-inline: 18px;
+  }
+
+  .rq-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 56px;
+    margin-top: 52px;
+  }
+
+  .rq-step {
+    padding-block: 0 48px;
+    border-bottom: 0;
+  }
+
+  .rq-step__num {
+    font-size: 124px;
+  }
+
+  .rq-step__title {
+    margin-top: 26px;
+  }
+
+  .rq-step__body {
+    margin-top: 14px;
+  }
+
+  .rq-related {
+    padding-top: 26px;
+  }
+}
+
+/* ---------- 07 申请之前 ---------- */
+.rq-before {
+  display: grid;
+  gap: 44px;
+}
+
+.rq-before__lead {
+  margin-top: 18px;
+  color: rgba(60, 36, 21, 0.86);
+}
+
+.rq-points {
+  margin-top: 28px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.rq-point {
+  display: grid;
+  gap: 6px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.rq-point__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+:lang(zh) .rq-point__title {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.rq-before__actions {
+  margin-top: 32px;
+}
+
+.rq-before__frame {
+  width: calc(100% - 10px);
+  max-width: 440px;
+  justify-self: center;
+}
+
+.rq-before__photo {
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-position: 58% 40%;
+}
+
+@media (min-width: 768px) {
+  .rq-point {
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    column-gap: 32px;
+    padding-block: 22px;
+  }
+
+  .rq-point__title {
+    font-size: 22px;
+  }
+
+  :lang(zh) .rq-point__title {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rq-before__lead {
+    margin-top: 22px;
+  }
+}
+
+/* 1100px 起左文右图（再窄两颗按钮排不下一行） */
+@media (min-width: 1100px) {
+  .rq-before {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: 80px;
+    align-items: center;
+  }
+
+  .rq-before__frame {
+    width: calc(100% - 16px);
+    justify-self: end;
+    margin-right: 16px;
+  }
+
+  .rq-before__photo {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ---------- 08 补偿与支持 ---------- */
+/* HTML 顺序是标题、金额面板、说明（手机按这个顺序排）；桌面端面板放左栏，跨两行 */
+.rq-comp {
+  display: grid;
+  gap: 28px;
+}
+
+.rq-comp__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 26px;
+}
+
+/* 标签在 HTML 里排在金额后面（与原来一致），视觉上放到金额上方 */
+.rq-comp__label {
+  order: -1;
+  margin-bottom: 16px;
+}
+
+.rq-comp__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.rq-comp__line--plus {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+/* 独占一行：$50,000，以及「+ estimated」 */
+.rq-comp__break {
+  flex-basis: 100%;
+}
+
+.rq-comp__unit {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rq-comp__plus {
+  margin-right: 4px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ipg-accent);
+}
+
+.rq-comp__text {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .rq-comp__panel {
+    padding: 40px 44px 38px;
+  }
+}
+
+/* 平板：面板横跨整行，两组金额左右并排 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rq-comp__sum {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .rq-comp__line--plus {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 40px;
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rq-comp {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto;
+    column-gap: 80px;
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .rq-comp__panel {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .rq-comp__head {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .rq-comp__text {
+    grid-column: 2;
+  }
+
+  .rq-comp__unit {
+    font-size: 17px;
+  }
+}
+
+/* ---------- 09 常见问题 ---------- */
+.rq-faq__head {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.rq-faq summary {
+  gap: 14px;
+}
+
+.rq-faq__num {
+  flex: none;
+  min-width: 30px;
+  padding-top: 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.rq-faq .ipg-faq__q {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .rq-faq .ipg-faq__a {
+    padding-left: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rq-faq__head {
+    margin-bottom: 44px;
+  }
+
+  .rq-faq__num {
+    padding-top: 6px;
+  }
+
+  :lang(zh) .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* 中文问题平分两行，末行不只剩两三个字 */
+:lang(zh) .ipg-faq__q {
+  text-wrap: balance;
+}
+
+/* ---------- 结尾行动条 ---------- */
+.rq-cta__rings {
+  display: none;
+}
+
+.rq-cta__grid {
+  position: relative;
+  display: grid;
+  gap: 44px;
+}
+
+.rq-cta__lead {
+  max-width: 36em;
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.rq-cta__actions {
+  margin-top: 30px;
+}
+
+.rq-cta__frame {
+  width: calc(100% - 10px);
+  max-width: 420px;
+}
+
+.rq-cta__photo {
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-position: 50% 34%;
+}
+
+@media (min-width: 1024px) {
+  .rq-cta__rings {
+    display: block;
+    bottom: -330px;
+    left: -220px;
+  }
+
+  .rq-cta__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: center;
+  }
+
+  .rq-cta__lead {
+    margin-top: 24px;
+  }
+
+  .rq-cta__actions {
+    margin-top: 36px;
+  }
+
+  .rq-cta__frame {
+    width: calc(100% - 16px);
+    justify-self: end;
+    margin-right: 16px;
+  }
+
+  .rq-cta__photo {
+    aspect-ratio: 1 / 1;
+  }
+}
+</style>

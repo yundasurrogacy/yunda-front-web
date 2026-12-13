@@ -3,7 +3,7 @@
 Canonical page: https://www.yundasurrogacy.com/partner-ivf-clinics
 Intended parent hub: https://www.yundasurrogacy.com/intended-parents
 Process guide: https://www.yundasurrogacy.com/surrogacy-process
-Last updated: 2026-07-23
+Last updated: 2026-12-12
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary
@@ -30,6 +30,25 @@ Yunda can help families prepare questions about third-party reproduction experie
 - Support the transfer handoff: track non-medical readiness, legal-clearance communication, logistics, and outstanding confirmations while the clinic directs medical care.
 
 Yunda does not publish or imply a clinic ranking on this page. Each clinic confirms its own availability, services, requirements, fees, medical decisions, and reported outcomes.
+
+## IVF Clinics Yunda Surrogacy Works With
+
+Listed in alphabetical order; the order is not a ranking. Each clinic is independent and makes its own medical decisions.
+
+- California Fertility Clinic
+- CRHG
+- EFC (Ember Fertility Center)
+- GenPrime Fertility
+- HRC Fertility
+- LARC
+- Penn Fertility Care
+- RMA
+- RSA
+- RSC (Reproductive Science Center)
+- Shady Grove Fertility
+- Western Fertility Institute
+
+If intended parents already have a clinic that is not on this list, Yunda Surrogacy can coordinate with it when it accepts gestational-carrier cases and its current requirements can be met.
 
 ## Responsibility Boundaries
 

@@ -4,7 +4,7 @@
 准父母服务总览：https://www.yundasurrogacy.com/zh/intended-parents
 IVF 诊所协调：https://www.yundasurrogacy.com/zh/partner-ivf-clinics
 流程指南：https://www.yundasurrogacy.com/zh/surrogacy-process
-最后更新：2026-07-23
+最后更新：2026-12-12
 审阅：Kayla Luo（北美区副总裁）
 
 ## 摘要

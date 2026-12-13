@@ -1,457 +1,417 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-// Vue composables are auto-imported in Nuxt 3
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
-import { useScrollAnimation } from '~/composables/useScrollAnimation'
+import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
-useScrollAnimation()
+/**
+ * 2026-12-09：/benefit 并入本页（保留本页 URL、title、H1）。
+ * 2026-12-12：版式按指南页风格重做（共用 ipg- 类 + 本页 cp- 类），文案、链接、标题层级和结构化数据都不变。
+ * 不再使用 `public/images/pages/benefit/` 里的小图标（hero-feature、overview、benefit、timeline 共 19 张）；
+ * 仍在使用的图片：首图（AVIF + JPG，`public/images/pages/surrogate-compensation/`）和结尾合影（`public/images/pages/benefit/cta.jpg`）。
+ */
+const HERO_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.jpg 480w, /images/pages/surrogate-compensation/hero-clinic-768.jpg 768w, /images/pages/surrogate-compensation/hero-clinic-1080.jpg 1080w'
+const HERO_AVIF_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.avif 480w, /images/pages/surrogate-compensation/hero-clinic-768.avif 768w, /images/pages/surrogate-compensation/hero-clinic-1080.avif 1080w'
+// The variants are upright portrait files (rotation baked in, no EXIF orientation), so the w descriptors are true widths.
+// 2026-12-12：桌面端首图在右栏，约 420px 宽；窄屏时接近整屏宽。
+const HERO_SIZES = '(min-width: 1024px) 420px, 92vw'
+const PAGE_ASSETS = {
+  hero: '/images/pages/surrogate-compensation/hero-clinic-768.jpg',
+  cta: '/images/pages/benefit/cta.jpg',
+} as const
+
+// “本页你将了解”的五行各自对应的版块 id（顺序与 onPageItems 一致）
+const ON_PAGE_TARGETS = [
+  'payment-schedule',
+  'compensation-package',
+  'payment-timeline',
+  'protections',
+  'compensation-factors',
+] as const
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
-const isZh = computed(() => (locale.value || '').startsWith('zh'))
-const tt = (en: string, zh: string) => (isZh.value ? zh : en)
-
-const pageTitle = computed(() =>
-  tt(
-    'Surrogate Compensation in the U.S. | Pay & Benefits',
-    '美国代孕补偿 | 代孕妈妈能获得多少补偿？',
-  ),
-)
-const pageDescription = computed(() =>
-  tt(
-    'Understand how surrogate compensation is structured, which benefits and reimbursements may apply, how payment milestones are documented, and which family-side costs remain separate.',
-    '了解美国代孕妈妈的补偿金额、包含的福利，以及代孕付款时间表的运作方式，同时说明家庭的主要代孕成本。',
-  ),
-)
-
-useHead(() => ({
-  title: pageTitle.value,
-  meta: [
-    {
-      name: 'description',
-      content: pageDescription.value,
-    },
-  ],
-}))
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 
-const sections = computed(() => [
-  { id: 'overview', label: tt('Overview', '概览') },
-  { id: 'surrogate-pay', label: tt('Surrogate Pay', '代孕补偿') },
-  { id: 'compensation-factors', label: tt('Pay Factors', '影响因素') },
-  { id: 'payment-schedule', label: tt('Payment Schedule', '付款时间表') },
-  { id: 'cost-fees', label: tt('Cost & Fees', '费用与开支') },
-  { id: 'protections', label: tt('Insurance & Legal', '保险与法律') },
-  { id: 'timeline', label: tt('Process Timeline', '流程时间线') },
-  { id: 'faq', label: tt('FAQs', '常见问题') },
-])
-
-const activeSection = ref(sections.value[0].id)
-
-function scrollToSection(id: string) {
-  const element = document.getElementById(id)
-  if (element)
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+function avifSrc(src: string) {
+  return src.replace(/\.(png|jpe?g)$/i, '.avif')
 }
 
-function handleScroll() {
-  const offsets = sections.value.map((section) => {
-    const el = document.getElementById(section.id)
-    if (!el)
-      return { id: section.id, top: Number.POSITIVE_INFINITY }
-    const rect = el.getBoundingClientRect()
-    return { id: section.id, top: Math.abs(rect.top - 140) }
-  })
-  const closest = offsets.reduce((prev, current) => (current.top < prev.top ? current : prev))
-  activeSection.value = closest.id
+const translations = {
+  en: {
+    seoTitle: 'Surrogate Compensation in the U.S. | Pay & Benefits',
+    seoDescription: 'How surrogate compensation works in the U.S.: base pay, benefits and reimbursements, payment milestones, and which family-side costs stay separate.',
+    heroTitle: 'Surrogate Compensation in the U.S.: Pay, Benefits & FAQs',
+    heroImageAlt: 'Surrogate Compensation',
+    heroSubtitle: 'Surrogate compensation should feel clear and fair. On this page, we answer how much surrogates get paid in the U.S., what benefits are included, and how a simple surrogate payment schedule works.',
+    heroPayLabelLine1: '2026 base',
+    heroPayLabelLine2: 'compensation',
+    heroPayAmount: '$50,000',
+    features: [
+      'Clear and transparent pay structure',
+      'Supportive guidance from start to finish',
+      'Private, respectful conversations',
+    ],
+    primaryCta: 'View Compensation Details',
+    secondaryCta: 'Start Your Surrogate Application',
+    onPageTitle: 'On this page, you’ll learn',
+    onPageTitleLine1: 'On this page,',
+    onPageTitleLine2: 'you’ll learn',
+    onPageItems: [
+      'How surrogate compensation and reimbursements are separated',
+      'What benefits and support items may be included',
+      'When payment milestones and reimbursements are handled',
+      'How escrow and insurance fit into the process',
+      'Why California and other states can have different terms',
+    ],
+    trustUpdated: 'Last updated: December 11, 2026',
+    trustReviewedBy: 'Reviewed by Kayla Luo, Vice President, North America',
+    trustNote: 'This page explains surrogate compensation, benefits, payment timing, and escrow coordination. Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.',
+    trustSourceApply: 'Apply to be a surrogate',
+    trustSourceRequirements: 'Surrogate requirements',
+    trustSourceProtection: 'California protection guide',
+    trustSourceAsrm: 'ASRM carrier guidance',
+    overviewTitle: 'How Much Do Surrogates Make? Surrogate Pay & Compensation',
+    overviewIntro: 'Surrogate compensation includes more than one number. A complete pay package can include base compensation, allowances, approved reimbursements, medical event payments, and escrow-managed milestones.',
+    overviewIntro2: 'When people ask how much surrogates make, the best answer is total compensation plus conditions. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.',
+    overviewNote: 'This is an estimate for review, not a universal rate or guaranteed offer.',
+    overviewCards: [
+      { title: 'Base Compensation', amount: '$50,000', text: 'The 2026 customer estimate lists $50,000 in base compensation, paid under the written agreement.' },
+      { title: 'Monthly Allowance', amount: '$300 /month', text: 'The customer estimate lists a $300 monthly non-reimbursable allowance; timing follows the written agreement.' },
+      { title: 'Estimated Benefits Total', amount: '$11,000', text: 'The current 2026 customer estimate lists this as benefits/support beyond base compensation. Final items and amounts depend on the agreement.' },
+    ],
+    packageTitle: 'Surrogate Compensation Package: Base Pay, Monthly Allowance & Common Benefits',
+    packageIntro: 'These are current customer-estimate examples and common categories. The written agreement, approved items, actual costs, and applicable professional review control the final package.',
+    packageBenefits: [
+      { title: 'Embryo Transfer Stipend', subtitle: 'Per Transfer', amount: '$2,000' },
+      { title: 'Signing Bonus', subtitle: 'Upon Contract Signing', amount: '$1,000' },
+      { title: 'Injection Medication Stipend', subtitle: 'Per Cycle', amount: '$1,200' },
+      { title: 'Approved Reimbursements', subtitle: 'Travel, Childcare & Medical Items', amount: 'Case-specific' },
+      { title: 'Maternity Clothing Stipend', subtitle: 'During Pregnancy', amount: '$1,000' },
+      { title: 'Surrogate Health Support', subtitle: 'Wellness & Self-Care', amount: '$1,000' },
+      { title: 'Housekeeping / Cleaning Stipend', subtitle: 'During Pregnancy', amount: '$1,200' },
+    ],
+    addonsTitle: 'Bonuses and medical add-ons',
+    addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
+    factorsTitle: 'What Affects Your Surrogate Pay? Surrogate Compensation Factors',
+    factorsIntro: 'Surrogate pay changes by case. Your total surrogate compensation reflects experience, location, and medical needs. The full package also includes support for approved surrogacy expenses and a clear surrogate payment schedule. In short, paid surrogacy rewards time, health, and responsibility—not just miles traveled.',
+    regionLeadCa: 'Looking at pay in California? See',
+    regionLinkCa: 'surrogate pay in California',
+    regionLeadSoCal: '. In Southern California, see',
+    regionLinkSoCal: 'becoming a surrogate in Southern California',
+    regionTail: '.',
+    factors: [
+      { title: 'First-Time vs Repeat Surrogate Compensation', text: 'First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. Medical history, clinic clearance, location, insurance, matching circumstances, agreement terms, and case-specific events also matter. Compare the complete written package instead of one headline rate.' },
+      { title: 'Location, insurance, and legal setup', text: 'California and other states can differ in legal process, agreement review, clinic access, insurance fit, travel, local costs, and program requirements. Insurance professionals should review exclusions, deductibles, coinsurance, premiums, claims handling, and any supplemental or cash-pay plan. Independent counsel should explain the agreement and state-specific legal questions. A state label alone does not establish a universal compensation rate.' },
+      { title: 'Pregnancy details and medical factors', text: 'Pregnancy details and medical events can change which support or reimbursement items are relevant. Extra monitoring, procedures, surgical delivery, bed rest, approved travel, childcare, or lactation choices should be tied to the agreement and documented when required. Ask which items are compensation, which are reimbursements, and what approval or receipt rules apply.' },
+      { title: 'Agency support vs. going independent', text: 'An agency can coordinate matching, scheduling, communication, and documentation. An independent escrow or trust provider may release installments and approved reimbursements according to the written agreement. Compare the complete package, professional roles, payment controls, support scope, and review process rather than choosing a program from a highest-paying headline.' },
+    ],
+    scheduleTitle: 'Surrogate Payment Schedule: When Are Funds Available?',
+    scheduleIntro: 'Paid surrogacy should follow a written payment schedule. Intended parents may fund an independent third-party trust, which can release approved installments and reimbursements under the agreement. The provider’s release process and the case documents determine timing.',
+    scheduleNote: 'This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
+    scheduleCostLead: 'For family-side costs, see the',
+    scheduleCostLink: 'Surrogacy Cost Guide',
+    scheduleCostTail: '.',
+    scheduleCards: [
+      { title: 'Installments during pregnancy', text: 'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.' },
+      { title: 'Reimbursements and everyday expenses', text: 'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.', text2: 'Approved reimbursements should be tied to the written agreement and may require receipts, physician notes, travel records, or other documentation. The payment record should show the item, approval path, release date, and relationship to the agreement.' },
+    ],
+    protectionsTitle: 'Insurance, Escrow & Legal: Protecting Your Surrogate Pay',
+    protectionsIntro: 'Surrogate compensation is strongest when the protection system is clear. Insurance review, legal coordination, escrow funding, and written reimbursement rules help protect payment timing and reduce confusion during the journey.',
+    protections: [
+      { title: 'Insurance: design it to fit gestational surrogacy', paragraphs: ['Insurance fit is case-specific. An insurance professional should review the plan’s exclusions, deductibles, coinsurance, premiums, claims process, supplemental options, and cash-pay contingencies for the journey. A plan label or state location alone does not establish coverage.'] },
+      { title: 'Escrow: scheduled releases under the agreement', paragraphs: [
+        'A third-party escrow or trust provider may hold funds and release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, who provides statements, which releases require approval, receipts, or other documents, how changes or delays are handled, and when final accounting is provided.',
+        'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
+      ] },
+      { title: 'Legal: independent counsel and parentage orders', paragraphs: ['Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.'] },
+      { title: 'Why this structure builds trust', paragraphs: ['A clear protection process identifies the roles of the escrow provider, independent counsel, insurance professional, clinic, and agency. Each role has its own scope. Written payment and reimbursement rules make the journey easier to track without turning coordination into a guarantee of coverage or payment.'] },
+    ],
+    timelineTitle: 'Payment Timeline: Do Surrogates Get Paid Monthly and When Does Pay Start?',
+    timelineItems: [
+      { title: 'Agreement Becomes Effective', lines: ['The written agreement identifies any signing payment, allowance, and documentation requirements.'] },
+      { title: 'Medication, Monitoring & Transfer', lines: ['Any medication, monitoring, or transfer-related item follows the agreement and applicable approval process.'] },
+      { title: 'Pregnancy or Heartbeat Confirmation', lines: ['The written schedule may start or continue base-compensation installments after the stated pregnancy milestone.'] },
+      { title: 'Later Pregnancy Milestones', lines: ['Approved benefits, medical-event items, and reimbursements are handled according to the agreement, receipts, and professional documentation.'] },
+      { title: 'Delivery + Postpartum', lines: ['Remaining scheduled payments and approved reimbursements are completed through the independent escrow or trust process described in the agreement.'] },
+      { title: 'Final Accounting', lines: ['The provider reconciles releases, reimbursements, unused funds, and records according to the agreement.'] },
+    ],
+    timelineCta: 'BECOME A SURROGATE',
+    faqTitle: 'Surrogate Pay FAQ: Compensation, Benefits, Payment, Insurance, and State Differences',
+    faqItems: [
+      { q: 'Do surrogates get paid?', a: 'Yes. In most U.S. journeys, surrogates receive structured surrogate compensation and reimbursements. The terms are written into a legal agreement and paid on a set timeline.' },
+      { q: 'Do surrogates get paid, or is it a "salary"?', a: 'Surrogates are typically paid as compensation, not a traditional salary. That means payments follow milestones and agreed support items, rather than hourly wages.' },
+      { q: 'Can surrogates get paid monthly?', a: 'Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps.' },
+      { q: 'Do surrogates get paid if they miscarry?', a: 'It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early.' },
+      { q: 'How much do surrogates get paid?', a: 'Surrogate pay in the U.S. varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Current site materials use a $50,000 base compensation estimate plus an estimated $11,000 benefits/support package as review inputs for qualified candidates. Final terms depend on eligibility, independent review, the written agreement, and approved items.' },
+      { q: 'How much do surrogates make a year?', a: 'Surrogacy compensation is not guaranteed annual income because the timeline can span many months and varies by matching and clinic schedules. We usually explain expected totals over the journey instead.' },
+      { q: 'How much can I make as a surrogate?', a: 'It depends on whether you are first-time or experienced, your state, and your medical and insurance profile. It also depends on whether you qualify smoothly for screening and matching.' },
+      { q: 'What is the difference between surrogate compensation and reimbursement?', a: 'Compensation pays for the surrogate’s role, time, and pregnancy journey. Reimbursement repays an approved journey-related cost and may require receipts, a physician note, or other documentation. The agreement should identify the categories separately.' },
+      { q: 'How does insurance affect surrogate compensation and benefits?', a: 'Insurance review can affect which medical costs, premiums, deductibles, coinsurance, claims, or supplemental items need to be planned. An insurance professional should confirm the plan terms for the specific journey. A plan label alone does not establish coverage.' },
+      { q: 'How are California and other states different for surrogate pay?', a: 'State differences can affect legal process, agreement review, clinic access, insurance fit, local costs, travel, and program requirements. Compare the date, state, included items, variable costs, payment triggers, and written agreement.' },
+      { q: 'Is the $142,750 figure surrogate income?', a: 'No. The $142,750 figure is a 2026 intended-parent project planning estimate for a family-side budget. It is not surrogate income, base compensation, a benefits total, or a guaranteed payment.' },
+      { q: 'How do agencies manage the surrogate payment schedule?', a: 'Agencies usually manage surrogate payment schedules through a funded escrow or trust account. The agreement defines payment milestones, approved reimbursements, and timing. Escrow then releases funds according to the schedule, helping both the surrogate and intended parents track payments clearly.' },
+    ],
+    ctaTitle: 'Ready to Talk Through Compensation With Confidence?',
+    ctaBody: 'We’re here to answer your questions and walk you through every detail—so you always feel informed and supported.',
+    ctaButton: 'Start Your Surrogate Application',
+  },
+  zh: {
+    seoTitle: '美国代孕补偿 | 代孕妈妈能获得多少补偿？',
+    seoDescription: '了解代孕妈妈补偿的结构、可能适用的福利与报销、付款里程碑如何记录，以及哪些家庭侧费用另行计算。',
+    heroTitle: '美国代孕补偿：补偿、福利与常见问题',
+    heroImageAlt: '代孕补偿',
+    heroSubtitle: '代孕补偿应当清晰、公平。本页解答美国代孕补偿金额、包含的福利，以及简明的付款时间表。',
+    heroPayLabelLine1: '2026 年基础',
+    heroPayLabelLine2: '补偿预估',
+    heroPayAmount: '$50,000',
+    features: [
+      '清晰透明的报酬结构',
+      '从始至终的贴心引导',
+      '私密、尊重的沟通方式',
+    ],
+    primaryCta: '查看补偿详情',
+    secondaryCta: '开始代孕申请',
+    onPageTitle: '本页你将了解',
+    onPageTitleLine1: '本页',
+    onPageTitleLine2: '你将了解',
+    onPageItems: [
+      '代孕补偿与报销如何区分',
+      '方案可能包含哪些福利与支持',
+      '付款里程碑与报销何时处理',
+      '托管和保险如何参与流程',
+      '加州与其他州为什么可能不同',
+    ],
+    trustUpdated: '最后更新：2026年12月11日',
+    trustReviewedBy: 'Kayla Luo（北美区副总裁）审阅',
+    trustNote: '本页说明代孕补偿、福利、付款时间与托管协调。实际补偿取决于资格、协议条款、医疗事件、获批报销与项目要求。',
+    trustSourceApply: '申请成为代孕妈妈',
+    trustSourceRequirements: '代孕妈妈资格',
+    trustSourceProtection: '加州代孕保护指南',
+    trustSourceAsrm: 'ASRM 妊娠载体指南',
+    overviewTitle: '代孕妈妈能获得多少补偿？',
+    overviewIntro: '代孕补偿不只是一个数字。完整补偿方案可能包括基础补偿、津贴、获批报销、医疗事件补偿，以及由托管管理的付款里程碑。',
+    overviewIntro2: '当人们询问代孕妈妈能获得多少补偿时，最准确的答案是总补偿加条件说明。最终收入取决于资格、协议条款、保险、匹配情况、医疗事件和获批费用。',
+    overviewNote: '这是审核用预估，不是普遍标准或保证报价。',
+    overviewCards: [
+      { title: '基础补偿', amount: '$50,000', text: '2026 年客户费用说明列明基础补偿为 $50,000，按书面协议执行。' },
+      { title: '月度津贴', amount: '$300 /月', text: '客户费用说明列明月度非实报销津贴 $300，发放时间以书面协议为准。' },
+      { title: '福利预计总额', amount: '$11,000', text: '当前 2026 年客户费用预估列为基础补偿之外的福利/支持参考，最终项目和金额以协议为准。' },
+    ],
+    packageTitle: '代孕补偿方案：基础报酬、月度津贴与常见福利',
+    packageIntro: '以下是当前客户费用预估中的示例和常见类别。最终方案受书面协议、获批项目、实际费用和相关专业审核约束。',
+    packageBenefits: [
+      { title: '胚胎移植津贴', subtitle: '每次移植', amount: '$2,000' },
+      { title: '签约奖金', subtitle: '合同签署后', amount: '$1,000' },
+      { title: '注射用药津贴', subtitle: '每个周期', amount: '$1,200' },
+      { title: '获批报销', subtitle: '出行、托育与医疗项目', amount: '按个案确定' },
+      { title: '孕期服装津贴', subtitle: '孕期期间', amount: '$1,000' },
+      { title: '代孕健康支持', subtitle: '身心照护', amount: '$1,000' },
+      { title: '家政/清洁津贴', subtitle: '孕期期间', amount: '$1,200' },
+    ],
+    addonsTitle: '奖金与医疗附加项',
+    addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
+    factorsTitle: '哪些因素影响补偿？代孕补偿因素',
+    factorsIntro: '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。',
+    regionLeadCa: '想了解加州的补偿？请看',
+    regionLinkCa: '加州代孕妈妈补偿',
+    regionLeadSoCal: '。在南加州，请看',
+    regionLinkSoCal: '成为南加州代孕妈妈',
+    regionTail: '。',
+    factors: [
+      { title: '首次与重复代孕补偿', text: '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个表面金额。' },
+      { title: '地区、保险与法律配置', text: '加州与其他州可能在法律流程、协议审核、诊所资源、保险适配、出行、当地费用和项目要求上存在差异。保险专业人士应审查除外责任、自付额、共保、保费、理赔和补充或现金支付方案。独立律师应说明协议和州别法律问题。州别本身不能确定统一补偿标准。' },
+      { title: '妊娠细节与医疗因素', text: '妊娠情况和医疗事件可能影响哪些支持或报销项目适用。额外监测、医疗操作、手术分娩、卧床、获批出行、托育或泌乳选择，应与协议对应，并在需要时留存材料。应确认哪些属于补偿、哪些属于报销，以及适用什么审批或票据规则。' },
+      { title: '机构支持 vs 独立进行', text: '机构可以协调匹配、时间线、沟通与文件。独立托管或信托机构可依据书面协议发放分期补偿和获批报销。应比较完整方案、专业人员职责、支付控制、支持范围和审核流程，不要只根据“最高补偿”标题选择项目。' },
+    ],
+    scheduleTitle: '代孕付款时间表：资金何时到位？',
+    scheduleIntro: '有偿代孕应遵循书面的付款时间表。意向父母可向独立的第三方信托入账，由其依据协议发放获批的分期款项和报销。发放时间取决于托管机构的流程和个案文件。',
+    scheduleNote: '本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
+    scheduleCostLead: '家庭侧费用见',
+    scheduleCostLink: '代孕费用指南',
+    scheduleCostTail: '。',
+    scheduleCards: [
+      { title: '孕期分期发放', text: '达到协议规定的里程碑和材料要求后，可发放获批的分期款项。诊所确认医疗节点，托管或信托机构按自身流程办理发放。应事先确认付款延迟或个案情况变化时该联系谁。' },
+      { title: '报销与日常费用', text: '获批的旅程费用（如必要就诊期间的托育、医生要求的卧床支持、监测相关出行）可按协议要求的材料提交。应确认哪些项目需要事先批准、票据或医疗证明。', text2: '获批报销应与书面协议对应，并可能需要票据、医生证明、出行记录或其他材料。支付记录应显示项目、审批路径、发放日期及其与协议的关系。' },
+    ],
+    protectionsTitle: '保险、托管与法律：保护你的补偿',
+    protectionsIntro: '当保障体系清晰时，代孕补偿才更可靠。保险审查、法律协调、托管入账和书面报销规则有助于保护付款时间，并减少旅程中的不确定。',
+    protections: [
+      { title: '保险：为妊娠代孕量身设计', paragraphs: ['保险适配取决于个案。保险专业人士应针对旅程审查保单除外责任、自付额、共保、保费、理赔流程、补充方案和现金支付预案。保单名称或所在州本身不能证明已获得覆盖。'] },
+      { title: '托管：按协议里程碑发放', paragraphs: [
+        '第三方托管或信托机构可按协议规定的里程碑保管资金，并发放分期和获批报销。应确认谁持有资金、谁提供账单、哪些发放需要审批、票据或其他材料，变化或延迟如何处理，以及何时提供最终结算。',
+        '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy（孕达代孕）在支持范围内协调沟通和个案文件。',
+      ] },
+      { title: '法律：独立律师与亲权裁定', paragraphs: ['各方都应有独立律师。律师负责解释并起草协议、处理州别相关的亲权问题，并确定个案所需文件。Yunda Surrogacy（孕达代孕）围绕法律工作协调信息和时间安排，法律意见和法律步骤由律师提供并确认。'] },
+      { title: '为什么这种结构能建立信任', paragraphs: ['清晰的保障流程应明确托管机构、独立律师、保险专业人士、诊所和机构各自的职责范围。书面的付款和报销规则有助于追踪旅程，但协调服务不等于保障或付款承诺。'] },
+    ],
+    timelineTitle: '付款时间线：代孕妈妈是否按月领取报酬？何时开始发放？',
+    timelineItems: [
+      { title: '协议生效', lines: ['书面协议明确签约付款、津贴和材料要求。'] },
+      { title: '用药、监测与移植', lines: ['任何用药、监测或移植相关项目都按协议和相应获批流程处理。'] },
+      { title: '确认妊娠或胎心', lines: ['书面付款时间表可能在规定的妊娠节点后开始或继续发放基础补偿分期。'] },
+      { title: '孕期后续里程碑', lines: ['福利、医疗事件项目和报销按协议、票据及专业材料处理。'] },
+      { title: '分娩 + 产后', lines: ['剩余计划付款与获批报销按协议中说明的独立托管或信托流程完成。'] },
+      { title: '最终结算', lines: ['托管方按协议核对发放、报销、未使用资金与支付记录。'] },
+    ],
+    timelineCta: '成为代孕妈妈',
+    faqTitle: '代孕补偿 FAQ：补偿、福利、付款、保险与州别差异',
+    faqItems: [
+      { q: '代孕妈妈会获得补偿吗？', a: '会。在美国大多数代孕项目中，代孕妈妈会获得结构化补偿与报销。条款会写入法律协议，并按明确时间线执行发放。' },
+      { q: '代孕妈妈获得的是“工资”吗？', a: '通常不是传统工资，而是补偿方案。也就是说，付款依据里程碑和约定支持项目执行，而不是按小时计薪。' },
+      { q: '代孕补偿可以按月发放吗？', a: '多数情况下可以。很多项目采用里程碑付款机制，基础补偿通常在关键妊娠确认后按月分期发放。' },
+      { q: '如果发生流产，代孕妈妈还能拿到补偿吗？', a: '取决于妊娠阶段和合同条款。很多协议会明确已产生补偿如何处理，以及妊娠提前结束时的发放规则。' },
+      { q: '代孕妈妈一般能拿多少补偿？', a: '美国代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而变化。Yunda Surrogacy（孕达代孕）为符合条件的代孕妈妈候选人说明 $50,000 基础补偿与预估 $11,000 福利支持方案，但最终金额取决于资格、协议审核和获批项目。' },
+      { q: '代孕妈妈一年能赚多少？', a: '代孕补偿通常不是“固定年收入”，因为时间线会跨越多个月，且受匹配和诊所排期影响。更建议看整段旅程的预计总额。' },
+      { q: '我作为代孕妈妈大概能拿多少？', a: '取决于你是首次还是有经验代孕、所在州、以及医疗和保险档案情况，也与是否顺利通过筛查和匹配有关。' },
+      { q: '代孕补偿与可报销费用有什么区别？', a: '补偿是对代孕妈妈角色、时间和孕程的支付。报销是对与旅程相关的获批支出的返还，可能需要票据、医生证明或其他材料。协议应在移植前分别列明两类项目。' },
+      { q: '保险会如何影响代孕补偿和福利？', a: '保险审查可能影响医疗费用、保费、自付额、共保、理赔和补充保障的规划。具体旅程应由保险专业人士确认计划条款，保单名称本身不等于已确认覆盖。' },
+      { q: '加州和其他州的代孕补偿为什么可能不同？', a: '州别可能影响法律流程、协议审核、诊所资源、保险适配、当地费用、出行和项目要求。应比较日期、州别、包含项目、可变费用、付款节点和书面协议。' },
+      { q: '$142,750 是代孕妈妈的收入吗？', a: '不是。$142,750 是 2026 年准父母项目规划估算，用于家庭侧预算，不是代孕妈妈收入、基础补偿、福利总额或保证付款。' },
+      { q: '机构如何管理代孕付款时间表？', a: '机构通常通过已注资的托管或信托账户管理代孕付款时间表。协议会定义付款里程碑、获批报销和时间节点。托管账户再按时间表发放资金，帮助代孕妈妈和意向父母清楚追踪付款。' },
+    ],
+    ctaTitle: '准备好安心了解补偿细节了吗？',
+    ctaBody: '我们随时解答你的疑问，陪你理清每一步，让你始终感到被支持与尊重。',
+    ctaButton: '开始代孕申请',
+  },
 }
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true })
-  handleScroll()
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
-
-const payAccordions = computed(() => [
+const c = computed(() => translations[locale.value as 'en' | 'zh'] || translations.en)
+const relatedGuides = computed(() => [
   {
-    id: 'bonuses',
-    title: tt('Bonuses and medical add-ons', '奖金与医疗附加项'),
-    paragraphs: [
-      tt(
-        'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
-        '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
-      ),
-    ],
+    to: '/surrogate-requirements',
+    title: locale.value === 'zh' ? '确认是否符合资格' : 'Check If You Qualify',
+    description: locale.value === 'zh'
+      ? '查看代孕妈妈候选人的健康、孕产史、生活方式和筛查要求。'
+      : 'Review health, pregnancy history, lifestyle, and screening requirements for surrogate candidates.',
+    image: '/images/pages/surrogate-requirements/requirements-overview.jpg',
   },
   {
-    id: 'payments',
-    title: tt('How and when you receive payment', '如何与何时收到补偿'),
-    paragraphs: [
-      tt(
-        'A surrogate payment schedule should be written as milestones. It may address contract effectiveness, medication or transfer steps, pregnancy or heartbeat confirmation, later pregnancy milestones, delivery, postpartum items, and final accounting. An independent escrow or trust provider may release approved payments and reimbursements according to the agreement and submitted documentation. This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
-        '代孕付款时间表应以里程碑写入协议，可能涉及合同生效、用药或移植、确认妊娠或胎心、孕期后续节点、分娩、产后项目和最终结算。独立托管或信托机构可依据协议和提交材料发放获批补偿与报销。本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
-      ),
-      tt(
-        'For trust administration, independent third-party providers manage the account according to the written agreement so approved payments and reimbursements remain documented.',
-        '托管由独立第三方机构依据书面协议管理，确保获批补偿与报销有记录可核对。',
-      ),
-    ],
-  },
-])
-
-const expandedPay = ref<Record<string, boolean>>({
-  [payAccordions.value[0].id]: true,
-})
-
-function togglePay(id: string) {
-  expandedPay.value = {
-    ...expandedPay.value,
-    [id]: !expandedPay.value[id],
-  }
-}
-
-const compensationCards = computed(() => [
-  { label: tt('Clothing Allowance', '服装补贴'), value: tt('Estimate example', '预估示例'), icon: 'lucide:shirt' },
-  { label: tt('Monthly Allowance', '月度津贴'), value: tt('Agreement-based', '以协议为准'), icon: 'radix-icons:calendar' },
-  { label: tt('Childcare Support', '托育支持'), value: tt('Approved, case-specific', '获批后按个案确定'), icon: 'radix-icons:heart-filled' },
-  { label: tt('Early Pregnancy / Transfer Bundle', '早期妊娠/移植补贴'), value: tt('Agreement-based', '以协议为准'), icon: 'radix-icons:star-filled' },
-])
-
-const compensationFactors = computed(() => [
-  {
-    number: '1',
-    title: tt('First-Time vs Repeat Surrogate Compensation', '首次与重复代孕补偿'),
-    content: [
-      tt(
-        'First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. Medical history, clinic clearance, location, insurance, matching circumstances, agreement terms, and case-specific events also matter. Compare the complete written package instead of one headline rate.',
-        '首次和重复代孕妈妈可能适用不同项目条款，但经验本身不会单独决定最终方案。医疗记录、诊所清关、所在地区、保险、匹配情况、协议条款和个案事件也会影响安排。应比较完整的书面方案，而不是只看一个 headline 金额。',
-      ),
-    ],
+    to: '/journey',
+    title: locale.value === 'zh' ? '了解代孕旅程' : 'Understand the Journey',
+    description: locale.value === 'zh'
+      ? '了解补偿节点如何衔接申请、筛查、匹配、孕期和分娩。'
+      : 'See how compensation milestones fit into application, screening, matching, pregnancy, and delivery.',
+    image: '/images/pages/journey/hero.jpg',
   },
   {
-    number: '2',
-    title: tt('Location, insurance, and legal setup', '地区、保险与法律配置'),
-    content: [
-      tt(
-        'California and other states can differ in legal process, agreement review, clinic access, insurance fit, travel, local costs, and program requirements. Insurance professionals should review exclusions, deductibles, coinsurance, premiums, claims handling, and any supplemental or cash-pay plan. Independent counsel should explain the agreement and state-specific legal questions. A state label alone does not establish a universal compensation rate.',
-        '加州与其他州可能在法律流程、协议审核、诊所资源、保险适配、出行、当地费用和项目要求上存在差异。保险专业人士应审查除外责任、自付额、共保、保费、理赔和补充或现金支付方案。独立律师应说明协议和州别法律问题。州别本身不能确定统一补偿标准。',
-      ),
-    ],
+    to: '/screening',
+    title: locale.value === 'zh' ? '准备筛查流程' : 'Prepare for Screening',
+    description: locale.value === 'zh'
+      ? '了解医疗、心理、背景和病历审核如何衔接。'
+      : 'Learn how medical, psychological, background, and records review fit together.',
+    image: '/images/pages/screening/hero.jpg',
+  },
+  // 2026-12-11：补三篇本主题文章（规格第 6 节），两种语言的文章都已上线
+  {
+    to: '/blog/Average-Compensation-Surrogacy-Cost-in-California',
+    title: locale.value === 'zh' ? '加州代孕费用与平均补偿' : 'Surrogate Cost and Average Compensation in California',
+    description: locale.value === 'zh'
+      ? '加州代孕的常见费用，以及代孕妈妈补偿在其中的位置。'
+      : 'Typical California surrogacy costs and how surrogate compensation fits into them.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761716620530-82fdj9.webp',
+    date: locale.value === 'zh' ? '2025年10月29日' : 'October 29, 2025',
   },
   {
-    number: '3',
-    title: tt('Pregnancy details and medical factors', '妊娠细节与医疗因素'),
-    content: [
-      tt(
-        'Pregnancy details and medical events can change which support or reimbursement items are relevant. Extra monitoring, procedures, surgical delivery, bed rest, approved travel, childcare, or lactation choices should be tied to the agreement and documented when required. Ask which items are compensation, which are reimbursements, and what approval or receipt rules apply.',
-        '妊娠情况和医疗事件可能影响哪些支持或报销项目适用。额外监测、医疗操作、手术分娩、卧床、获批出行、托育或泌乳选择，应与协议对应，并在需要时留存材料。应确认哪些属于补偿、哪些属于报销，以及适用什么审批或票据规则。',
-      ),
-    ],
+    to: '/blog/First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared',
+    title: locale.value === 'zh' ? '首次与有经验代孕妈妈的补偿比较' : 'First-Time vs. Experienced Surrogate Pay',
+    description: locale.value === 'zh'
+      ? '经验、病史和书面协议如何影响补偿方案。'
+      : 'How experience, medical history and the written agreement shape a compensation package.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761377387541-apezqc.jpg',
+    date: locale.value === 'zh' ? '2025年10月25日' : 'October 25, 2025',
   },
   {
-    number: '4',
-    title: tt('Agency support vs. going independent', '机构支持 vs 独立进行'),
-    content: [
-      tt(
-        'An agency can coordinate matching, scheduling, communication, and documentation. An independent escrow or trust provider may release installments and approved reimbursements according to the written agreement. Compare the complete package, professional roles, payment controls, support scope, and review process rather than choosing a program from a highest-paying headline.',
-        '机构可以协调匹配、时间线、沟通与文件。独立托管或信托机构可依据书面协议发放分期补偿和获批报销。应比较完整方案、专业人员职责、支付控制、支持范围和审核流程，不要只根据“最高补偿”标题选择项目。',
-      ),
-    ],
+    to: '/blog/Surrogate-Payment-Schedule-and-Surrogate-Payment-Structure-in-California',
+    title: locale.value === 'zh' ? '加州代孕付款时间表' : 'Surrogate Payment Schedule in California',
+    description: locale.value === 'zh'
+      ? '加州代孕过程中各笔款项的支付时间，以及时间表如何确定。'
+      : 'When payments are made during a California surrogacy journey and how the schedule is set.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1763691586548-zl2okp.webp',
+    date: locale.value === 'zh' ? '2025年11月21日' : 'November 21, 2025',
   },
 ])
+const pagePath = '/surrogate-compensation'
 
-const scheduleHighlights = computed(() => [
-  {
-    title: tt('How agencies manage surrogate payment schedules', '机构如何管理代孕付款时间表'),
-    body: tt(
-      'A funded third-party escrow or trust provider may track milestones, release approved payments, and record reimbursements under the written agreement. Yunda Surrogacy can coordinate communication and documentation, while the provider controls its own account administration.',
-      '机构通过第三方托管账户管理付款时间表。托管记录每个里程碑、按时发放补偿并记录报销，使支付清晰、便于核对。',
-    ),
-    icon: 'lucide:calendar-check',
-  },
-  {
-    title: tt('Funding milestones', '入账里程碑'),
-    body: tt(
-      'A family-side funding plan may use stages such as contract effectiveness, medical clearance, and pregnancy or heartbeat confirmation. The exact triggers, reserve requirements, and reconciliation rules come from the written agreement and the independent provider’s scope.',
-      '家庭分阶段向托管账户入账：签约后、医疗清关后、心跳确认后。账户保留最低余额用于后续里程碑，确保分期及时发放。',
-    ),
-    icon: 'lucide:coins',
-  },
-  {
-    title: tt('Installments during pregnancy', '孕期分期发放'),
-    body: tt(
-      'Approved installments may be released after the agreement’s milestone and documentation requirements are met. Clinics confirm medical milestones, and the escrow or trust provider applies its own release process. Ask who to contact when a payment is delayed or a case fact changes.',
-      '随着流程推进，托管按里程碑发放补偿。医生确认移植、血检、心跳等关键节点后，托管按计划支付，无需追款。',
-    ),
-    icon: 'lucide:receipt',
-  },
-  {
-    title: tt('Reimbursements and everyday expenses', '报销与日常费用'),
-    body: tt(
-      'Approved journey expenses, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, may be submitted with the documentation required by the agreement. Ask which items require prior approval, receipts, or medical confirmation.',
-      '获批的代孕费用（如就诊托育、医生要求的卧床支持、监测出行）通过托管报销并附票据。规则清晰、材料简单、发放可追踪。',
-    ),
-    icon: 'lucide:shield-check',
-  },
-  {
-    title: tt('Independent escrow partners', '独立托管合作方'),
-    body: tt(
-      'Independent third-party providers may support trust administration and insurance coordination. The provider, scope, and payment controls depend on the written agreement and case requirements.',
-      '独立第三方机构可支持托管与保险协调，具体机构、服务范围和资金控制方式以书面协议及个案要求为准。',
-    ),
-    icon: 'lucide:clipboard-list',
-  },
-  {
-    title: tt('Final accounting', '最终结算'),
-    body: tt(
-      'After delivery, the team closes the books. The trust reconciles all installments and reimbursements. Any unused funds return to the family per the agreement, and your file shows a full payment history.',
-      '分娩后完成结算，托管核对所有分期与报销。未使用资金按协议返还家庭，你的档案记录完整支付历史。',
-    ),
-    icon: 'lucide:file-check-2',
-  },
+const schemaCompensationItems = computed(() => [
+  ...c.value.timelineItems.map((item, index) => ({
+    position: index + 1,
+    name: item.title,
+    description: item.lines.join(' '),
+    url: pagePath,
+  })),
+  ...c.value.packageBenefits.map((item, index) => ({
+    position: c.value.timelineItems.length + index + 1,
+    name: item.title,
+    description: `${item.amount} ${item.subtitle}`.trim(),
+    url: pagePath,
+  })),
 ])
-
-const packageCoverage = computed(() => [
-  tt(
-    'The planning package may identify agency coordination, surrogate compensation, trust administration, independent legal counsel, insurance review, and case-specific benefits or reimbursements. It should also identify which items are estimates, which are paid as incurred, which require approval, and which are administered by an independent provider. Yunda Surrogacy coordinates information within its support role.',
-    '规划方案可能列出机构协调、代孕补偿、托管管理、独立律师、保险审查以及个案福利或报销，也应说明哪些是预估、哪些按实际发生支付、哪些需要审批，以及哪些由独立机构管理。Yunda Surrogacy在支持范围内协调信息。',
-  ),
-])
-
-const packageExclusions = computed(() => [
-  tt(
-    'Your package does not include IVF clinic fees or newborn hospital charges. These items sit outside the agency package and depend on clinic and hospital billing. We call this out in writing to keep the cost of using a surrogate transparent.',
-    '方案不包含 IVF 诊所费用与新生儿医院费用，这些由诊所与医院另行计费。我们会书面说明，确保费用透明。',
-  ),
-])
-
-const insurancePoints = computed(() => [
-  tt(
-    'An insurance professional should review whether an existing plan can be used for the specific gestational-surrogacy journey. Review exclusions, deductibles, coinsurance, premiums, claims handling, supplemental coverage, and cash-pay contingencies before relying on a plan. Yunda Surrogacy can coordinate information and communication, but the plan terms and professional review control.',
-    '保险专业人士应审查现有计划是否适用于具体妊娠代孕旅程，并在依赖保单前确认除外责任、自付额、共保、保费、理赔、补充保障和现金支付预案。Yunda Surrogacy可以协调信息和沟通，但最终以保单条款和专业审核为准。',
-  ),
-  tt(
-    'An independent escrow or trust provider may hold funds and release approved installments or reimbursements after the milestones and documentation stated in the agreement. Ask who provides statements, which releases require approval or receipts, how changes are handled, and how final accounting is completed.',
-    '独立托管或信托机构可依据协议规定的里程碑和材料要求保管资金并发放获批分期或报销。应确认谁提供账单、哪些发放需要审批或票据、流程变化如何处理，以及如何完成最终结算。',
-  ),
-  tt(
-    'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
-    '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy在支持范围内协调沟通和个案文件。',
-  ),
-])
-
-const protectionSections = computed(() => [
-  {
-    title: tt('Insurance: design it to fit gestational surrogacy', '保险：为妊娠代孕量身设计'),
-    content: [
-      tt(
-        'Insurance fit is case-specific. An insurance professional should review the plan’s exclusions, deductibles, coinsurance, premiums, claims process, supplemental options, and cash-pay contingencies for the journey. A plan label or state location alone does not establish coverage.',
-        '保险适配取决于个案。保险专业人士应针对旅程审查保单除外责任、自付额、共保、保费、理赔流程、补充方案和现金支付预案。保单名称或所在州本身不能证明已获得覆盖。',
-      ),
-    ],
-  },
-  {
-    title: tt('Escrow: fund once, pay on schedule', '托管：一次入账，按时发放'),
-    content: [
-      tt(
-        'A third-party escrow or trust provider may release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, which releases require documents, how changes or delays are handled, and when final accounting is provided.',
-        '第三方托管或信托机构可按协议规定的里程碑发放分期和获批报销。应确认谁持有资金、哪些发放需要材料、变化或延迟如何处理，以及何时提供最终结算。',
-      ),
-    ],
-  },
-  {
-    title: tt('Legal: independent counsel and parentage orders', '法律：独立律师与亲权裁定'),
-    content: [
-      tt(
-        'Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.',
-        '双方均有专属律师，负责合同、保险条款与风险条款的起草与审核。产前完成亲权裁定，使医院可在出生证明上列示意向父母。清晰合同保护补偿、明确费用并确保合规。',
-      ),
-    ],
-  },
-  {
-    title: tt('Reimbursements and documentation', '报销与文件管理'),
-    content: [
-      tt(
-        'Approved reimbursements should be tied to the written agreement and may require receipts, physician notes, travel records, or other documentation. The payment record should show the item, approval path, release date, and relationship to the agreement.',
-        '获批报销应与书面协议对应，并可能需要票据、医生证明、出行记录或其他材料。支付记录应显示项目、审批路径、发放日期及其与协议的关系。',
-      ),
-    ],
-  },
-  {
-    title: tt('Why this structure builds trust', '为什么这种结构能建立信任'),
-    content: [
-      tt(
-        'A clear protection process identifies the roles of the escrow provider, independent counsel, insurance professional, clinic, and agency. Each role has its own scope. Written payment and reimbursement rules make the journey easier to track without turning coordination into a guarantee of coverage or payment.',
-        '清晰的保障流程应明确托管机构、独立律师、保险专业人士、诊所和机构各自的职责范围。书面的付款和报销规则有助于追踪旅程，但协调服务不等于保障或付款承诺。',
-      ),
-    ],
-  },
-])
-
-const processSteps = computed(() => [
-  {
-    title: tt('Step 1 — Consultation & Early Planning', '步骤 1 — 咨询与前期规划'),
-    description: tt(
-      'Start with a brief consultation and a matching form. Set goals, clinics, and timing. We map the calendar and answer surrogacy process cost questions up front.',
-      '从简短咨询和匹配表开始，确定目标、诊所与时间线。我们绘制日程并提前回答费用问题。',
-    ),
-  },
-  {
-    title: tt('Step 2 — Matching & Trust Setup', '步骤 2 — 匹配与托管设置'),
-    description: tt(
-      'After eligibility and matching reviews, the parties can discuss a potential match. If the match proceeds, the written agreement identifies funding, escrow, payment milestones, and approved expenses. Yunda Surrogacy coordinates communication and case records within its agreed scope.',
-      '我们提供合格资料并安排沟通。确认匹配后，家庭开设第三方托管并入账首个里程碑，后续用于分期补偿与报销。',
-    ),
-  },
-  {
-    title: tt('Step 3 — Legal & Contracts', '步骤 3 — 法律与合同'),
-    description: tt(
-      'Independent lawyers draft and review the agreement and address any applicable pre-birth parentage process. Counsel confirms the legal documents and timing for the individual case. Yunda Surrogacy supports coordination and document flow without giving legal advice.',
-      '独立律师起草并审核合同，同时规划产前亲权裁定，确保医院在分娩时列示意向父母。清晰合同保护补偿并确保合规。',
-    ),
-  },
-  {
-    title: tt('Step 4 — Medical Prep & Transfer', '步骤 4 — 医疗准备与移植'),
-    description: tt(
-      'The clinic clears medicals and starts the pre-transfer protocol. You complete monitoring, then proceed to embryo transfer and enter pregnancy. We coordinate schedules with the clinic and keep the plan simple.',
-      '诊所完成医疗清关并启动移植前流程，你完成监测后进行胚胎移植进入妊娠。我们与诊所协调排期，流程简洁。',
-    ),
-  },
-  {
-    title: tt('Step 5 — Pregnancy Milestones & Installments', '步骤 5 — 孕期里程碑与分期发放'),
-    description: tt(
-      'The clinic confirms medical milestones such as pregnancy labs and a heartbeat scan. Approved payment or reimbursement steps then follow the written agreement and escrow process. Communication frequency, appointment coordination, and document support depend on the agreed case scope.',
-      '诊所通过化验与心跳确认妊娠，后续付款或报销步骤以书面协议和托管流程为准。沟通频率、就诊协调和文件支持取决于约定范围。',
-    ),
-  },
-  {
-    title: tt('Step 6 — Birth, Parentage, and Postpartum Support', '步骤 6 — 分娩、亲权与产后支持'),
-    description: tt(
-      'Legal counsel handles applicable parentage steps and confirms the documents and timing for the individual case. The clinic, hospital, attorneys, and family coordinate the required records. Yunda Surrogacy can help organize communication and administrative follow-up within the agreed scope.',
-      '独立律师负责适用的亲权步骤，并确认个案所需文件和时间。诊所、医院、律师与家庭协调所需记录，Yunda Surrogacy可在约定范围内协助沟通和行政跟进。',
-    ),
-  },
-])
-
-const faqQuestions = computed(() => [
-  {
-    question: tt('How do agencies manage the surrogate payment schedule?', '机构如何管理代孕付款时间表？'),
-    answer: tt(
-      'Agencies usually manage surrogate payment schedules through a funded escrow or trust account. The agreement defines payment milestones, approved reimbursements, and timing. Escrow then releases funds according to the schedule, helping both the surrogate and intended parents track payments clearly.',
-      '机构通常通过已注资的托管或信托账户管理代孕付款时间表。协议会定义付款里程碑、获批报销和时间节点。托管账户再按时间表发放资金，帮助代孕妈妈和意向父母清楚追踪付款。',
-    ),
-  },
-  {
-    question: tt('How much do surrogates get paid in the U.S.?', '美国代孕妈妈一般能获得多少补偿？'),
-    answer: tt(
-      'Surrogate pay in the U.S. varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Current site materials use a $50,000 base compensation estimate plus an estimated $11,000 benefits/support package as review inputs for qualified candidates. Final terms depend on eligibility, independent review, the written agreement, and approved items.',
-      '美国代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而变化。孕达为符合条件的代孕妈妈候选人说明 $50,000 基础补偿与预估 $11,000 福利支持方案，但最终金额取决于资格、协议审核和获批项目。',
-    ),
-  },
-  {
-    question: tt('what counts as surrogate compensation vs reimbursable expenses?', '代孕补偿与可报销费用的区别是什么？'),
-    answer: tt(
-      'Surrogate compensation is payment for the surrogate’s role, time, and pregnancy journey. Reimbursable expenses are approved costs connected to the journey, such as travel, childcare, maternity clothing, medical co-pays, or lost wages. The agreement should define both categories before transfer.',
-      '代孕补偿是对代孕妈妈角色、时间和孕程的支付。可报销费用是与流程相关的获批支出，例如出行、托育、孕期服装、医疗自付或误工。两类项目都应在移植前由协议明确。',
-    ),
-  },
-  {
-    question: tt('What affects surrogate pay—experience, location, or medical factors?', '哪些因素会影响代孕补偿？'),
-    answer: tt(
-      'Surrogate pay can be affected by prior surrogacy experience, location, insurance, agreement terms, and medical events such as twins, C-section, bed rest, procedures, or approved travel. These items should be documented in the compensation package and escrow payment schedule.',
-      '代孕补偿可能受既往代孕经验、所在地、保险、协议条款，以及双胎、剖宫产、卧床、医疗操作或获批出行等因素影响。这些项目应写入补偿方案和托管付款时间表。',
-    ),
-  },
-  {
-    question: tt('What is the total surrogacy cost for intended parents, including agency fees?', '意向父母的总代孕成本是多少（含机构费）？'),
-    answer: tt(
-      'Total surrogacy cost for intended parents depends on agency services, surrogate compensation, IVF clinic fees, legal work, insurance, escrow, and case-specific medical or pregnancy items. Intended parents should compare estimates by scope, because IVF and newborn medical care may be separate.',
-      '意向父母的总代孕成本取决于机构服务、代孕补偿、IVF 诊所费用、法律、保险、托管以及个案医疗或孕期项目。准父母应按服务范围比较报价，因为 IVF 和新生儿医疗费用可能单独计算。',
-    ),
-  },
-])
-
-const expandedFaq = ref<Record<string, boolean>>({})
-
-function toggleFaq(question: string) {
-  expandedFaq.value = {
-    ...expandedFaq.value,
-    [question]: !expandedFaq.value[question],
-  }
-}
-
-const surrogateCompensationItemNames = [
-  'Consultation & Early Planning',
-  'Matching & Trust Setup',
-  'Legal & Contracts',
-  'Medical Prep & Transfer',
-  'Pregnancy Milestones & Installments',
-  'Birth, Parentage, and Postpartum Support',
-]
 
 const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
-  path: '/surrogate-compensation',
-  name: 'Surrogate Compensation in the U.S. | Pay, Benefits & FAQs',
-  description: pageDescription.value,
+  path: pagePath,
+  name: c.value.heroTitle,
+  description: c.value.seoDescription,
   about: 'Gestational carrier compensation, benefits, escrow, and payment schedule',
-  audience: 'Potential gestational carriers and intended parents',
+  audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-11-28',
+  dateModified: '2026-12-11',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Compensation Guidance',
     serviceType: 'Gestational carrier compensation and escrow guidance',
     areaServed: ['California', 'United States'],
-    audience: 'Potential gestational carriers and intended parents',
-    description: 'Guidance on gestational carrier compensation, surrogate pay, benefits, payment schedule, escrow protection, reimbursements, insurance planning, legal coordination, agency fees, and pregnancy milestone payments.',
+    audience: 'Potential gestational carriers / surrogate applicants',
+    description: 'Guidance on gestational carrier compensation, surrogate pay, benefits, payment schedule, escrow coordination, reimbursements, insurance review, legal coordination, and pregnancy milestone payments.',
   },
   breadcrumbs: [
     { name: 'Home', url: '/' },
     { name: 'For Surrogates', url: '/surrogates' },
-    { name: 'Detailed Surrogate Guides', url: '/surrogates' },
-    { name: 'Payment & Escrow Details', url: '/surrogate-compensation' },
+    { name: 'Surrogate Compensation', url: pagePath },
   ],
-  faqs: faqQuestions.value,
+  faqs: c.value.faqItems.map(item => ({
+    question: item.q,
+    answer: item.a,
+  })),
   itemList: {
-    name: 'Surrogacy Process Timeline: Steps, Milestones & Payments',
-    items: surrogateCompensationItemNames.map((name, index) => ({
-      position: index + 1,
-      name,
-      description: processSteps.value[index]?.description,
-      url: '/surrogate-compensation',
-    })),
+    name: 'Payment Timeline and Benefits List',
+    description: c.value.timelineTitle,
+    items: schemaCompensationItems.value,
   },
 }))
 
-const relatedGuides = computed(() => [
-  {
-    to: '/benefit',
-    title: tt('See Pay & Benefits', '查看补偿与福利'),
-    description: tt('Use the main compensation and benefits page to understand the full support package before applying.', '通过补偿与福利主页面了解完整支持方案，再决定是否申请。'),
-    image: '/images/pages/benefit/hero.jpg',
-  },
-  {
-    to: '/surrogate-requirements',
-    title: tt('Check If You Qualify', '确认是否符合资格'),
-    description: tt('Review health, pregnancy history, lifestyle, and screening requirements for surrogate candidates.', '查看代孕妈妈候选人的健康、孕产史、生活方式和筛查要求。'),
-    image: '/images/pages/surrogate-requirements/requirements-overview.jpg',
-  },
-  {
-    to: '/journey',
-    title: tt('Understand the Journey', '了解代孕旅程'),
-    description: tt('See how compensation milestones fit into application, screening, matching, pregnancy, and delivery.', '了解补偿节点如何衔接申请、筛查、匹配、孕期和分娩。'),
-    image: '/images/pages/journey/hero.jpg',
-  },
-])
+// 首屏金额上方的标签：英文两段之间要空格，中文不要
+const heroPayLabel = computed(() => [c.value.heroPayLabelLine1, c.value.heroPayLabelLine2].join(locale.value === 'zh' ? '' : ' '))
+
+function pad(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+// “$300 /month” 拆成金额和单位两段，只为了让单位用小一号的字；文字本身不变
+function splitAmount(amount: string) {
+  const index = amount.indexOf(' ')
+  return index === -1
+    ? { value: amount, unit: '' }
+    : { value: amount.slice(0, index), unit: amount.slice(index) }
+}
+
+// “Case-specific / 按个案确定”这类不含数字的金额用文字样式
+function isTextAmount(amount: string) {
+  return !/\d/.test(amount)
+}
+
+useHead(() => ({
+  title: c.value.seoTitle,
+  meta: [{ name: 'description', content: c.value.seoDescription }],
+  link: [{ rel: 'preload', as: 'image', type: 'image/avif', href: '/images/pages/surrogate-compensation/hero-clinic-768.avif', imagesrcset: HERO_AVIF_SRCSET, imagesizes: HERO_SIZES, fetchpriority: 'high' }],
+}))
 
 useHead(() => ({
   script: coreServicePageSchemas.value.map((schema, index) => ({
@@ -463,704 +423,1375 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
+  <div class="ipg cp">
     <AppHeader />
+    <!-- ipg-crumbs 让面包屑条和版心对齐（样式在 ip-guide.css），组件和条目不变 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
-        { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈补充指南' : 'Detailed Surrogate Guides' },
-        { label: locale === 'zh' ? '付款与托管说明' : 'Payment & Escrow Details' },
+        { label: locale === 'zh' ? '代孕妈妈补偿' : 'Surrogate Compensation' },
       ]"
     />
 
-    <section class="relative overflow-hidden from-[var(--hero-center)]/80 via-[var(--yunda-petal)] to-[var(--yunda-petal)] bg-gradient-to-b py-18 lg:py-24">
-      <div class="pointer-events-none absolute inset-0 opacity-40">
-        <div class="absolute left-16 top-10 h-40 w-40 rounded-full bg-[var(--olive-green)] blur-[120px]" />
-        <div class="absolute bottom-12 right-16 h-60 w-60 rounded-full bg-[var(--primary-brown)]/70 blur-[160px]" />
-      </div>
-      <div class="relative mx-auto max-w-280 px-5 lg:px-10">
-        <div class="grid gap-10 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
-          <div class="text-center space-y-6 lg:text-left">
-            <h1 class="text-8 font-semibold leading-tight lg:text-12" >
-              {{ tt('Surrogate Compensation in the U.S. | Pay, Benefits & FAQs', '美国代孕补偿｜补偿、福利与常见问题') }}
-            </h1>
-            <p class="text-4.5 leading-relaxed">
-              {{ tt('Surrogate compensation should feel clear and fair. On this page, we answer how much surrogates get paid in the U.S., what benefits are included, and how a simple surrogate payment schedule works. We also outline surrogacy cost for families, including agency fees and common surrogacy expenses.', '代孕补偿应当清晰、公平。本页解答美国代孕补偿金额、包含的福利，以及简明的付款时间表，并说明家庭的代孕成本（含机构费用与常见支出）。') }}
+    <main>
+      <!-- 首屏（2026-12-12 重做）：深色通栏。左边眉标、H1、导语、基础补偿金额、三条说明和两个按钮；右边带描边框的照片和“本页你将了解”目录 -->
+      <section class="ipg-band ipg-band--ink cp-hero">
+        <span class="ipg-rings cp-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap cp-hero__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ locale === 'zh' ? '代孕妈妈' : 'For Surrogates' }}
             </p>
-            <div class="flex flex-wrap justify-center gap-4 lg:justify-start">
-              <NuxtLink
-                to="/be-surrogate"
-                class="rounded-full bg-[var(--primary-brown)] px-6 py-3 text-3.5 text-white font-semibold uppercase transition hover:bg-[var(--yunda-bark)]"
-              >
-                {{ tt('Start Application', '开始申请') }}
-              </NuxtLink>
-              <a
-                href="#overview"
-                class="border border-[var(--primary-brown)] rounded-full px-6 py-3 text-3.5 font-semibold uppercase transition hover:bg-white"
-                @click.prevent="scrollToSection('overview')"
-              >
-                {{ tt('Explore Page', '浏览页面') }}
-              </a>
+            <h1 class="ipg-h1 cp-hero__title">
+              {{ c.heroTitle }}
+            </h1>
+            <p class="ipg-lead cp-hero__lead">
+              {{ c.heroSubtitle }}
+            </p>
+
+            <!-- 手机端顺序：金额、说明、按钮、三条说明；桌面端金额和三条说明并排，按钮在下面 -->
+            <div class="cp-hero__deck">
+              <div class="cp-hero__pay">
+                <p class="ipg-label">
+                  {{ heroPayLabel }}
+                </p>
+                <p class="ipg-figure ipg-figure--xl cp-hero__amount">
+                  {{ c.heroPayAmount }}
+                </p>
+              </div>
+              <!-- 金额旁边复用概览一节的预估说明（同一条文案，不是新文字） -->
+              <p class="cp-hero__caveat">
+                {{ c.overviewNote }}
+              </p>
+              <div class="ipg-btn-row cp-hero__actions">
+                <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                  {{ c.secondaryCta }}
+                </NuxtLink>
+                <a href="#compensation-overview" class="ipg-btn ipg-btn--ghost">
+                  {{ c.primaryCta }}
+                  <Icon name="radix-icons:arrow-down" class="cp-icon" />
+                </a>
+              </div>
+              <ul class="ipg-checklist cp-hero__features">
+                <li v-for="(feature, index) in c.features" :key="`feature-${index}`">
+                  {{ feature }}
+                </li>
+              </ul>
             </div>
           </div>
-          <div class="rounded-6 bg-white/70 p-8 text-center shadow-black/10 shadow-xl backdrop-blur">
-            <div class="image-placeholder max-w-300 w-full transition-all duration-500 hover:scale-105">
-              <picture class="block w-full overflow-hidden rounded-5">
-                <source
-                  srcset="/images/pages/surrogate-compensation/hero-480.avif 480w, /images/pages/surrogate-compensation/hero-768.avif 768w, /images/pages/surrogate-compensation/hero-1280.avif 1280w"
-                  sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)"
-                  type="image/avif"
-                >
-                <img
-                  src="/images/pages/surrogate-compensation/hero.jpg"
-                  srcset="/images/pages/surrogate-compensation/hero-480.jpg 480w, /images/pages/surrogate-compensation/hero-768.jpg 768w, /images/pages/surrogate-compensation/hero.jpg 1280w"
-                  sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)"
-                  :alt="tt('Surrogate Compensation', '代孕补偿')"
-                  class="h-auto w-full object-cover"
-                  width="1280"
-                  height="708"
+
+          <div class="cp-hero__side">
+            <!-- 首图属性由 scripts/verify-priority-images.cjs 检查，不要改 -->
+            <div class="ipg-frame cp-hero__frame">
+              <div class="cp-hero__media">
+                <OptimizedPicture
+                  :src="PAGE_ASSETS.hero"
+                  :srcset="HERO_SRCSET"
+                  :avif-srcset="HERO_AVIF_SRCSET"
+                  :sizes="HERO_SIZES"
+                  :alt="c.heroImageAlt"
+                  :width="896"
+                  :height="1082"
+                  picture-class="contents"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
-                >
-              </picture>
+                />
+              </div>
             </div>
+
+            <nav class="cp-toc" aria-labelledby="cp-toc-title">
+              <p id="cp-toc-title" class="ipg-label">
+                {{ c.onPageTitle }}
+              </p>
+              <ul class="cp-toc__list">
+                <li v-for="(item, index) in c.onPageItems" :key="`onpage-${index}`">
+                  <a :href="`#${ON_PAGE_TARGETS[index]}`" class="cp-toc__link">
+                    <span>{{ item }}</span>
+                    <span class="cp-toc__arrow" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
+      </section>
+
+      <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
+      <div class="ipg-trust ipg-wrap">
+        <SeoTrustNote
+          :updated="c.trustUpdated"
+          :reviewed-by="c.trustReviewedBy"
+          :note="c.trustNote"
+          :sources="[
+            { label: c.trustSourceApply, href: localePath('/be-surrogate') },
+            { label: c.trustSourceRequirements, href: localePath('/surrogate-requirements') },
+            { label: c.trustSourceProtection, href: localePath('/surrogacy-protection-california') },
+            { label: c.trustSourceAsrm, href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+          ]"
+        />
       </div>
-      <nav class="sticky left-0 top-24 z-40 mt-12">
-        <div class="mx-auto max-w-280 px-5 lg:px-10">
-          <div class="overflow-x-auto">
-            <ul class="flex gap-4 border border-[var(--primary-brown)]/30 rounded-full bg-white/80 px-5 py-3 shadow-black/10 shadow-lg backdrop-blur">
+
+      <!-- 01 概览：三个金额排成一行大数字，细线分隔；预估说明紧跟在数字下面 -->
+      <section id="compensation-overview" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                01
+              </p>
+              <h2 class="ipg-h2 cp-h2 cp-h2--plain">
+                {{ c.overviewTitle }}
+              </h2>
+            </div>
+            <div class="cp-intro">
+              <p class="ipg-lead">
+                {{ c.overviewIntro }}
+              </p>
+              <p class="ipg-body">
+                {{ c.overviewIntro2 }}
+              </p>
+            </div>
+          </div>
+
+          <div class="ipg-panel cp-figures">
+            <ul class="cp-figures__row">
               <li
-                v-for="section in sections"
-                :key="section.id"
+                v-for="(card, index) in c.overviewCards"
+                :key="`overview-${index}`"
+                class="cp-figure"
               >
-                <button
-                  type="button"
-                  class="rounded-full px-4 py-2 text-3.25 font-medium uppercase transition"
-                  :class="activeSection === section.id ? 'bg-[var(--primary-brown)] text-white' : 'text-[var(--primary-brown)] hover:bg-[var(--yunda-petal)]'"
-                  @click="scrollToSection(section.id)"
-                >
-                  {{ section.label }}
-                </button>
+                <h3 class="cp-figure__title">
+                  {{ card.title }}
+                </h3>
+                <p class="ipg-figure cp-figure__amount">
+                  {{ splitAmount(card.amount).value }}<span v-if="splitAmount(card.amount).unit" class="cp-figure__unit">{{ splitAmount(card.amount).unit }}</span>
+                </p>
+                <p class="ipg-body cp-figure__text">
+                  {{ card.text }}
+                </p>
               </li>
             </ul>
+            <p class="cp-figures__note">
+              {{ c.overviewNote }}
+            </p>
           </div>
         </div>
-      </nav>
-    </section>
+      </section>
 
-    <SeoTrustNote
-      :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
-      :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
-      :note="tt('This page explains surrogate compensation, benefits, payment timing, and escrow coordination. Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.', '本页说明代孕补偿、福利、付款时间与托管协调。实际补偿取决于资格、协议条款、医疗事件、获批报销与项目要求。')"
-      :sources="[
-        { label: tt('Apply to be a surrogate', '申请成为代孕妈妈'), href: localePath('/be-surrogate') },
-        { label: tt('Surrogate requirements', '代孕妈妈资格'), href: localePath('/surrogate-requirements') },
-        { label: tt('California protection guide', '加州代孕保护指南'), href: localePath('/surrogacy-protection-california') },
-        { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
-      ]"
-    />
+      <!-- 02 补偿方案：左边标题和导语（桌面端吸附），右边账单式清单，金额右对齐；附加项用提示块 -->
+      <section id="compensation-package" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap cp-split">
+          <div class="cp-split__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              02
+            </p>
+            <h2 class="ipg-h2 cp-h2">
+              {{ c.packageTitle }}
+            </h2>
+            <p class="ipg-body cp-split__intro">
+              {{ c.packageIntro }}
+            </p>
+          </div>
 
-    <section class="mx-auto max-w-280 px-5 pt-10 lg:px-10 lg:pt-12">
-      <div class="rounded-6 border border-[var(--olive-green)]/35 bg-white/95 p-6 shadow-lg shadow-black/10 lg:p-8">
-        <div class="grid gap-6 lg:grid-cols-3">
           <div>
-            <p class="small-text font-semibold uppercase tracking-wide text-[var(--yunda-maple)]">
-              {{ tt('Authority Summary', '权威结论') }}
-            </p>
-            <h2 class="mt-2 h3-text">
-              {{ tt('Surrogate compensation is a package, not one number.', '代孕补偿不是一个数字，而是一整套方案。') }}
-            </h2>
-          </div>
-          <p class="body-text">
-            {{ tt('The most useful answer is the total package: base compensation, allowances, approved reimbursements, medical-event add-ons, and payment timing through escrow. Eligibility and agreement terms determine what is actually included.', '最有用的答案是看完整方案：基础补偿、津贴、获批报销、医疗事件附加项，以及通过托管发放的时间安排。最终包含哪些项目取决于资格和协议。') }}
-          </p>
-          <p class="body-text">
-            {{ tt('For Yunda, compensation should always be read together with surrogate requirements, insurance review, and escrow coordination. That keeps the page closer to a definitive answer and farther from a marketing-only explanation.', '对孕达来说，补偿必须和代孕资质、保险审查与托管协调一起看。这样页面更像权威答案，而不是单纯的营销说明。') }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="overview" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-260 px-5 lg:px-10">
-        <div class="border border-[var(--olive-green)]/40 rounded-6 bg-white/90 p-10 shadow-black/10 shadow-lg">
-          <p class="text-5 leading-relaxed">
-            {{ tt('Surrogate compensation should feel clear and fair. On this page, we explain surrogate pay, your benefits, and a simple surrogate payment schedule. We also outline surrogacy cost for families, including agency fees and common surrogacy expenses. You see how funds move, who pays what, and when you receive each installment.', '代孕补偿应当清晰、公平。本页说明代孕补偿、福利与付款时间表，并说明家庭的代孕成本（含机构费用与常见支出）。你可以了解资金如何流转、谁支付什么、以及每次发放的时间。') }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="surrogate-pay" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="grid gap-12 lg:grid-cols-[0.6fr,0.4fr] lg:items-center">
-          <!-- Left Content -->
-          <div class="space-y-8">
-            <h2 class="animate-fade-in-left text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-              {{ tt('How Much Do Surrogates Make? Surrogate Pay & Compensation', '代孕妈妈能获得多少补偿？') }}
-            </h2>
-            <p class="animate-fade-in-left text-4.5 leading-relaxed" style="animation-delay: 200ms;">
-              {{ tt('Surrogate compensation includes more than one number. A complete pay package can include base compensation, allowances, approved reimbursements, medical event payments, and escrow-managed milestones.', '代孕补偿不只是一个数字。完整补偿方案可能包括基础补偿、津贴、获批报销、医疗事件补偿，以及由托管管理的付款里程碑。') }}
-            </p>
-            <p class="animate-fade-in-left text-4.5 leading-relaxed" style="animation-delay: 300ms;">
-              {{ tt('When people ask how much surrogates make, the best answer is total compensation plus conditions. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.', '当人们询问代孕妈妈能获得多少补偿时，最准确的答案是总补偿加条件说明。最终收入取决于资格、协议条款、保险、匹配情况、医疗事件和获批费用。') }}
-            </p>
-            <!-- Compensation Cards -->
-            <div class="grid animate-fade-in-left gap-6 lg:grid-cols-2" style="animation-delay: 400ms;">
-              <div
-                v-for="(card, index) in compensationCards"
-                :key="card.label"
-                class="border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-6 text-center shadow-black/10 shadow-lg transition-all duration-300 hover:scale-105 hover:border-[var(--primary-brown)] hover:shadow-xl"
-                :style="{ animationDelay: `${500 + (index * 100)}ms` }"
+            <ul class="ipg-panel cp-ledger">
+              <li
+                v-for="(item, index) in c.packageBenefits"
+                :key="`benefit-${index}`"
+                class="cp-ledger__row"
               >
-                <div class="mb-4 flex justify-center">
-                  <div class="h-12 w-12 flex items-center justify-center rounded-full from-[var(--primary-brown)] to-[var(--yunda-bark)] bg-gradient-to-br text-white shadow-lg">
-                    <Icon :name="card.icon" class="h-6 w-6" />
-                  </div>
+                <div>
+                  <h3 class="cp-ledger__title">
+                    {{ item.title }}
+                  </h3>
+                  <p class="cp-ledger__when">
+                    {{ item.subtitle }}
+                  </p>
                 </div>
-                <p class="text-3 text-[var(--primary-brown)] font-semibold tracking-wide uppercase">
-                  {{ card.label }}
+                <p class="ipg-amount cp-ledger__amount" :class="{ 'cp-ledger__amount--text': isTextAmount(item.amount) }">
+                  {{ item.amount }}
                 </p>
-                <p class="mt-2 text-5 font-bold" >
-                  {{ card.value }}
-                </p>
-              </div>
-            </div>
+              </li>
+            </ul>
 
-            <!-- Accordion Details -->
-            <div class="animate-fade-in-left space-y-4" style="animation-delay: 600ms;">
-              <article
-                v-for="(accordion, index) in payAccordions"
-                :key="accordion.id"
-                class="border border-[var(--olive-green)]/30 rounded-8 bg-white/95 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.01] hover:border-[var(--primary-brown)] hover:shadow-xl"
-                :style="{ animationDelay: `${700 + (index * 150)}ms` }"
-              >
-                <button
-                  type="button"
-                  class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left transition-all duration-300 hover:bg-[var(--yunda-petal)]/30"
-                  @click="togglePay(accordion.id)"
-                >
-                  <h3 class="text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ accordion.title }}
-                  </h3>
-                  <Icon
-                    :name="expandedPay[accordion.id] ? 'radix-icons:chevron-up' : 'radix-icons:chevron-down'"
-                    class="h-6 w-6 transform text-[var(--primary-brown)] transition-all duration-300"
-                    :class="expandedPay[accordion.id] ? 'rotate-180' : 'rotate-0'"
-                  />
-                </button>
-                <Transition
-                  enter-active-class="transition-all duration-500 ease-out"
-                  enter-from-class="opacity-0 max-h-0"
-                  enter-to-class="opacity-100 max-h-[2000px]"
-                  leave-active-class="transition-all duration-300 ease-in"
-                  leave-from-class="opacity-100 max-h-[2000px]"
-                  leave-to-class="opacity-0 max-h-0"
-                >
-                  <div
-                    v-if="expandedPay[accordion.id]"
-                    class="overflow-hidden border-t border-[var(--olive-green)]/30 px-6 py-5 text-4.25 leading-relaxed space-y-4"
-                  >
-                    <p
-                      v-for="(paragraph, pIndex) in accordion.paragraphs" :key="paragraph"
-                      class="animate-fade-in-up transition-all duration-300"
-                      :style="{ animationDelay: `${pIndex * 100}ms` }"
-                    >
-                      {{ paragraph }}
-                    </p>
-                  </div>
-                </Transition>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="compensation-factors" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="grid gap-12 lg:grid-cols-[0.4fr,0.6fr] lg:items-center">
-          <!-- Left Image -->
-          <div class="flex animate-fade-in-left justify-center lg:justify-start" style="animation-delay: 200ms;">
-            <div class="relative max-h-200 max-w-400 w-full">
-              <div class="absolute inset-0 rounded-8 from-[var(--primary-brown)]/20 to-[var(--olive-green)]/20 bg-gradient-to-br blur-xl" />
-              <div class="hover:shadow-3xl relative overflow-hidden rounded-8 shadow-2xl transition-all duration-500 hover:scale-105">
-                <img
-                  src="/images/pages/surrogate-compensation/interview-1.jpg"
-                  :alt="tt('Yunda discussing surrogate compensation and support', '孕达讲解代孕补偿与支持')"
-                  class="h-auto w-full object-cover"
-                >
-                <div class="absolute inset-0 from-black/20 to-transparent bg-gradient-to-t" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Content -->
-          <div class="space-y-8">
-            <h2 class="animate-fade-in-right text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-              {{ tt('What Affects Your Surrogate Pay? Surrogate Compensation Factors', '哪些因素影响补偿？代孕补偿因素') }}
-            </h2>
-            <p class="animate-fade-in-right text-4.5 leading-relaxed" style="animation-delay: 200ms;">
-              {{ tt('Surrogate pay changes by case. Your total surrogate compensation reflects experience, location, and medical needs. The full package also includes support for approved surrogacy expenses and a clear surrogate payment schedule. In short, paid surrogacy rewards time, health, and responsibility—not just miles traveled.', '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。') }}
-            </p>
-
-            <!-- Factors Grid -->
-            <div class="grid gap-6 lg:grid-cols-2">
-              <article
-                v-for="(factor, index) in compensationFactors"
-                :key="factor.number"
-                class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl"
-                :style="{ animationDelay: `${300 + (index * 150)}ms` }"
-              >
-                <div class="mb-4 flex items-start gap-4">
-                  <div class="h-12 w-12 flex items-center justify-center rounded-full from-[var(--primary-brown)] to-[var(--yunda-bark)] bg-gradient-to-br text-white shadow-lg">
-                    <span class="text-4 font-bold">{{ factor.number }}</span>
-                  </div>
-                  <h3 class="text-4 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ factor.title }}
-                  </h3>
-                </div>
-                <div class="text-4 leading-relaxed space-y-3">
-                  <p
-                    v-for="(paragraph, pIndex) in factor.content" :key="paragraph"
-                    class="animate-fade-in-left transition-all duration-300"
-                    :style="{ animationDelay: `${400 + (index * 150) + (pIndex * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-              </article>
-            </div>
-
-            <!-- Bottom Line -->
-            <div class="animate-fade-in-up border border-[var(--primary-brown)]/40 rounded-8 bg-white/95 p-8 text-4.5 leading-relaxed shadow-black/10 shadow-lg" style="animation-delay: 800ms;">
-              <p class="transition-all duration-300">
-                {{ tt('Bottom line: Your surrogate compensation grows from proven experience, a supportive state and insurance setup, and clear medical planning. The right team turns complex surrogacy expenses into a straightforward plan—so you can focus on a healthy journey.', '结论：补偿取决于经验、州政策与保险配置、以及清晰的医疗规划。专业团队能将复杂费用变成清晰方案，让你专注健康旅程。') }}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="payment-schedule" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="mb-12 text-center">
-          <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-            {{ tt('Surrogate Payment Schedule: When Are Funds Available?', '代孕付款时间表：资金何时到位？') }}
-          </h2>
-          <div class="mx-auto mt-4 h-1 w-32 animate-fade-in-up rounded-full bg-[var(--primary-brown)]" style="animation-delay: 200ms;" />
-          <p class="mx-auto mt-6 max-w-200 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 300ms;">
-            {{ tt('Paid surrogacy should follow a written payment schedule. Intended parents may fund an independent third-party trust, which can release approved installments and reimbursements under the agreement. The provider’s release process and the case documents determine timing.', '有偿代孕遵循清晰的付款时间表。意向父母向第三方托管入账，由托管按时发放补偿与报销。该结构保护补偿并保持每一步透明。') }}
-          </p>
-        </div>
-
-        <div class="grid gap-8 lg:grid-cols-3">
-          <article
-            v-for="(highlight, index) in scheduleHighlights"
-            :key="highlight.title"
-            class="animate-fade-in-up rounded-8 bg-white p-8 text-center shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:-translate-y-2"
-            :style="{ animationDelay: `${400 + (index * 150)}ms` }"
-          >
-            <div class="mx-auto h-16 w-16 flex items-center justify-center rounded-full from-[var(--yunda-petal)] to-[var(--primary-brown)] bg-gradient-to-br text-white shadow-lg transition-all duration-300 hover:scale-110">
-              <Icon
-                :name="highlight.icon"
-                class="h-7 w-7"
-              />
-            </div>
-            <h3 class="mt-6 text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-              {{ highlight.title }}
-            </h3>
-            <p class="mt-3 text-4.25 leading-relaxed transition-all duration-300">
-              {{ highlight.body }}
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="cost-fees" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="grid gap-12 lg:grid-cols-[0.6fr,0.4fr] lg:items-center">
-          <!-- Left Content -->
-          <div class="space-y-8">
-            <h2 class="animate-fade-in-left text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-              {{ tt('Surrogacy Cost & Agency Fees for Intended Parents', '意向父母的代孕成本与机构费用') }}
-            </h2>
-            <p class="animate-fade-in-left text-4.5 leading-relaxed" style="animation-delay: 200ms;">
-              {{ tt('Families ask about surrogacy cost first. We answer with a clear package, an independent trust account, and full line items. We publish a service price list and show how the total cost of surrogacy forms across legal, insurance, and care.', '家庭最关心代孕成本。我们以清晰方案、独立托管账户与完整条目作答，并公开服务价格，说明法律、保险与医疗如何构成总成本。') }}
-            </p>
-
-            <!-- Package Coverage Cards -->
-            <div class="grid gap-6 lg:grid-cols-2">
-              <article class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl" style="animation-delay: 300ms;">
-                <div class="mb-4 flex items-center gap-3">
-                  <div class="h-10 w-10 flex items-center justify-center rounded-full from-[var(--olive-green)] to-[var(--primary-brown)] bg-gradient-to-br text-white shadow-lg">
-                    <Icon name="radix-icons:check-circled" class="h-5 w-5" />
-                  </div>
-                  <h3 class="text-4 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ tt('What the package covers', '方案包含内容') }}
-                  </h3>
-                </div>
-                <div class="text-4 leading-relaxed space-y-3">
-                  <p
-                    v-for="(paragraph, index) in packageCoverage" :key="paragraph"
-                    class="animate-fade-in-left transition-all duration-300"
-                    :style="{ animationDelay: `${400 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-              </article>
-              <article class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl" style="animation-delay: 400ms;">
-                <div class="mb-4 flex items-center gap-3">
-                  <div class="h-10 w-10 flex items-center justify-center rounded-full from-[var(--primary-brown)] to-[var(--yunda-bark)] bg-gradient-to-br text-white shadow-lg">
-                    <Icon name="radix-icons:cross-circled" class="h-5 w-5" />
-                  </div>
-                  <h3 class="text-4 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ tt('What the package does not cover', '方案不包含内容') }}
-                  </h3>
-                </div>
-                <div class="text-4 leading-relaxed space-y-3">
-                  <p
-                    v-for="(paragraph, index) in packageExclusions" :key="paragraph"
-                    class="animate-fade-in-left transition-all duration-300"
-                    :style="{ animationDelay: `${500 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-              </article>
-            </div>
-
-            <!-- Additional Information Cards -->
-            <div class="space-y-6">
-              <div class="animate-fade-in-up border border-[var(--olive-green)]/40 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg" style="animation-delay: 600ms;">
-                <div class="mb-4 flex items-center gap-3">
-                  <div class="h-10 w-10 flex items-center justify-center rounded-full from-[var(--primary-brown)] to-[var(--olive-green)] bg-gradient-to-br text-white shadow-lg">
-                    <Icon name="radix-icons:clock" class="h-5 w-5" />
-                  </div>
-                  <h3 class="text-4 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ tt('How funding and payments work', '资金入账与支付方式') }}
-                  </h3>
-                </div>
-                <p class="animate-fade-in-left text-4 leading-relaxed transition-all duration-300" style="animation-delay: 700ms;">
-                  {{ tt('You fund a third-party trust (escrow). Families deposit in milestones—at contract, after medical clearance, and after heartbeat—then maintain a small balance for upcoming items. The trust releases installments and approved reimbursements on schedule, which keeps surrogacy payment timing clean and protects your surrogate cost plan end-to-end.', '家庭向第三方托管入账，按签约、医疗清关与心跳确认等里程碑存入，并保留小额余额用于后续项目。托管按计划发放分期与报销，确保付款时间清晰，费用规划完整。') }}
-                </p>
-              </div>
-
-              <div class="animate-fade-in-up border border-[var(--primary-brown)]/40 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg" style="animation-delay: 800ms;">
-                <div class="mb-4 flex items-center gap-3">
-                  <div class="h-10 w-10 flex items-center justify-center rounded-full from-[var(--yunda-bark)] to-[var(--primary-brown)] bg-gradient-to-br text-white shadow-lg">
-                    <Icon name="lucide:shield-check" class="h-5 w-5" />
-                  </div>
-                  <h3 class="text-4 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                    {{ tt('Why this structure builds trust', '为什么这种结构能建立信任') }}
-                  </h3>
-                </div>
-                <div class="text-4 leading-relaxed space-y-3">
-                  <p
-                    v-for="(paragraph, index) in insurancePoints" :key="paragraph"
-                    class="animate-fade-in-left transition-all duration-300"
-                    :style="{ animationDelay: `${900 + (index * 100)}ms` }"
-                  >
-                    {{ paragraph }}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="flex animate-fade-in-left justify-center lg:justify-start" style="animation-delay: 200ms;">
-            <div class="relative max-h-200 max-w-400 w-full">
-              <div class="absolute inset-0 rounded-8 from-[var(--primary-brown)]/20 to-[var(--olive-green)]/20 bg-gradient-to-br blur-xl" />
-              <div class="hover:shadow-3xl relative overflow-hidden rounded-8 shadow-2xl transition-all duration-500 hover:scale-105">
-                <img
-                  src="/images/pages/surrogate-compensation/interview-2.jpg"
-                  :alt="tt('Client sharing her experience with Yunda', '客户分享与孕达合作的经历')"
-                  class="h-auto w-full object-cover"
-                >
-                <div class="absolute inset-0 from-black/20 to-transparent bg-gradient-to-t" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="protections" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="mb-12 text-center">
-          <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-            {{ tt('Insurance, Escrow & Legal: Protecting Your Surrogate Pay', '保险、托管与法律：保护你的补偿') }}
-          </h2>
-          <p class="mx-auto mt-4 max-w-220 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 150ms;">
-            {{ tt('Surrogate compensation is strongest when the protection system is clear. Insurance review, legal coordination, escrow funding, and written reimbursement rules help protect payment timing and reduce confusion during the journey.', '当保障体系清晰时，代孕补偿才更可靠。保险审查、法律协调、托管入账和书面报销规则有助于保护付款时间，并减少旅程中的不确定。') }}
-          </p>
-          <div class="mx-auto mt-4 h-1 w-32 animate-fade-in-up rounded-full bg-[var(--primary-brown)]" style="animation-delay: 200ms;" />
-        </div>
-        <div class="grid gap-8 lg:grid-cols-2">
-          <article
-            v-for="(section, index) in protectionSections"
-            :key="section.title"
-            class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-8 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl"
-            :style="{ animationDelay: `${300 + (index * 150)}ms` }"
-          >
-            <div class="mb-6 flex items-center gap-4">
-              <div class="h-12 w-12 flex items-center justify-center rounded-full from-[var(--primary-brown)] to-[var(--yunda-bark)] bg-gradient-to-br text-white shadow-lg">
-                <Icon name="lucide:shield-check" class="h-6 w-6" />
-              </div>
-              <h3 class="text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                {{ section.title }}
+            <div class="ipg-callout cp-addons">
+              <h3 class="ipg-h3">
+                {{ c.addonsTitle }}
               </h3>
-            </div>
-            <div class="text-4.25 leading-relaxed space-y-4">
-              <p
-                v-for="(paragraph, pIndex) in section.content" :key="paragraph"
-                class="animate-fade-in-left transition-all duration-300"
-                :style="{ animationDelay: `${400 + (index * 150) + (pIndex * 100)}ms` }"
-              >
-                {{ paragraph }}
+              <p class="ipg-body cp-addons__body">
+                {{ c.addonsBody }}
               </p>
             </div>
-          </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="timeline" class="py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="mb-12 text-center">
-          <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-            {{ tt('Surrogacy Process Timeline: Steps, Milestones & Payments', '代孕流程时间线：步骤、里程碑与付款') }}
-          </h2>
-          <div class="mx-auto mt-4 h-1 w-32 animate-fade-in-up rounded-full bg-[var(--primary-brown)]" style="animation-delay: 200ms;" />
-          <p class="mt-6 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 300ms;">
-            {{ tt('A full gestational surrogacy journey usually takes about 12–16 months. The exact pace depends on embryo readiness, matching, and pregnancy progress. We keep you updated with weekly check-ins.', '完整的妊娠代孕旅程通常需要约 12–16 个月，具体节奏取决于胚胎准备、匹配进度与妊娠情况。我们每周更新进展。') }}
-          </p>
-        </div>
+      <!-- 03 影响补偿的因素：编号 01–04 的细线列表 -->
+      <section id="compensation-factors" class="ipg-band ipg-band--sand">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                03
+              </p>
+              <h2 class="ipg-h2 cp-h2">
+                {{ c.factorsTitle }}
+              </h2>
+            </div>
+            <div class="cp-intro">
+              <p class="ipg-lead">
+                {{ c.factorsIntro }}
+              </p>
+              <!-- 2026-12-10：加州的报酬词归加州页，南加州城市的归南加州页（映射方案决定 10） -->
+              <p class="ipg-body">
+                {{ c.regionLeadCa }}
+                <NuxtLink :to="localePath('/become-surrogate-california')" class="ipg-inline-link">
+                  {{ c.regionLinkCa }}</NuxtLink>{{ c.regionLeadSoCal }}
+                <NuxtLink :to="localePath('/become-a-surrogate')" class="ipg-inline-link">
+                  {{ c.regionLinkSoCal }}</NuxtLink>{{ c.regionTail }}
+              </p>
+            </div>
+          </div>
 
-        <!-- Timeline with connecting line -->
-        <div class="relative">
-          <div class="absolute bottom-0 left-8 top-0 hidden w-0.5 from-[var(--primary-brown)] via-[var(--olive-green)] to-[var(--primary-brown)] bg-gradient-to-b opacity-30 lg:block" />
-          <div class="space-y-8">
-            <article
-              v-for="(step, index) in processSteps"
-              :key="step.title"
-              class="relative flex animate-fade-in-up items-start gap-6"
-              :style="{ animationDelay: `${400 + (index * 200)}ms` }"
+          <ol class="cp-factors">
+            <li
+              v-for="(factor, index) in c.factors"
+              :key="`factor-${index}`"
+              class="cp-factor"
             >
-              <!-- Step Number Circle -->
+              <span class="ipg-num ipg-num--sm cp-factor__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+              <h3 class="ipg-h3">
+                {{ factor.title }}
+              </h3>
+              <p class="ipg-body cp-factor__text">
+                {{ factor.text }}
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-              <!-- Step Content -->
-              <div class="flex-1 border border-[var(--olive-green)]/30 rounded-8 bg-white/95 p-6 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:border-[var(--primary-brown)] hover:shadow-xl">
-                <h3 class="text-5 font-semibold uppercase transition-all duration-300 hover:text-[var(--primary-brown)]" >
-                  {{ step.title }}
-                </h3>
-                <p class="mt-3 text-4.25 leading-relaxed transition-all duration-300">
-                  {{ step.description }}
+      <!-- 04 付款时间线：深色通栏；手机端竖排，桌面端三列两行，连接线只画在节点之间；下面是申请按钮 -->
+      <section id="payment-timeline" class="ipg-band ipg-band--ink">
+        <div class="ipg-wrap">
+          <div class="cp-timeline__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              04
+            </p>
+            <h2 class="ipg-h2 cp-h2">
+              {{ c.timelineTitle }}
+            </h2>
+          </div>
+
+          <ol class="ipg-timeline cp-steps">
+            <li
+              v-for="(item, index) in c.timelineItems"
+              :key="`timeline-${index}`"
+              class="cp-step"
+            >
+              <span class="ipg-node" aria-hidden="true">{{ index + 1 }}</span>
+              <h3 class="ipg-h3 cp-step__title">
+                {{ item.title }}
+              </h3>
+              <div class="cp-step__body">
+                <p
+                  v-for="(line, lineIndex) in item.lines"
+                  :key="`timeline-line-${index}-${lineIndex}`"
+                  class="ipg-body"
+                >
+                  {{ line }}
                 </p>
               </div>
+            </li>
+          </ol>
+
+          <div class="ipg-btn-row cp-timeline__actions">
+            <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+              {{ c.timelineCta }}
+            </NuxtLink>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 付款时间表：左边标题、导语和家庭侧费用说明，右边两条带分隔线的条目 -->
+      <section id="payment-schedule" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap cp-split">
+          <div class="cp-split__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              05
+            </p>
+            <h2 class="ipg-h2 cp-h2">
+              {{ c.scheduleTitle }}
+            </h2>
+            <p class="ipg-body cp-split__intro">
+              {{ c.scheduleIntro }}
+            </p>
+            <p class="ipg-body ipg-callout cp-schedule__note">
+              {{ c.scheduleNote }}
+              {{ c.scheduleCostLead }}
+              <NuxtLink :to="localePath('/surrogacy-cost')" class="ipg-inline-link">
+                {{ c.scheduleCostLink }}</NuxtLink>{{ c.scheduleCostTail }}
+            </p>
+          </div>
+
+          <div class="cp-entries">
+            <article
+              v-for="(card, index) in c.scheduleCards"
+              :key="`schedule-${index}`"
+              class="cp-entry"
+            >
+              <h3 class="ipg-h3">
+                {{ card.title }}
+              </h3>
+              <p class="ipg-body">
+                {{ card.text }}
+              </p>
+              <p v-if="'text2' in card" class="ipg-body">
+                {{ card.text2 }}
+              </p>
             </article>
           </div>
         </div>
+      </section>
 
-        <div class="mt-12 animate-fade-in-up border border-[var(--primary-brown)]/40 rounded-8 bg-white/95 p-8 text-4.5 leading-relaxed shadow-black/10 shadow-lg" style="animation-delay: 1000ms;">
-          <p class="transition-all duration-300">
-            {{ tt('What to expect: steady communication, milestone-based funding, and a transparent plan from match to newborn handoff. This structure protects your time, your health, and your surrogate compensation.', '你可以期待：稳定沟通、里程碑入账，以及从匹配到交接的新生儿的透明计划。该结构保护你的时间、健康与补偿。') }}
-          </p>
-        </div>
-      </div>
-    </section>
+      <!-- 06 保险、托管与法律：标题区在上，四个条目排成 2 × 2 的细线网格 -->
+      <section id="protections" class="ipg-band ipg-band--sage">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                06
+              </p>
+              <h2 class="ipg-h2 cp-h2">
+                {{ c.protectionsTitle }}
+              </h2>
+            </div>
+            <p class="ipg-lead cp-lead">
+              {{ c.protectionsIntro }}
+            </p>
+          </div>
 
-    <section id="faq" class="bg-[var(--yunda-petal)] py-18 lg:py-24">
-      <div class="mx-auto max-w-280 px-5 lg:px-10">
-        <div class="mb-12 text-center">
-          <h2 class="animate-fade-in-up text-7 font-semibold uppercase transition-all duration-500 hover:scale-105 lg:text-8" >
-            {{ tt('Frequently Asked Questions', '常见问题') }}
-          </h2>
-          <p class="mx-auto mt-4 max-w-220 animate-fade-in-up text-4.5 leading-relaxed" style="animation-delay: 150ms;">
-            {{ tt('These answers explain surrogate pay, escrow payment schedules, reimbursable expenses, and what can change compensation. Exact payment terms should always be confirmed through eligibility review and the written agreement.', '以下回答说明代孕补偿、托管付款时间表、可报销费用，以及可能影响补偿的因素。具体付款条款应通过资格评估和书面协议确认。') }}
-          </p>
-          <div class="mx-auto mt-4 h-1 w-24 animate-fade-in-up rounded-full bg-[var(--primary-brown)]" style="animation-delay: 200ms;" />
-        </div>
-        <div class="space-y-6">
-          <article
-            v-for="(item, index) in faqQuestions"
-            :key="item.question"
-            class="animate-fade-in-up border border-[var(--olive-green)]/30 rounded-8 bg-white/95 shadow-black/10 shadow-lg transition-all duration-300 hover:scale-[1.01] hover:border-[var(--primary-brown)] hover:shadow-xl"
-            :style="{ animationDelay: `${300 + (index * 150)}ms` }"
-          >
-            <button
-              type="button"
-              class="w-full flex items-center justify-between gap-4 px-8 py-6 text-left transition-all duration-300 hover:bg-[var(--yunda-petal)]/30"
-              @click="toggleFaq(item.question)"
+          <div class="cp-protect">
+            <article
+              v-for="(item, index) in c.protections"
+              :key="`protection-${index}`"
+              class="cp-protect__item"
             >
-              <span class="text-4.5 font-semibold transition-all duration-300 hover:text-[var(--primary-brown)]">
-                {{ item.question }}
-              </span>
-              <Icon
-                :name="expandedFaq[item.question] ? 'radix-icons:chevron-up' : 'radix-icons:chevron-down'"
-                class="h-6 w-6 transform text-[var(--primary-brown)] transition-all duration-300"
-                :class="expandedFaq[item.question] ? 'rotate-180' : 'rotate-0'"
-              />
-            </button>
-            <Transition
-              enter-active-class="transition-all duration-500 ease-out"
-              enter-from-class="opacity-0 max-h-0"
-              enter-to-class="opacity-100 max-h-[2000px]"
-              leave-active-class="transition-all duration-300 ease-in"
-              leave-from-class="opacity-100 max-h-[2000px]"
-              leave-to-class="opacity-0 max-h-0"
-            >
-              <div
-                v-if="expandedFaq[item.question]"
-                class="overflow-hidden border-t border-[var(--olive-green)]/30 px-8 py-6 text-4.25 leading-relaxed"
+              <h3 class="ipg-h3">
+                {{ item.title }}
+              </h3>
+              <p
+                v-for="(paragraph, paragraphIndex) in item.paragraphs"
+                :key="`protection-${index}-${paragraphIndex}`"
+                class="ipg-body"
               >
-                <p class="animate-fade-in-up transition-all duration-300">
-                  {{ item.answer }}
+                {{ paragraph }}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 常见问题：单栏，原生 details；答案始终在 HTML 里，第一条默认展开 -->
+      <section id="faq" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap ipg-wrap--narrow">
+          <div class="cp-faq__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              07
+            </p>
+            <h2 class="ipg-h2 cp-h2">
+              {{ c.faqTitle }}
+            </h2>
+          </div>
+          <div>
+            <details
+              v-for="(item, index) in c.faqItems"
+              :key="`faq-${index}`"
+              class="ipg-faq"
+              :open="index === 0"
+            >
+              <summary>
+                <h3 class="ipg-faq__q">
+                  {{ item.q }}
+                </h3>
+                <span class="ipg-faq__icon" aria-hidden="true" />
+              </summary>
+              <div class="ipg-faq__a">
+                <p class="ipg-body ipg-reading">
+                  {{ item.a }}
                 </p>
               </div>
-            </Transition>
-          </article>
+            </details>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <RelatedGuides
-      :title="tt('Next: Benefits, Eligibility, and Journey Context', '下一步：福利总览、资格与旅程背景')"
-      :intro="tt('Payment details are easier to evaluate when you also understand the full benefits package, eligibility standards, and how compensation milestones fit into the journey.', '付款细节需要结合完整福利方案、资格要求和旅程节点一起理解，下面这些页面可以帮助你继续判断。')"
-      :links="relatedGuides"
-    />
-
-    <section class="relative overflow-hidden bg-[var(--yunda-bark)] py-18 text-white">
-      <div class="pointer-events-none absolute inset-0">
-        <div class="absolute left-1/4 top-0 h-60 w-60 rounded-full bg-[var(--primary-brown)]/40 blur-[160px]" />
-        <div class="absolute bottom-0 right-1/5 h-48 w-48 rounded-full bg-[var(--olive-green)]/50 blur-[140px]" />
+      <!-- 延伸阅读：组件和参数不变，只改底色 -->
+      <div class="cp-related">
+        <RelatedGuides
+          :title="locale === 'zh' ? '继续确认补偿、资格与申请节奏' : 'Continue With Pay, Eligibility, and Application Timing'"
+          :intro="locale === 'zh' ? '了解福利与补偿后，建议继续确认自己是否符合基础资格、筛查会包含什么，以及申请后每个阶段如何推进。' : 'After reviewing pay and benefits, confirm basic eligibility, screening expectations, and how each application stage moves forward.'"
+          :links="relatedGuides"
+        />
       </div>
-      <div class="relative mx-auto max-w-240 px-5 text-center">
-        <h2 class="text-8 font-semibold tracking-wide uppercase lg:text-10" >
-          {{ tt('Ready to Plan Your Surrogacy Journey?', '准备好规划你的代孕旅程了吗？') }}
-        </h2>
-        <p class="mt-4 text-4.5 leading-relaxed">
-          {{ tt('Surrogacy compensation works best with a transparent plan, a supportive team, and weekly communication. Let’s review your goals, your pay, and every milestone together.', '代孕补偿在透明计划、支持团队与每周沟通下效果最佳。让我们一起梳理目标、补偿与每个里程碑。') }}
-        </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <NuxtLink
-            to="/be-surrogate"
-            class="rounded-full bg-white px-6 py-3 text-3.5 text-[var(--yunda-bark)] font-semibold uppercase transition hover:bg-[var(--yunda-petal)]"
-          >
-            {{ tt('Start Application', '开始申请') }}
-          </NuxtLink>
-          <NuxtLink
-            to="/referral"
-            class="border border-white rounded-full px-6 py-3 text-3.5 text-white font-semibold uppercase transition hover:bg-white/10"
-          >
-            {{ tt('Talk to a Coordinator', '联系协调员') }}
-          </NuxtLink>
+
+      <!-- 结尾申请：深色通栏，左边标题、说明和按钮，右边带描边框的合影 -->
+      <section class="ipg-band ipg-band--ink cp-cta">
+        <span class="ipg-rings cp-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap cp-cta__grid">
+          <div>
+            <h2 class="ipg-h2 cp-cta__title">
+              {{ c.ctaTitle }}
+            </h2>
+            <p class="ipg-lead cp-cta__lead">
+              {{ c.ctaBody }}
+            </p>
+            <div class="ipg-btn-row cp-cta__actions">
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                <span>{{ c.ctaButton }}</span>
+                <Icon name="radix-icons:arrow-right" class="cp-icon" />
+              </NuxtLink>
+            </div>
+          </div>
+
+          <div class="ipg-frame cp-cta__frame">
+            <div class="cp-cta__media">
+              <OptimizedPicture
+                :src="PAGE_ASSETS.cta"
+                :avif-src="avifSrc(PAGE_ASSETS.cta)"
+                :alt="c.ctaTitle"
+                :width="1068"
+                :height="601"
+                picture-class="contents"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <AppFooter />
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.image-placeholder {
+/*
+ * /surrogate-compensation 页面专用版式（2026-12-12 重做，“数字优先，像一张对账单”）
+ * 共用的 ipg- 类在 assets/css/ip-guide.css；这里只放本页布局和少量覆盖。
+ * 覆盖共用样式的地方：
+ * - 眉标和小标签从 12px 放大到 13px（本轮要求小标签不小于 13px）；
+ * - 时间线不用 .ipg-timeline::before 的整条竖线，改成只画在节点之间的连接线（竖排和桌面横排各一套）；
+ * - 中文页的金额和编号优先用 Cormorant 数字，与英文页一致；
+ * - 窄屏时错位描边框收小到 10px。
+ * 对共用组件（SeoTrustNote、RelatedGuides、OptimizedPicture）只在外面包一层，或改底色和图片裁切。
+ */
+
+/* ---------- 通用 ---------- */
+.cp {
+  min-height: 100vh;
+}
+
+.cp .ipg-eyebrow,
+.cp .ipg-label {
+  font-size: 13px;
+}
+
+.cp :is(.ipg-h1, .ipg-h2, .ipg-h3, .cp-ledger__title) {
+  text-wrap: balance;
+}
+
+.cp :is(.ipg-lead, .ipg-body, .ipg-faq__q) {
+  text-wrap: pretty;
+}
+
+/* 中文标题只在标点和空格处换行，放不下时才在字间断开 */
+:lang(zh) .cp :is(.ipg-h1, .ipg-h2, .ipg-h3, .ipg-faq__q, .cp-ledger__title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 结尾的中文 H2 是一整句，没有标点可断：改回普通断行，由 balance 把两行排匀，不会在行尾剩一两个字 */
+:lang(zh) .cp .cp-cta__title {
+  word-break: normal;
+}
+
+/* 概览的中文 H2 同样没有标点可断（12 个字）：窄一些的桌面宽度按屏宽收字号，始终排成一行，不把词拆开 */
+@media (min-width: 1024px) {
+  :lang(zh) .cp .cp-h2--plain {
+    font-size: min(38px, 3.2vw);
+  }
+}
+
+/* 中文 H2 在手机上最长的一段有 13 个字，27px 时比版心宽 1px，收到 26px；更窄的手机按屏宽再缩 */
+@media (max-width: 1023px) {
+  :lang(zh) .cp .ipg-h2 {
+    font-size: min(26px, 6.8vw);
+  }
+}
+
+:lang(zh) .cp :is(.ipg-figure, .ipg-amount, .ipg-num, .ipg-node, .cp-index) {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+.cp-index {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cp-h2 {
+  margin-top: 16px;
+}
+
+.cp-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.cp-intro {
+  display: grid;
+  gap: 16px;
+}
+
+.cp-intro .ipg-lead,
+.cp-lead {
+  color: rgba(60, 36, 21, 0.9);
+}
+
+@media (min-width: 1024px) {
+  .cp-h2 {
+    margin-top: 20px;
+  }
+
+  /* 标题区改为顶部对齐（共用样式是底部对齐）；右栏让出眉标的高度，第一行和 H2 第一行齐平 */
+  .cp-head {
+    align-items: start;
+  }
+
+  .cp-head > :last-child {
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cp .ipg-frame::before {
+    transform: translate(10px, 10px);
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.cp-hero {
+  padding-block: 40px 64px;
+}
+
+.cp-hero__rings {
+  display: none;
+}
+
+.cp-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 44px;
+}
+
+.cp-hero__title {
+  margin-top: 20px;
+}
+
+.cp-hero__lead {
+  max-width: 36em;
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.cp-hero__deck {
+  display: grid;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.cp-hero__amount {
+  margin-top: 10px;
+  font-size: 68px;
+  color: var(--ipg-accent-on-dark);
+}
+
+.cp-hero__caveat {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cp-hero__actions {
+  margin-top: 28px;
+}
+
+.cp-hero__features {
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(250, 241, 224, 0.9);
+}
+
+.cp-hero__side {
+  display: grid;
+  gap: 40px;
+}
+
+.cp-hero__frame {
+  margin-right: 10px;
+}
+
+.cp-hero__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-bark);
+}
+
+.cp-hero__media :deep(img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+/* “本页你将了解”：细线分隔的锚点列表 */
+.cp-toc__list {
+  margin-top: 14px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.cp-toc__list > li {
+  border-bottom: 1px solid var(--ipg-line-light);
+}
+
+.cp-toc__link {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  border: 2px dashed rgba(169, 108, 66, 0.5);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.6);
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 11px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: rgba(250, 241, 224, 0.9);
+  transition: color 0.2s ease;
+}
+
+.cp-toc__link:hover {
+  color: #fff;
+}
+
+.cp-toc__arrow {
+  flex: none;
+  width: 10px;
+  height: 14px;
+  background: var(--ipg-accent-on-dark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0v12M1 8.5 5 12.5 9 8.5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0v12M1 8.5 5 12.5 9 8.5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.cp-toc__link:hover .cp-toc__arrow {
+  transform: translateY(3px);
+}
+
+@media (min-width: 640px) {
+  .cp-hero__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+
+  .cp-hero__frame {
+    margin-right: 16px;
+  }
+
+  .cp-hero__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cp-toc__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 0;
+    border-bottom: 1px solid var(--ipg-line-light);
+  }
+
+  .cp-toc__list > li {
+    border-top: 1px solid var(--ipg-line-light);
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cp-hero {
+    padding-block: 72px 96px;
+  }
+
+  .cp-hero__rings {
+    display: block;
+    top: -280px;
+    right: -200px;
+  }
+
+  .cp-hero__grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .cp-hero__title {
+    margin-top: 22px;
+  }
+
+  .cp-hero__lead {
+    margin-top: 24px;
+  }
+
+  .cp-hero__deck {
+    margin-top: 34px;
+    padding-top: 30px;
+  }
+
+  .cp-hero__amount {
+    font-size: 88px;
+  }
+
+  .cp-hero__actions {
+    margin-top: 32px;
+  }
+
+  .cp-hero__side {
+    gap: 44px;
+    padding-top: 8px;
+  }
+
+  .cp-hero__media {
+    aspect-ratio: 5 / 4;
+  }
+
+  .cp-toc__link {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 15px;
+  }
+}
+
+/* 窄一些的桌面宽度：英文 H1 收一号，免得排成四行把金额挤出首屏 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cp-hero__title:not(:lang(zh)) {
+    font-size: 52px;
+  }
+}
+
+/* 宽屏：金额和三条说明并排，中间一条竖线；预估说明和按钮在下面通栏 */
+@media (min-width: 1200px) {
+  .cp-hero__deck {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'pay features'
+      'caveat caveat'
+      'actions actions';
+    column-gap: 28px;
+  }
+
+  .cp-hero__pay {
+    grid-area: pay;
+  }
+
+  .cp-hero__caveat {
+    grid-area: caveat;
+    margin-top: 18px;
+  }
+
+  .cp-hero__actions {
+    grid-area: actions;
+  }
+
+  .cp-hero__features {
+    grid-area: features;
+    display: grid;
+    align-self: center;
+    gap: 12px;
+    margin-top: 0;
+    padding-left: 28px;
+    border-left: 1px solid var(--ipg-line-light);
+    font-size: 15px;
+  }
+}
+
+/* ---------- 01 概览：三个金额 ---------- */
+.cp-figures {
+  overflow: hidden;
+}
+
+.cp-figures__row {
+  display: grid;
+}
+
+.cp-figure {
+  padding: 28px 24px;
+}
+
+.cp-figure + .cp-figure {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.cp-figure__title {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--ipg-accent);
 }
 
-/* Custom Animation Classes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+:lang(zh) .cp-figure__title {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.cp-figure__amount {
+  margin-top: 14px;
+  font-size: 54px;
+}
+
+.cp-figure__unit {
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+
+.cp-figure__text {
+  margin-top: 14px;
+}
+
+/* 预估说明是合规提示：紧跟数字，字号和颜色都不弱化 */
+.cp-figures__note {
+  padding: 18px 24px;
+  border-top: 1px solid var(--ipg-line-strong);
+  background: rgba(193, 124, 69, 0.09);
+  box-shadow: inset 3px 0 0 var(--ipg-maple);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ipg-bark);
+}
+
+/* 平板：每个金额一行，左边标题和数字，右边说明 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cp-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'title text'
+      'amount text';
+    column-gap: 32px;
+    padding: 30px 32px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .cp-figure__title {
+    grid-area: title;
+  }
+
+  .cp-figure__amount {
+    grid-area: amount;
+  }
+
+  .cp-figure__text {
+    grid-area: text;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cp-figures__note {
+    padding: 18px 32px;
   }
 }
 
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
+@media (min-width: 1024px) {
+  .cp-figures__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+  .cp-figure {
+    padding: 40px 36px 38px;
+  }
+
+  .cp-figure + .cp-figure {
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line);
+  }
+
+  .cp-figure__amount {
+    margin-top: 18px;
+    font-size: clamp(58px, 4.7vw, 68px);
+  }
+
+  .cp-figure__text {
+    margin-top: 18px;
+  }
+
+  .cp-figures__note {
+    padding: 20px 36px;
+    font-size: 17px;
   }
 }
 
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
+/* ---------- 左标题、右内容的两栏（02 补偿方案、05 付款时间表） ---------- */
+.cp-split {
+  display: grid;
+  gap: 36px;
+}
+
+.cp-split__intro {
+  margin-top: 18px;
+}
+
+/* 桌面端各版块右栏的起点都和 .ipg-head 的右栏对齐（5fr / 6fr，间距 64px） */
+@media (min-width: 1024px) {
+  .cp-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+    align-items: start;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+  .cp-split__head {
+    position: sticky;
+    top: 140px;
+  }
+
+  .cp-split__intro {
+    margin-top: 24px;
   }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
+/* 窄一些的桌面宽度：英文 H2 全页收到 40px，左栏里的长标题不至于排到五行 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cp .ipg-h2:not(:lang(zh)) {
+    font-size: 40px;
+  }
 }
 
-.animate-fade-in-left {
-  animation: fadeInLeft 0.8s ease-out forwards;
-  opacity: 0;
+/* ---------- 02 补偿方案：账单式清单 ---------- */
+.cp-ledger {
+  padding: 6px 22px;
 }
 
-.animate-fade-in-right {
-  animation: fadeInRight 0.8s ease-out forwards;
-  opacity: 0;
+.cp-ledger__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
 }
 
-/* Smooth scrolling for better UX */
-html {
-  scroll-behavior: smooth;
+.cp-ledger__row + .cp-ledger__row {
+  border-top: 1px solid var(--ipg-line);
 }
 
-/* Enhanced hover effects */
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.cp-ledger__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+:lang(zh) .cp-ledger__title {
+  font-size: 18px;
+  line-height: 1.45;
 }
 
-/* Improved focus states for accessibility */
-button:focus,
-a:focus {
-  outline: 2px solid var(--primary-brown);
-  outline-offset: 2px;
+.cp-ledger__when {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(60, 36, 21, 0.74);
 }
 
-/* Better mobile responsiveness */
-@media (max-width: 768px) {
-  .animate-fade-in-up,
-  .animate-fade-in-left,
-  .animate-fade-in-right {
-    animation-duration: 0.6s;
+.cp-ledger__amount {
+  flex: none;
+  font-size: 27px;
+  text-align: right;
+}
+
+.cp-ledger__amount--text {
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ipg-accent);
+}
+
+:lang(zh) .cp-ledger__amount--text {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: normal;
+}
+
+.cp-addons {
+  margin-top: 36px;
+}
+
+.cp-addons__body {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .cp-ledger {
+    padding: 10px 36px;
+  }
+
+  .cp-ledger__row {
+    gap: 32px;
+    padding: 22px 0;
+  }
+
+  .cp-ledger__title {
+    font-size: 24px;
+  }
+
+  :lang(zh) .cp-ledger__title {
+    font-size: 20px;
+  }
+
+  .cp-ledger__amount {
+    font-size: 32px;
+  }
+
+  .cp-ledger__amount--text {
+    font-size: 22px;
+  }
+
+  :lang(zh) .cp-ledger__amount--text {
+    font-size: 19px;
+  }
+
+  .cp-addons {
+    margin-top: 44px;
+  }
+}
+
+/* ---------- 03 影响补偿的因素：编号列表 ---------- */
+.cp-factors {
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-factor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 18px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.cp-factor__text {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  /* 第三列的宽度等于 .ipg-head 右栏的宽度，正文和上面的导语左边对齐 */
+  .cp-factor {
+    grid-template-columns: 96px minmax(0, 1fr) calc((100% - 64px) * 6 / 11);
+    align-items: start;
+    column-gap: 40px;
+    padding: 40px 0;
+  }
+
+  .cp-factor__num {
+    padding-top: 2px;
+  }
+
+  .cp-factor__text {
+    grid-column: auto;
+  }
+}
+
+/* ---------- 04 付款时间线 ---------- */
+.cp-timeline__head {
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+
+/* 共用样式的整条竖线会一直画到最后一个节点下面，这里关掉，改成节点之间的连接线 */
+.cp-steps::before {
+  display: none;
+}
+
+.cp-step {
+  padding-bottom: 34px;
+}
+
+.cp-step:last-child {
+  padding-bottom: 0;
+}
+
+.cp-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 48px;
+  bottom: 8px;
+  left: 19.5px;
+  width: 1px;
+  background: rgba(227, 178, 135, 0.4);
+}
+
+.cp-step__title {
+  padding-top: 5px;
+}
+
+.cp-step__body {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cp-timeline__actions {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+@media (min-width: 1024px) {
+  .cp-timeline__head {
+    margin-bottom: 64px;
+  }
+
+  .cp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 56px;
+  }
+
+  /* 每一步占两行（标题、正文），用 subgrid 让同一行三步的正文起点对齐；不支持 subgrid 的浏览器只是不对齐 */
+  .cp-steps > .cp-step {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-content: start;
+    padding: 66px 0 0;
+  }
+
+  .cp-steps > .cp-step:nth-child(n + 4) {
+    margin-top: 60px;
+  }
+
+  /* 连接线从本节点右侧画到同一行下一个节点左侧；每行最后一个不画 */
+  .cp-step:not(:last-child)::after {
+    top: 20px;
+    right: -40px;
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    height: 1px;
+  }
+
+  .cp-step:nth-child(3n)::after {
+    display: none;
+  }
+
+  .cp-step__title {
+    padding-top: 0;
+  }
+
+  .cp-step__body {
+    margin-top: 12px;
+  }
+
+  .cp-timeline__actions {
+    margin-top: 56px;
+    padding-top: 40px;
+  }
+}
+
+/* ---------- 05 付款时间表：带分隔线的条目 ---------- */
+.cp-schedule__note {
+  margin-top: 24px;
+}
+
+.cp-entries {
+  display: grid;
+  gap: 36px;
+}
+
+.cp-entry {
+  padding-top: 26px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-entry > .ipg-body {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .cp-entries {
+    gap: 48px;
+  }
+
+  .cp-entry {
+    padding-top: 32px;
+  }
+
+  .cp-entry > .ipg-body {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- 06 保险、托管与法律：2 × 2 细线网格 ---------- */
+.cp-protect {
+  display: grid;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-protect__item {
+  padding: 28px 0;
+}
+
+.cp-protect__item + .cp-protect__item {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.cp-protect__item > .ipg-body {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  /* 竖线落在 .ipg-head 两栏间距的正中，右列文字和上面的导语左边对齐 */
+  .cp-protect {
+    grid-template-columns: calc((100% - 64px) * 5 / 11 + 32px) minmax(0, 1fr);
+  }
+
+  .cp-protect__item {
+    padding: 40px 32px 40px 0;
+  }
+
+  .cp-protect__item + .cp-protect__item {
+    border-top: 0;
+  }
+
+  .cp-protect__item:nth-child(even) {
+    padding: 40px 0 40px 32px;
+    border-left: 1px solid var(--ipg-line);
+  }
+
+  .cp-protect__item:nth-child(n + 3) {
+    border-top: 1px solid var(--ipg-line);
+  }
+
+  .cp-protect__item > .ipg-body {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- 07 常见问题 ---------- */
+.cp-faq__head {
+  margin-bottom: 32px;
+}
+
+@media (min-width: 1024px) {
+  .cp-faq__head {
+    margin-bottom: 48px;
+  }
+
+  /* 共用样式里中文问题一律 18px，桌面端放大到 20px */
+  :lang(zh) .cp .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* ---------- 延伸阅读（RelatedGuides）：只改底色 ---------- */
+.cp-related :deep(section) {
+  background: var(--ipg-paper);
+}
+
+/* ---------- 结尾申请 ---------- */
+.cp-cta__rings {
+  display: none;
+}
+
+.cp-cta__grid {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 44px;
+}
+
+.cp-cta__lead {
+  max-width: 32em;
+  margin-top: 18px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.cp-cta__actions {
+  margin-top: 30px;
+}
+
+.cp-cta__frame {
+  margin-right: 10px;
+}
+
+.cp-cta__media {
+  aspect-ratio: 1068 / 601;
+  overflow: hidden;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-bark);
+}
+
+.cp-cta__media :deep(img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .cp-cta__frame {
+    margin-right: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cp-cta__rings {
+    display: block;
+    bottom: -360px;
+    left: -240px;
+  }
+
+  .cp-cta__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 88px;
+  }
+
+  .cp-cta__lead {
+    margin-top: 22px;
+  }
+
+  .cp-cta__actions {
+    margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-toc__link,
+  .cp-toc__arrow {
+    transition: none;
+  }
+
+  .cp-toc__link:hover .cp-toc__arrow {
+    transform: none;
   }
 }
 </style>

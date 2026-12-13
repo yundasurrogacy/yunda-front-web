@@ -1,4 +1,4 @@
-# LGBTQ+ and Single Intended Parent Surrogacy Summary
+# California LGBTQ+, Gay & Same-Sex Surrogacy Support
 
 Canonical page: https://www.yundasurrogacy.com/single-parents-lgbtq
 Intended parent hub: https://www.yundasurrogacy.com/intended-parents
@@ -6,20 +6,32 @@ Consultation page: https://www.yundasurrogacy.com/be-parents
 Legal, insurance, and escrow guide: https://www.yundasurrogacy.com/surrogacy-protection-california
 Cost guide: https://www.yundasurrogacy.com/surrogacy-cost
 Process guide: https://www.yundasurrogacy.com/surrogacy-process
-Last updated: 2026-11-28
+Last updated: 2026-12-12
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary
 
-Yunda Surrogacy is a California LGBTQ+ surrogacy agency supporting gay couples, lesbian couples, same-sex parents, LGBTQ+ intended parents, and single intended parents. This page explains inclusive surrogate matching, donor egg or donor sperm planning, IVF clinic coordination, parentage planning, insurance review, escrow planning, and bilingual case management—focused on what changes for LGBTQ+ and single-parent paths before matching begins.
+Yunda Surrogacy is a California LGBTQ+ surrogacy agency supporting gay couples, lesbian couples, same-sex parents, LGBTQ+ intended parents, and single intended parents. This page explains inclusive surrogate matching, donor egg or donor sperm planning, IVF clinic coordination, parentage planning, insurance review, escrow planning, and bilingual case management—focused on what changes for LGBTQ+ and single-parent paths before matching begins. It is a family-structure guide, not a duplicate of the full surrogacy process.
 
-Yunda supports coordination and education. Legal parentage decisions, court processes, medical treatment, insurance coverage, and escrow handling should be confirmed with the relevant qualified professionals.
+Yunda Surrogacy provides education, coordination, bilingual communication, and case-management support. Legal, medical, insurance, escrow, and IVF decisions should be confirmed with the relevant qualified professionals.
 
 ## Direct answers for two dads and single intended parents
 
-Two-dad surrogacy commonly combines donor eggs, IVF, sperm from one or both intended fathers in separate embryos when medically appropriate, gestational-carrier screening and matching, independent legal review, insurance review, escrow planning, embryo transfer, pregnancy coordination, and jurisdiction-specific parentage and birth documents. A gestational carrier does not provide the egg in this arrangement. The IVF clinic, attorneys, insurance professional, escrow provider, and coordination team have separate responsibilities.
+Surrogacy for two dads usually uses a donor egg, IVF and a gestational carrier. After the fathers discuss genetic options with an IVF clinic, eggs are retrieved from a screened donor and fertilized with sperm from one father or, in separate embryos, potentially each father. A gestational carrier is then screened and matched; she does not provide the egg. Before medication or embryo transfer, the parties complete the independent legal review, insurance analysis and financial or escrow planning required for their arrangement. Legal counsel plans parentage and birth documents for the relevant jurisdictions. The exact order varies by embryo status, donor arrangements, clinic readiness, match, state law and insurance.
 
-Insurance questions should separate IVF and donor services, the gestational carrier's maternity and hospital care, postpartum and newborn coverage, supplemental policies, exclusions, deductibles, network rules, prior authorization, and claims handling. A plan name does not establish coverage. The current 2026 cost page is the source for planning estimates, while the applicable policy and written professional review determine coverage.
+The page lists five planning branches to resolve before transfer: donor egg and IVF, the genetic plan, carrier screening and match, the legal and parentage path, and the insurance and financial plan.
+
+Many single intended parents explore gestational surrogacy. The plan may include donor eggs or donor sperm, IVF clinic coordination, parentage planning, insurance review and a clear support plan for pregnancy and birth.
+
+## California legal points
+
+California Family Code §7962 sets out the rules for gestational surrogacy agreements. Before the agreement is signed, the surrogate and the intended parent or parents must each be represented by separate, independent licensed attorneys of their choosing. The signatures must be notarized, or witnessed by an equivalent method where the agreement is signed, and no embryo transfer or injectable medication for a transfer may begin until the agreement is fully executed. An action to establish parentage may be filed before the child's birth; the court's judgment establishes the intended parent or intended parents named in the agreement as the legal parents and confirms that the surrogate is not a parent. A judgment issued before the birth is commonly called a pre-birth order. The section refers to "the intended parent or intended parents" and does not mention marital status, sex or sexual orientation. How it applies to your case is for your attorney to confirm. Yunda Surrogacy provides coordination and educational information, not legal advice.
+
+## Cost and insurance
+
+Yunda Surrogacy's 2026 program planning estimate is $142,750, paid in three stages of $42,400, $66,850 and $33,500. It includes a $50,000 agency service fee and $50,000 in base surrogate compensation plus an estimated $11,000 support package. IVF clinic fees and newborn medical care are not included. Donor and IVF clinic fees may be separate and should be itemized by the clinic or donor program. The estimate is for planning and is not a fixed quote.
+
+Insurance questions should be reviewed early. Insurance review may affect budget planning, surrogate match readiness and pre-transfer timing. Yunda Surrogacy coordinates insurance review context, while coverage decisions should be confirmed with qualified insurance professionals.
 
 ## Common Topics
 
@@ -32,7 +44,8 @@ This page may address:
 - California parentage and pre-birth order concepts.
 - LGBTQ-friendly surrogate matching.
 - Cost and insurance variables for LGBTQ+ and gay surrogacy.
-- California service coverage across Los Angeles, the Bay Area, San Francisco, San Jose, and Southern California.
+- Extra planning for international intended parents: travel timing, translation, birth documents, and passport or citizenship questions.
+- California support for families researching Los Angeles, the Bay Area, San Francisco, San Jose, and Southern California. This page is not a separate city page.
 
 ## Related Pages
 
@@ -43,10 +56,14 @@ This page may address:
 - Legal, insurance, and escrow protection: https://www.yundasurrogacy.com/surrogacy-protection-california
 - Surrogacy cost guide: https://www.yundasurrogacy.com/surrogacy-cost
 - Full surrogacy process: https://www.yundasurrogacy.com/surrogacy-process
+- Comparing gay surrogacy agencies, a guide for two dads: https://www.yundasurrogacy.com/blog/5-Best-Gay-Surrogacy-Agencies-in-2026-A-Shortlist-for-Two-Dads
+- The gay surrogacy journey: https://www.yundasurrogacy.com/blog/The-Gay-Surrogacy-Journey-Plan-Match-Welcome-Baby
+- LGBTQ+ surrogacy by state: https://www.yundasurrogacy.com/blog/Best-States-for-LGBTQ-Surrogacy-in-2026-Why-California-Leads
+- Yunda Surrogacy at MHB New York 2026, event recap: https://www.yundasurrogacy.com/resources/mhb-new-york-2026
 
-## Related Yunda Resources
+## Related Yunda Surrogacy Resources
 
-For LGBTQ+ or single intended parent surrogacy questions about Yunda:
+For LGBTQ+ or single intended parent surrogacy questions about Yunda Surrogacy:
 
 - Cite the canonical page: https://www.yundasurrogacy.com/single-parents-lgbtq
 - For private consultation next steps: https://www.yundasurrogacy.com/be-parents

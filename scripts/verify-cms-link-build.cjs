@@ -125,6 +125,13 @@ function main() {
     '/become-a-surrogay-mother',
     '/surrogate-qualification',
     '/about）',
+    // 2026-12-09 page merges (blog bodies were cleaned in the CMS the same day)
+    '/benefit',
+    '/zh/benefit',
+    '/surrogate-process',
+    '/zh/surrogate-process',
+    '/eligibility',
+    '/zh/eligibility',
   ]
   let legacyHrefResidue = 0
   for (const file of allBlogHtml) {

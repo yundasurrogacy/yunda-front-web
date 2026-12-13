@@ -29,7 +29,7 @@
     "blog": "BLOG",
     "resources": "RESOURCES & MEDIA",
     "startConsultation": "START CONSULTATION",
-    "costGuide": "COST GUIDE",
+    "costGuide": "SURROGACY COST",
     "processGuide": "INTENDED PARENT PROCESS",
     "legalInsuranceEscrow": "LEGAL, INSURANCE & ESCROW",
     "eggDonationGuide": "EGG DONATION GUIDE",
@@ -48,11 +48,14 @@
     "spermDonorProcess": "SPERM DONOR PROCESS",
     "spermDonorCompensation": "SPERM DONOR COMPENSATION",
     "ivfClinicPartners": "IVF CLINIC PARTNERS",
+    "californiaConsultation": "INTERNATIONAL PARENTS",
     "applyAsSurrogate": "APPLY AS A SURROGATE",
     "requirementsGuide": "REQUIREMENTS",
-    "compensationGuide": "COMPENSATION & BENEFITS",
+    "compensationGuide": "PAY & COMPENSATION",
     "surrogateProcessGuide": "SURROGATE PROCESS",
     "screeningGuide": "SCREENING",
+    "surrogateCalifornia": "CALIFORNIA SURROGATES",
+    "surrogateSouthernCalifornia": "SOUTHERN CALIFORNIA SURROGATES",
     "benefitsSupport": "BENEFITS & SUPPORT",
     "referralProgram": "REFERRAL PROGRAM",
     "phone": "Phone:",
@@ -61,9 +64,9 @@
     "whatsapp": "WhatsApp:"
   },
   "home": {
-    "siteTitle": "Yunda Surrogacy ｜California Surrogacy Agency for Intended Parents",
+    "siteTitle": "Yunda Surrogacy {'|'} California Surrogacy Agency for Intended Parents",
     "meta": {
-      "title": "Yunda Surrogacy ｜California Surrogacy Agency for Intended Parents",
+      "title": "Yunda Surrogacy {'|'} California Surrogacy Agency for Intended Parents",
       "description": "California surrogacy agency for US and international families. Trusted IVF, legal, and insurance coordination with bilingual, private care throughout.",
       "keywords": "surrogacy,US surrogacy,cross-border surrogacy,surrogacy agency,IVF,intended parents,surrogate,surrogacy costs,surrogacy process"
     },
@@ -79,7 +82,12 @@
       "item1": "$50,000 in base surrogate compensation plus an estimated $11,000 benefits/support package",
       "item2": "Legal, medical, and insurance-related third-party costs",
       "item3": "All payments are securely managed through a milestone-based escrow account",
-      "description4": "We provide every client with a clear cost breakdown and personalized financial planning, so you can move forward with confidence and focus on welcoming your baby."
+      "description4": "We provide every client with a clear cost breakdown and personalized financial planning, so you can move forward with confidence and focus on welcoming your baby.",
+      "linksPrefix": "See the full ",
+      "costLinkText": "surrogacy cost breakdown",
+      "linksMiddle": ", or read our guide to ",
+      "lgbtqLinkText": "LGBTQ+ and single parent surrogacy",
+      "linksSuffix": "."
     },
     "globalSupportSection": {
       "title": "Global Support For Every Family",
@@ -88,18 +96,27 @@
     },
     "ourServicesSection": {
       "title": "Our Services",
-      "description": "Every surrogacy journey is unique. At Yunda, we will accompany you through every step of the journey with professional guidance and ongoing support."
+      "description": "Every surrogacy journey is unique. At Yunda Surrogacy, we will accompany you through every step of the journey with professional guidance and ongoing support."
     },
     "parentsSurrogatesSection": {
       "parentsCta": "Start Your Parenthood Journey",
       "surrogateTitle": "From First Application to Embryo Transfer",
-      "surrogateSubtitle": "Surrogacy Process for Surrogates",
-      "surrogateIntro": "Thinking about becoming a surrogate? You deserve a clear, respectful process. At Yunda, the journey continues with personalized support at every stage, including:",
+      "surrogateSubtitle": "Surrogate Process",
+      "surrogateIntro": "Thinking about becoming a surrogate? You deserve a clear, respectful process. At Yunda Surrogacy, the journey continues with personalized support at every stage, including:",
       "surrogateBullet1": "Matching with intended parents you choose",
       "surrogateBullet2": "Legal coordination and embryo transfer support",
       "surrogateBullet3": "$50,000 base compensation plus an estimated $11,000 support benefits",
       "surrogateOutro": "You will also receive dedicated support throughout the journey, including a case coordinator, nutrition and counseling support, and daily check-ins—so you can move forward with confidence, clarity, and care.",
-      "surrogateCta": "Explore Surrogacy Options"
+      "guideLinksPrefix": "Before you apply, read the ",
+      "guideRequirementsLinkText": "surrogate requirements",
+      "guideLinksAnd": " and ",
+      "guideCompensationLinkText": "surrogate compensation",
+      "guideLinksMiddle": " guides, or see our local guides to ",
+      "guideCaliforniaLinkText": "becoming a surrogate in California",
+      "guideLinksAndLocal": " and ",
+      "guideSoCalLinkText": "Southern California surrogates",
+      "guideLinksSuffix": ".",
+      "surrogateCta": "See the Surrogate Process"
     },
     "googleReviewsSection": {
       "title": "What Our Clients Have to Say About Us",
@@ -121,7 +138,7 @@
     "journeySection": {
       "title1": "From Planning to Parenthood",
       "title2": "- A 4-Step Journey for Intended Parents",
-      "description": "At Yunda, we believe every path to parenthood deserves care, attention, and respect. With professional guidance and constant support, we walk alongside you—from the first conversation to the moment you meet your baby.",
+      "description": "At Yunda Surrogacy, we believe every path to parenthood deserves care, attention, and respect. With professional guidance and constant support, we walk alongside you—from the first conversation to the moment you meet your baby.",
       "step1": {
         "title": "Consultation & Planning",
         "description": "We begin with a one-on-one conversation to understand your background, preferences, and timeline. Based on your needs, we design a personalized plan and recommend suitable IVF clinics and physicians."
@@ -132,7 +149,7 @@
       },
       "step3": {
         "title": "Legal Process & Embryo Transfer",
-        "description": "Our in-house legal team prepares and reviews all contracts and manages the pre-birth order process. Meanwhile, the surrogate begins her medication cycle and completes the embryo transfer under clinical supervision."
+        "description": "Independent attorneys prepare and review the contracts and handle the pre-birth order process, while Yunda Surrogacy coordinates timing and documents. Meanwhile, the surrogate begins her medication cycle and completes the embryo transfer under clinical supervision."
       },
       "step4": {
         "title": "Pregnancy Support & Baby's Arrival",
@@ -145,20 +162,29 @@
       "advisor": "Judith Hoechst - Legal Advisor"
     },
     "statsSection": {
+      "h1": "A California Surrogacy Agency Caring for Surrogates and Intended Parents",
       "chooseUsTitle": "Why Choose Us",
       "chooseUsParagraph1": "Yunda Surrogacy is a professional cross-border surrogacy agency serving legally supported states across the U.S.",
       "chooseUsParagraph2": "We provide personalized, end-to-end support for intended parents and surrogates through trusted fertility, legal, and insurance partnerships.",
+      "chooseUsParagraph2Prefix": "We provide personalized, end-to-end support for ",
+      "chooseUsParagraph2ParentsLinkText": "intended parents",
+      "chooseUsParagraph2Middle": " and ",
+      "chooseUsParagraph2SurrogatesLinkText": "surrogates",
+      "chooseUsParagraph2Suffix": " through trusted fertility, legal, and insurance partnerships.",
       "advantagesTitle": "Our Advantages",
-      "advantage1a": "— Families served worldwide across China, the United States, and many other countries.",
-      "advantage1b": "",
-      "advantage2a": "— Full IVF and surrogacy journeys ",
-      "advantage2b": "completed",
+      "advantage1a": "— ",
+      "advantage1b": "300+ families served",
+      "advantage1c": " worldwide, across China, the United States, and many other countries.",
+      "advantage2a": "— ",
+      "advantage2b": "150+ full IVF and surrogacy journeys",
+      "advantage2c": " completed",
       "advantage3a": "— ",
-      "advantage3b": "Years of experience",
+      "advantage3b": "5 years of experience",
       "advantage3c": " in third-party reproduction",
       "advantage4a": "— ",
-      "advantage4b": "Client satisfaction rate sustained",
-      "advantage4c": " over the years"
+      "advantage4b": "9.5 out of 10",
+      "advantage4c": " client satisfaction score",
+      "cta": "Start a Private Consultation"
     },
     "surrogateCareSection": {
       "title": "Surrogate Care",
@@ -1045,7 +1071,7 @@
       "process": "SURROGACY PROCESS",
       "surrogacyCost": "SURROGACY COST",
       "eggDonors": "EGG DONORS",
-      "singleParentsLgbtq": "SINGLE PARENTS & LGBTQ+",
+      "singleParentsLgbtq": "LGBTQ+ & Single Parents",
       "becomeASurrogate": "BECOME A SURROGATE",
       "surrogates": "SURROGATES",
       "surrogacyJourney": "SURROGACY JOURNEY",
@@ -1056,8 +1082,8 @@
       "benefits": "Compensation & Benefits",
       "surrogateResources": "Surrogate Guide",
       "surrogateConsultation": "CA/LA Surrogacy Consultation",
-      "surrogateCalifornia": "California Requirements",
-      "surrogateMother": "Before You Apply",
+      "surrogateCalifornia": "Become a Surrogate in California",
+      "surrogateMother": "Southern California Surrogates",
       "surrogateProcess": "Transfer & Legal Steps",
       "surrogateCompensation": "Payment & Escrow Details",
       "surrogateRequirements": "Surrogate Requirements",
@@ -1065,17 +1091,17 @@
       "intendedParentsGuide": "Intended Parents",
       "overview": "Overview",
       "startConsultation": "Start Consultation",
-      "costGuide": "Cost Guide",
-      "processGuide": "Process Guide",
+      "costGuide": "Surrogacy Cost",
+      "processGuide": "Surrogacy Process",
       "legalInsuranceEscrow": "Legal, Insurance & Escrow",
-      "californiaConsultation": "California Consultation",
+      "californiaConsultation": "International Parents",
       "eggDonationGuide": "Egg Donation Guide",
       "surrogatePath": "Surrogate Path",
       "applyAsSurrogate": "Apply as a Surrogate",
       "requirements": "Requirements",
-      "journeyGuide": "Journey Guide",
-      "compensationBenefits": "Compensation & Benefits",
-      "screeningGuide": "Screening Guide",
+      "journeyGuide": "Surrogate Process",
+      "compensationBenefits": "Pay & Compensation",
+      "screeningGuide": "Screening",
       "referralProgram": "Referral Program",
       "surrogateSupportingGuides": "Detailed Surrogate Guides",
       "eligibilityOverview": "Quick Eligibility Check"
@@ -1556,7 +1582,7 @@
         },
         "languages": {
           "label": "Primary Language(s) (Select all that apply)",
-          "note": "Yunda's primary service language is English, but we have consultants who speak Mandarin and interpreters available to support you throughout your journey — including communication with your surrogate.",
+          "note": "Yunda Surrogacy's primary service language is English, but we have consultants who speak Mandarin and interpreters available to support you throughout your journey — including communication with your surrogate.",
           "options": {
             "english": "English",
             "mandarin": "Mandarin Chinese",

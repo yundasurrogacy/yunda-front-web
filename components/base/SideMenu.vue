@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{
   isOpen: boolean
@@ -24,14 +24,17 @@ const intendedParentLinks = [
   { to: '/egg-donation', label: 'menu.eggDonationGuide' },
   { to: '/partner-ivf-clinics', label: 'menu.ivfClinicPartners' },
   { to: '/single-parents-lgbtq', label: 'menu.lgbtqSingleParents' },
+  { to: '/california-surrogacy-consultation', label: 'menu.californiaConsultation' },
 ]
 
 const surrogateLinks = [
   { to: '/be-surrogate', label: 'menu.applyAsSurrogate', emphasized: true },
   { to: '/surrogate-requirements', label: 'menu.requirementsGuide' },
   { to: '/journey', label: 'menu.surrogateProcessGuide' },
-  { to: '/benefit', label: 'menu.compensationGuide' },
+  { to: '/surrogate-compensation', label: 'menu.compensationGuide' },
   { to: '/screening', label: 'menu.screeningGuide' },
+  { to: '/become-surrogate-california', label: 'menu.surrogateCalifornia' },
+  { to: '/become-a-surrogate', label: 'menu.surrogateSouthernCalifornia' },
   { to: '/referral', label: 'menu.referralProgram' },
 ]
 
@@ -58,6 +61,19 @@ function closeMenu() {
   internalIsOpen.value = false
 }
 
+// The panel now stays in the DOM while closed (v-show), so some browsers keep
+// its scroll offset. Reset it on open, as a freshly created panel did before.
+const menuPanel = ref<HTMLElement | null>(null)
+
+watch(
+  () => props.isOpen,
+  (open) => {
+    if (open && menuPanel.value)
+      menuPanel.value.scrollTop = 0
+  },
+  { flush: 'post' },
+)
+
 watch(
   () => route.path,
   () => {
@@ -74,7 +90,7 @@ function isCurrentRoute(path: string) {
   <div class="relative">
     <!-- 遮罩层和菜单内容 -->
     <Transition name="menu-overlay">
-      <div v-if="internalIsOpen" class="fixed inset-0 z-50">
+      <div v-show="internalIsOpen" class="fixed inset-0 z-50">
         <!-- 背景遮罩 -->
         <div
           class="absolute inset-0 bg-black/10 transition-opacity duration-300"
@@ -82,9 +98,11 @@ function isCurrentRoute(path: string) {
         />
 
         <!-- 菜单内容 -->
+        <!-- The panel is always rendered so its links are in the server HTML; only the overlay fade plays, as before. -->
+        <!-- eslint-disable vue/require-toggle-inside-transition -->
         <Transition name="menu-slide">
           <div
-            v-if="internalIsOpen"
+            ref="menuPanel"
             class="site-chrome-theme side-menu-panel fixed inset-y-0 left-0 w-full overflow-y-auto bg-[color-mix(in_srgb,var(--yunda-petal)_92%,var(--yunda-sky)_8%)] pb-[calc(8rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:max-w-4xl md:max-w-2xl sm:max-w-2xl"
           >
             <!-- 关闭按钮 -->
@@ -223,7 +241,7 @@ function isCurrentRoute(path: string) {
                   {{ $t("menu.aboutUs") }}
                 </NuxtLink>
                 <a
-                  href="mailto:kayla@yundasurrogacy.com"
+                  href="mailto:kaylal@yundasurrogacy.com"
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
                 >
                   {{ $t("menu.contactUs") }}
@@ -369,7 +387,7 @@ function isCurrentRoute(path: string) {
                   {{ $t("menu.aboutUs") }}
                 </NuxtLink>
                 <a
-                  href="mailto:kayla@yundasurrogacy.com"
+                  href="mailto:kaylal@yundasurrogacy.com"
                   class="block text-sm text-[var(--yunda-bark)] font-normal transition-colors hover:text-[var(--yunda-maple)]"
                 >
                   {{ $t("menu.contactUs") }}

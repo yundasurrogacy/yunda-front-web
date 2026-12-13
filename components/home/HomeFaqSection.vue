@@ -1,0 +1,180 @@
+<script setup>
+import { computed, ref, useId } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useScrollAnimation } from '~/composables/useScrollAnimation'
+
+useScrollAnimation()
+const { locale } = useI18n()
+const localePath = useLocalePath()
+const sectionId = useId()
+const faqList = ref(null)
+
+const openFaqIndex = ref(0)
+const tt = computed(() => locale.value.startsWith('zh')
+  ? {
+      title: '美国代孕机构常见问题：怎么选、多少钱、要多久',
+      items: [
+        {
+          question: '怎样选择代孕机构？',
+          answer: '比较每家机构落在书面上的内容：服务范围、筛查与匹配流程、专业方衔接、沟通方式、费用类别、托管职责，以及个案情况变化时如何处理。看报价时，问清包含什么、哪些另算、款项何时支付、每一项由哪位专业人士确认。诊所、律师、保险专业人士和托管机构分别确认自己的专业决定。',
+          linkText: '如何选择代孕机构并避免受骗',
+          link: '/blog/How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign',
+        },
+        {
+          question: '美国代孕多少钱？',
+          answer: '2026 年客户费用说明列出的项目预估总额为 $142,750，其中包括 $50,000 机构服务费、$50,000 代孕妈妈基础补偿和预估 $11,000 的福利支持。IVF 诊所费用和新生儿医疗通常单独计算。费用会因胚胎情况、诊所选择和保险安排而不同，这个数字用于规划，不是保证报价。',
+          linkText: '查看完整的代孕费用明细',
+          link: '/surrogacy-cost',
+        },
+        {
+          question: '代孕流程需要多久？',
+          answer: '多数准父母的旅程整体约 12–16 个月。孕期本身约 9 个月，之前依次是咨询、IVF 诊所协调、代孕妈妈匹配、医学筛查、法律协议与托管。节奏因家庭而异，诊所要求、胚胎状态、筛查、法律文件和保险都可能影响时间。对代孕妈妈来说，从申请到产后回访通常约 16–18 个月。',
+          linkText: '查看代孕流程分步说明',
+          link: '/surrogacy-process',
+        },
+        {
+          question: 'Yunda Surrogacy 负责什么，诊所和律师负责什么？',
+          answer: 'Yunda Surrogacy（孕达代孕）为准父母和代孕妈妈提供沟通、协调和个案管理支持，并协助衔接诊所、独立律师、保险及托管服务方。各专业方对自己的专业意见和服务负责：医学评估与治疗方案由独立诊所和医疗专业人士负责。Yunda Surrogacy 不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。',
+        },
+        {
+          question: '我在考虑成为代孕妈妈，从哪里开始？',
+          answer: '先看基本要求：年龄 21–38 岁、BMI 低于 32、至少有一次足月妊娠且无重大并发症、为美国公民或永久居民。年龄和 BMI 以诊所审核为准。申请是私密的，也不代表承诺。2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案，最终金额以书面协议为准。',
+          linkText: '查看代孕妈妈要求',
+          link: '/surrogate-requirements',
+        },
+      ],
+    }
+  : {
+      title: 'Surrogacy Agency FAQ: Choosing, Cost and Timeline',
+      items: [
+        {
+          question: 'How do I choose a surrogacy agency?',
+          answer: 'Compare what each agency puts in writing: scope of service, screening and matching processes, professional handoffs, communication, cost categories, escrow responsibilities and what happens when case facts change. For any quote, ask what is included, what is separate, when funds are due and which professional must confirm each item. Clinics, attorneys, insurance professionals and escrow providers confirm their own decisions.',
+          linkText: 'How to choose a surrogacy agency and avoid scams',
+          link: '/blog/How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign',
+        },
+        {
+          question: 'How much does surrogacy cost?',
+          answer: 'The 2026 customer estimate lists an estimated program total of $142,750. It includes a $50,000 agency service fee and $50,000 in base surrogate compensation plus an estimated $11,000 support package. IVF clinic fees and newborn medical care are typically separate. Costs vary with embryo status, clinic choice and insurance needs, so the figure is planning guidance, not a guaranteed quote.',
+          linkText: 'See the full surrogacy cost breakdown',
+          link: '/surrogacy-cost',
+        },
+        {
+          question: 'How long does the surrogacy process take?',
+          answer: 'Most intended-parent journeys take about 12–16 months overall. Pregnancy itself is about nine months; before it come consultation, IVF clinic coordination, surrogate matching, medical screening, and the legal agreement and escrow. Pacing differs by family: clinic requirements, embryo status, screening, legal documents and insurance can change the timing. For surrogates, most journeys run about 16–18 months from application to postpartum check-ins.',
+          linkText: 'See the surrogacy process step by step',
+          link: '/surrogacy-process',
+        },
+        {
+          question: 'What does Yunda Surrogacy handle, and what do clinics and attorneys handle?',
+          answer: 'Yunda Surrogacy supports intended parents and surrogates with communication, coordination and case management, and helps connect you with clinics, independent attorneys, insurance professionals and escrow providers. Each provider remains responsible for its own professional advice and services; independent clinics and medical professionals handle medical assessments and treatment plans. Yunda Surrogacy is not a law firm, medical provider, IVF clinic, insurance company or escrow company.',
+        },
+        {
+          question: 'I am thinking about becoming a surrogate. Where do I start?',
+          answer: 'Start with the basic requirements: age 21 to 38, BMI under 32, at least one full-term pregnancy with no major complications, and U.S. citizenship or permanent residency. Age and BMI are subject to clinic review. Applying is private and not a commitment. The 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 in support benefits; final amounts follow the written agreement.',
+          linkText: 'See the surrogate requirements',
+          link: '/surrogate-requirements',
+        },
+      ],
+    })
+
+const faqItems = computed(() => tt.value.items)
+
+function toggleFaq(index) {
+  openFaqIndex.value = openFaqIndex.value === index ? -1 : index
+}
+
+function focusFaq(index) {
+  const buttons = faqList.value?.querySelectorAll('.feature-toggle')
+  if (buttons?.length)
+    buttons[(index + buttons.length) % buttons.length].focus()
+}
+</script>
+
+<template>
+  <section :aria-labelledby="`${sectionId}-heading`" class="home-faq bg-[var(--yunda-petal)] px-4 py-[60px] md:px-20">
+    <div class="scroll-animate mx-auto max-w-[960px]">
+      <h2 :id="`${sectionId}-heading`" class="home-faq__heading mb-6 text-left text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display md:mt-0 md:text-[42px]">
+        {{ tt.title }}
+      </h2>
+      <div ref="faqList" class="flex flex-col gap-3">
+        <div
+          v-for="(item, index) in faqItems"
+          :key="index"
+          class="feature-item overflow-hidden rounded-2xl"
+        >
+          <h3 class="home-faq__question m-0">
+            <button
+              :id="`${sectionId}-toggle-${index}`"
+              type="button"
+              :aria-expanded="openFaqIndex === index"
+              :aria-controls="`${sectionId}-panel-${index}`"
+              class="feature-toggle home-faq__question w-full flex items-center gap-3 p-4 text-left text-lg text-[var(--yunda-bark)] font-semibold leading-snug transition-colors hover:bg-[var(--yunda-petal)] md:p-5 md:text-xl"
+              style="font-family: var(--font-text)"
+              @click="toggleFaq(index)"
+              @keydown.down.prevent="focusFaq(index + 1)"
+              @keydown.up.prevent="focusFaq(index - 1)"
+              @keydown.home.prevent="focusFaq(0)"
+              @keydown.end.prevent="focusFaq(faqItems.length - 1)"
+            >
+              <span>
+                {{ item.question }}
+              </span>
+              <span class="ml-auto h-7 w-7 flex shrink-0 items-center justify-center border border-current rounded-full text-2xl text-[var(--yunda-maple)] leading-none" aria-hidden="true">{{ openFaqIndex === index ? '−' : '+' }}</span>
+            </button>
+          </h3>
+
+          <div
+            v-show="openFaqIndex === index"
+            :id="`${sectionId}-panel-${index}`"
+            role="region"
+            :aria-labelledby="`${sectionId}-toggle-${index}`"
+            class="feature-description px-4 pb-5 text-base text-[var(--yunda-bark)] leading-[1.75] font-sans md:px-5 md:text-[17px]"
+            style="font-family: var(--font-text)"
+          >
+            <p class="m-0">
+              {{ item.answer }}
+            </p>
+            <p v-if="item.link" class="m-0 mt-2">
+              <NuxtLink
+                :to="localePath(item.link)"
+                class="feature-link underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
+              >
+                {{ item.linkText }}
+              </NuxtLink>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+/* pages/index.vue capitalizes every word in h2, h3 and button on the homepage.
+   The FAQ heading and questions keep the casing they are written in. */
+.home-faq .home-faq__heading,
+.home-faq .home-faq__question {
+  text-transform: none;
+}
+
+.feature-description {
+  font-family: var(--font-text);
+  font-weight: 400;
+}
+
+.feature-item {
+  border: 1px solid color-mix(in srgb, var(--yunda-bark) 18%, transparent);
+  background: color-mix(in srgb, white 70%, var(--yunda-petal));
+}
+
+.feature-toggle:focus-visible {
+  outline: 2px solid var(--yunda-maple);
+  outline-offset: -4px;
+}
+
+.feature-link:focus-visible {
+  outline: 2px solid var(--yunda-maple);
+  outline-offset: 3px;
+}
+</style>
