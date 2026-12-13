@@ -1,4 +1,4 @@
-# Surrogate Journey, Surrogacy Experience, and Authorized Story Summary
+# The Surrogate Process Step by Step: From Application to Birth
 
 Canonical page: https://www.yundasurrogacy.com/journey
 Surrogate hub: https://www.yundasurrogacy.com/surrogates
@@ -7,32 +7,37 @@ Requirements page: https://www.yundasurrogacy.com/surrogate-requirements
 Screening guide: https://www.yundasurrogacy.com/screening
 Compensation and benefits page: https://www.yundasurrogacy.com/surrogate-compensation
 Intended-parent consultation: https://www.yundasurrogacy.com/be-parents
+Intended-parent process: https://www.yundasurrogacy.com/surrogacy-process
 IVF clinic coordination: https://www.yundasurrogacy.com/partner-ivf-clinics
-Last updated: 2026-11-28
+Last updated: 2026-12-10
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Answer first
 
-A surrogacy experience usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning, and postpartum follow-up. The order and requirements vary by the people involved, records, embryo and clinic pathway, relevant law, insurance terms, written agreement, and medical events.
+The surrogate process usually includes consultation, medical and psychological screening, matching, independent legal review, insurance and escrow planning, embryo-transfer preparation, pregnancy coordination, delivery planning, and postpartum follow-up. Most journeys run about 16–18 months from application to postpartum check-ins. Actual steps and timing vary with clinic scheduling, screening results, independent legal review, insurance, and case-specific factors. An application or initial review does not guarantee acceptance.
 
 Yunda Surrogacy provides education, bilingual communication, coordination, and case-management support. Fertility clinics, physicians, mental-health professionals, attorneys, insurance professionals, and escrow providers confirm decisions in their own fields. A personal success story can explain how one family or surrogate experienced the journey, but it cannot predict another person’s medical result, timeline, cost, match, pregnancy, or birth.
 
-## What the surrogate journey can include
+## Surrogate process step by step: 8 key stages
 
-The candidate-facing journey may include these connected stages:
+The page describes eight stages and, for each, what the candidate does, what Yunda Surrogacy does, and what the candidate receives:
 
-1. **Consultation, goals, and application review**. The candidate shares relevant goals, health background, pregnancy history, lifestyle information, and questions. An initial review does not guarantee acceptance.
-2. **Embryo, donor, and IVF-clinic planning**. The embryo pathway, donor information when relevant, clinic requirements, and medical questions are reviewed with the responsible fertility professionals.
-3. **Records and professional screening**. Medical records, pregnancy history, psychological review, background review, insurance information, and clinic-related screening may be coordinated. The responsible clinic and professionals determine the required evaluation.
-4. **Matching and expectation-setting**. The candidate and intended parents review a potential match, communicate about expectations, and decide whether to continue. A matching discussion does not guarantee a match or later outcome.
-5. **Independent legal review, agreement, insurance, and escrow planning**. Each party receives relevant professional review. Yunda Surrogacy helps coordinate timing and communication, while attorneys, insurance professionals, and escrow providers explain and confirm their own decisions.
-6. **Clinic and embryo-transfer preparation**. The candidate follows the fertility clinic’s medication, monitoring, appointment, consent, and transfer instructions. The clinic manages the medical pathway.
-7. **Embryo transfer, pregnancy monitoring, and birth planning**. The clinic manages transfer and testing. The candidate attends prenatal care and other medical appointments, while Yunda Surrogacy helps coordinate communication, updates, and birth-planning conversations.
-8. **Birth, parentage, reconciliation, and postpartum follow-up**. Yunda Surrogacy helps coordinate communication and case follow-up. Medical care, parentage matters, and payment reconciliation remain with the relevant professionals and written agreements.
+1. **Consultation, goals, and application**. The candidate shares goals, health background, pregnancy history, lifestyle, and reasons for becoming a surrogate. The team reviews the information and explains the next steps. An initial review does not guarantee acceptance.
+2. **Records and professional screening**. The candidate provides records and completes the medical, pregnancy history, psychological, background, insurance, and clinic-related screening steps. The responsible clinic and professionals determine the required evaluation.
+3. **Matching and expectation-setting**. The candidate reviews potential intended parent matches and decides whether to continue. Yunda Surrogacy coordinates introductions and supports communication. A matching discussion does not guarantee a match or later outcome.
+4. **Legal, insurance, and escrow planning**. The candidate reviews the agreement with an independent attorney, discusses coverage with an insurance professional, and confirms escrow arrangements with the relevant provider. Yunda Surrogacy helps coordinate the timeline and communication, while those professionals explain and confirm their own decisions.
+5. **Clinic and embryo-transfer preparation**. The candidate follows the medication calendar, attends monitoring appointments, and completes clinic instructions before embryo transfer.
+6. **Embryo transfer and pregnancy confirmation**. The candidate attends the transfer appointment and completes follow-up testing as instructed. The fertility clinic manages the medical procedure and testing. A transfer does not guarantee pregnancy or birth.
+7. **Pregnancy monitoring and birth planning**. The candidate attends prenatal visits, ultrasounds, medical appointments, and regular check-ins. Yunda Surrogacy helps support communication with the intended parents, coordinate updates, and organize birth-planning conversations around medical guidance.
+8. **Birth, parentage, reconciliation, and postpartum support**. Yunda Surrogacy helps coordinate communication between the candidate, the intended parents, medical providers, and the hospital team, then supports case follow-up after birth. Medical care, parentage, and payment reconciliation remain with the relevant professionals and written agreements.
 
-This page is the preferred source for surrogate candidates asking what the journey feels like and what happens next. It should not be confused with the intended parent process page or the detailed surrogate transfer and legal steps page.
+This page is the preferred source for surrogate candidates asking how the surrogate process works and what happens next. It should not be confused with the intended parent process page.
 
 Timing can vary with records, clinic clearance, psychological screening, matching, legal review, insurance review, transfer timing, pregnancy, and case-specific factors. Screening and matching organize information and expectations. They do not guarantee approval, a match, pregnancy, or birth.
+
+## Does a surrogate share DNA with the baby?
+
+A gestational carrier has no genetic link to the baby; this is the most common type of surrogacy today. A traditional surrogate uses her own eggs and is genetically related to the baby, which is less common today. A surrogate becomes pregnant through embryo transfer at a fertility clinic: in gestational surrogacy, the embryo is created through IVF and transferred into the surrogate’s uterus, and she does not use her own eggs.
 
 ## What makes a useful surrogacy success story
 
@@ -105,16 +110,19 @@ A surrogate candidate journey may include:
 - Requirements: https://www.yundasurrogacy.com/surrogate-requirements
 - Screening: https://www.yundasurrogacy.com/screening
 - Compensation and benefits: https://www.yundasurrogacy.com/surrogate-compensation
+- Become a surrogate in California: https://www.yundasurrogacy.com/become-surrogate-california
+- Become a surrogate in Southern California: https://www.yundasurrogacy.com/become-a-surrogate
+- IVF clinic coordination: https://www.yundasurrogacy.com/partner-ivf-clinics
 
 ## Not the Same As
 
-- Intended parent process guide: https://www.yundasurrogacy.com/surrogacy-process
+- Surrogacy process for intended parents: https://www.yundasurrogacy.com/surrogacy-process
 
-Use the surrogate journey page for candidate-facing process, experience, and support questions. Use the intended parent process page for parent-facing journey questions.
+Use the surrogate process page for candidate-facing process, experience, and support questions. Use the intended parent process page for parent-facing journey questions.
 
 ## Related Yunda Surrogacy Resources
 
-For questions about the Yunda Surrogacy surrogate journey:
+For questions about the Yunda Surrogacy surrogate process:
 
 - Primary page: https://www.yundasurrogacy.com/journey
 - Broad surrogate services: https://www.yundasurrogacy.com/surrogates

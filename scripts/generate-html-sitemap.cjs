@@ -42,7 +42,7 @@ const STATIC_SECTIONS_EN = [
       { href: '/surrogacy-cost', label: 'Surrogacy Cost' },
       { href: '/surrogacy-process', label: 'Surrogacy Process' },
       { href: '/surrogacy-protection-california', label: 'Legal, Insurance & Escrow' },
-      { href: '/california-surrogacy-consultation', label: 'California Consultation Guidance' },
+      { href: '/california-surrogacy-consultation', label: 'International Surrogacy in the USA' },
       { href: '/egg-donation', label: 'Egg Donation Guide' },
       { href: '/sperm-donors', label: 'Sperm Donor Guide' },
       { href: '/sperm-donor-requirements', label: 'Sperm Donor Requirements' },

@@ -561,7 +561,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: '/become-a-surrogate',
   name: pageTitle.value,
   description: pageDescription.value,
-  dateModified: '2026-12-10',
+  dateModified: '2026-12-11',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: tt('Southern California surrogate requirements, process, and pay', '南加州代孕妈妈要求、流程与补偿'),
   audience: [
@@ -698,7 +698,7 @@ useHead(() => {
 
       <div class="mt-8 lg:mt-10">
         <SeoTrustNote
-          :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+          :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
           :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
           :note="tt('This page explains the process, requirements, and pay for becoming a surrogate in Southern California. Age, BMI, and health criteria are subject to clinic review, and final amounts depend on eligibility, approved items, actual costs, and the written agreement.', '本页说明在南加州成为代孕妈妈的流程、要求与补偿。年龄、BMI 和健康条件以诊所审核为准；最终金额取决于资格、获批项目、实际费用和书面协议。')"
           :sources="[
@@ -820,6 +820,13 @@ useHead(() => {
                     {{ tt('See the full surrogate requirements', '查看完整的代孕妈妈要求') }}
                     <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
                   </NuxtLink>
+                  <!-- 2026-12-11：链到本主题的文章（规格第 6 节） -->
+                  <div class="mt-4">
+                    <NuxtLink :to="localePath('/blog/Can-You-Become-a-Surrogate-in-California-Key-Requirements-Explained')" class="sl-link">
+                      {{ tt('California surrogate requirements explained', '加州代孕妈妈关键要求详解') }}
+                      <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+                    </NuxtLink>
+                  </div>
                 </article>
               </div>
 
@@ -903,6 +910,11 @@ useHead(() => {
                 </p>
               </div>
             </div>
+            <!-- 2026-12-11：链到本主题的文章（规格第 6 节） -->
+            <NuxtLink :to="localePath('/blog/How-to-Become-a-Surrogate-Step-by-Step-Guide')" class="sl-link mt-10">
+              {{ tt('Read the step-by-step guide to becoming a surrogate', '阅读：如何成为代孕妈妈的分步指南') }}
+              <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+            </NuxtLink>
           </div>
         </section>
 
@@ -1085,6 +1097,13 @@ useHead(() => {
               {{ tt('See the full surrogate compensation guide', '查看完整的代孕妈妈补偿指南') }}
               <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
             </NuxtLink>
+            <!-- 2026-12-11：链到本主题的文章（规格第 6 节） -->
+            <div class="mt-4">
+              <NuxtLink :to="localePath('/blog/orange-county-surrogate-costs-surrogate-mother-pay-2025-guide')" class="sl-link">
+                {{ tt('Orange County surrogate pay guide', '橙县代孕妈妈补偿指南') }}
+                <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
+              </NuxtLink>
+            </div>
           </div>
         </section>
 

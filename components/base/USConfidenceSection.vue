@@ -21,7 +21,7 @@ interface Props {
         {{ description }}
       </p>
       <a
-        href="mailto:kayla@yundasurrogacy.com"
+        href="mailto:kaylal@yundasurrogacy.com"
         class="shadow-inner-white-soft inline-flex transform items-center justify-center rounded-[10px] bg-[var(--yunda-petal)] px-4 py-3 uppercase transition-all duration-300 ease-in-out active:translate-y-0 hover:bg-[var(--yunda-petal)] hover:-translate-y-0.5"
       >
         {{ buttonText }}

@@ -4,7 +4,7 @@ Canonical page: https://www.yundasurrogacy.com/egg-donation
 Intended parent hub: https://www.yundasurrogacy.com/intended-parents
 IVF clinic coordination: https://www.yundasurrogacy.com/partner-ivf-clinics
 Process guide: https://www.yundasurrogacy.com/surrogacy-process
-Last updated: 2026-07-23
+Last updated: 2026-12-12
 Reviewed by: Kayla Luo, Vice President, North America
 
 ## Summary

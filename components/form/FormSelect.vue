@@ -1,5 +1,7 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   modelValue: {
     type: [String, Number],
     default: '',
@@ -26,7 +28,15 @@ defineProps({
   },
 })
 
-defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue'])
+
+// v-model on the native <select>, not :value + @change: the server render then marks the
+// matching <option> as selected, and the directive sets the value again on hydration.
+// With :value alone, a directly loaded page showed the first enabled option instead.
+const selectedValue = computed({
+  get: () => props.modelValue ?? '',
+  set: value => emit('update:modelValue', value),
+})
 </script>
 
 <template>
@@ -37,11 +47,10 @@ defineEmits(['update:modelValue'])
     </label>
     <div class="relative">
       <select
-        :value="modelValue"
+        v-model="selectedValue"
         :required="required"
         :disabled="disabled"
         class="h-15 w-full cursor-pointer appearance-none rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-4 pr-10 bg-blend-overlay shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none backdrop-blur-5 transition-all focus:ring-2 focus:ring-[var(--yunda-bark)]"
-        @change="$emit('update:modelValue', $event.target.value)"
       >
         <option value="" disabled>
           {{ placeholder || 'Select an option' }}

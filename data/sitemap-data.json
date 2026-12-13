@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:49:44.295Z",
+  "generatedAt": "2026-12-13T14:51:56.013Z",
   "sections": {
     "en": [
       {
@@ -48,11 +48,11 @@
           },
           {
             "href": "/surrogacy-cost",
-            "label": "Cost Guide"
+            "label": "Surrogacy Cost"
           },
           {
             "href": "/surrogacy-process",
-            "label": "Process Guide"
+            "label": "Surrogacy Process"
           },
           {
             "href": "/surrogacy-protection-california",
@@ -60,7 +60,7 @@
           },
           {
             "href": "/california-surrogacy-consultation",
-            "label": "California Consultation Guidance"
+            "label": "International Surrogacy in the USA"
           },
           {
             "href": "/egg-donation",
@@ -109,11 +109,11 @@
           },
           {
             "href": "/journey",
-            "label": "Journey Guide"
+            "label": "Surrogate Process"
           },
           {
             "href": "/surrogate-compensation",
-            "label": "Compensation & Benefits"
+            "label": "Pay & Compensation"
           },
           {
             "href": "/screening",
@@ -129,12 +129,12 @@
         "title": "Detailed Surrogate Guides",
         "links": [
           {
-            "href": "/become-a-surrogate",
-            "label": "Before You Apply"
+            "href": "/become-surrogate-california",
+            "label": "Become a Surrogate in California"
           },
           {
-            "href": "/become-surrogate-california",
-            "label": "California Requirements"
+            "href": "/become-a-surrogate",
+            "label": "Southern California Surrogates"
           }
         ]
       },
@@ -376,7 +376,7 @@
           },
           {
             "href": "/blog/What-Is-a-Surrogacy-Father--Understanding-the-Role-and-Meaning",
-            "label": "What Is a Surrogacy Father? Understanding the Role and Meaning"
+            "label": "Surrogate Father Meaning, and What an Intended Father Is in Surrogacy"
           },
           {
             "href": "/blog/What-Is-Traditional-Surrogacy--Understanding-How-It-Works-Today",
@@ -416,7 +416,7 @@
           },
           {
             "href": "/blog/Is-Surrogacy-Legal-in-the-UK-Understanding-UK-Surrogacy-Law-and-Process",
-            "label": "Is Surrogacy Legal in the UK? Understanding UK Surrogacy Law and Process"
+            "label": "Is Surrogacy Legal in the UK? The Law, Parental Orders and Births in the U.S."
           },
           {
             "href": "/blog/Surrogacy-cost-in-Los-Angeles-full-cost-breakdown-of-Agency-Fees",
@@ -553,11 +553,11 @@
           },
           {
             "href": "/zh/surrogacy-cost",
-            "label": "费用指南"
+            "label": "代孕费用"
           },
           {
             "href": "/zh/surrogacy-process",
-            "label": "流程指南"
+            "label": "代孕流程"
           },
           {
             "href": "/zh/surrogacy-protection-california",
@@ -614,7 +614,7 @@
           },
           {
             "href": "/zh/journey",
-            "label": "旅程指南"
+            "label": "代孕妈妈流程"
           },
           {
             "href": "/zh/surrogate-compensation",
@@ -634,12 +634,12 @@
         "title": "代孕妈妈补充指南",
         "links": [
           {
-            "href": "/zh/become-a-surrogate",
-            "label": "申请前准备"
+            "href": "/zh/become-surrogate-california",
+            "label": "在加州成为代孕妈妈"
           },
           {
-            "href": "/zh/become-surrogate-california",
-            "label": "加州代孕妈妈要求"
+            "href": "/zh/become-a-surrogate",
+            "label": "南加州代孕妈妈"
           }
         ]
       },

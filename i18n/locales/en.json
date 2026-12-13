@@ -48,6 +48,7 @@
     "spermDonorProcess": "SPERM DONOR PROCESS",
     "spermDonorCompensation": "SPERM DONOR COMPENSATION",
     "ivfClinicPartners": "IVF CLINIC PARTNERS",
+    "californiaConsultation": "INTERNATIONAL PARENTS",
     "applyAsSurrogate": "APPLY AS A SURROGATE",
     "requirementsGuide": "REQUIREMENTS",
     "compensationGuide": "PAY & COMPENSATION",
@@ -148,7 +149,7 @@
       },
       "step3": {
         "title": "Legal Process & Embryo Transfer",
-        "description": "Our in-house legal team prepares and reviews all contracts and manages the pre-birth order process. Meanwhile, the surrogate begins her medication cycle and completes the embryo transfer under clinical supervision."
+        "description": "Independent attorneys prepare and review the contracts and handle the pre-birth order process, while Yunda Surrogacy coordinates timing and documents. Meanwhile, the surrogate begins her medication cycle and completes the embryo transfer under clinical supervision."
       },
       "step4": {
         "title": "Pregnancy Support & Baby's Arrival",
@@ -171,16 +172,19 @@
       "chooseUsParagraph2SurrogatesLinkText": "surrogates",
       "chooseUsParagraph2Suffix": " through trusted fertility, legal, and insurance partnerships.",
       "advantagesTitle": "Our Advantages",
-      "advantage1a": "— Families served worldwide across China, the United States, and many other countries.",
-      "advantage1b": "",
-      "advantage2a": "— Full IVF and surrogacy journeys ",
-      "advantage2b": "completed",
+      "advantage1a": "— ",
+      "advantage1b": "300+ families served",
+      "advantage1c": " worldwide, across China, the United States, and many other countries.",
+      "advantage2a": "— ",
+      "advantage2b": "150+ full IVF and surrogacy journeys",
+      "advantage2c": " completed",
       "advantage3a": "— ",
-      "advantage3b": "Years of experience",
+      "advantage3b": "5 years of experience",
       "advantage3c": " in third-party reproduction",
       "advantage4a": "— ",
-      "advantage4b": "Client satisfaction rate sustained",
-      "advantage4c": " over the years"
+      "advantage4b": "9.5 out of 10",
+      "advantage4c": " client satisfaction score",
+      "cta": "Start a Private Consultation"
     },
     "surrogateCareSection": {
       "title": "Surrogate Care",
@@ -1090,7 +1094,7 @@
       "costGuide": "Surrogacy Cost",
       "processGuide": "Surrogacy Process",
       "legalInsuranceEscrow": "Legal, Insurance & Escrow",
-      "californiaConsultation": "California Consultation",
+      "californiaConsultation": "International Parents",
       "eggDonationGuide": "Egg Donation Guide",
       "surrogatePath": "Surrogate Path",
       "applyAsSurrogate": "Apply as a Surrogate",
@@ -1578,7 +1582,7 @@
         },
         "languages": {
           "label": "Primary Language(s) (Select all that apply)",
-          "note": "Yunda's primary service language is English, but we have consultants who speak Mandarin and interpreters available to support you throughout your journey — including communication with your surrogate.",
+          "note": "Yunda Surrogacy's primary service language is English, but we have consultants who speak Mandarin and interpreters available to support you throughout your journey — including communication with your surrogate.",
           "options": {
             "english": "English",
             "mandarin": "Mandarin Chinese",

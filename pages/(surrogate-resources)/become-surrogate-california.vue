@@ -156,7 +156,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Become a gestational carrier in California',
   audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-10',
+  dateModified: '2026-12-11',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'California Gestational Carrier Application Support',
@@ -218,6 +218,38 @@ function setActiveCity(city: CoverageCity) {
 }
 // 2026-12-10 整页重做：吸顶目录与各版块的编号标签共用这份列表
 const pad = (value: number) => String(value).padStart(2, '0')
+
+// 2026-12-11：首屏下方要点条，沿用 /become-a-surrogate 的版式与措辞。
+// 四项都取自本页正文：年龄、BMI、生育经历见「加州代孕妈妈基础条件」，金额见「加州代孕补偿与福利」。
+const heroFacts = computed(() => [
+  {
+    label: tt('Age', '年龄'),
+    value: tt('21–38', '21–38 岁'),
+    note: tt('Years old, subject to clinic review', '以诊所审核为准'),
+  },
+  {
+    label: 'BMI',
+    value: tt('Under 32', '低于 32'),
+    note: tt('Subject to clinic review', '以诊所审核为准'),
+  },
+  {
+    label: tt('Base compensation', '基础补偿'),
+    value: '$50,000',
+    note: tt('2026 customer estimate, plus an estimated $11,000 benefits/support package', '2026 年客户费用说明，另有预估 $11,000 福利支持方案'),
+  },
+  {
+    label: tt('Prior birth', '生育经历'),
+    value: tt('At least one', '至少一次'),
+    note: tt('Healthy, full-term baby', '健康足月分娩'),
+  },
+])
+
+const heroFactsNote = computed(() =>
+  tt(
+    'Final amounts depend on eligibility, approved items, actual costs, and the written agreement.',
+    '最终金额取决于资格、获批项目、实际费用和书面协议。',
+  ),
+)
 
 const pageSections = computed(() => [
   { id: 'what-is', label: tt('What Is Surrogacy', '什么是代孕') },
@@ -308,8 +340,28 @@ onUnmounted(() => {
         </div>
       </section>
 
+      <!-- 要点条：首屏是浅色，所以放在正常文档流里，不像 /become-a-surrogate 那样压住首屏下沿 -->
+      <div class="sl-wrap pb-10 lg:pb-14">
+        <div class="sl-facts">
+          <div v-for="fact in heroFacts" :key="fact.label">
+            <p class="sl-label">
+              {{ fact.label }}
+            </p>
+            <p class="sl-facts__value mt-3">
+              {{ fact.value }}
+            </p>
+            <p class="mt-3 text-[13.5px] text-[#3c2415]/75 leading-[1.6]">
+              {{ fact.note }}
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 px-1 text-[13px] text-[#3c2415]/65 leading-[1.6]">
+          {{ heroFactsNote }}
+        </p>
+      </div>
+
       <SeoTrustNote
-        :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+        :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
         :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
         :note="tt('This page explains California surrogate requirements, program steps, compensation questions, and coordination support. Eligibility and professional decisions are reviewed case by case. Yunda Surrogacy provides education, coordination, and case-management support and is not a law firm or medical provider.', '本页说明加州代孕妈妈要求、项目步骤、补偿问题与协调支持。资格及专业决定需要结合个案审核。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持，不是律师事务所或医疗机构。')"
         :sources="[

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
@@ -7,6 +7,7 @@ import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
@@ -37,7 +38,7 @@ const PAGE_ASSETS = {
     calendar: '/images/pages/surrogacy-process/factor-calendar.png',
     legal: '/images/pages/surrogacy-process/factor-legal.png',
   },
-  /** 改版 `第六屏.png`（CTA 条右侧主图，叠轻度虚化） */
+  /** 改版 `第六屏.png`（2026-12-11 起为 CTA 深色条右侧的描边框照片，不再虚化或叠白） */
   ctaBandPhoto: '/images/pages/surrogacy-process/cta.png',
 } as const
 
@@ -62,14 +63,9 @@ const localePath = useLocalePath()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 
-/** 与期望稿第一屏一致：步骤 1/4/7 深棕，2/5/8 橄榄绿，3/6 橙 */
-function timelineBadgeClass(index: number) {
-  const step = index + 1
-  if (step === 1 || step === 4 || step === 7)
-    return 'bg-[var(--yunda-bark)] text-[var(--yunda-petal)]'
-  if (step === 2 || step === 5 || step === 8)
-    return 'bg-[var(--yunda-harvest)] text-[var(--yunda-bark)]'
-  return 'bg-[var(--yunda-maple)] text-[var(--yunda-petal)]'
+/** 镂空编号与 FAQ 序号统一补零：1 → 01（装饰用，标记里 aria-hidden） */
+function pad(value: number) {
+  return String(value).padStart(2, '0')
 }
 
 /** 第二屏右侧卡头：英文 `Step 1 — Title | duration`；中文 `步骤 1 — 标题（时长）` */
@@ -718,7 +714,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         q: 'IVF 在代孕中怎么运作？',
         answer: [
-          { type: 'text', text: '代孕中的 IVF 会先创建或使用已有胚胎，然后由代孕妈妈完成移植周期。常见步骤包括胚胎规划、代母筛查、法律放行、移植、验孕、心跳确认和孕期监测。查看 ' },
+          { type: 'text', text: '代孕中的 IVF 会先创建或使用已有胚胎，然后由代孕妈妈完成移植周期。常见步骤包括胚胎规划、代孕妈妈筛查、法律放行、移植、验孕、心跳确认和孕期监测。查看 ' },
           { type: 'link', text: '代孕流程', to: '/surrogacy-process' },
           { type: 'text', text: ' 了解完整步骤。' },
         ],
@@ -742,7 +738,7 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
       {
         q: 'IVF 与代孕要花多少钱？',
         answer: [
-          { type: 'text', text: 'IVF 与代孕总费用会因诊所路径、胚胎状态、代母补偿、法律、保险和孕期情况而变化。最清晰的估算方式是按模块拆分：IVF 诊所费、代孕项目费、法律与托管、保险和个案相关项目。查看 ' },
+          { type: 'text', text: 'IVF 与代孕总费用会因诊所路径、胚胎状态、代孕妈妈补偿、法律、保险和孕期情况而变化。最清晰的估算方式是按模块拆分：IVF 诊所费、代孕项目费、法律与托管、保险和个案相关项目。查看 ' },
           { type: 'link', text: '代孕费用拆解', to: '/surrogacy-cost' },
           { type: 'text', text: ' 以便清晰规划区间。' },
         ],
@@ -798,6 +794,31 @@ const stepDetails = computed(() =>
 )
 const stepsTitle = computed(() => t.value.stepsTitle)
 const stepsIntro = computed(() => t.value.stepsIntro)
+
+// 2026-12-12（第三轮第 7 项）：步骤进度轨高亮当前步骤——步骤卡经过视口中线时切换
+const activeStep = ref(1)
+let stepObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (!('IntersectionObserver' in window))
+    return
+  const stepEls = document.querySelectorAll<HTMLElement>('.pg-step[id^="step-"]')
+  stepObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting)
+        continue
+      const stepId = Number(entry.target.id.replace('step-', ''))
+      if (stepId)
+        activeStep.value = stepId
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' })
+  stepEls.forEach(el => stepObserver?.observe(el))
+})
+
+onBeforeUnmount(() => {
+  stepObserver?.disconnect()
+  stepObserver = null
+})
 const guidesTitle = computed(() => t.value.guidesTitle)
 const helpfulGuides = computed(() => t.value.helpfulGuides)
 const changeTitle = computed(() => t.value.changeTitle)
@@ -832,13 +853,13 @@ const relatedPerformanceLinks = computed(() => [
     date: locale.value === 'zh' ? '2025年10月25日' : 'October 25, 2025',
   },
   {
-    to: '/blog/Are-You-Ready-To-Find-a-Surrogate-What-To-Know-Before-You-Begin',
-    title: locale.value === 'zh' ? '寻找代孕妈妈前要准备什么？' : 'What to Know Before Finding a Surrogate',
+    to: '/blog/surrogacy-birth-plan',
+    title: locale.value === 'zh' ? '代孕分娩计划：与医院确认的问题' : 'Surrogacy Birth Plan: Hospital Questions',
     description: locale.value === 'zh'
-      ? '帮助准父母在正式匹配前整理胚胎、诊所、预算和时间预期。'
-      : 'Helps intended parents prepare embryo, clinic, budget, and timeline expectations before matching.',
-    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1765961702409-0jgwjk.webp',
-    date: locale.value === 'zh' ? '2025年12月17日' : 'December 17, 2025',
+      ? '分娩前，代孕妈妈和准父母需要与医院确认的问题。'
+      : 'Hospital questions for surrogates and intended parents to settle before delivery.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1794190269822-58vzc1.jpg',
+    date: locale.value === 'zh' ? '2026年11月9日' : 'November 9, 2026',
   },
 ])
 const pagePath = '/surrogacy-process'
@@ -865,7 +886,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational surrogacy process for intended parents',
   audience: 'Intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-09',
+  dateModified: '2026-12-12',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Surrogacy Process Support for Intended Parents',
@@ -903,17 +924,20 @@ useHead(() => ({
 <template>
   <div class="bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
     <AppHeader />
+    <!-- 2026-12-12：ipg-crumbs 让面包屑条融入页面（样式在 ip-guide.css），组件本身不改 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { to: '/intended-parents', label: locale === 'zh' ? '准父母' : 'For Intended Parents' },
         { label: locale === 'zh' ? '流程指南' : 'Process Guide' },
       ]"
     />
 
-    <main>
-      <!-- 第一屏（2026-06-05）：整屏虚化背景（右侧局部孕妈妈图）+ 左文案 / 右时间线；左栏下移、CTA 居中 -->
-      <section class="relative isolate w-full overflow-hidden bg-white pb-16 pt-12 lg:min-h-[min(88vh,820px)] lg:pb-24 lg:pt-14">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <main class="ipg">
+      <!-- 首屏（2026-12-11 改版）：深色整幅，清晰照片压在深色渐变下（文字在左）；图片盒子横跨整屏，所以 sizes 仍是 100vw -->
+      <!-- 照片只做装饰（alt 为空），图片属性保持不变，scripts/verify-priority-images.cjs 会检查 -->
+      <section class="ipg-band ipg-band--ink pg-hero">
+        <div class="pg-hero__media" aria-hidden="true">
           <OptimizedPicture
             :src="PAGE_ASSETS.heroScene"
             :avif-src="avifSrc(PAGE_ASSETS.heroScene)"
@@ -924,243 +948,197 @@ useHead(() => ({
             :height="1536"
             sizes="100vw"
             picture-class="contents"
-            img-class="absolute inset-0 h-full w-full scale-[1.08] object-cover object-[82%_38%] blur-[8px] lg:object-[88%_42%] lg:blur-[10px]"
             loading="eager"
             fetchpriority="high"
           />
-          <div
-            class="absolute inset-0"
-            style="background: linear-gradient(105deg, #ffffff 0%, #ffffff 34%, rgba(255,255,255,0.97) 48%, rgba(255,255,255,0.82) 58%, rgba(255,255,255,0.45) 72%, rgba(255,255,255,0.12) 86%, transparent 100%)"
-          />
-          <div
-            class="absolute inset-0 lg:hidden"
-            style="background: linear-gradient(to bottom, #ffffff 0%, #ffffff 14%, rgba(255,255,255,0.94) 32%, rgba(255,255,255,0.7) 52%, rgba(255,255,255,0.25) 72%, transparent 100%)"
-          />
         </div>
-
-        <div class="relative z-10 mx-auto max-w-[1920px] px-6 lg:px-14 xl:px-20">
-          <div class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-x-12 xl:gap-x-16">
-            <!-- 左：文案 + CTA（相对参考稿整体下移） -->
-            <div class="relative max-w-xl lg:max-w-none lg:pt-20 xl:pt-28">
-              <h1 class="relative text-[38px] font-semibold leading-[1.1] font-display lg:text-[50px] sm:text-[42px]">
-                {{ heroTitle }}
-              </h1>
-              <p class="relative mt-6 text-base text-[var(--yunda-bark)]/90 leading-[1.75] lg:text-[18px]" style="font-family: var(--font-text)">
-                {{ heroSubtitle }}
-              </p>
-              <ul class="relative mt-6 list-none space-y-3" style="font-family: var(--font-text)">
-                <li
-                  v-for="(bullet, bi) in heroTrustBullets"
-                  :key="bi"
-                  class="flex gap-3 text-base text-[var(--yunda-bark)]/90 leading-[1.75]"
-                >
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--yunda-maple)]/80" />
-                  <span>{{ bullet }}</span>
-                </li>
-              </ul>
-              <div class="relative mt-10 w-full flex flex-wrap justify-center gap-4 lg:mt-14">
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="yunda-type-button inline-flex items-center justify-center rounded-[6px] bg-[var(--yunda-bark)] px-6 py-3 text-base text-[var(--yunda-petal)] tracking-[0.02em] shadow-sm transition-opacity hover:opacity-95"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ ctaPrimary }}
-                </NuxtLink>
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="yunda-type-button inline-flex items-center justify-center border-2 border-[var(--yunda-bark)] rounded-[6px] bg-white px-6 py-3 text-base text-[var(--yunda-bark)] tracking-[0.02em] transition-colors hover:border-[var(--yunda-maple)] hover:bg-[color-mix(in_srgb,var(--yunda-maple)_14%,var(--yunda-petal)_86%)]"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ ctaSecondary }}
-                </NuxtLink>
-              </div>
-            </div>
-
-            <!-- 右：8 步时间线 -->
-            <div class="relative flex flex-col lg:pt-6">
-              <div class="relative overflow-hidden rounded-2xl bg-white/50 px-4 py-6 ring-1 ring-white/50 backdrop-blur-sm lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 sm:px-5 lg:ring-0 lg:backdrop-blur-none">
-                <h2 class="text-center text-[24px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-left sm:text-[28px]">
-                  {{ timelineTitle }}
-                </h2>
-                <div class="relative mt-6 pl-1">
-                  <div class="pointer-events-none absolute bottom-2 left-[14px] top-2 w-6 sm:left-4" aria-hidden="true">
-                    <svg class="h-full w-full text-[var(--yunda-maple)]" fill="none" preserveAspectRatio="none" viewBox="0 0 24 520" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        vector-effect="non-scaling-stroke"
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2.25"
-                        d="M 14 8 C 22 48 6 88 14 128 S 22 168 14 208 S 6 248 14 288 S 22 328 14 368 S 6 408 14 448 S 22 488 14 512"
-                      />
-                    </svg>
-                  </div>
-                  <ul class="relative list-none space-y-0" style="font-family: var(--font-text)">
-                    <li
-                      v-for="(row, ri) in heroTimelineItems"
-                      :key="ri"
-                      class="relative flex gap-4 pb-6 pl-0 last:pb-0"
-                    >
-                      <div
-                        class="ring-[3px] relative z-10 mt-0.5 h-8 w-8 flex shrink-0 items-center justify-center rounded-full text-xs font-semibold font-display shadow-sm ring-white/95 sm:h-9 sm:w-9 sm:text-sm"
-                        :class="timelineBadgeClass(ri)"
-                      >
-                        {{ ri + 1 }}
-                      </div>
-                      <div class="min-w-0 pt-0.5">
-                        <p class="text-[15px] text-[var(--yunda-bark)] font-bold leading-snug font-sans sm:text-base" style="font-family: var(--font-text)">
-                          {{ row.title }}
-                        </p>
-                        <p class="mt-0.5 text-sm text-[var(--yunda-bark)]/75">
-                          {{ row.duration }}
-                        </p>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+        <div class="ipg-wrap pg-hero__inner">
+          <div class="pg-hero__copy">
+            <p class="ipg-eyebrow">
+              {{ locale === 'zh' ? '流程指南' : 'Process Guide' }}
+            </p>
+            <h1 class="ipg-h1 pg-hero__title pg-phrase">
+              {{ heroTitle }}
+            </h1>
+            <p class="ipg-lead pg-hero__lead">
+              {{ heroSubtitle }}
+            </p>
+            <ul class="ipg-checklist pg-hero__checks">
+              <li v-for="(bullet, bi) in heroTrustBullets" :key="bi">
+                {{ bullet }}
+              </li>
+            </ul>
+            <div class="ipg-btn-row pg-hero__actions">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ ctaPrimary }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--ghost">
+                {{ ctaSecondary }}
+              </NuxtLink>
             </div>
           </div>
         </div>
       </section>
 
-      <SeoTrustNote
-        :updated="locale === 'zh' ? '最后更新：2026年12月9日' : 'Last updated: December 9, 2026'"
-        :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
-        :note="locale === 'zh' ? '本页说明准父母代孕流程和常见时间线。实际时间会因诊所安排、筛查、法律文件、保险、胚胎情况和个案因素而变化。' : 'This page explains the intended parent surrogacy process and typical timeline. Actual timing varies by clinic scheduling, screening, legal documents, insurance, embryo status, and case-specific factors.'"
-        :sources="[
-          { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
-          { label: locale === 'zh' ? '准父母申请' : 'Intended parent application', href: localePath('/be-parents') },
-          { label: locale === 'zh' ? 'ASRM 妊娠载体指南' : 'ASRM gestational carrier guidance', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
-          { label: locale === 'zh' ? 'ASRM 美国妊娠载体政策' : 'ASRM gestational carrier policy', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
-          { label: locale === 'zh' ? 'CDC ART 说明' : 'CDC ART overview', href: 'https://www.cdc.gov/art/about/index.html' },
-          { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
-        ]"
-      />
-
-      <section class="bg-[var(--yunda-petal)] px-5 py-10 lg:py-12">
-        <div class="mx-auto max-w-280 rounded-2xl border border-[var(--yunda-bark)]/10 bg-white/88 p-6 shadow-[0_12px_32px_rgba(61,42,31,0.07)] lg:p-8">
-          <p class="text-sm text-[var(--yunda-maple)] font-bold uppercase tracking-[0.08em]">
-            {{ locale === 'zh' ? '流程重点' : 'Process overview' }}
-          </p>
-          <h2 class="mt-2 text-[28px] text-[var(--yunda-bark)] font-semibold leading-tight font-display lg:text-[34px]">
-            {{ locale === 'zh' ? '代孕流程如何运作？' : 'How does the surrogacy process work?' }}
+      <!-- 8 步一览：白色面板压在首屏下沿，每一步跳到下方对应步骤 -->
+      <div class="ipg-wrap pg-glance-wrap">
+        <div class="ipg-panel pg-glance">
+          <h2 class="pg-glance__title">
+            {{ timelineTitle }}
           </h2>
-          <p class="mt-4 text-base text-[var(--yunda-bark)]/86 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '对准父母来说，代孕是如何运作的？妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。孕达代孕负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'How does surrogacy work for intended parents? In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. The surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. Yunda Surrogacy coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
-          </p>
-          <!-- 2026-12-10：给想成为代孕妈妈的读者一条去代孕妈妈流程页的入口（与 /journey 首屏的链接互为反向） -->
-          <p class="mt-4 text-base text-[var(--yunda-bark)]/86 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '想成为代孕妈妈？请看' : 'Thinking about carrying for a family? See' }}
-            <NuxtLink :to="localePath('/journey')" class="text-[var(--yunda-maple)] font-semibold underline underline-offset-4 hover:opacity-80">
-              {{ locale === 'zh' ? '代孕妈妈流程' : 'the surrogate process' }}</NuxtLink>{{ locale === 'zh' ? '。' : '.' }}
-          </p>
+          <ol class="pg-glance__list">
+            <li v-for="(row, ri) in heroTimelineItems" :key="ri" class="pg-glance__item">
+              <a :href="`#step-${ri + 1}`" class="pg-glance__link">
+                <span class="ipg-node pg-glance__node" aria-hidden="true">
+                  {{ ri + 1 }}
+                </span>
+                <span class="pg-glance__name">
+                  {{ row.title }}
+                </span>
+                <span class="pg-glance__dur">
+                  {{ row.duration }}
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 审阅说明细带：样式见 ip-guide.css 的 .ipg-trust；2026-12-12 加审阅人头像和简介链接 -->
+      <div class="ipg-trust ipg-wrap">
+        <SeoTrustNote
+          :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
+          :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+          reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
+          reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
+          :reviewer-href="`${localePath('/about')}#kayla-luo`"
+          :note="locale === 'zh' ? '本页说明准父母代孕流程和常见时间线。实际时间会因诊所安排、筛查、法律文件、保险、胚胎情况和个案因素而变化。' : 'This page explains the intended parent surrogacy process and typical timeline. Actual timing varies by clinic scheduling, screening, legal documents, insurance, embryo status, and case-specific factors.'"
+          :sources="[
+            { label: locale === 'zh' ? '代孕费用' : 'Surrogacy cost', href: localePath('/surrogacy-cost') },
+            { label: locale === 'zh' ? '准父母申请' : 'Intended parent application', href: localePath('/be-parents') },
+            { label: locale === 'zh' ? 'ASRM 妊娠载体指南' : 'ASRM gestational carrier guidance', href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+            { label: locale === 'zh' ? 'ASRM 美国妊娠载体政策' : 'ASRM gestational carrier policy', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
+            { label: locale === 'zh' ? 'CDC ART 说明' : 'CDC ART overview', href: 'https://www.cdc.gov/art/about/index.html' },
+            { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
+          ]"
+        />
+      </div>
+
+      <!-- 直接回答：左侧眉标 + H2（吸附），右侧阅读栏 -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head pg-split">
+            <div class="pg-split__head">
+              <p class="ipg-eyebrow">
+                {{ locale === 'zh' ? '流程重点' : 'Process overview' }}
+              </p>
+              <h2 class="ipg-h2 pg-split__title">
+                {{ locale === 'zh' ? '代孕流程如何运作？' : 'How does the surrogacy process work?' }}
+              </h2>
+            </div>
+            <div class="ipg-reading">
+              <p class="ipg-lead">
+                {{ locale === 'zh' ? '对准父母来说，代孕是如何运作的？妊娠代孕中，代孕妈妈承载通过 IVF 创建的胚胎，通常与宝宝没有遗传关系。准父母代孕流程通常从私密咨询和 IVF 规划开始，随后进入代孕妈妈匹配、医学与心理筛查、独立法律协议审阅、托管资金安排、胚胎移植准备、孕期监测、生产计划和亲权协调。孕达代孕负责协调准父母、代孕妈妈候选人、IVF 诊所、律师、保险审核、托管专业方和个案经理之间的沟通，让每个阶段的时间、文件和预期更清晰。时间线会因胚胎状态、诊所清关、法律审查、保险审查、匹配偏好、移植安排和孕期里程碑而变化。' : 'How does surrogacy work for intended parents? In gestational surrogacy, the surrogate carries an embryo created through IVF and is not genetically related to the baby. The surrogacy process usually starts with private consultation and IVF planning, then moves through surrogate matching, medical and psychological screening, independent legal agreement review, escrow funding, embryo transfer preparation, pregnancy monitoring, delivery planning, and parentage coordination. Yunda Surrogacy coordinates communication among intended parents, surrogate candidates, IVF clinics, attorneys, insurance reviewers, escrow professionals, and case managers so each stage has clearer timing, documents, and expectations. Timelines can change because embryo status, clinic clearance, legal review, insurance review, match preferences, transfer timing, and pregnancy milestones are case-specific. A responsible consultation should identify the family’s current stage, likely dependencies, and which licensed professionals need to confirm the next decision.' }}
+              </p>
+              <!-- 2026-12-10：给想成为代孕妈妈的读者一条去代孕妈妈流程页的入口（与 /journey 首屏的链接互为反向） -->
+              <p class="ipg-body pg-answer__aside">
+                {{ locale === 'zh' ? '想成为代孕妈妈？请看' : 'Thinking about carrying for a family? See' }}
+                <NuxtLink :to="localePath('/journey')" class="ipg-inline-link">
+                  {{ locale === 'zh' ? '代孕妈妈流程' : 'the surrogate process' }}</NuxtLink>{{ locale === 'zh' ? '。' : '.' }}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 第二屏：左改版 `第二屏.png` 整幅长图；右 8 步说明卡（对齐期望稿版式） -->
-      <section class="relative isolate w-full overflow-hidden from-[var(--yunda-petal)] via-white to-[var(--yunda-petal)] bg-gradient-to-b">
-        <div class="pointer-events-none absolute inset-0">
-          <div class="absolute left-[-14%] top-[-20%] h-[320px] w-[360px] rounded-full bg-white/60 blur-3xl" />
-          <div class="absolute bottom-[-24%] right-[-10%] h-[420px] w-[460px] rounded-full bg-[#efe2d3]/60 blur-3xl" />
-        </div>
-        <div class="relative mx-auto max-w-[1960px] px-6 py-16 lg:px-16 xl:px-24">
-          <h2 class="text-center text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px] sm:text-[32px]">
-            {{ stepsTitle }}
-          </h2>
-          <p class="mx-auto mt-6 max-w-4xl text-center text-base text-[var(--yunda-bark)]/85 leading-[1.75] lg:text-[17px]" style="font-family: var(--font-text)">
-            <span v-for="(part, index) in splitDurationEmphasis(stepsIntro)" :key="`steps2-intro-${index}`" :class="part.isEmphasis ? 'duration-emphasis' : ''">
-              {{ part.text }}
-            </span>
-          </p>
+      <!-- 分步说明：竖向时间线；左栏镂空编号 + 时长 + 小插画，右栏 H3 与三栏（你要做什么 / Yunda Surrogacy 的工作 / 你将获得） -->
+      <section class="ipg-band ipg-band--cream pg-steps-band">
+        <!-- 2026-12-12（第三轮第 7 项）：桌面端（≥1360px）吸顶的步骤进度轨，只显示数字；读屏名称用已有的步骤标题 -->
+        <nav class="pg-rail" :aria-label="stepsTitle">
+          <ol class="pg-rail__list">
+            <li v-for="step in stepDetails" :key="`rail-${step.id}`">
+              <a
+                :href="`#step-${step.id}`"
+                class="pg-rail__link"
+                :class="{ 'pg-rail__link--active': activeStep === step.id }"
+                :aria-label="step.cardTitle"
+                :aria-current="activeStep === step.id ? 'step' : undefined"
+              >
+                {{ step.id }}
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2 pg-phrase">
+              {{ stepsTitle }}
+            </h2>
+            <p class="ipg-body">
+              <span v-for="(part, index) in splitDurationEmphasis(stepsIntro)" :key="`steps2-intro-${index}`" :class="part.isEmphasis ? 'duration-emphasis' : ''">
+                {{ part.text }}
+              </span>
+            </p>
+          </div>
           <p class="sr-only">
             {{ stepsInfographicAlt }}
           </p>
 
-          <!-- 每步：左单独插画 + 右说明卡（与改版第二屏 1–8 一一对应） -->
-          <div class="mt-12 space-y-8 lg:space-y-10">
-            <div
-              v-for="step in stepDetails"
-              :key="`step-row-${step.id}`"
-              class="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(220px,0.38fr)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:gap-12"
-            >
-              <div class="overflow-hidden border border-[#dcd6cc] rounded-2xl bg-[#faf9f6] p-3 shadow-[0_8px_28px_rgba(64,84,120,0.05)] sm:p-4">
-                <OptimizedPicture
-                  :src="stepIllustrationSrc(step.id)"
-                  :avif-src="avifSrc(stepIllustrationSrc(step.id))"
-                  :alt="`${stepsInfographicAlt} — ${step.cardTitle}`"
-                  :width="1536"
-                  :height="1024"
-                  loading="lazy"
-                  decoding="async"
-                  picture-class="contents"
-                  img-class="mx-auto block max-w-[420px] w-full select-none object-contain lg:max-w-none"
-                />
-              </div>
-
-              <article
-                class="overflow-hidden border border-[#e0dbd4] rounded-2xl bg-[#faf8f5] shadow-[0_6px_24px_rgba(64,52,40,0.05)]"
-              >
-                <div class="flex items-start justify-between gap-3 border-b border-[#e5e0d9] bg-[#f5f2ed] px-4 py-4 sm:gap-4 sm:px-5 sm:py-4">
-                  <div class="min-w-0 flex flex-1 items-start gap-3 sm:gap-3.5">
-                    <div class="h-10 w-10 flex shrink-0 items-center justify-center rounded-full bg-[var(--yunda-bark)] text-sm text-[var(--yunda-petal)] font-semibold font-display sm:h-11 sm:w-11">
-                      {{ step.id }}
-                    </div>
-                    <h3 class="min-w-0 pt-0.5 text-left text-[20px] text-[var(--yunda-bark)] font-bold leading-snug font-sans lg:text-[24px] sm:text-[22px]" style="font-family: var(--font-text)">
-                      {{ step.cardTitle }}
-                    </h3>
-                  </div>
-                  <div class="flex shrink-0 items-center gap-1.5 pt-0.5 sm:gap-2">
-                    <span v-if="step.cardDuration" class="whitespace-nowrap text-right text-xs text-[var(--yunda-bark)]/75 leading-snug sm:text-sm" style="font-family: var(--font-text)">
+          <ol class="pg-steps">
+            <li v-for="step in stepDetails" :key="`step-row-${step.id}`" class="pg-steps__item">
+              <article :id="`step-${step.id}`" class="pg-step">
+                <div class="pg-step__rail">
+                  <div class="pg-step__meta">
+                    <span class="ipg-num" aria-hidden="true">
+                      {{ pad(step.id) }}
+                    </span>
+                    <span v-if="step.cardDuration" class="ipg-chip">
                       {{ step.cardDuration }}
                     </span>
-                    <span class="shrink-0 text-[var(--yunda-bark)]/30" aria-hidden="true">
-                      <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                      </svg>
-                    </span>
+                  </div>
+                  <div class="pg-step__art">
+                    <OptimizedPicture
+                      :src="stepIllustrationSrc(step.id)"
+                      :avif-src="avifSrc(stepIllustrationSrc(step.id))"
+                      :alt="`${stepsInfographicAlt} — ${step.cardTitle}`"
+                      :width="1536"
+                      :height="1024"
+                      loading="lazy"
+                      decoding="async"
+                      picture-class="contents"
+                    />
                   </div>
                 </div>
-                <div class="bg-white px-4 py-0.5 divide-y divide-[#e8e3dc] sm:px-5">
-                  <div class="flex items-start gap-3 py-3.5 sm:gap-4 sm:py-4">
-                    <div
-                      class="w-40 flex shrink-0 flex-col self-start justify-center rounded-lg bg-[var(--yunda-bark)] px-2 py-2.5 text-center text-[11px] text-white font-semibold leading-snug sm:w-44 sm:py-3 sm:text-xs"
-                      style="font-family: var(--font-text)"
-                    >
-                      {{ whatYouDoLabel }}
-                    </div>
-                    <div class="min-w-0 flex-1 pt-0.5">
-                      <ul class="m-0 list-none p-0 text-base text-[var(--yunda-bark)]/90 leading-[1.75] space-y-1.5 sm:text-[17px]" style="font-family: var(--font-text)">
+                <div>
+                  <h3 class="ipg-h3">
+                    {{ step.cardTitle }}
+                  </h3>
+                  <div class="pg-step__cols">
+                    <div class="pg-step__col pg-step__col--you">
+                      <p class="ipg-label">
+                        {{ whatYouDoLabel }}
+                      </p>
+                      <ul class="ipg-list ipg-body">
                         <li v-for="item in step.you" :key="item">
                           {{ item }}
                         </li>
                       </ul>
                     </div>
-                  </div>
-                  <div class="flex items-start gap-3 py-3.5 sm:gap-4 sm:py-4">
-                    <div
-                      class="w-40 flex shrink-0 flex-col self-start justify-center rounded-lg bg-[color-mix(in_srgb,var(--yunda-harvest)_75%,var(--yunda-sky)_25%)] px-2 py-2.5 text-center text-[11px] text-white font-semibold leading-snug sm:w-44 sm:py-3 sm:text-xs"
-                      style="font-family: var(--font-text)"
-                    >
-                      {{ whatWeDoLabel }}
-                    </div>
-                    <div class="min-w-0 flex-1 pt-0.5">
-                      <ul class="m-0 list-none p-0 text-base text-[var(--yunda-bark)]/90 leading-[1.75] space-y-1.5 sm:text-[17px]" style="font-family: var(--font-text)">
+                    <div class="pg-step__col pg-step__col--we">
+                      <p class="ipg-label">
+                        {{ whatWeDoLabel }}
+                      </p>
+                      <ul class="ipg-list ipg-body">
                         <li v-for="item in step.we" :key="item">
                           {{ item }}
                         </li>
                       </ul>
                     </div>
-                  </div>
-                  <div class="flex items-start gap-3 py-3.5 sm:gap-4 sm:py-4">
-                    <div
-                      class="w-40 flex shrink-0 flex-col self-start justify-center rounded-lg bg-[var(--yunda-maple)] px-2 py-2.5 text-center text-[11px] text-white font-semibold leading-snug sm:w-44 sm:py-3 sm:text-xs"
-                      style="font-family: var(--font-text)"
-                    >
-                      {{ outputsLabel }}
-                    </div>
-                    <div class="min-w-0 flex-1 pt-0.5">
-                      <ul class="m-0 list-none p-0 text-base text-[var(--yunda-bark)]/90 leading-[1.75] space-y-1.5 sm:text-[17px]" style="font-family: var(--font-text)">
+                    <div class="pg-step__col pg-step__col--get">
+                      <p class="ipg-label">
+                        {{ outputsLabel }}
+                      </p>
+                      <ul class="ipg-list ipg-body">
                         <li v-for="item in step.outputs" :key="item">
                           {{ item }}
                         </li>
@@ -1169,48 +1147,40 @@ useHead(() => ({
                   </div>
                 </div>
               </article>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <!-- Helpful guides：第三屏白底 + 提供图标 -->
-      <section class="relative isolate w-full bg-white">
-        <div class="relative mx-auto max-w-[1960px] px-6 py-16 lg:px-16 xl:px-24">
-          <h2 class="text-center text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px] sm:text-[32px]">
-            {{ guidesTitle }}
-          </h2>
-          <p class="mx-auto mt-5 max-w-4xl text-center text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '代孕流程中的费用、法律和时间线问题应一起规划。以下指南帮助准父母理解哪些决定会影响预算、文件、诊所安排和匹配节奏。' : 'Surrogacy cost, legal steps, and timeline questions should be planned together. These guides help intended parents understand which decisions affect budget, documents, clinic coordination, and matching pace.' }}
-          </p>
-          <div class="grid mx-auto mt-12 max-w-6xl gap-6 lg:grid-cols-3 sm:grid-cols-2 lg:mt-14 lg:gap-8">
-            <article
-              v-for="card in helpfulGuides"
-              :key="card.title"
-              class="h-full min-h-0 flex flex-col overflow-hidden border border-[#ebe4d8] rounded-2xl bg-white shadow-[0_8px_28px_rgba(90,60,40,0.06)]"
-            >
-              <div class="flex flex-1 flex-col items-center px-6 pb-6 pt-8 text-center">
-                <img
-                  :src="guideIconSrc(card.icon)"
-                  alt=""
-                  class="h-[72px] w-[72px] shrink-0 object-contain"
-                  width="72"
-                  height="72"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <h3 class="mt-5 text-[20px] text-[var(--yunda-bark)] font-bold leading-snug font-sans sm:text-[24px]" style="font-family: var(--font-text)">
-                  {{ card.title }}
-                </h3>
-                <p class="mt-3 max-w-sm flex-1 text-base text-[var(--yunda-bark)]/90 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-                  {{ card.body }}
-                </p>
-              </div>
-              <NuxtLink
-                :to="localePath(card.to)"
-                class="yunda-type-button block w-full bg-[var(--yunda-bark)] py-3.5 text-center text-sm text-[var(--yunda-petal)] tracking-[0.02em] transition-opacity sm:py-4 sm:text-base hover:opacity-95"
-                style="font-family: var(--font-text)"
+      <!-- 延伸指南：三张整卡可点的链接卡 -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2">
+              {{ guidesTitle }}
+            </h2>
+            <p class="ipg-body">
+              {{ locale === 'zh' ? '代孕流程中的费用、法律和时间线问题应一起规划。以下指南帮助准父母理解哪些决定会影响预算、文件、诊所安排和匹配节奏。' : 'Surrogacy cost, legal steps, and timeline questions should be planned together. These guides help intended parents understand which decisions affect budget, documents, clinic coordination, and matching pace.' }}
+            </p>
+          </div>
+          <div class="pg-guides">
+            <article v-for="card in helpfulGuides" :key="card.title" class="ipg-card ipg-card--hover pg-guide">
+              <img
+                :src="guideIconSrc(card.icon)"
+                alt=""
+                class="pg-guide__icon"
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
               >
+              <h3 class="ipg-h3 pg-guide__title">
+                {{ card.title }}
+              </h3>
+              <p class="ipg-body pg-guide__body">
+                {{ card.body }}
+              </p>
+              <NuxtLink :to="localePath(card.to)" class="ipg-link pg-guide__cta">
                 {{ card.cta }}
               </NuxtLink>
             </article>
@@ -1218,173 +1188,165 @@ useHead(() => ({
         </div>
       </section>
 
-      <!-- What can change：期望稿第四屏 — 白底、居中标题与导语、三枚等高奶油色圆角卡（蓝 / 青 / 紫线描图标）+ CTA（不再叠放与卡内重复的第四屏整图） -->
-      <section class="relative isolate w-full overflow-hidden bg-white">
-        <div class="relative mx-auto max-w-[1960px] px-6 py-16 lg:px-16 lg:py-20 xl:px-24">
-          <div class="mx-auto max-w-3xl text-center">
-            <h2 class="text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px] sm:text-[32px]">
-              {{ changeTitle }}
-            </h2>
-            <p class="mt-5 text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-              {{ changeIntro }}
-            </p>
-          </div>
-          <div class="grid grid-cols-1 mx-auto mt-12 max-w-6xl gap-6 md:grid-cols-3 md:mt-14 md:gap-8">
-            <div
-              v-for="card in changeCards"
-              :key="card.title"
-              class="h-full min-h-0 flex flex-col items-center rounded-[20px] bg-[#fdf5e6] px-6 py-10 text-center shadow-[0_4px_24px_rgba(55,40,25,0.06)] ring-1 ring-[#f0e6d4]/80"
-            >
-              <img
-                :src="changeIconSrc(card.icon)"
-                alt=""
-                class="mb-5 h-14 w-14 shrink-0 object-contain"
-                width="56"
-                height="56"
-                loading="lazy"
-                decoding="async"
-              >
-              <h3 class="text-[20px] text-[var(--yunda-bark)] font-bold leading-snug font-sans sm:text-[24px]" style="font-family: var(--font-text)">
-                {{ card.title }}
-              </h3>
-              <p class="mt-4 max-w-sm text-base text-[var(--yunda-bark)]/88 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-                {{ card.body }}
+      <!-- 影响时间线的因素：左侧标题吸附，右侧三条编号细线行 -->
+      <section class="ipg-band ipg-band--sage">
+        <div class="ipg-wrap">
+          <div class="ipg-head pg-split">
+            <div class="pg-split__head">
+              <h2 class="ipg-h2">
+                {{ changeTitle }}
+              </h2>
+              <p class="ipg-body pg-split__intro">
+                {{ changeIntro }}
               </p>
             </div>
+            <ul class="pg-factors">
+              <li v-for="(card, ci) in changeCards" :key="card.title" class="pg-factor">
+                <span class="ipg-num ipg-num--sm pg-factor__num" aria-hidden="true">
+                  {{ pad(ci + 1) }}
+                </span>
+                <span class="pg-factor__badge">
+                  <img
+                    :src="changeIconSrc(card.icon)"
+                    alt=""
+                    class="pg-factor__icon"
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </span>
+                <div class="pg-factor__text">
+                  <h3 class="ipg-h3">
+                    {{ card.title }}
+                  </h3>
+                  <p class="ipg-body">
+                    {{ card.body }}
+                  </p>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- Why Yunda：六卡（改版未提供整幅第五屏切片，此处不贴原型整图） -->
-      <section class="relative isolate w-full bg-white">
-        <div class="relative mx-auto max-w-[1960px] px-6 py-16 lg:px-16 xl:px-24">
-          <h2 class="text-center text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px] sm:text-[32px]">
-            {{ whyYundaTitle }}
-          </h2>
-          <p class="mx-auto mt-5 max-w-4xl text-center text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '孕达代孕通过匹配、IVF 协调、法律与托管时间线、保险审查和个案管理，把复杂流程拆成可执行步骤。' : 'Yunda Surrogacy turns a complex surrogacy process into coordinated steps across matching, IVF clinic communication, legal and escrow timing, insurance review, and case management.' }}
-          </p>
+      <!-- 为何选择 Yunda Surrogacy：3 × 2 编号网格，细线分隔 -->
+      <section class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2">
+              {{ whyYundaTitle }}
+            </h2>
+            <p class="ipg-body">
+              {{ locale === 'zh' ? '孕达代孕通过匹配、IVF 协调、法律与托管时间线、保险审查和个案管理，把复杂流程拆成可执行步骤。' : 'Yunda Surrogacy turns a complex surrogacy process into coordinated steps across matching, IVF clinic communication, legal and escrow timing, insurance review, and case management.' }}
+            </p>
+          </div>
           <p class="sr-only">
             {{ whyIllustrationAlt }}
           </p>
-          <div class="grid mx-auto mt-10 max-w-6xl gap-5 lg:grid-cols-3 sm:grid-cols-2">
-            <div
-              v-for="card in whyYundaCards"
-              :key="card.title"
-              class="bg-[color-mix(in_srgb,var(--yunda-petal)_92%,var(--yunda-maple)_8%)] px-6 py-8 text-center shadow-none"
-            >
-              <h3 class="text-[20px] text-[var(--yunda-bark)] font-bold leading-snug font-sans sm:text-[24px]" style="font-family: var(--font-text)">
+          <ul class="pg-why">
+            <li v-for="(card, wi) in whyYundaCards" :key="card.title" class="pg-why__item">
+              <span class="ipg-num ipg-num--sm" aria-hidden="true">
+                {{ pad(wi + 1) }}
+              </span>
+              <h3 class="ipg-h3 pg-why__title">
                 {{ card.title }}
               </h3>
-              <p class="mt-3 text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
+              <p class="ipg-body pg-why__body">
                 {{ card.body }}
               </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 信任证明带：四个数字 + 机构 logo（共用组件，2026-12-12） -->
+      <IpgProofBand tone="paper" />
+
+      <!-- 行动条：深色底，左文右图（cta.png 清晰显示，错位描边框，懒加载） -->
+      <section class="ipg-band ipg-band--ink">
+        <span class="ipg-rings pg-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap pg-cta__grid">
+          <div>
+            <h2 class="ipg-h2">
+              {{ ctaBandTitle }}
+            </h2>
+            <p class="ipg-lead pg-cta__body">
+              {{ ctaBandBody }}
+            </p>
+            <div class="ipg-btn-row pg-cta__actions">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ ctaBandPrimary }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/surrogacy-cost')" class="ipg-btn ipg-btn--ghost">
+                {{ ctaBandSecondary }}
+              </NuxtLink>
             </div>
+          </div>
+          <!-- cta.avif 在 Chrome 里整张透明（alpha 全为 0），旧版"照片发白"就是它造成的；重新导出前直接用 cta.png -->
+          <div class="ipg-frame pg-cta__frame">
+            <OptimizedPicture
+              :src="PAGE_ASSETS.ctaBandPhoto"
+              alt=""
+              :width="2000"
+              :height="921"
+              picture-class="pg-cta__picture"
+              img-class="ipg-photo"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
 
-      <!-- CTA：左文右图（右侧用改版第六屏切片） -->
-      <section class="relative isolate w-full overflow-hidden bg-white">
-        <div class="relative mx-auto max-w-[1960px] px-0 lg:px-16 xl:px-24">
-          <div class="grid items-stretch lg:grid-cols-2">
-            <div class="flex flex-col justify-center px-6 py-14 lg:px-12 lg:py-20">
-              <h2 class="text-left text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px] sm:text-[32px]">
-                {{ ctaBandTitle }}
+      <!-- 常见问答：左侧标题吸附，右侧原生 details（答案始终在服务端 HTML 里） -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head pg-split">
+            <div class="pg-split__head">
+              <h2 class="ipg-h2">
+                {{ faqTitle }}
               </h2>
-              <p class="mt-4 max-w-xl text-left text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-                {{ ctaBandBody }}
+              <p class="ipg-body pg-split__intro">
+                {{ locale === 'zh' ? '这些回答总结准父母关于 IVF、诊所选择、费用、保险、托管和加州法律步骤的常见问题。具体安排仍应结合诊所、律师和保险审查确认。' : 'These answers summarize common intended parent questions about IVF, clinic selection, cost, insurance, escrow, and California legal steps. Specific decisions should still be confirmed with clinic, legal, and insurance professionals.' }}
               </p>
-              <div class="mt-8 flex flex-wrap gap-4">
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="yunda-type-button inline-flex items-center justify-center rounded-[6px] bg-[var(--yunda-bark)] px-6 py-3 text-base text-[var(--yunda-petal)] tracking-[0.02em] shadow-sm transition-opacity hover:opacity-95"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ ctaBandPrimary }}
-                </NuxtLink>
-                <NuxtLink
-                  :to="localePath('/surrogacy-cost')"
-                  class="yunda-type-button inline-flex items-center justify-center border-2 border-[var(--yunda-bark)] rounded-[6px] bg-white px-6 py-3 text-base text-[var(--yunda-bark)] tracking-[0.02em] transition-colors hover:border-[var(--yunda-maple)] hover:bg-[color-mix(in_srgb,var(--yunda-maple)_14%,var(--yunda-petal)_86%)]"
-                  style="font-family: var(--font-text)"
-                >
-                  {{ ctaBandSecondary }}
-                </NuxtLink>
-              </div>
             </div>
-            <div class="relative min-h-[280px] overflow-hidden lg:min-h-[360px]">
-              <!-- 底层：右侧完整清晰；左侧由虚化层 + 白渐变与文案衔接 -->
-              <OptimizedPicture
-                :src="PAGE_ASSETS.ctaBandPhoto"
-                :avif-src="avifSrc(PAGE_ASSETS.ctaBandPhoto)"
-                alt=""
-                :width="2000"
-                :height="921"
-                picture-class="contents"
-                img-class="cta-band-photo-base h-full w-full scale-[1.06] object-cover object-[58%_center] lg:absolute lg:inset-0 lg:min-h-full"
-                loading="lazy"
-                decoding="async"
-              />
-              <!-- 虚化仅在左侧，向右渐隐至清晰 -->
-              <OptimizedPicture
-                :src="PAGE_ASSETS.ctaBandPhoto"
-                :avif-src="avifSrc(PAGE_ASSETS.ctaBandPhoto)"
-                alt=""
-                aria-hidden="true"
-                :width="2000"
-                :height="921"
-                picture-class="contents"
-                img-class="cta-band-photo-blur pointer-events-none h-full w-full scale-[1.06] object-cover object-[58%_center] lg:absolute lg:inset-0 lg:min-h-full"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                aria-hidden="true"
-                class="cta-band-photo-fade pointer-events-none absolute inset-0"
-              />
+            <div class="pg-faq">
+              <details v-for="(faq, index) in faqList" :key="faq.q" class="ipg-faq">
+                <summary>
+                  <span class="pg-faq__num" aria-hidden="true">
+                    {{ pad(index + 1) }}
+                  </span>
+                  <span class="ipg-faq__q">
+                    {{ faq.q }}
+                  </span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="ipg-faq__a ipg-body">
+                  <template v-for="(seg, segIndex) in faq.answer" :key="`faq-${index}-seg-${segIndex}`">
+                    <NuxtLink
+                      v-if="seg.type === 'link'"
+                      :to="localePath(seg.to || '/')"
+                      class="ipg-inline-link"
+                    >
+                      {{ seg.text }}
+                    </NuxtLink>
+                    <template v-else>
+                      {{ seg.text }}
+                    </template>
+                  </template>
+                </p>
+              </details>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ：浅底白卡片条（对标原型第七屏层次） -->
-      <section class="relative isolate w-full bg-[color-mix(in_srgb,var(--yunda-petal)_88%,var(--yunda-sky)_12%)] py-16">
-        <div class="relative mx-auto max-w-[960px] px-6 lg:px-8">
-          <h2 class="text-[30px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display lg:text-[36px]">
-            {{ faqTitle }}
-          </h2>
-          <p class="mt-5 text-base text-[var(--yunda-bark)]/85 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-            {{ locale === 'zh' ? '这些回答总结准父母关于 IVF、诊所选择、费用、保险、托管和加州法律步骤的常见问题。具体安排仍应结合诊所、律师和保险审查确认。' : 'These answers summarize common intended parent questions about IVF, clinic selection, cost, insurance, escrow, and California legal steps. Specific decisions should still be confirmed with clinic, legal, and insurance professionals.' }}
-          </p>
-          <div class="mt-8 space-y-3">
-            <details
-              v-for="(faq, index) in faqList"
-              :key="faq.q"
-              class="group rounded-[10px] bg-white px-5 py-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
-            >
-              <summary class="cursor-pointer list-none text-base text-[var(--yunda-bark)] font-bold leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-                {{ index + 1 }}) {{ faq.q }}
-              </summary>
-              <p class="mt-3 text-base text-[var(--yunda-bark)]/80 leading-[1.75] sm:text-[17px]" style="font-family: var(--font-text)">
-                <template v-for="(seg, segIndex) in faq.answer" :key="`faq-${index}-seg-${segIndex}`">
-                  <NuxtLink
-                    v-if="seg.type === 'link'"
-                    :to="localePath(seg.to || '/')"
-                    class="text-[var(--yunda-maple)] underline decoration-[var(--yunda-maple)]/50 underline-offset-2 hover:text-[var(--yunda-bark)]"
-                  >
-                    {{ seg.text }}
-                  </NuxtLink>
-                  <template v-else>
-                    {{ seg.text }}
-                  </template>
-                </template>
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
+      <!-- 2026-12-12：related-guides--editorial 换成新版卡片样式（样式在 ip-guide.css），组件本身不改 -->
 
       <RelatedGuides
+
+        class="related-guides--editorial"
         :title="locale === 'zh' ? '继续了解代孕时间线与匹配准备' : 'Continue With Timeline and Matching Prep'"
         :intro="locale === 'zh' ? '了解完整流程后，建议继续确认每个阶段大概需要多久、匹配前要准备什么，以及什么时候适合预约咨询。' : 'After reviewing the full process, continue with timing, matching preparation, and what to organize before booking a consultation.'"
         :links="relatedPerformanceLinks"
@@ -1395,42 +1357,874 @@ useHead(() => ({
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.duration-emphasis {
-  font-size: 1.15em;
-  font-weight: 600;
+/*
+ * 流程页专用样式（2026-12-11 改版）。共用版式来自 ip-guide.css（ipg-），这里只放本页的 pg- 类。
+ * 对共用类的覆盖：.pg-split 把 .ipg-head 改成顶部对齐、去掉下边距；.pg-glance__node 取消 .ipg-node 的绝对定位。
+ */
+.ipg-h1,
+.ipg-h2 {
+  text-wrap: balance;
 }
 
-/* 第六屏：左侧虚化融入文案，右侧保持清晰（右侧不做白雾/虚化） */
-.cta-band-photo-blur {
-  filter: blur(12px);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    rgba(0, 0, 0, 0.88) 18%,
-    rgba(0, 0, 0, 0.45) 34%,
-    transparent 52%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    rgba(0, 0, 0, 0.88) 18%,
-    rgba(0, 0, 0, 0.45) 34%,
-    transparent 52%,
-    transparent 100%
-  );
+/* 中文标题只在标点处换行（避免"时间 / 线"这类拆词）；放不下时仍允许任意处换行，不会溢出 */
+:lang(zh) .pg-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.cta-band-photo-fade {
+/* ---------- 左栏标题吸附、右栏内容（直接回答 / 影响因素 / 常见问答） ---------- */
+.pg-split {
+  align-items: start;
+  row-gap: 32px;
+  margin-bottom: 0;
+}
+
+.pg-split__title {
+  margin-top: 20px;
+}
+
+.pg-split__intro {
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .pg-split__head {
+    position: sticky;
+    top: 140px;
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.pg-hero {
+  padding-block: 0;
+}
+
+/* 手机和平板：照片在上方整幅显示，向下渐隐进深色底，文字从渐隐处开始 */
+.pg-hero__media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 340px;
+}
+
+.pg-hero__media :deep(img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+.pg-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    to right,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.94) 12%,
-    rgba(255, 255, 255, 0.55) 22%,
-    rgba(255, 255, 255, 0.12) 36%,
-    transparent 48%,
-    transparent 100%
+    180deg,
+    rgba(42, 26, 16, 0.3) 0%,
+    rgba(42, 26, 16, 0) 24%,
+    rgba(42, 26, 16, 0.55) 62%,
+    #2a1a10 92%
   );
+}
+
+.pg-hero__inner {
+  position: relative;
+  padding-top: 288px;
+  padding-bottom: 140px;
+}
+
+.pg-hero__title {
+  margin-top: 20px;
+}
+
+/* 中文 H1 手机端收到 31px，让"加州代孕流程与时间线："整段留在第一行 */
+@media (max-width: 639px) {
+  :lang(zh) .pg-hero__title {
+    font-size: 31px;
+  }
+}
+
+.pg-hero__lead {
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.pg-hero__checks {
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(250, 241, 224, 0.9);
+}
+
+.pg-hero__actions {
+  margin-top: 34px;
+}
+
+@media (min-width: 640px) {
+  .pg-hero__media {
+    height: 440px;
+  }
+
+  .pg-hero__inner {
+    padding-top: 372px;
+  }
+
+  .pg-hero__copy {
+    max-width: 620px;
+  }
+}
+
+/*
+ * 桌面：<img> 仍横跨整个首屏（sizes 写的 100vw 对应的就是这个盒子），
+ * 用 contain + 右上对齐把整张竖幅照片（妈妈和新生儿）完整放在右侧，固定 1020px 高 = 680px 宽；
+ * 照片左缘用遮罩渐隐进深色底，文字一侧再压一层深色渐变保证对比度。
+ */
+@media (min-width: 1024px) {
+  .pg-hero__media {
+    bottom: 0;
+    height: auto;
+  }
+
+  .pg-hero__media :deep(img) {
+    bottom: auto;
+    height: 1020px;
+    object-fit: contain;
+    object-position: 100% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 680px), #000 calc(100% - 540px));
+    mask-image: linear-gradient(90deg, transparent calc(100% - 680px), #000 calc(100% - 540px));
+  }
+
+  .pg-hero__media::after {
+    background:
+      linear-gradient(0deg, #2a1a10 0%, rgba(42, 26, 16, 0) 24%),
+      linear-gradient(90deg, #2a1a10 0%, #2a1a10 calc(50% - 40px), rgba(42, 26, 16, 0) calc(50% + 80px));
+  }
+
+  /* 最小高度保证照片里的宝宝露在一览面板上方（中文标题短，首屏也不会变矮） */
+  .pg-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 960px;
+    padding-top: 104px;
+    padding-bottom: 216px;
+  }
+
+  .pg-hero__copy {
+    max-width: min(590px, calc(50vw - 60px));
+  }
+
+  .pg-hero__title,
+  .pg-hero__lead {
+    margin-top: 26px;
+  }
+
+  .pg-hero__checks {
+    margin-top: 30px;
+  }
+
+  .pg-hero__actions {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- 8 步一览面板 ---------- */
+.pg-glance-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -76px;
+}
+
+.pg-glance {
+  padding: 28px 22px 30px;
+}
+
+.pg-glance__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:lang(zh) .pg-glance__title {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.pg-glance__list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pg-glance__item {
+  position: relative;
+}
+
+/* 手机：节点之间的竖向连接线 */
+.pg-glance__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: -12px;
+  left: 19.5px;
+  width: 1px;
+  background: var(--ipg-line-strong);
+}
+
+.pg-glance__link {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+.pg-glance__node {
+  position: static;
+  grid-row: span 2;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pg-glance__name {
+  padding-top: 1px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pg-glance__dur {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ipg-accent);
+}
+
+.pg-glance__link:hover .pg-glance__node {
+  background: var(--ipg-maple-deep);
+  border-color: var(--ipg-maple-deep);
+  color: #fff;
+}
+
+.pg-glance__link:hover .pg-glance__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* 平板：4 × 2，横向连接线 */
+@media (min-width: 640px) {
+  .pg-glance {
+    padding: 36px 36px 40px;
+  }
+
+  .pg-glance__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+    row-gap: 32px;
+    margin-top: 30px;
+  }
+
+  .pg-glance__link {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 18px;
+  }
+
+  .pg-glance__node {
+    grid-row: auto;
+    margin-bottom: 14px;
+  }
+
+  .pg-glance__item:not(:last-child)::before {
+    top: 20px;
+    right: 12px;
+    bottom: auto;
+    left: 52px;
+    width: auto;
+    height: 1px;
+  }
+
+  .pg-glance__item:nth-child(4n)::before {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-glance-wrap {
+    margin-top: -136px;
+  }
+}
+
+/* 宽屏：8 步一行 */
+@media (min-width: 1120px) {
+  .pg-glance {
+    padding: 44px 40px 48px;
+  }
+
+  .pg-glance__link {
+    padding-right: 12px;
+  }
+
+  .pg-glance__title {
+    font-size: 32px;
+  }
+
+  :lang(zh) .pg-glance__title {
+    font-size: 26px;
+  }
+
+  .pg-glance__list {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 34px;
+  }
+
+  .pg-glance__item:nth-child(4n)::before {
+    display: block;
+  }
+
+  .pg-glance__name {
+    font-size: 15px;
+  }
+
+  .pg-glance__dur {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- 直接回答 ---------- */
+.pg-answer__aside {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+/* ---------- 分步时间线 ---------- */
+.duration-emphasis {
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ipg-accent);
+  white-space: nowrap;
+}
+
+.pg-steps {
+  position: relative;
+  display: grid;
+  gap: 56px;
+  padding-left: 30px;
+}
+
+/* 贯穿八步的竖线 */
+.pg-steps::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: linear-gradient(var(--ipg-line-strong) 88%, transparent);
+}
+
+.pg-steps__item {
+  position: relative;
+}
+
+/* 竖线上的节点，与编号对齐 */
+.pg-steps__item::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: -30px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ipg-maple);
+  box-shadow: 0 0 0 6px var(--ipg-cream);
+}
+
+.pg-step {
+  display: grid;
+  gap: 22px;
+}
+
+.pg-step__rail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pg-step__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pg-step__art {
+  flex: none;
+  width: 148px;
+  padding: 6px;
+  border: 1px solid var(--ipg-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(42, 26, 16, 0.06);
+}
+
+.pg-step__art :deep(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+
+.pg-step__cols {
+  display: grid;
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.pg-step__col {
+  border-top: 2px solid var(--pg-rule);
+  padding-top: 16px;
+}
+
+.pg-step__col--you {
+  --pg-rule: var(--ipg-bark);
+}
+
+.pg-step__col--we {
+  --pg-rule: #8c875a;
+}
+
+.pg-step__col--get {
+  --pg-rule: var(--ipg-maple);
+}
+
+.pg-step__col .ipg-label {
+  margin-bottom: 12px;
+}
+
+/* 中文标签里的英文品牌名保持原样，不转大写 */
+:lang(zh) .pg-step__col .ipg-label {
+  text-transform: none;
+}
+
+@media (min-width: 900px) {
+  .pg-step__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-steps {
+    gap: 72px;
+    padding-left: 40px;
+  }
+
+  .pg-steps__item::before {
+    top: 26px;
+    left: -40px;
+  }
+
+  .pg-step {
+    grid-template-columns: 196px minmax(0, 1fr);
+    column-gap: 56px;
+  }
+
+  .pg-step__rail {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+
+  .pg-step__art {
+    width: 100%;
+  }
+
+  .pg-step__cols {
+    margin-top: 24px;
+    gap: 32px;
+  }
+}
+
+/* ---------- 延伸指南卡片（整卡可点） ---------- */
+.pg-guides {
+  display: grid;
+  gap: 20px;
+}
+
+.pg-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 26px 30px;
+  background: #fff;
+}
+
+.pg-guide:focus-within {
+  border-color: var(--ipg-maple);
+}
+
+.pg-guide__icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.pg-guide__title {
+  margin-top: 22px;
+}
+
+.pg-guide__body {
+  margin-top: 12px;
+  margin-bottom: 26px;
+}
+
+.pg-guide__cta {
+  margin-top: auto;
+}
+
+.pg-guide__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+/* 平板：卡片单列，图标在左、文字在右，避免三栏过窄 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pg-guide {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      'icon title'
+      'icon body'
+      'icon cta';
+    align-items: start;
+    column-gap: 28px;
+    padding: 30px 32px;
+  }
+
+  .pg-guide__icon {
+    grid-area: icon;
+  }
+
+  .pg-guide__title {
+    grid-area: title;
+    margin-top: 0;
+  }
+
+  .pg-guide__body {
+    grid-area: body;
+    margin-bottom: 18px;
+  }
+
+  .pg-guide__cta {
+    grid-area: cta;
+    justify-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-guides {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .pg-guide {
+    padding: 36px 34px;
+  }
+}
+
+/* ---------- 影响因素：编号细线行 ---------- */
+.pg-factors {
+  border-bottom: 1px solid var(--ipg-line-strong);
+}
+
+/* 手机：编号与图标同一行，正文占满整行 */
+.pg-factor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'num badge'
+    'text text';
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 16px;
+  padding-block: 28px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.pg-factor__num {
+  grid-area: num;
+}
+
+.pg-factor__badge {
+  grid-area: badge;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(42, 26, 16, 0.06);
+}
+
+.pg-factor__icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.pg-factor__text {
+  grid-area: text;
+}
+
+.pg-factor__text .ipg-body {
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .pg-factor {
+    grid-template-columns: 72px minmax(0, 1fr) 64px;
+    grid-template-areas: 'num text badge';
+    align-items: start;
+    column-gap: 28px;
+    padding-block: 34px;
+  }
+
+  .pg-factor__badge {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pg-factor__icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- 为何选择：3 × 2 编号网格 ---------- */
+.pg-why {
+  display: grid;
+}
+
+.pg-why__item {
+  padding: 28px 0 34px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.pg-why__title {
+  margin-top: 18px;
+}
+
+.pg-why__body {
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .pg-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 56px;
+  }
+
+  .pg-why__item {
+    padding: 34px 0 44px;
+  }
+}
+
+/* ---------- 行动条 ---------- */
+.pg-cta__rings {
+  top: 50%;
+  left: -300px;
+  transform: translateY(-50%);
+}
+
+.pg-cta__grid {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.pg-cta__body {
+  max-width: 32em;
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.pg-cta__actions {
+  margin-top: 32px;
+}
+
+.pg-cta__frame {
+  margin: 0 16px 16px 0;
+}
+
+/* 2026-12-12（第三轮第 2 项）：按原图宽幅比例（2000 × 921）显示，母亲和宝宝的侧脸都完整，不再裁成 3:2 */
+.pg-cta__picture {
+  display: block;
+  aspect-ratio: 2000 / 921;
+}
+
+.pg-cta__frame :deep(img) {
+  object-position: 50% 50%;
+}
+
+/* ---------- 步骤进度轨（第三轮第 7 项）：桌面端 ≥1360px 显示在左侧留白里，随滚动吸顶 ---------- */
+.pg-rail {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .pg-steps-band {
+    position: relative;
+  }
+
+  .pg-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((100% - 1240px) / 2 - 52px);
+    display: block;
+    width: 40px;
+    padding-block: 88px;
+  }
+
+  .pg-rail__list {
+    position: sticky;
+    top: 168px;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .pg-rail__list::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 50%;
+    width: 1px;
+    background: var(--ipg-line-strong);
+    transform: translateX(-50%);
+  }
+
+  .pg-rail__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ipg-line-strong);
+    border-radius: 50%;
+    background: var(--ipg-paper);
+    font-family: 'Cormorant', var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: rgba(60, 36, 21, 0.62);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .pg-rail__link:hover {
+    border-color: var(--ipg-maple);
+    color: var(--ipg-accent);
+  }
+
+  .pg-rail__link--active {
+    border-color: var(--ipg-maple-deep);
+    background: var(--ipg-maple-deep);
+    color: #fff;
+  }
+
+  .pg-rail__link--active:hover {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-rail__link {
+    transition: none;
+  }
+}
+
+/* 文字栏放宽到 6fr，两颗按钮在英文下也能并排 */
+@media (min-width: 1024px) {
+  .pg-cta__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 56px;
+  }
+}
+
+/* ---------- 常见问答 ---------- */
+.pg-faq summary {
+  gap: 16px;
+}
+
+.pg-faq__num {
+  flex: none;
+  width: 34px;
+  padding-top: 3px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pg-faq .ipg-faq__q {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .pg-faq .ipg-faq__a {
+    padding-left: 50px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-faq__num {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-glance__node {
+    transition: none;
+  }
 }
 </style>

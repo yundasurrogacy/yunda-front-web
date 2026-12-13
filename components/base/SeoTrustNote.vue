@@ -4,11 +4,16 @@ interface SourceLink {
   href?: string
 }
 
+// 2026-12-12：新增两个可选参数 reviewerImage / reviewerHref（审阅人头像和简介链接）。
+// 不传时输出和原来完全一样，所以其他页面不受影响；目前只有准父母指南三页传入。
 defineProps<{
   updated: string
   reviewedBy: string
   note: string
   sources?: SourceLink[]
+  reviewerImage?: string
+  reviewerImageSrcset?: string
+  reviewerHref?: string
 }>()
 </script>
 
@@ -18,7 +23,30 @@ defineProps<{
       <div class="grid gap-3 text-sm leading-relaxed md:grid-cols-[0.9fr_1.4fr] md:items-start">
         <div class="font-semibold space-y-1">
           <p>{{ updated }}</p>
-          <p>{{ reviewedBy }}</p>
+          <p v-if="!reviewerImage && !reviewerHref">
+            {{ reviewedBy }}
+          </p>
+          <p v-else class="seo-trust-reviewer flex items-center gap-2.5">
+            <img
+              v-if="reviewerImage"
+              :src="reviewerImage"
+              :srcset="reviewerImageSrcset"
+              alt=""
+              width="40"
+              height="40"
+              class="h-10 w-10 shrink-0 rounded-full object-cover"
+              loading="lazy"
+              decoding="async"
+            >
+            <NuxtLink
+              v-if="reviewerHref"
+              :to="reviewerHref"
+              class="underline decoration-[var(--yunda-bark)]/25 underline-offset-3 transition hover:decoration-[var(--yunda-maple)]"
+            >
+              {{ reviewedBy }}
+            </NuxtLink>
+            <span v-else>{{ reviewedBy }}</span>
+          </p>
         </div>
         <div class="space-y-3">
           <p class="text-[var(--yunda-bark)]/78">

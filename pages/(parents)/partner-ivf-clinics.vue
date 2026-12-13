@@ -5,8 +5,8 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
-import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { RESOURCES_INSTAGRAM_POSTS } from '~/utils/resources-instagram-posts'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -14,7 +14,7 @@ const localePath = useLocalePath()
 const { locale } = useI18n()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
-const dateModified = '2026-07-23'
+const dateModified = '2026-12-12'
 const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 
 interface SurrogateUpdateCard {
@@ -41,18 +41,18 @@ const { data: instagramFeed } = useFetch<ResourcesInstagramResponse>('/api/resou
 
 const translations = {
   en: {
-    seoTitle: 'IVF Clinic Coordination for Surrogacy | Yunda',
+    seoTitle: 'IVF Clinic Coordination for Surrogacy | Yunda Surrogacy',
     seoDescription:
-      'Already have an IVF clinic—or need help evaluating one? See how Yunda coordinates clinic records, surrogate screening, legal clearance, and transfer timing.',
+      'Already have an IVF clinic, or need help evaluating one? See how Yunda Surrogacy coordinates clinic records, surrogate screening, legal clearance and timing.',
     breadcrumbParent: 'For Intended Parents',
     breadcrumbCurrent: 'IVF Clinic Coordination',
     eyebrow: 'For intended parents',
     heroTitle: 'IVF Clinic Coordination for Your Surrogacy Journey',
     heroDescription:
-      'Already have embryos or an IVF team? Yunda connects clinic requirements with surrogate screening, legal clearance, and the transfer plan. Still choosing a clinic? We help you prepare the right questions and understand how each clinic works with gestational carriers—while licensed fertility specialists make every medical decision.',
+      'Already have embryos or an IVF team? Yunda Surrogacy connects clinic requirements with surrogate screening, legal clearance, and the transfer plan. Still choosing a clinic? We help you prepare the right questions and understand how each clinic works with gestational carriers—while licensed fertility specialists make every medical decision.',
     ctaPrimary: 'Plan My Clinic Coordination',
     ctaSecondary: 'See the Coordination Steps',
-    heroImgAlt: 'Yunda team members visiting HRC Fertility with a client',
+    heroImgAlt: 'Yunda Surrogacy team members visiting HRC Fertility with a client',
     pathsTitle: 'Start From Where You Are',
     pathsIntro:
       'You do not need to restart your fertility plan to begin a surrogacy conversation. We first document what is already in place, then identify the handoffs that still need owners.',
@@ -79,9 +79,9 @@ const translations = {
       },
     ],
     clinicsEyebrow: 'Clinic collaboration',
-    clinicsTitle: 'How Yunda Works With IVF Clinics',
+    clinicsTitle: 'How Yunda Surrogacy Works With IVF Clinics',
     clinicsIntro:
-      'Whether you bring an existing IVF clinic or are still evaluating your options, Yunda helps organize the non-medical work around the clinic’s requirements. The clinic remains responsible for medical review, treatment, and clinical decisions.',
+      'Whether you bring an existing IVF clinic or are still evaluating your options, Yunda Surrogacy helps organize the non-medical work around the clinic’s requirements. The clinic remains responsible for medical review, treatment, and clinical decisions.',
     clinicSupport: [
       {
         title: 'Prepare records for clinic review',
@@ -100,8 +100,26 @@ const translations = {
         body: 'We track non-medical readiness, legal-clearance communication, logistics, and outstanding confirmations while the clinic directs medical care.',
       },
     ],
+    // 2026-12-11：合作诊所名单由客户提供；缩写按客户原文保留，按字母顺序排列，不代表排名。
+    partnerClinicsTitle: 'IVF Clinics We Work With',
+    partnerClinicsIntro:
+      'Yunda Surrogacy works with the IVF clinics below, listed in alphabetical order. Each clinic is independent and makes its own medical decisions. If you already have a clinic that is not on this list, Yunda Surrogacy can coordinate with it when it accepts gestational-carrier cases and its current requirements can be met.',
+    partnerClinics: [
+      'California Fertility Clinic',
+      'CRHG',
+      'EFC (Ember Fertility Center)',
+      'GenPrime Fertility',
+      'HRC Fertility',
+      'LARC',
+      'Penn Fertility Care',
+      'RMA',
+      'RSA',
+      'RSC (Reproductive Science Center)',
+      'Shady Grove Fertility',
+      'Western Fertility Institute',
+    ],
     clinicsBoundary:
-      'Yunda does not publish or imply a clinic ranking on this page. Each clinic confirms its own availability, services, requirements, fees, medical decisions, and reported outcomes.',
+      'Yunda Surrogacy does not publish or imply a clinic ranking on this page. Each clinic confirms its own availability, services, requirements, fees, medical decisions, and reported outcomes.',
     rolesTitle: 'Who Decides What?',
     rolesIntro:
       'Clear ownership helps prevent medical, legal, and case-management decisions from being confused or delayed.',
@@ -146,7 +164,7 @@ const translations = {
       },
       {
         title: 'Align matching and clearance',
-        body: 'Yunda coordinates records and milestones across surrogate matching, clinic review, independent legal work, and related case planning.',
+        body: 'Yunda Surrogacy coordinates records and milestones across surrogate matching, clinic review, independent legal work, and related case planning.',
       },
       {
         title: 'Prepare the transfer handoff',
@@ -178,16 +196,19 @@ const translations = {
     internationalLinkPrefix: 'If you still need donor eggs or embryo creation, review our ',
     internationalLink: 'donor egg and IVF planning guide',
     internationalLinkSuffix: ' before the clinic handoff.',
+    internationalGuidePrefix: 'Living outside the United States? See our guide to ',
+    internationalGuideLink: 'international surrogacy in the USA',
+    internationalGuideSuffix: '.',
     relatedTitle: 'Keep each decision with its source-of-truth page',
     relatedLinks: [
       { label: 'Full surrogacy process', to: '/surrogacy-process' },
       { label: 'Legal, insurance, and escrow coordination', to: '/surrogacy-protection-california' },
       { label: 'Surrogacy cost categories', to: '/surrogacy-cost' },
     ],
-    trustUpdated: 'Last updated: July 23, 2026',
+    trustUpdated: 'Last updated: December 12, 2026',
     trustReviewed: 'Reviewed by Kayla Luo, Vice President, North America',
     trustNote:
-      'Yunda provides education, coordination, and case-management support. Yunda is not an IVF clinic, medical provider, law firm, insurance company, or escrow company. Clinics and licensed professionals make their own medical, legal, insurance, and financial determinations.',
+      'Yunda Surrogacy provides education, coordination, and case-management support. Yunda Surrogacy is not an IVF clinic, medical provider, law firm, insurance company, or escrow company. Clinics and licensed professionals make their own medical, legal, insurance, and financial determinations.',
     sourceAsrm: 'ASRM gestational-carrier guidance',
     sourceCdc: 'CDC ART Success Rates',
     sourceCdcInterpret: 'CDC: interpret ART rates',
@@ -200,15 +221,15 @@ const translations = {
       },
       {
         q: 'What if I have embryos but no surrogate?',
-        a: 'Yunda can begin intended-parent intake and surrogate matching while coordinating with your clinic on its carrier criteria and record requirements.',
+        a: 'Yunda Surrogacy can begin intended-parent intake and surrogate matching while coordinating with your clinic on its carrier criteria and record requirements.',
       },
       {
         q: 'What if I do not have embryos yet?',
-        a: 'Start by confirming whether you will use your own eggs, donor eggs, or existing embryos. A licensed fertility clinic will advise on treatment; Yunda can coordinate the surrounding surrogacy plan.',
+        a: 'Start by confirming whether you will use your own eggs, donor eggs, or existing embryos. A licensed fertility clinic will advise on treatment; Yunda Surrogacy can coordinate the surrounding surrogacy plan.',
       },
       {
-        q: 'Does Yunda choose my medical treatment or guarantee a clinic result?',
-        a: 'No. Clinics and licensed physicians make medical decisions. Yunda coordinates communication and case milestones and does not guarantee acceptance, timing, pregnancy, or outcomes.',
+        q: 'Does Yunda Surrogacy choose my medical treatment or guarantee a clinic result?',
+        a: 'No. Clinics and licensed physicians make medical decisions. Yunda Surrogacy coordinates communication and case milestones and does not guarantee acceptance, timing, pregnancy, or outcomes.',
       },
       {
         q: 'How should I compare clinic success rates?',
@@ -226,16 +247,16 @@ const translations = {
   },
   zh: {
     seoTitle: '代孕 IVF 诊所协调与合作诊所｜孕达代孕',
-    seoDescription: '已有 IVF 诊所，或仍在选择诊所？了解孕达如何衔接诊所资料、代孕妈妈筛查、法律放行与移植排期。',
+    seoDescription: '已有 IVF 诊所，或仍在选择诊所？了解 Yunda Surrogacy 如何衔接诊所资料、代孕妈妈筛查、法律放行与移植排期。',
     breadcrumbParent: '准父母指南',
     breadcrumbCurrent: 'IVF 诊所协调',
     eyebrow: '准父母服务',
     heroTitle: '为你的代孕旅程协调 IVF 诊所',
     heroDescription:
-      '已有胚胎或 IVF 团队？孕达会衔接诊所要求、代孕妈妈筛查、法律放行与移植计划。仍在选择诊所？我们帮助你整理关键问题，了解各诊所如何处理妊娠代孕个案；所有医疗决定仍由持牌生殖专家作出。',
+      '已有胚胎或 IVF 团队？Yunda Surrogacy（孕达代孕）会衔接诊所要求、代孕妈妈筛查、法律放行与移植计划。仍在选择诊所？我们帮助你整理关键问题，了解各诊所如何处理妊娠代孕个案；所有医疗决定仍由持牌生殖专家作出。',
     ctaPrimary: '规划我的诊所协调',
     ctaSecondary: '查看协调步骤',
-    heroImgAlt: '孕达团队陪同客户到访 HRC Fertility',
+    heroImgAlt: 'Yunda Surrogacy 团队陪同客户到访 HRC Fertility',
     pathsTitle: '从你现在的阶段开始',
     pathsIntro: '开始代孕咨询，并不意味着要推翻已有的生育计划。我们会先梳理已完成事项，再确认后续交接由谁负责。',
     paths: [
@@ -261,8 +282,8 @@ const translations = {
       },
     ],
     clinicsEyebrow: '诊所协作',
-    clinicsTitle: '孕达如何与 IVF 诊所协作',
-    clinicsIntro: '无论你已有 IVF 诊所，还是仍在比较选择，孕达都会围绕诊所要求协调非医疗工作。医学审核、治疗和临床决定仍由诊所负责。',
+    clinicsTitle: 'Yunda Surrogacy 如何与 IVF 诊所协作',
+    clinicsIntro: '无论你已有 IVF 诊所，还是仍在比较选择，Yunda Surrogacy 都会围绕诊所要求协调非医疗工作。医学审核、治疗和临床决定仍由诊所负责。',
     clinicSupport: [
       {
         title: '准备诊所审核资料',
@@ -280,6 +301,22 @@ const translations = {
         title: '支持移植前交接',
         body: '跟进非医疗准备、法律放行沟通、后勤及未完成确认事项；医疗照护仍由诊所负责。',
       },
+    ],
+    partnerClinicsTitle: '合作的 IVF 诊所',
+    partnerClinicsIntro: 'Yunda Surrogacy 合作的 IVF 诊所如下，按字母顺序排列。每家诊所都是独立机构，医疗决定由诊所作出。如果你已有的诊所不在名单里，只要该诊所接收妊娠代孕个案、并且能满足其现行要求，Yunda Surrogacy 同样可以与它协调。',
+    partnerClinics: [
+      'California Fertility Clinic',
+      'CRHG',
+      'EFC (Ember Fertility Center)',
+      'GenPrime Fertility',
+      'HRC Fertility',
+      'LARC',
+      'Penn Fertility Care',
+      'RMA',
+      'RSA',
+      'RSC (Reproductive Science Center)',
+      'Shady Grove Fertility',
+      'Western Fertility Institute',
     ],
     clinicsBoundary: '本页不发布或暗示任何诊所排名。诊所会自行确认接收情况、服务、要求、费用、医疗决定与公开结果。',
     rolesTitle: '谁负责哪些决定？',
@@ -312,7 +349,7 @@ const translations = {
       },
       {
         title: '衔接匹配与放行',
-        body: '孕达围绕代孕妈妈匹配、诊所审核、独立法律工作及相关个案规划协调资料与节点。',
+        body: 'Yunda Surrogacy 围绕代孕妈妈匹配、诊所审核、独立法律工作及相关个案规划协调资料与节点。',
       },
       {
         title: '准备移植交接',
@@ -342,15 +379,18 @@ const translations = {
     internationalLinkPrefix: '若仍需供卵或建胚，请在诊所交接前查看我们的',
     internationalLink: '供卵与 IVF 规划指南',
     internationalLinkSuffix: '。',
+    internationalGuidePrefix: '居住在美国以外？请看',
+    internationalGuideLink: '国际准父母的美国代孕指南',
+    internationalGuideSuffix: '。',
     relatedTitle: '让每项决策回到对应的权威页面',
     relatedLinks: [
       { label: '完整代孕流程', to: '/surrogacy-process' },
       { label: '法律、保险与托管协调', to: '/surrogacy-protection-california' },
       { label: '代孕费用类别', to: '/surrogacy-cost' },
     ],
-    trustUpdated: '最后更新：2026年7月23日',
+    trustUpdated: '最后更新：2026年12月12日',
     trustReviewed: 'Kayla Luo（北美区副总裁）审阅',
-    trustNote: '孕达提供教育说明、协调与个案管理支持。孕达不是 IVF 诊所、医疗机构、律师事务所、保险公司或托管机构。医疗、法律、保险与财务决定由相应诊所和持牌专业人士作出。',
+    trustNote: 'Yunda Surrogacy 提供教育说明、协调与个案管理支持。Yunda Surrogacy 不是 IVF 诊所、医疗机构、律师事务所、保险公司或托管机构。医疗、法律、保险与财务决定由相应诊所和持牌专业人士作出。',
     sourceAsrm: 'ASRM 妊娠代孕指南',
     sourceCdc: 'CDC ART 成功率',
     sourceCdcInterpret: 'CDC：解读 ART 数据',
@@ -363,15 +403,15 @@ const translations = {
       },
       {
         q: '我已有胚胎，但还没有代孕妈妈怎么办？',
-        a: '孕达可以启动准父母沟通和代孕妈妈匹配，同时与诊所确认代孕妈妈标准和资料要求。',
+        a: 'Yunda Surrogacy 可以启动准父母沟通和代孕妈妈匹配，同时与诊所确认代孕妈妈标准和资料要求。',
       },
       {
         q: '我还没有胚胎怎么办？',
-        a: '先确认使用自有卵子、供卵还是已有胚胎。持牌生殖诊所负责治疗建议；孕达可以协调外围的代孕计划。',
+        a: '先确认使用自有卵子、供卵还是已有胚胎。持牌生殖诊所负责治疗建议；Yunda Surrogacy 可以协调外围的代孕计划。',
       },
       {
-        q: '孕达会选择医疗方案或保证诊所结果吗？',
-        a: '不会。医疗决定由诊所和持牌医生作出。孕达负责沟通和个案节点协调，不保证接收、时间、妊娠或结果。',
+        q: 'Yunda Surrogacy 会选择医疗方案或保证诊所结果吗？',
+        a: '不会。医疗决定由诊所和持牌医生作出。Yunda Surrogacy 负责沟通和个案节点协调，不保证接收、时间、妊娠或结果。',
       },
       {
         q: '如何比较诊所成功率？',
@@ -402,8 +442,8 @@ const surrogateUpdateCards = computed(() => {
       likes: live?.likes ?? card.likes,
       comments: live?.comments ?? card.comments,
       alt: locale.value === 'zh'
-        ? `孕达代孕妈妈旅程动态 ${index + 1}`
-        : `Yunda surrogate journey update ${index + 1}`,
+        ? `Yunda Surrogacy 代孕妈妈旅程动态 ${index + 1}`
+        : `Yunda Surrogacy surrogate journey update ${index + 1}`,
     }
   })
 })
@@ -414,6 +454,23 @@ function formatIgCount(value: number | null) {
 
   return value.toLocaleString(locale.value === 'zh' ? 'zh-CN' : 'en-US')
 }
+
+// 2026-12-12 版式重做：装饰编号补零（01、02…），标记里都加 aria-hidden
+function pad(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+// 合作诊所名录：名称原文不变，只把括号里的全称排到第二行、字号小一点；
+// 括号前的空格留在第二段开头，复制或读屏时仍是 “EFC (Ember Fertility Center)”
+const partnerClinicEntries = computed(() => c.value.partnerClinics.map((name) => {
+  const index = name.indexOf(' (')
+  return index > 0
+    ? { name, short: name.slice(0, index), full: name.slice(index) }
+    : { name, short: name, full: '' }
+}))
+
+// “IVF 诊所如何协作”四项的装饰图标（不含文字）
+const clinicSupportIcons = ['lucide:file-check', 'lucide:calendar-check', 'lucide:messages-square', 'lucide:handshake']
 
 function trackCtaClick(buttonText: string, ctaLocation: 'hero_primary' | 'hero_secondary' | 'final') {
   if (!import.meta.client)
@@ -476,9 +533,11 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
+  <div class="ipg ivf">
     <AppHeader />
+    <!-- 2026-12-12：ipg-crumbs 让面包屑条融入页面（样式在 ip-guide.css），组件本身和条目不改 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { label: c.breadcrumbParent, to: '/intended-parents' },
         { label: c.breadcrumbCurrent },
@@ -486,162 +545,201 @@ useHead(() => ({
     />
 
     <main>
-      <section class="relative overflow-hidden from-[var(--yunda-petal)] via-white to-[var(--yunda-petal)] bg-gradient-to-br">
-        <div class="pointer-events-none absolute inset-0">
-          <div class="absolute left-[-8%] top-[-35%] h-96 w-96 rounded-full bg-white/80 blur-3xl" />
-          <div class="absolute bottom-[-45%] right-[-8%] h-[520px] w-[520px] rounded-full bg-[var(--yunda-sky)]/20 blur-3xl" />
-        </div>
-
-        <div class="relative mx-auto max-w-[1240px] px-6 py-14 lg:px-10 lg:py-20">
-          <div class="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-center">
-            <div>
-              <p class="text-xs text-[var(--yunda-maple)] font-extrabold uppercase tracking-[0.18em]">
-                {{ c.eyebrow }}
-              </p>
-              <h1 class="mt-4 max-w-4xl font-display text-[40px] font-semibold leading-[1.08] sm:text-[48px] lg:text-[58px]">
-                {{ c.heroTitle }}
-              </h1>
-              <p class="mt-6 max-w-3xl text-base text-[var(--yunda-bark)]/82 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-                {{ c.heroDescription }}
-              </p>
-              <div class="mt-8 flex flex-wrap gap-3">
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--yunda-bark)] px-6 py-3 text-sm text-[var(--yunda-petal)] font-bold shadow-[0_14px_30px_rgba(39,31,24,0.16)] transition hover:-translate-y-0.5"
-                  @click="trackCtaClick(c.ctaPrimary, 'hero_primary')"
-                >
-                  {{ c.ctaPrimary }}
-                </NuxtLink>
-                <a
-                  href="#coordination-steps"
-                  class="inline-flex min-h-12 items-center justify-center border border-[var(--yunda-bark)]/18 rounded-xl bg-white/75 px-6 py-3 text-sm text-[var(--yunda-bark)] font-bold transition hover:border-[var(--yunda-maple)]/50 hover:text-[var(--yunda-maple)]"
-                  @click="trackCtaClick(c.ctaSecondary, 'hero_secondary')"
-                >
-                  {{ c.ctaSecondary }}
-                </a>
-              </div>
+      <!-- 首屏（2026-12-12 版式重做）：深色通栏；左边眉标、H1、导语和两个按钮，右边诊所实拍照（错位描边框）。
+           照片用缩小后的 3:4 副本（480 / 800 / 1200），是桌面端 LCP，不懒加载；手机端照片排在按钮后面 -->
+      <section class="ipg-band ipg-band--ink ivf-hero">
+        <span class="ipg-rings ivf-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap ivf-hero__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ c.eyebrow }}
+            </p>
+            <h1 class="ipg-h1 ivf-hero__title">
+              {{ c.heroTitle }}
+            </h1>
+            <p class="ipg-lead ivf-hero__lead">
+              {{ c.heroDescription }}
+            </p>
+            <div class="ipg-btn-row ivf-hero__actions">
+              <NuxtLink
+                :to="localePath('/be-parents')"
+                class="ipg-btn ipg-btn--primary"
+                @click="trackCtaClick(c.ctaPrimary, 'hero_primary')"
+              >
+                {{ c.ctaPrimary }}
+              </NuxtLink>
+              <a
+                href="#coordination-steps"
+                class="ipg-btn ipg-btn--ghost"
+                @click="trackCtaClick(c.ctaSecondary, 'hero_secondary')"
+              >
+                {{ c.ctaSecondary }}
+              </a>
             </div>
+          </div>
 
-            <div class="overflow-hidden border border-white/80 rounded-[28px] bg-white/80 shadow-[0_24px_60px_rgba(64,84,120,0.12)]">
-              <picture class="contents">
-                <source
-                  :srcset="'/images/pages/partner-ivf-clinics/hero-clinic-visit.jpg 640w, /images/pages/partner-ivf-clinics/hero-clinic-visit.jpg 1280w'"
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  type="image/avif"
-                >
-                <source
-                  :srcset="'/images/pages/partner-ivf-clinics/hero-clinic-visit.jpg 640w, /images/pages/partner-ivf-clinics/hero-clinic-visit.jpg 1280w'"
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  type="image/webp"
-                >
-                <img
-                  src="/images/pages/partner-ivf-clinics/hero-clinic-visit.jpg"
-                  :alt="c.heroImgAlt"
-                  width="1280"
-                  height="1280"
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  class="h-[340px] w-full object-cover lg:h-[430px]"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                >
-              </picture>
-            </div>
+          <div class="ipg-frame ivf-hero__frame">
+            <picture class="ivf-hero__picture">
+              <source
+                type="image/webp"
+                srcset="/images/pages/partner-ivf-clinics/hero-clinic-visit-480.webp 480w, /images/pages/partner-ivf-clinics/hero-clinic-visit-800.webp 800w, /images/pages/partner-ivf-clinics/hero-clinic-visit-1200.webp 1200w"
+                sizes="(min-width: 1360px) 444px, (min-width: 900px) calc(34vw - 16px), (min-width: 640px) calc(100vw - 72px), calc(100vw - 50px)"
+              >
+              <img
+                src="/images/pages/partner-ivf-clinics/hero-clinic-visit-800.jpg"
+                srcset="/images/pages/partner-ivf-clinics/hero-clinic-visit-480.jpg 480w, /images/pages/partner-ivf-clinics/hero-clinic-visit-800.jpg 800w, /images/pages/partner-ivf-clinics/hero-clinic-visit-1200.jpg 1200w"
+                sizes="(min-width: 1360px) 444px, (min-width: 900px) calc(34vw - 16px), (min-width: 640px) calc(100vw - 72px), calc(100vw - 50px)"
+                width="1200"
+                height="1600"
+                :alt="c.heroImgAlt"
+                class="ipg-photo ivf-hero__photo"
+                fetchpriority="high"
+              >
+            </picture>
           </div>
         </div>
       </section>
 
-      <section class="px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px]">
-          <div class="max-w-4xl">
-            <h2 class="font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
+      <!-- 审阅说明细带（批准第 2 项）：从页面中部移到首屏正下方；原有参数不变，只更新日期（第 3 项），
+           并加审阅人头像和简介链接；样式见 ip-guide.css 的 .ipg-trust -->
+      <div class="ipg-trust ipg-wrap">
+        <SeoTrustNote
+          :updated="c.trustUpdated"
+          :reviewed-by="c.trustReviewed"
+          reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
+          reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
+          :reviewer-href="`${localePath('/about')}#kayla-luo`"
+          :note="c.trustNote"
+          :sources="[
+            {
+              label: c.sourceAsrm,
+              href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/',
+            },
+            { label: c.sourceCdc, href: 'https://www.cdc.gov/art/success-rates/index.html' },
+            { label: c.sourceCdcInterpret, href: 'https://www.cdc.gov/art/success-rates/interpret.html' },
+            {
+              label: c.sourceSart,
+              href: 'https://www.sart.org/patients/a-patients-guide-to-assisted-reproductive-technology/general-information/success-rates/',
+            },
+          ]"
+        />
+      </div>
+
+      <!-- 从你现在的阶段开始：两条路径排成两栏，中间一条细线（手机上下排）；镂空编号 + 路径标签 + H3 + 说明 + 勾选清单 -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2">
               {{ c.pathsTitle }}
             </h2>
-            <p class="mt-4 text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+            <p class="ipg-lead ivf-lead">
               {{ c.pathsIntro }}
             </p>
           </div>
-          <div class="mt-8 grid gap-5 lg:grid-cols-2">
-            <article
-              v-for="(path, index) in c.paths"
-              :key="path.title"
-              class="border border-[var(--yunda-bark)]/10 rounded-[24px] p-6 shadow-[0_14px_36px_rgba(61,42,31,0.06)] lg:p-8"
-              :class="index === 0 ? 'bg-white/82' : 'bg-[color-mix(in_srgb,var(--yunda-sky)_14%,white_86%)]'"
-            >
-              <p class="text-xs text-[var(--yunda-maple)] font-extrabold uppercase tracking-[0.16em]">
-                {{ path.label }}
-              </p>
-              <h3 class="mt-3 font-display text-[25px] font-semibold leading-tight lg:text-[30px]">
+          <ol class="ivf-paths">
+            <li v-for="(path, index) in c.paths" :key="path.title" class="ivf-path">
+              <div class="ivf-path__top">
+                <span class="ipg-num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                <p class="ipg-label">
+                  {{ path.label }}
+                </p>
+              </div>
+              <h3 class="ipg-h3 ivf-path__title">
                 {{ path.title }}
               </h3>
-              <p class="mt-4 text-sm text-[var(--yunda-bark)]/76 leading-[1.75] lg:text-base" style="font-family: var(--font-text)">
+              <p class="ipg-body ivf-path__body">
                 {{ path.body }}
               </p>
-              <ul class="mt-5 list-disc space-y-3 pl-5 text-sm text-[var(--yunda-bark)]/84 leading-[1.7] marker:text-[var(--yunda-maple)] lg:text-base" style="font-family: var(--font-text)">
+              <ul class="ipg-checklist ivf-path__list">
                 <li v-for="item in path.items" :key="item">
                   {{ item }}
                 </li>
               </ul>
-            </article>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section id="clinic-references" class="bg-white/58 px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px]">
-          <p class="text-xs text-[var(--yunda-maple)] font-extrabold uppercase tracking-[0.16em]">
-            {{ c.clinicsEyebrow }}
-          </p>
-          <h2 class="mt-3 max-w-4xl font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
-            {{ c.clinicsTitle }}
-          </h2>
-          <p class="mt-5 max-w-4xl text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-            {{ c.clinicsIntro }}
-          </p>
-
-          <div class="mt-8 grid gap-4 md:grid-cols-2">
-            <article
-              v-for="item in c.clinicSupport"
-              :key="item.title"
-              class="border border-[var(--yunda-maple)]/14 rounded-[20px] bg-[var(--yunda-petal)] p-6 shadow-[0_10px_24px_rgba(61,42,31,0.05)]"
-            >
-              <h3 class="font-display text-[23px] font-semibold leading-tight">
+      <!-- Yunda Surrogacy 如何与 IVF 诊所协作：桌面端左边眉标、H2 和导语（吸附），右边四项排成 2 × 2 细线网格，每项一个线描图标 -->
+      <section id="clinic-references" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap ivf-collab">
+          <div class="ivf-collab__head">
+            <p class="ipg-eyebrow">
+              {{ c.clinicsEyebrow }}
+            </p>
+            <h2 class="ipg-h2 ivf-h2">
+              {{ c.clinicsTitle }}
+            </h2>
+            <p class="ipg-lead ivf-lead ivf-collab__intro">
+              {{ c.clinicsIntro }}
+            </p>
+          </div>
+          <ul class="ivf-support">
+            <li v-for="(item, index) in c.clinicSupport" :key="item.title" class="ivf-support__item">
+              <span class="ivf-support__icon" aria-hidden="true">
+                <Icon :name="clinicSupportIcons[index] || 'lucide:file-check'" />
+              </span>
+              <h3 class="ipg-h3 ivf-support__title">
                 {{ item.title }}
               </h3>
-              <p class="mt-3 text-sm text-[var(--yunda-bark)]/76 leading-[1.75] lg:text-base" style="font-family: var(--font-text)">
+              <p class="ipg-body ivf-support__body">
                 {{ item.body }}
               </p>
-            </article>
-          </div>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-          <p class="mt-6 border border-[var(--yunda-bark)]/10 rounded-[16px] bg-white/78 px-5 py-4 text-sm text-[var(--yunda-bark)]/72 leading-[1.75]" style="font-family: var(--font-text)">
+      <!-- 合作 IVF 诊所名录：深色通栏；12 家诊所按字母顺序排，按列竖向排（1240px 以上三列、640–1239px 两列、手机一列），
+           括号里的全称排在第二行；“不排名”的说明紧跟在名录下面。
+           2026-12-12 定稿时按用户决定去掉 01–12 编号、改回无序列表 ul（与改版前一致），免得被看成排名 -->
+      <section id="partner-clinics" class="ipg-band ipg-band--ink" aria-labelledby="partner-clinics-title">
+        <span class="ipg-rings ivf-dir__rings" aria-hidden="true" />
+        <div class="ipg-wrap ivf-dir__wrap">
+          <div class="ipg-head">
+            <h3 id="partner-clinics-title" class="ivf-dir__title">
+              {{ c.partnerClinicsTitle }}
+            </h3>
+            <p class="ipg-lead ivf-dir__intro">
+              {{ c.partnerClinicsIntro }}
+            </p>
+          </div>
+          <ul class="ivf-dir__list">
+            <li v-for="clinic in partnerClinicEntries" :key="clinic.name" class="ivf-dir__item">
+              <span class="ivf-dir__name">{{ clinic.short }}<span v-if="clinic.full" class="ivf-dir__full">{{ clinic.full }}</span></span>
+            </li>
+          </ul>
+          <p class="ivf-dir__note">
             {{ c.clinicsBoundary }}
           </p>
         </div>
       </section>
 
-      <section class="px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px]">
-          <h2 class="font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
-            {{ c.rolesTitle }}
-          </h2>
-          <p class="mt-4 max-w-4xl text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-            {{ c.rolesIntro }}
-          </p>
-
-          <div class="mt-8 overflow-x-auto border border-[var(--yunda-bark)]/10 rounded-[22px] bg-white/82 shadow-[0_14px_36px_rgba(61,42,31,0.06)]">
-            <table class="min-w-[760px] w-full table-fixed text-left">
-              <thead class="bg-[color-mix(in_srgb,var(--yunda-sky)_16%,var(--yunda-petal)_84%)]">
+      <!-- 谁负责哪些决定：三列职责表（IVF 诊所 | Yunda Surrogacy | 独立专业方），中间一列浅色底；
+           手机端每一列变成一块带标题的卡片（同法律页 .pc-pbo 的做法） -->
+      <section class="ipg-band ipg-band--sand">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2">
+              {{ c.rolesTitle }}
+            </h2>
+            <p class="ipg-lead ivf-lead">
+              {{ c.rolesIntro }}
+            </p>
+          </div>
+          <div class="ipg-panel ivf-roles">
+            <table class="ipg-table ivf-roles__table">
+              <thead>
                 <tr>
-                  <th v-for="role in c.roles" :key="role.title" scope="col" class="border-b border-[var(--yunda-bark)]/10 px-6 py-4 font-display text-[21px] font-semibold">
+                  <th v-for="role in c.roles" :key="role.title" scope="col">
                     {{ role.title }}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td v-for="role in c.roles" :key="role.title" class="align-top border-r border-[var(--yunda-bark)]/8 px-6 py-5 last:border-r-0">
-                    <ul class="list-disc space-y-3 pl-5 text-sm text-[var(--yunda-bark)]/82 leading-[1.7] marker:text-[var(--yunda-maple)] lg:text-base" style="font-family: var(--font-text)">
+                  <td v-for="role in c.roles" :key="role.title" :data-label="role.title">
+                    <ul class="ipg-list ivf-roles__list">
                       <li v-for="item in role.items" :key="item">
                         {{ item }}
                       </li>
@@ -654,31 +752,29 @@ useHead(() => ({
         </div>
       </section>
 
-      <section id="coordination-steps" class="scroll-mt-28 bg-[color-mix(in_srgb,var(--yunda-sky)_12%,white_88%)] px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px]">
-          <p class="text-xs text-[var(--yunda-maple)] font-extrabold uppercase tracking-[0.16em]">
-            {{ c.workflowEyebrow }}
-          </p>
-          <h2 class="mt-3 font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
-            {{ c.workflowTitle }}
-          </h2>
-          <p class="mt-4 max-w-4xl text-base text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-            {{ c.workflowIntro }}
-          </p>
-
-          <ol class="mt-8 grid gap-4 md:grid-cols-2">
-            <li
-              v-for="(step, index) in c.workflowSteps"
-              :key="step.title"
-              class="border border-[var(--yunda-bark)]/10 rounded-[20px] bg-white/82 p-6 shadow-[0_12px_30px_rgba(61,42,31,0.05)]"
-            >
-              <div class="h-9 w-9 flex items-center justify-center rounded-full bg-[var(--yunda-bark)] text-sm text-[var(--yunda-petal)] font-bold">
-                {{ index + 1 }}
-              </div>
-              <h3 class="mt-4 font-display text-[24px] font-semibold leading-tight">
+      <!-- IVF 诊所协调如何进行：1–4 时间线；桌面端横排（节点串在一条线上），平板和手机竖排。首屏次按钮跳到这里 -->
+      <section id="coordination-steps" class="ipg-band ipg-band--sage">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <div>
+              <p class="ipg-eyebrow">
+                {{ c.workflowEyebrow }}
+              </p>
+              <h2 class="ipg-h2 ivf-h2">
+                {{ c.workflowTitle }}
+              </h2>
+            </div>
+            <p class="ipg-lead ivf-lead">
+              {{ c.workflowIntro }}
+            </p>
+          </div>
+          <ol class="ipg-timeline ivf-flow">
+            <li v-for="(step, index) in c.workflowSteps" :key="step.title" class="ivf-flow__step">
+              <span class="ipg-node" aria-hidden="true">{{ index + 1 }}</span>
+              <h3 class="ivf-flow__title">
                 {{ step.title }}
               </h3>
-              <p class="mt-3 text-sm text-[var(--yunda-bark)]/76 leading-[1.75] lg:text-base" style="font-family: var(--font-text)">
+              <p class="ipg-body ivf-flow__body">
                 {{ step.body }}
               </p>
             </li>
@@ -686,199 +782,192 @@ useHead(() => ({
         </div>
       </section>
 
-      <section id="clinic-checklist" class="scroll-mt-28 px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px]">
-          <div class="grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(330px,0.88fr)]">
-            <div>
-              <h2 class="font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
-                {{ c.checklistTitle }}
-              </h2>
-              <ol class="mt-7 space-y-3">
-                <li
-                  v-for="(item, index) in c.checklist"
-                  :key="item"
-                  class="flex gap-4 border border-[var(--yunda-bark)]/9 rounded-[16px] bg-white/74 p-4"
-                >
-                  <span class="h-7 w-7 flex shrink-0 items-center justify-center rounded-full bg-[var(--yunda-maple)] text-xs text-white font-bold">
-                    {{ index + 1 }}
-                  </span>
-                  <span class="text-sm text-[var(--yunda-bark)]/82 leading-[1.7] lg:text-base" style="font-family: var(--font-text)">{{ item }}</span>
-                </li>
-              </ol>
-            </div>
+      <!-- 向 IVF 诊所询问的问题：左边 H2 + 七个编号问题（细线分隔），右边“成功率数据”面板（桌面端吸附），CDC / SART 链接不变 -->
+      <section id="clinic-checklist" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap ivf-ask">
+          <div>
+            <h2 class="ipg-h2">
+              {{ c.checklistTitle }}
+            </h2>
+            <ol class="ivf-ask__list">
+              <li v-for="(item, index) in c.checklist" :key="item" class="ivf-ask__item">
+                <span class="ivf-ask__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+                <span class="ivf-ask__text">{{ item }}</span>
+              </li>
+            </ol>
+          </div>
 
-            <aside class="self-start border border-[var(--yunda-maple)]/18 rounded-[22px] bg-[color-mix(in_srgb,var(--yunda-petal)_82%,white_18%)] p-6 shadow-[0_14px_34px_rgba(61,42,31,0.06)] lg:sticky lg:top-28">
-              <h3 class="font-display text-[26px] font-semibold leading-tight">
-                {{ c.dataTitle }}
-              </h3>
-              <p class="mt-4 text-sm text-[var(--yunda-bark)]/76 leading-[1.75] lg:text-base" style="font-family: var(--font-text)">
-                {{ c.dataBody }}
-              </p>
-              <div class="mt-5 flex flex-col gap-2">
+          <aside class="ipg-panel ivf-data" aria-labelledby="ivf-data-title">
+            <span class="ivf-data__icon" aria-hidden="true">
+              <Icon name="lucide:chart-column" />
+            </span>
+            <h3 id="ivf-data-title" class="ipg-h3 ivf-data__title">
+              {{ c.dataTitle }}
+            </h3>
+            <p class="ipg-body ivf-data__body">
+              {{ c.dataBody }}
+            </p>
+            <ul class="ivf-data__links">
+              <li>
                 <a
                   href="https://www.cdc.gov/art/success-rates/index.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-sm text-[var(--yunda-maple)] font-bold underline underline-offset-4"
+                  class="ipg-link"
                 >
                   {{ c.cdcLink }}
                 </a>
+              </li>
+              <li>
                 <a
                   href="https://www.sart.org/patients/a-patients-guide-to-assisted-reproductive-technology/general-information/success-rates/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-sm text-[var(--yunda-maple)] font-bold underline underline-offset-4"
+                  class="ipg-link"
                 >
                   {{ c.sartLink }}
                 </a>
-              </div>
-            </aside>
-          </div>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section class="w-full bg-[color-mix(in_srgb,var(--yunda-petal)_90%,var(--yunda-sky)_10%)] py-14 lg:py-20">
-        <div id="surrogates-updates" class="mx-auto max-w-[1240px] scroll-mt-28 px-6 lg:px-10">
-          <h2 class="font-display text-[30px] font-semibold leading-[1.12] lg:text-[36px]">
-            {{ c.updatesTitle }}
-          </h2>
-          <p class="mt-4 max-w-3xl text-base text-[var(--yunda-bark)]/88 leading-[1.8] lg:text-[17px]" style="font-family: var(--font-text)">
-            {{ c.updatesIntro }}
-          </p>
-          <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-            <a
-              v-for="post in surrogateUpdateCards"
-              :key="post.id"
-              :href="post.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group relative block overflow-hidden rounded-2xl bg-[var(--yunda-petal)] shadow-[0_6px_22px_rgba(55,40,25,0.06)] ring-1 ring-[#ebe4d8]/80 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(55,40,25,0.12)]"
-              :aria-label="`${c.igViewPost}: ${post.alt}`"
-            >
-              <OptimizedPicture
-                :src="post.image"
-                :alt="post.alt"
-                picture-class="block"
-                img-class="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                width="1080"
-                height="1350"
-                loading="lazy"
-                decoding="async"
-              />
-              <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/78 via-black/45 to-transparent px-3 pt-10 pb-3 text-xs text-white sm:text-sm"
-                style="font-family: var(--font-text)"
+      <!-- 代孕妈妈动态：数据来源不变（/api/resources/instagram，取不到时用静态兜底）；桌面端四张一排，
+           平板和手机横向滑动并吸附；图片懒加载；赞和评论数放在图片下方的细线行里，不再压在图片上 -->
+      <section id="surrogates-updates" class="ipg-band ipg-band--sky">
+        <div class="ipg-wrap">
+          <div class="ipg-head">
+            <h2 class="ipg-h2">
+              {{ c.updatesTitle }}
+            </h2>
+            <p class="ipg-lead ivf-lead">
+              {{ c.updatesIntro }}
+            </p>
+          </div>
+          <ul class="ivf-updates">
+            <li v-for="post in surrogateUpdateCards" :key="post.id" class="ivf-updates__item">
+              <a
+                :href="post.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ivf-update"
+                :aria-label="`${c.igViewPost}: ${post.alt}`"
               >
-                <div class="flex items-center gap-3 font-semibold">
-                  <span class="inline-flex items-center gap-1.5">
-                    <Icon name="radix-icons:heart-filled" class="h-3.5 w-3.5 shrink-0" />
-                    {{ formatIgCount(post.likes) }}
+                <span class="ivf-update__media">
+                  <img
+                    :src="post.image"
+                    :alt="post.alt"
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                    class="ivf-update__img"
+                  >
+                </span>
+                <span class="ivf-update__meta">
+                  <span class="ivf-update__stats">
+                    <span class="ivf-update__stat">
+                      <Icon name="radix-icons:heart-filled" class="ivf-update__icon" />
+                      {{ formatIgCount(post.likes) }}
+                    </span>
+                    <span class="ivf-update__stat">
+                      <Icon name="radix-icons:chat-bubble" class="ivf-update__icon" />
+                      {{ formatIgCount(post.comments) }}
+                    </span>
                   </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <Icon name="radix-icons:chat-bubble" class="h-3.5 w-3.5 shrink-0" />
-                    {{ formatIgCount(post.comments) }}
-                  </span>
-                </div>
-                <span class="font-semibold opacity-90">{{ c.igViewPost }}</span>
-              </div>
-            </a>
-          </div>
+                  <span class="ivf-update__cta">{{ c.igViewPost }}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="bg-white/58 px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[1240px] grid gap-5 lg:grid-cols-2">
-          <article class="border border-[var(--yunda-bark)]/10 rounded-[22px] bg-white/82 p-6 shadow-[0_12px_30px_rgba(61,42,31,0.05)] lg:p-8">
-            <h2 class="font-display text-[28px] font-semibold leading-tight lg:text-[34px]">
+      <!-- 国际家庭 / 供卵 + 权威页面：两栏编辑式排版，中间一条细线（手机上下排）；右栏三条链接排成带箭头的细线行 -->
+      <section class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap ivf-next">
+          <div class="ivf-next__col">
+            <h2 class="ivf-next__title">
               {{ c.internationalTitle }}
             </h2>
-            <p class="mt-4 text-sm text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-base" style="font-family: var(--font-text)">
+            <p class="ipg-body ivf-next__text">
               {{ c.internationalBody }}
             </p>
-            <p class="mt-4 text-sm text-[var(--yunda-bark)]/78 leading-[1.8] lg:text-base" style="font-family: var(--font-text)">
+            <p class="ipg-body ivf-next__text">
               {{ c.internationalLinkPrefix }}
-              <NuxtLink :to="localePath('/egg-donation')" class="text-[var(--yunda-maple)] font-bold underline underline-offset-4">
+              <NuxtLink :to="localePath('/egg-donation')" class="ipg-inline-link">
                 {{ c.internationalLink }}
               </NuxtLink>
               {{ c.internationalLinkSuffix }}
             </p>
-          </article>
+            <p class="ipg-body ivf-next__text">
+              {{ c.internationalGuidePrefix }}<NuxtLink :to="localePath('/california-surrogacy-consultation')" class="ipg-inline-link">{{ c.internationalGuideLink }}</NuxtLink>{{ c.internationalGuideSuffix }}
+            </p>
+          </div>
 
-          <article class="border border-[var(--yunda-bark)]/10 rounded-[22px] bg-[var(--yunda-petal)] p-6 shadow-[0_12px_30px_rgba(61,42,31,0.05)] lg:p-8">
-            <h2 class="font-display text-[28px] font-semibold leading-tight lg:text-[34px]">
+          <div class="ivf-next__col">
+            <h2 class="ivf-next__title">
               {{ c.relatedTitle }}
             </h2>
-            <ul class="mt-5 space-y-3">
+            <ul class="ivf-next__links">
               <li v-for="link in c.relatedLinks" :key="link.to">
-                <NuxtLink
-                  :to="localePath(link.to)"
-                  class="inline-flex text-sm text-[var(--yunda-maple)] font-bold underline underline-offset-4 lg:text-base"
-                >
-                  {{ link.label }}
+                <NuxtLink :to="localePath(link.to)" class="ivf-next__link">
+                  <span>{{ link.label }}</span>
+                  <Icon name="lucide:arrow-right" class="ivf-next__arrow" />
                 </NuxtLink>
               </li>
             </ul>
-          </article>
+          </div>
         </div>
       </section>
 
-      <SeoTrustNote
-        :updated="c.trustUpdated"
-        :reviewed-by="c.trustReviewed"
-        :note="c.trustNote"
-        :sources="[
-          {
-            label: c.sourceAsrm,
-            href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/',
-          },
-          { label: c.sourceCdc, href: 'https://www.cdc.gov/art/success-rates/index.html' },
-          { label: c.sourceCdcInterpret, href: 'https://www.cdc.gov/art/success-rates/interpret.html' },
-          {
-            label: c.sourceSart,
-            href: 'https://www.sart.org/patients/a-patients-guide-to-assisted-reproductive-technology/general-information/success-rates/',
-          },
-        ]"
-      />
-
-      <section class="px-6 py-14 lg:px-10 lg:py-20">
-        <div class="mx-auto max-w-[980px]">
-          <h2 class="font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
-            {{ c.faqTitle }}
-          </h2>
-          <div class="mt-7 space-y-3">
-            <details
-              v-for="(faq, index) in c.faqs"
-              :key="faq.q"
-              class="group border border-[var(--yunda-bark)]/10 rounded-[16px] p-5"
-              :class="index % 2 === 0 ? 'bg-white/78' : 'bg-[color-mix(in_srgb,var(--yunda-sky)_10%,white_90%)]'"
-            >
-              <summary class="flex cursor-pointer list-none items-start justify-between gap-5 font-display text-[20px] font-semibold leading-snug">
-                <span>{{ faq.q }}</span>
-                <span class="mt-0.5 text-[var(--yunda-maple)] transition group-open:rotate-45" aria-hidden="true">+</span>
+      <!-- 常见问题：桌面端左边标题吸附、右边单栏原生 details（与卵子捐赠页一致），答案始终在服务端 HTML 里 -->
+      <section class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap ivf-faq-grid">
+          <div class="ivf-faq-grid__head">
+            <h2 class="ipg-h2">
+              {{ c.faqTitle }}
+            </h2>
+          </div>
+          <div class="ivf-faq">
+            <details v-for="faq in c.faqs" :key="faq.q" class="ipg-faq">
+              <summary>
+                <span class="ipg-faq__q">{{ faq.q }}</span>
+                <span class="ipg-faq__icon" aria-hidden="true" />
               </summary>
-              <p class="mt-4 text-sm text-[var(--yunda-bark)]/76 leading-[1.8] lg:text-base" style="font-family: var(--font-text)">
-                {{ faq.a }}
-              </p>
+              <div class="ipg-faq__a">
+                <p class="ipg-body">
+                  {{ faq.a }}
+                </p>
+              </div>
             </details>
           </div>
         </div>
       </section>
 
-      <section class="px-6 pb-16 lg:px-10 lg:pb-24">
-        <div class="mx-auto max-w-[1120px] overflow-hidden rounded-[28px] bg-[var(--yunda-bark)] px-7 py-10 text-[var(--yunda-petal)] shadow-[0_22px_54px_rgba(39,31,24,0.16)] lg:px-12 lg:py-14">
-          <h2 class="max-w-3xl font-display text-[32px] font-semibold leading-tight lg:text-[44px]">
+      <!-- 信任证明带（批准第 3 项）：四个数字 + 机构 logo（共用组件，不改），放在结尾 CTA 正前方 -->
+      <IpgProofBand tone="sand" />
+
+      <!-- 结尾 CTA：深色通栏 + 同心圆，居中；标题、正文、按钮和埋点不变 -->
+      <section class="ipg-band ipg-band--ink ivf-cta">
+        <span class="ipg-rings ivf-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap ivf-cta__inner">
+          <h2 class="ipg-h2 ivf-cta__title">
             {{ c.finalTitle }}
           </h2>
-          <p class="mt-4 max-w-3xl text-sm text-[var(--yunda-petal)]/78 leading-[1.8] lg:text-base" style="font-family: var(--font-text)">
+          <p class="ipg-lead ivf-cta__body">
             {{ c.finalBody }}
           </p>
-          <NuxtLink
-            :to="localePath('/be-parents')"
-            class="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--yunda-petal)] px-6 py-3 text-sm text-[var(--yunda-bark)] font-bold transition hover:-translate-y-0.5"
-            @click="trackCtaClick(c.finalCta, 'final')"
-          >
-            {{ c.finalCta }}
-          </NuxtLink>
+          <div class="ipg-btn-row ivf-cta__actions">
+            <NuxtLink
+              :to="localePath('/be-parents')"
+              class="ipg-btn ipg-btn--primary"
+              @click="trackCtaClick(c.finalCta, 'final')"
+            >
+              {{ c.finalCta }}
+            </NuxtLink>
+          </div>
         </div>
       </section>
     </main>
@@ -886,3 +975,1062 @@ useHead(() => ({
     <AppFooter />
   </div>
 </template>
+
+<style src="@/assets/css/ip-guide.css"></style>
+
+<style scoped>
+/*
+ * /partner-ivf-clinics 页面样式（2026-12-12 版式重做，批准第 7 项 + 共用第 1–4 项）
+ * 共用版式在 assets/css/ip-guide.css，这里只写本页的组合。
+ * 覆盖共用样式的地方：
+ * - .ipg-table：职责表的表头改用标题字体（共用默认是小号大写标签），列间加细线，中间一列加浅色底；
+ *   手机端每列变成一块带标题的卡片（同法律页 .pc-pbo）；
+ * - .ipg-timeline：桌面端（≥1024px）改成横排，连线横穿节点；平板和手机保持共用的竖排，只加了行距；
+ * - .ipg-link：用 ::before 把点击区域扩到 44px 以上，外观不变（同费用页）；
+ * - .ipg-frame：手机上错位描边收到 10px（同法律页）；
+ * - 中文页：编号和节点数字用 Cormorant，与英文页一致；问题标题桌面端放大到 20px（同法律页）。
+ */
+
+/* ---------- 通用 ---------- */
+.ivf-h2 {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .ivf-h2 {
+    margin-top: 20px;
+  }
+}
+
+.ivf-lead {
+  color: rgba(60, 36, 21, 0.82);
+}
+
+.ipg-link {
+  position: relative;
+}
+
+.ipg-link::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+:is(.ipg-h1, .ipg-h2, .ipg-h3, .ivf-dir__title, .ivf-flow__title, .ivf-next__title) {
+  text-wrap: balance;
+}
+
+:is(.ipg-lead, .ipg-body, .ipg-faq__q, .ivf-ask__text, .ivf-dir__note) {
+  text-wrap: pretty;
+}
+
+/* 中文标题只在标点和空格处换行（放不下时才在字间断开），避免把词拆到两行 */
+:lang(zh) :is(.ipg-h1, .ipg-h2, .ipg-h3, .ipg-faq__q, .ivf-dir__title, .ivf-flow__title, .ivf-next__title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(zh) :is(.ipg-num, .ipg-node, .ivf-ask__num) {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+/* ---------- 首屏 ---------- */
+.ivf-hero {
+  padding-block: 48px 64px;
+}
+
+@media (min-width: 1024px) {
+  .ivf-hero {
+    padding-block: 80px 96px;
+  }
+}
+
+.ivf-hero__rings {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ivf-hero__rings {
+    display: block;
+    top: -230px;
+    right: -170px;
+  }
+}
+
+.ivf-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 44px;
+}
+
+@media (min-width: 900px) {
+  .ivf-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 34vw;
+    column-gap: 56px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ivf-hero__grid {
+    column-gap: 72px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .ivf-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    column-gap: 88px;
+  }
+}
+
+.ivf-hero__title {
+  margin-top: 22px;
+}
+
+.ivf-hero__lead {
+  max-width: 36em;
+  margin-top: 22px;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.ivf-hero__actions {
+  margin-top: 34px;
+}
+
+/* 错位描边向右下偏 16px，右侧留出同样的距离，描边与版心右缘对齐 */
+.ivf-hero__frame {
+  margin-right: 16px;
+}
+
+.ivf-hero__picture {
+  display: block;
+}
+
+/* 原图 3:4；桌面和手机裁成 4:5，平板（上下排）裁成 4:3，两个人都在画面里 */
+.ivf-hero__photo {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-position: 50% 40%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .ivf-hero__photo {
+    aspect-ratio: 4 / 3;
+    object-position: 50% 35%;
+  }
+}
+
+@media (max-width: 639px) {
+  .ivf-hero__frame {
+    margin-right: 10px;
+  }
+
+  .ipg-frame::before {
+    transform: translate(10px, 10px);
+  }
+}
+
+/* ---------- 从你现在的阶段开始：两栏编号路径 ---------- */
+.ivf-paths {
+  display: grid;
+  border-top: 1px solid var(--ipg-line-strong);
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.ivf-path {
+  padding-block: 32px 36px;
+}
+
+.ivf-path + .ivf-path {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.ivf-path__top {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.ivf-path__title {
+  margin-top: 22px;
+}
+
+.ivf-path__body {
+  margin-top: 12px;
+}
+
+.ivf-path__list {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ipg-line);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .ivf-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ivf-path {
+    padding: 44px 48px 48px 0;
+  }
+
+  .ivf-path + .ivf-path {
+    padding: 44px 0 48px 48px;
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ivf-path {
+    padding-right: 72px;
+  }
+
+  .ivf-path + .ivf-path {
+    padding-left: 72px;
+  }
+}
+
+/* ---------- 如何与 IVF 诊所协作：左边标题区，右边 2 × 2 细线网格 ---------- */
+.ivf-collab {
+  display: grid;
+  gap: 40px;
+}
+
+.ivf-collab__intro {
+  margin-top: 22px;
+}
+
+@media (min-width: 1024px) {
+  .ivf-collab {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 80px;
+    align-items: start;
+  }
+
+  .ivf-collab__head {
+    position: sticky;
+    top: 180px;
+  }
+}
+
+.ivf-support {
+  display: grid;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+/* 手机：图标与标题同一行，正文占满整行；平板以上：图标在标题上方 */
+.ivf-support__item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding-block: 28px 32px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+@media (min-width: 768px) {
+  .ivf-support {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ivf-support__item {
+    display: block;
+    padding: 36px 40px 40px 0;
+  }
+
+  .ivf-support__item:nth-child(even) {
+    padding: 36px 0 40px 40px;
+    border-left: 1px solid var(--ipg-line);
+  }
+}
+
+.ivf-support__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ipg-maple);
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--ipg-accent);
+}
+
+.ivf-support__body {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+@media (min-width: 768px) {
+  .ivf-support__title {
+    margin-top: 20px;
+  }
+
+  .ivf-support__body {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- 合作 IVF 诊所名录（深色） ---------- */
+.ivf-dir__rings {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ivf-dir__rings {
+    display: block;
+    bottom: -340px;
+    left: -260px;
+  }
+}
+
+.ivf-dir__wrap {
+  position: relative;
+}
+
+.ivf-dir__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+}
+
+@media (min-width: 1024px) {
+  .ivf-dir__title {
+    font-size: 44px;
+  }
+}
+
+:lang(zh) .ivf-dir__title {
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .ivf-dir__title {
+    font-size: 36px;
+  }
+}
+
+.ivf-dir__intro {
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.ivf-dir__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(250, 241, 224, 0.34);
+}
+
+/* 2026-12-12 去掉编号后，每一项只剩诊所名，不再分“编号列 + 名称列” */
+.ivf-dir__item {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--ipg-line-light);
+}
+
+@media (min-width: 640px) {
+  .ivf-dir__item {
+    padding-block: 18px;
+  }
+}
+
+.ivf-dir__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ipg-cream);
+}
+
+/* 括号里的全称：第二行、正文字体，颜色稍淡 */
+.ivf-dir__full {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(250, 241, 224, 0.72);
+}
+
+/* 平板两列、桌面三列，都按列竖向排（字母顺序从上往下读） */
+@media (min-width: 640px) {
+  .ivf-dir__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    column-gap: 48px;
+  }
+}
+
+/* 三列只在 1240px 以上用（版心到最大宽度）：再窄时三列放不下最长的名称，会折行 */
+@media (min-width: 1240px) {
+  .ivf-dir__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    column-gap: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ivf-dir__item {
+    padding-block: 24px;
+  }
+
+  /* 25px 时最长的 “Western Fertility Institute” 在两列和三列下都排一行 */
+  .ivf-dir__name {
+    font-size: 25px;
+  }
+}
+
+/* 诊所名是英文：中文页也用英文页的字体，字形和宽度与英文页一致 */
+:lang(zh) .ivf-dir__name {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+:lang(zh) .ivf-dir__full {
+  font-family: 'SourceSerif4', var(--font-text);
+}
+
+.ivf-dir__note {
+  display: flex;
+  gap: 12px;
+  max-width: 60em;
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(250, 241, 224, 0.74);
+}
+
+.ivf-dir__note::before {
+  content: 'i';
+  content: 'i' / '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border: 1px solid var(--ipg-accent-on-dark);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ipg-accent-on-dark);
+}
+
+/* ---------- 谁负责哪些决定：三列职责表 ---------- */
+/* 面板不留内边距，中间一列的浅色底上下贴齐面板边缘（圆角由 overflow 裁切） */
+.ivf-roles {
+  overflow: hidden;
+}
+
+.ivf-roles__table {
+  table-layout: fixed;
+}
+
+.ivf-roles__table th {
+  padding: 28px 32px 22px;
+  border-bottom: 1px solid var(--ipg-line-strong);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+  color: var(--ipg-bark);
+}
+
+:lang(zh) .ivf-roles__table th {
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.ivf-roles__table td {
+  padding: 26px 32px 34px;
+  border-bottom: 0;
+}
+
+.ivf-roles__table th + th,
+.ivf-roles__table td + td {
+  padding-left: 32px;
+  border-left: 1px solid var(--ipg-line);
+}
+
+/* 中间一列（Yunda Surrogacy）浅色底 */
+.ivf-roles__table th:nth-child(2),
+.ivf-roles__table td:nth-child(2) {
+  background: rgba(243, 230, 203, 0.5);
+}
+
+.ivf-roles__list {
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(60, 36, 21, 0.86);
+}
+
+/* 900px 以下三列太窄：每列变成一块带标题的卡片，上下排，细线通栏分隔 */
+@media (max-width: 899px) {
+  .ivf-roles__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ivf-roles__table,
+  .ivf-roles__table tbody,
+  .ivf-roles__table tr,
+  .ivf-roles__table td {
+    display: block;
+    width: auto;
+  }
+
+  .ivf-roles__table td,
+  .ivf-roles__table td + td {
+    padding: 24px 20px 26px;
+    border-left: 0;
+  }
+
+  .ivf-roles__table td + td {
+    border-top: 1px solid var(--ipg-line);
+  }
+
+  .ivf-roles__table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ipg-bark);
+  }
+
+  :lang(zh) .ivf-roles__table td::before {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .ivf-roles__table td,
+  .ivf-roles__table td + td {
+    padding-inline: 32px;
+  }
+}
+
+/* ---------- 协调流程：1–4 时间线 ---------- */
+.ivf-flow {
+  gap: 36px;
+}
+
+.ivf-flow__title {
+  padding-top: 6px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:lang(zh) .ivf-flow__title {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.ivf-flow__body {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .ivf-flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-top: 72px;
+  }
+
+  .ivf-flow::before {
+    top: 20px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .ivf-flow__step {
+    padding-left: 0;
+  }
+
+  .ivf-flow .ipg-node {
+    top: -72px;
+  }
+
+  .ivf-flow__title {
+    padding-top: 0;
+    font-size: 25px;
+  }
+
+  :lang(zh) .ivf-flow__title {
+    font-size: 21px;
+  }
+}
+
+/* ---------- 向诊所询问的问题 + 成功率面板 ---------- */
+.ivf-ask {
+  display: grid;
+  gap: 48px;
+}
+
+/* 面板固定 380px 宽：最长的链接 “Review SART success-rate guidance” 在各桌面宽度都排一行 */
+@media (min-width: 1024px) {
+  .ivf-ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .ivf-data {
+    position: sticky;
+    top: 180px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ivf-ask {
+    column-gap: 96px;
+  }
+}
+
+.ivf-ask__list {
+  margin-top: 36px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.ivf-ask__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.ivf-ask__num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums;
+}
+
+.ivf-ask__text {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+@media (min-width: 1024px) {
+  .ivf-ask__list {
+    margin-top: 48px;
+  }
+
+  .ivf-ask__item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding-block: 22px;
+  }
+
+  .ivf-ask__text {
+    font-size: 18px;
+  }
+}
+
+.ivf-data {
+  padding: 28px 24px;
+}
+
+@media (min-width: 640px) {
+  .ivf-data {
+    padding: 36px 36px 32px;
+  }
+}
+
+.ivf-data__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ipg-maple);
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--ipg-accent);
+}
+
+.ivf-data__title {
+  margin-top: 20px;
+}
+
+.ivf-data__body {
+  margin-top: 12px;
+}
+
+/* 两条链接的点击区域各向上下扩 12px，行距 26px 保证不重叠 */
+.ivf-data__links {
+  display: grid;
+  justify-items: start;
+  gap: 26px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+/* ---------- 代孕妈妈动态 ---------- */
+/* 手机和平板：横向滑动并吸附，露出下一张的边；负外边距让滑动区伸到屏幕边缘 */
+.ivf-updates {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 74%;
+  gap: 16px;
+  margin-inline: -20px;
+  padding: 8px 20px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.ivf-updates::-webkit-scrollbar {
+  display: none;
+}
+
+.ivf-updates__item {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .ivf-updates {
+    grid-auto-columns: 42%;
+    gap: 20px;
+    margin-inline: -28px;
+    padding-inline: 28px;
+    scroll-padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ivf-updates {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.ivf-update {
+  display: block;
+  color: var(--ipg-bark);
+}
+
+.ivf-update__media {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ipg-sand);
+  box-shadow: 0 18px 40px rgba(42, 26, 16, 0.12);
+}
+
+.ivf-update__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ivf-update:hover .ivf-update__img {
+  transform: scale(1.03);
+}
+
+/* 赞评数字变长（线上数据）时，“在 Instagram 查看” 自动换到下一行，不会撑破卡片 */
+.ivf-update__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ipg-line-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ivf-update__stats {
+  display: inline-flex;
+  gap: 12px;
+  color: rgba(60, 36, 21, 0.76);
+  font-variant-numeric: tabular-nums;
+}
+
+.ivf-update__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ivf-update__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ipg-maple-deep);
+}
+
+.ivf-update__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ipg-accent);
+}
+
+/* 站外链接：文字后面加一个右上箭头（CSS 画的，不进页面文字） */
+.ivf-update__cta::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.ivf-update:hover .ivf-update__cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 国际家庭 / 权威页面：两栏编辑式 ---------- */
+.ivf-next {
+  display: grid;
+}
+
+.ivf-next__col {
+  padding-bottom: 40px;
+}
+
+.ivf-next__col + .ivf-next__col {
+  padding: 40px 0 0;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+@media (min-width: 900px) {
+  .ivf-next {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ivf-next__col {
+    padding: 0 56px 0 0;
+  }
+
+  .ivf-next__col + .ivf-next__col {
+    padding: 0 0 0 56px;
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line-strong);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ivf-next__col {
+    padding-right: 80px;
+  }
+
+  .ivf-next__col + .ivf-next__col {
+    padding-left: 80px;
+  }
+}
+
+.ivf-next__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .ivf-next__title {
+    font-size: 36px;
+  }
+}
+
+:lang(zh) .ivf-next__title {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .ivf-next__title {
+    font-size: 30px;
+  }
+}
+
+.ivf-next__text {
+  margin-top: 14px;
+}
+
+.ivf-next__title + .ivf-next__text {
+  margin-top: 22px;
+}
+
+.ivf-next__links {
+  margin-top: 26px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.ivf-next__links > li {
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.ivf-next__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding-block: 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-bark);
+  transition: color 0.2s ease;
+}
+
+:lang(zh) .ivf-next__link {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.ivf-next__link:hover {
+  color: var(--ipg-accent);
+}
+
+.ivf-next__arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ipg-accent);
+  transition: transform 0.2s ease;
+}
+
+.ivf-next__link:hover .ivf-next__arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- 常见问题（与卵子捐赠页同一种排法） ---------- */
+.ivf-faq-grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .ivf-faq-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 88px;
+    align-items: start;
+  }
+
+  .ivf-faq-grid__head {
+    position: sticky;
+    top: 180px;
+  }
+
+  :lang(zh) .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* ---------- 结尾 CTA（深色） ---------- */
+.ivf-cta {
+  text-align: center;
+}
+
+/* 结尾通栏比普通色带高一点，标题放大，收住整页 */
+@media (min-width: 1024px) {
+  .ivf-cta {
+    padding-block: 104px 112px;
+  }
+
+  .ivf-cta__title {
+    font-size: 54px;
+  }
+
+  :lang(zh) .ivf-cta__title {
+    font-size: 42px;
+  }
+}
+
+.ivf-cta__rings {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ivf-cta__inner {
+  position: relative;
+}
+
+.ivf-cta__title {
+  max-width: 17em;
+  margin-inline: auto;
+}
+
+:lang(zh) .ivf-cta__title {
+  max-width: 13em;
+}
+
+.ivf-cta__body {
+  max-width: 36em;
+  margin: 20px auto 0;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.ivf-cta__actions {
+  justify-content: center;
+  margin-top: 36px;
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ivf-update__img,
+  .ivf-next__link,
+  .ivf-next__arrow {
+    transition: none;
+  }
+
+  .ivf-update:hover .ivf-update__img,
+  .ivf-next__link:hover .ivf-next__arrow {
+    transform: none;
+  }
+}
+</style>

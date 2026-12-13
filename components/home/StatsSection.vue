@@ -4,6 +4,7 @@ import { useScrollAnimation } from '~/composables/useScrollAnimation'
 useScrollAnimation()
 
 const localePath = useLocalePath()
+const { locale } = useI18n()
 
 const partners = [
   { name: 'ASRM', logo: '/images/shared/associations/asrm.svg', url: 'https://www.asrm.org/', width: 300, height: 120 },
@@ -58,6 +59,11 @@ const partners = [
                 {{ $t('home.statsSection.chooseUsParagraph2SurrogatesLinkText') }}
               </NuxtLink>{{ $t('home.statsSection.chooseUsParagraph2Suffix') }}
             </p>
+            <p v-if="locale === 'zh'" class="pt-2">
+              <NuxtLink :to="localePath('/be-parents')" class="yunda-type-button inline-flex rounded-2.5 bg-[var(--yunda-bark)] px-6 py-3 text-[var(--yunda-petal)] tracking-[0.02em] transition-opacity hover:opacity-95">
+                {{ $t('home.statsSection.cta') }}
+              </NuxtLink>
+            </p>
           </div>
         </div>
 
@@ -71,10 +77,10 @@ const partners = [
             class="stats-copy space-y-4 md:space-y-5"
           >
             <li class="pl-[1.4em] -indent-[1.4em]">
-              {{ $t('home.statsSection.advantage1a') }}<strong>{{ $t('home.statsSection.advantage1b') }}</strong>
+              {{ $t('home.statsSection.advantage1a') }}<strong>{{ $t('home.statsSection.advantage1b') }}</strong>{{ $t('home.statsSection.advantage1c') }}
             </li>
             <li class="pl-[1.4em] -indent-[1.4em]">
-              {{ $t('home.statsSection.advantage2a') }}<strong>{{ $t('home.statsSection.advantage2b') }}</strong>
+              {{ $t('home.statsSection.advantage2a') }}<strong>{{ $t('home.statsSection.advantage2b') }}</strong>{{ $t('home.statsSection.advantage2c') }}
             </li>
             <li class="pl-[1.4em] -indent-[1.4em]">
               {{ $t('home.statsSection.advantage3a') }}<strong>{{ $t('home.statsSection.advantage3b') }}</strong>{{ $t('home.statsSection.advantage3c') }}

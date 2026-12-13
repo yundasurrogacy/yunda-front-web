@@ -1,0 +1,1498 @@
+/*
+ * 准父母指南三页的共用版式（2026-12-11 新建）
+ * 用于 /surrogacy-cost、/surrogacy-process、/surrogacy-protection-california，类名统一以 ipg- 开头。
+ * 与 surrogate-landing.css（sl-）同一套视觉语言：深色通栏、Cormorant 大标题、眉标、编号、细分隔线。
+ * 品牌色沿用 colors.css：Bark #3c2415、Petal #faf1e0、Maple #c17c45、Harvest #bab58d、Sky #cad3d0。
+ * 浅色底上的小号强调字用 #8a4f24（奶油底上约 5.8:1）；主按钮用 #a8652f 配白字（约 4.6:1），都达到 WCAG AA。
+ * 页面专用的样式写在各页面自己的 <style scoped> 里，不改这里。
+ */
+
+.ipg {
+  --ipg-ink: #2a1a10;
+  --ipg-bark: #3c2415;
+  --ipg-cream: #faf1e0;
+  --ipg-sand: #f3e6cb;
+  --ipg-paper: #fffaf0;
+  --ipg-sage: #ecebdf;
+  --ipg-sky: #e3e9e6;
+  --ipg-maple: #c17c45;
+  --ipg-maple-deep: #a8652f;
+  --ipg-accent: #8a4f24;
+  --ipg-accent-on-dark: #e3b287;
+  --ipg-harvest: #bab58d;
+  --ipg-line: rgba(60, 36, 21, 0.14);
+  --ipg-line-strong: rgba(60, 36, 21, 0.3);
+  --ipg-line-light: rgba(250, 241, 224, 0.18);
+  --ipg-radius: 24px;
+  --ipg-shadow: 0 24px 60px rgba(42, 26, 16, 0.1);
+  background: var(--ipg-cream);
+  color: var(--ipg-bark);
+  font-family: var(--font-text);
+}
+
+/* ---------- 版心 ---------- */
+.ipg-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.ipg-wrap--narrow {
+  max-width: 920px;
+}
+
+@media (min-width: 640px) {
+  .ipg-wrap {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ipg-wrap {
+    padding-inline: 40px;
+  }
+}
+
+/* 长段落的阅读宽度 */
+.ipg-reading {
+  max-width: 68ch;
+}
+
+:lang(zh) .ipg-reading {
+  max-width: 38em;
+}
+
+/* 锚点跳转时让出固定页头和吸顶目录 */
+.ipg [id] {
+  scroll-margin-top: 150px;
+}
+
+@media (min-width: 768px) {
+  .ipg [id] {
+    scroll-margin-top: 170px;
+  }
+}
+
+/* ---------- 通栏色带 ---------- */
+/* 2026-12-12（第三轮第 5 项）：上下内边距收紧，手机 64→56、桌面 104→88，页面整体变短 */
+.ipg-band {
+  position: relative;
+  padding-block: 56px;
+}
+
+.ipg-band--tight {
+  padding-block: 44px;
+}
+
+@media (min-width: 1024px) {
+  .ipg-band {
+    padding-block: 88px;
+  }
+
+  .ipg-band--tight {
+    padding-block: 64px;
+  }
+}
+
+/* 2026-12-12（第三轮第 6 项）：奶油色和纸白色很接近，两个浅色色带相邻时加一条细线分开 */
+.ipg-band:not(.ipg-band--ink) + .ipg-band:not(.ipg-band--ink) {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.ipg-band--cream {
+  background: var(--ipg-cream);
+}
+
+.ipg-band--paper {
+  background: var(--ipg-paper);
+}
+
+.ipg-band--sand {
+  background: var(--ipg-sand);
+}
+
+.ipg-band--sage {
+  background: var(--ipg-sage);
+}
+
+.ipg-band--sky {
+  background: var(--ipg-sky);
+}
+
+.ipg-band--ink {
+  background: var(--ipg-ink);
+  color: var(--ipg-cream);
+  overflow: hidden;
+}
+
+/* 同色相邻色带之间的细线 */
+.ipg-band--ruled {
+  border-top: 1px solid var(--ipg-line);
+}
+
+/* ---------- 文字 ---------- */
+.ipg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+.ipg-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.ipg-label {
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+.ipg-h1,
+.ipg-h2,
+.ipg-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: inherit;
+}
+
+.ipg-h1 {
+  font-size: 40px;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+
+.ipg-h2 {
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+}
+
+.ipg-h3 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.ipg-lead {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.ipg-body {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(60, 36, 21, 0.86);
+}
+
+.ipg-small {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(60, 36, 21, 0.74);
+}
+
+@media (min-width: 1024px) {
+  .ipg-h1 {
+    font-size: 62px;
+  }
+
+  .ipg-h2 {
+    font-size: 46px;
+  }
+
+  .ipg-h3 {
+    font-size: 26px;
+  }
+
+  .ipg-lead {
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .ipg-body {
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+}
+
+/* 中文用思源宋体，字号和行高单独收一点 */
+:lang(zh) .ipg-h1 {
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+:lang(zh) .ipg-h2 {
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+:lang(zh) .ipg-h3 {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+:lang(zh) .ipg-eyebrow,
+:lang(zh) .ipg-label {
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .ipg-h1 {
+    font-size: 48px;
+  }
+
+  :lang(zh) .ipg-h2 {
+    font-size: 38px;
+  }
+
+  :lang(zh) .ipg-h3 {
+    font-size: 22px;
+  }
+}
+
+/* 深色色带里的文字 */
+.ipg-band--ink .ipg-eyebrow,
+.ipg-band--ink .ipg-label,
+.ipg-on-dark .ipg-eyebrow,
+.ipg-on-dark .ipg-label {
+  color: var(--ipg-accent-on-dark);
+}
+
+.ipg-band--ink .ipg-body,
+.ipg-on-dark .ipg-body {
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.ipg-band--ink .ipg-small,
+.ipg-on-dark .ipg-small {
+  color: rgba(250, 241, 224, 0.74);
+}
+
+/* 深色色带里嵌浅色面板时，面板内恢复浅色底的配色 */
+.ipg-band--ink .ipg-panel,
+.ipg-band--ink .ipg-light {
+  color: var(--ipg-bark);
+}
+
+.ipg-band--ink .ipg-panel .ipg-eyebrow,
+.ipg-band--ink .ipg-panel .ipg-label,
+.ipg-band--ink .ipg-light .ipg-eyebrow,
+.ipg-band--ink .ipg-light .ipg-label {
+  color: var(--ipg-accent);
+}
+
+.ipg-band--ink .ipg-panel .ipg-body,
+.ipg-band--ink .ipg-light .ipg-body {
+  color: rgba(60, 36, 21, 0.86);
+}
+
+.ipg-band--ink .ipg-panel .ipg-small,
+.ipg-band--ink .ipg-light .ipg-small {
+  color: rgba(60, 36, 21, 0.74);
+}
+
+/* ---------- 大号数字 ---------- */
+/* 镂空编号（装饰用，标记里加 aria-hidden） */
+.ipg-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ipg-maple);
+  font-variant-numeric: lining-nums;
+}
+
+.ipg-num--sm {
+  font-size: 34px;
+}
+
+@media (min-width: 1024px) {
+  .ipg-num {
+    font-size: 72px;
+  }
+
+  .ipg-num--sm {
+    font-size: 44px;
+  }
+}
+
+.ipg-band--ink .ipg-num,
+.ipg-on-dark .ipg-num {
+  -webkit-text-stroke-color: var(--ipg-accent-on-dark);
+}
+
+/* 金额、时长等关键数字 */
+.ipg-figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ipg-figure--xl {
+  font-size: 58px;
+}
+
+.ipg-figure--lg {
+  font-size: 40px;
+}
+
+.ipg-figure--md {
+  font-size: 28px;
+}
+
+@media (min-width: 1024px) {
+  .ipg-figure--xl {
+    font-size: 92px;
+  }
+
+  .ipg-figure--lg {
+    font-size: 54px;
+  }
+
+  .ipg-figure--md {
+    font-size: 34px;
+  }
+}
+
+/* ---------- 按钮与链接 ---------- */
+.ipg-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ipg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ipg-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ipg-btn--primary {
+  background: var(--ipg-maple-deep);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(168, 101, 47, 0.28);
+}
+
+.ipg-btn--primary:hover {
+  background: var(--ipg-accent);
+}
+
+.ipg-btn--ghost {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--ipg-bark);
+}
+
+.ipg-btn--ghost:hover {
+  background: var(--ipg-bark);
+  border-color: var(--ipg-bark);
+  color: var(--ipg-cream);
+}
+
+.ipg-band--ink .ipg-btn--ghost,
+.ipg-on-dark .ipg-btn--ghost {
+  color: var(--ipg-cream);
+  border-color: rgba(250, 241, 224, 0.55);
+}
+
+.ipg-band--ink .ipg-btn--ghost:hover,
+.ipg-on-dark .ipg-btn--ghost:hover {
+  background: var(--ipg-cream);
+  border-color: var(--ipg-cream);
+  color: var(--ipg-ink);
+}
+
+@media (max-width: 639px) {
+  .ipg-btn-row > .ipg-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* 带箭头的文字链接；箭头是 CSS 画的，不进页面文字 */
+.ipg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ipg-accent);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  transition: gap 0.2s ease;
+}
+
+.ipg-link::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.ipg-link:hover {
+  gap: 16px;
+}
+
+.ipg-band--ink .ipg-link,
+.ipg-on-dark .ipg-link {
+  color: #e9bd95;
+}
+
+/* 正文里的行内链接 */
+.ipg-inline-link {
+  color: var(--ipg-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ipg-inline-link:hover {
+  color: var(--ipg-bark);
+}
+
+.ipg-band--ink .ipg-inline-link,
+.ipg-on-dark .ipg-inline-link {
+  color: #e9bd95;
+}
+
+/* ---------- 版块标题区 ---------- */
+/* 桌面端左边眉标 + H2，右边导语，底边对齐 */
+.ipg-head {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .ipg-head {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+}
+
+.ipg-head--center {
+  justify-items: center;
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .ipg-head--center {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 分隔线与列表 ---------- */
+.ipg-rule {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.ipg-divided > * + * {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.ipg-band--ink .ipg-rule,
+.ipg-on-dark .ipg-rule,
+.ipg-band--ink .ipg-divided > * + *,
+.ipg-on-dark .ipg-divided > * + * {
+  border-top-color: var(--ipg-line-light);
+}
+
+.ipg-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ipg-list > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.ipg-list > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ipg-maple);
+}
+
+.ipg-checklist {
+  display: grid;
+  gap: 12px;
+}
+
+.ipg-checklist > li {
+  position: relative;
+  padding-left: 32px;
+}
+
+.ipg-checklist > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+.ipg-band--ink .ipg-checklist > li::before,
+.ipg-on-dark .ipg-checklist > li::before {
+  background-color: var(--ipg-maple);
+}
+
+/* ---------- 面板、卡片、标签 ---------- */
+.ipg-panel {
+  background: #fff;
+  border-radius: var(--ipg-radius);
+  box-shadow: var(--ipg-shadow);
+}
+
+.ipg-panel--paper {
+  background: var(--ipg-paper);
+}
+
+.ipg-panel-dark {
+  background: var(--ipg-ink);
+  color: var(--ipg-cream);
+  border-radius: var(--ipg-radius);
+}
+
+.ipg-card {
+  background: var(--ipg-paper);
+  border: 1px solid var(--ipg-line);
+  border-radius: 20px;
+}
+
+.ipg-card--hover {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ipg-card--hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--ipg-line-strong);
+  box-shadow: 0 18px 40px rgba(42, 26, 16, 0.08);
+}
+
+.ipg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: rgba(193, 124, 69, 0.12);
+  color: var(--ipg-accent);
+}
+
+.ipg-band--ink .ipg-chip,
+.ipg-on-dark .ipg-chip {
+  background: rgba(227, 178, 135, 0.14);
+  color: var(--ipg-accent-on-dark);
+}
+
+.ipg-callout {
+  border-left: 3px solid var(--ipg-maple);
+  padding: 4px 0 4px 20px;
+}
+
+/* ---------- 图片 ---------- */
+.ipg-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--ipg-radius);
+}
+
+/* 图片后面错位的描边框 */
+.ipg-frame {
+  position: relative;
+}
+
+.ipg-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(16px, 16px);
+  border: 1px solid var(--ipg-maple);
+  border-radius: var(--ipg-radius);
+  pointer-events: none;
+}
+
+.ipg-frame--left::before {
+  transform: translate(-16px, 16px);
+}
+
+.ipg-frame > * {
+  position: relative;
+}
+
+/* 深色首屏的同心圆装饰 */
+.ipg-rings {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 178, 135, 0.2);
+  pointer-events: none;
+}
+
+.ipg-rings::before,
+.ipg-rings::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 178, 135, 0.14);
+}
+
+.ipg-rings::before {
+  inset: 70px;
+}
+
+.ipg-rings::after {
+  inset: 150px;
+}
+
+/* ---------- 账单式表格 ---------- */
+.ipg-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ipg-table th,
+.ipg-table td {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ipg-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ipg-table th {
+  padding-block: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+.ipg-table th + th,
+.ipg-table td + td {
+  padding-left: 24px;
+}
+
+.ipg-amount {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ipg-table .ipg-amount {
+  text-align: right;
+}
+
+.ipg-table tfoot td {
+  border-bottom: 0;
+  border-top: 2px solid var(--ipg-bark);
+  padding-top: 22px;
+}
+
+/* ---------- 竖向时间线 ---------- */
+.ipg-timeline {
+  position: relative;
+  display: grid;
+}
+
+.ipg-timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 19px;
+  width: 1px;
+  background: var(--ipg-line-strong);
+}
+
+.ipg-timeline > li {
+  position: relative;
+  padding-left: 60px;
+}
+
+.ipg-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ipg-maple);
+  border-radius: 50%;
+  background: var(--ipg-paper);
+  color: var(--ipg-accent);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+.ipg-band--ink .ipg-timeline::before,
+.ipg-on-dark .ipg-timeline::before {
+  background: var(--ipg-line-light);
+}
+
+.ipg-band--ink .ipg-node,
+.ipg-on-dark .ipg-node {
+  border-color: var(--ipg-accent-on-dark);
+  background: var(--ipg-ink);
+  color: var(--ipg-accent-on-dark);
+}
+
+/* ---------- 吸顶目录 ---------- */
+.ipg-nav {
+  position: sticky;
+  top: 80px;
+  z-index: 40;
+  background: rgba(250, 241, 224, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+@media (min-width: 768px) {
+  .ipg-nav {
+    top: 100px;
+  }
+}
+
+.ipg-nav__scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ipg-nav__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.ipg-nav__list {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+
+.ipg-nav__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 48px;
+  padding: 16px 14px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(60, 36, 21, 0.66);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ipg-nav__item:hover {
+  color: var(--ipg-bark);
+}
+
+.ipg-nav__item--active {
+  color: var(--ipg-bark);
+  border-bottom-color: var(--ipg-maple);
+}
+
+.ipg-nav__index {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- 常见问题（原生 details，答案始终在 HTML 里） ---------- */
+.ipg-faq {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.ipg-faq:last-child {
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.ipg-faq > summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ipg-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ipg-faq__q {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (min-width: 1024px) {
+  .ipg-faq__q {
+    font-size: 24px;
+  }
+}
+
+:lang(zh) .ipg-faq__q {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.ipg-faq__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ipg-line-strong);
+  border-radius: 50%;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ipg-faq__icon::before {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ipg-faq[open] .ipg-faq__icon {
+  background: var(--ipg-bark);
+  color: var(--ipg-cream);
+  transform: rotate(45deg);
+}
+
+.ipg-faq__a {
+  padding-bottom: 26px;
+}
+
+@media (min-width: 768px) {
+  .ipg-faq__a {
+    padding-right: 60px;
+  }
+}
+
+/* ---------- 审阅说明细带（2026-12-11，方案 A） ----------
+ * 写法：<div class="ipg-trust ipg-wrap"><SeoTrustNote … /></div>，或外层 ipg-trust、内层 ipg-wrap
+ * 共用组件、参数和文字都不改，只在这里改样式：去掉灰底和带框白卡片，改成上下两条细线的一条；
+ * 宽屏左边是更新日期和审阅人，右边是说明和来源；来源按钮视觉高 36px，点击区域补到 44px。
+ * layout.css 给 section[class*="py-"] 加了带 !important 的上下内边距，这里用更高的选择器和 !important 覆盖。
+ * 组件里的 space-y-* 也带较高优先级的外边距，所以段落外边距同样用 !important 归零。
+ */
+.ipg-trust {
+  padding-block: 28px;
+}
+
+@media (min-width: 1024px) {
+  .ipg-trust {
+    padding-block: 36px;
+  }
+}
+
+.ipg-trust section[class] {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.ipg-trust section > div {
+  max-width: none;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--ipg-line-strong);
+  border-bottom: 1px solid var(--ipg-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ipg-bark);
+}
+
+.ipg-trust section > div > div {
+  display: grid;
+  /* 900px 以下一律单栏：组件自带的 md:grid-cols 会在 768–899px 分成两栏，左栏太窄、日期折行（2026-12-12 修正） */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* 左栏留够宽度，让英文审阅人一行放得下 */
+@media (min-width: 900px) {
+  .ipg-trust section > div > div {
+    grid-template-columns: minmax(370px, 1.35fr) minmax(0, 2.65fr);
+    column-gap: 56px;
+    align-items: start;
+  }
+}
+
+/* 带审阅人头像时（2026-12-12），宽屏再加宽左栏，让英文审阅人连同头像放在一行 */
+@media (min-width: 1100px) {
+  .ipg-trust section > div > div:has(.seo-trust-reviewer) {
+    grid-template-columns: minmax(420px, 1.55fr) minmax(0, 2.45fr);
+  }
+}
+
+.ipg-trust section > div > div > div {
+  display: grid;
+}
+
+.ipg-trust section > div > div > div > * {
+  margin: 0 !important;
+}
+
+/* 左栏：更新日期（眉标样式）+ 审阅人 */
+.ipg-trust section > div > div > div:first-child {
+  gap: 6px;
+  font-weight: 400;
+}
+
+.ipg-trust section > div > div > div:first-child > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+.ipg-trust section > div > div > div:first-child > p:first-child::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+:lang(zh) .ipg-trust section > div > div > div:first-child > p:first-child {
+  letter-spacing: 0.08em;
+}
+
+.ipg-trust section > div > div > div:first-child > p + p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ipg-bark);
+  text-wrap: balance;
+}
+
+/* 右栏：说明 + 来源 */
+.ipg-trust section > div > div > div:last-child {
+  gap: 14px;
+}
+
+.ipg-trust section > div > div > div:last-child > p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(60, 36, 21, 0.78);
+}
+
+.ipg-trust section > div > div > div:last-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.ipg-trust section > div > div > div:last-child > div > a,
+.ipg-trust section > div > div > div:last-child > div > span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 15px;
+  border: 1px solid var(--ipg-line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-bark);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* 2026-12-12（第三轮第 5 项）：手机上来源按钮排成一行、可横向滑动，不再一个一行往下堆 */
+@media (max-width: 899px) {
+  /* 负外边距让滑动区伸到屏幕边缘；上面把子元素外边距清零的规则带 !important，这里也要带 */
+  .ipg-trust section > div > div > div:last-child > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px !important;
+    padding: 4px 20px;
+    scroll-snap-type: x proximity;
+    /* 吸附位置让出同样的 20px，否则一打开页面第一个按钮就贴着屏幕边（2026-12-12 修正） */
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .ipg-trust section > div > div > div:last-child > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ipg-trust section > div > div > div:last-child > div > a,
+  .ipg-trust section > div > div > div:last-child > div > span {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+/* 点击区域上下各补 4px，合计 44px；两行之间留 10px，不会互相重叠 */
+.ipg-trust section > div > div > div:last-child > div > a::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.ipg-trust section > div > div > div:last-child > div > a:hover {
+  border-color: var(--ipg-maple);
+  background: #fff;
+  color: var(--ipg-accent);
+}
+
+/* 站外来源在文字后面加一个右上箭头 */
+.ipg-trust section > div > div > div:last-child > div > a[target='_blank']::before {
+  content: '';
+  order: 2;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0.7;
+}
+
+/* ---------- 信任证明带：四个数字 + 机构 logo（components/ip-guide/IpgProofBand.vue） ---------- */
+.ipg-proof__title {
+  max-width: 24ch;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 2026-12-13 新增：证据带标题下可选的一句说明（IpgProofBand 默认插槽），只增不改 */
+.ipg-proof__note {
+  max-width: 60ch;
+  margin: 14px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ipg-proof__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 36px;
+  border-top: 1px solid var(--ipg-line-strong);
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.ipg-proof__stat {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding: 26px 12px;
+  text-align: center;
+}
+
+.ipg-proof__stat:nth-child(odd) {
+  border-right: 1px solid var(--ipg-line);
+}
+
+.ipg-proof__stat:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+/* 数字和 ASRM 在中英文里都用 Cormorant，中文页的数字字形和英文页一致 */
+.ipg-proof__value {
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+  color: var(--ipg-bark);
+}
+
+.ipg-proof__label {
+  max-width: 24ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(60, 36, 21, 0.76);
+  text-wrap: balance;
+}
+
+.ipg-proof__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 34px;
+  margin-top: 40px;
+}
+
+.ipg-proof__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  min-width: 44px;
+  transition: opacity 0.2s ease;
+}
+
+.ipg-proof__logo img {
+  height: 100%;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.ipg-proof__logo:hover {
+  opacity: 0.75;
+}
+
+@media (min-width: 900px) {
+  .ipg-proof__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 48px;
+  }
+
+  .ipg-proof__stat {
+    padding: 36px 20px;
+    border-right: 1px solid var(--ipg-line);
+  }
+
+  .ipg-proof__stat:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .ipg-proof__stat:last-child {
+    border-right: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ipg-proof__value {
+    font-size: 62px;
+  }
+
+  .ipg-proof__logos {
+    gap: 22px 56px;
+    margin-top: 52px;
+  }
+
+  .ipg-proof__logo {
+    height: 64px;
+  }
+}
+
+/* ---------- 面包屑条（第三轮第 4 项）：<BreadcrumbNav class="ipg-crumbs">，组件本身不改 ----------
+ * 流程页的面包屑在 .ipg 外面，所以这里用写死的颜色，不用 --ipg-* 变量。
+ */
+.ipg-crumbs {
+  background: #faf1e0 !important;
+  border-bottom: 1px solid rgba(60, 36, 21, 0.1);
+}
+
+.ipg-crumbs > ol {
+  max-width: 1240px;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+
+@media (min-width: 640px) {
+  .ipg-crumbs > ol {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ipg-crumbs > ol {
+    padding-inline: 40px;
+  }
+}
+
+/* ---------- 继续阅读（第三轮第 3 项）：<RelatedGuides class="related-guides--editorial">，组件本身不改 ----------
+ * 只在准父母指南三页使用：奶油色底、细线卡片、20px 圆角、去掉重阴影；
+ * CDN 图片较慢（2–3 秒），图片框先显示暖色底，加载前不再是白框。
+ * layout.css 给 section[class*="py-"] 加了带 !important 的内边距，这里用更高的选择器覆盖。
+ */
+.related-guides--editorial[class] {
+  padding-block: 56px !important;
+  background: #faf1e0 !important;
+  border-top: 1px solid rgba(60, 36, 21, 0.14);
+}
+
+@media (min-width: 1024px) {
+  .related-guides--editorial[class] {
+    padding-block: 88px !important;
+  }
+}
+
+.related-guides--editorial > div {
+  max-width: 1240px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .related-guides--editorial > div {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .related-guides--editorial > div {
+    padding-inline: 40px;
+  }
+}
+
+/* 标题区：左边 H2，右边导语，和各版块的 ipg-head 一致 */
+.related-guides--editorial > div > div:first-child {
+  display: grid;
+  gap: 16px;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .related-guides--editorial > div > div:first-child {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+    align-items: end;
+  }
+}
+
+.related-guides--editorial > div > div:first-child > h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.related-guides--editorial > div > div:first-child > p {
+  margin-top: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(60, 36, 21, 0.8);
+}
+
+@media (min-width: 1024px) {
+  .related-guides--editorial > div > div:first-child > h2 {
+    font-size: 46px;
+  }
+
+  .related-guides--editorial > div > div:first-child > p {
+    font-size: 17px;
+  }
+}
+
+:lang(zh) .related-guides--editorial > div > div:first-child > h2 {
+  font-size: 27px;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .related-guides--editorial > div > div:first-child > h2 {
+    font-size: 38px;
+  }
+}
+
+.related-guides--editorial > div > div:last-child {
+  margin-top: 40px;
+  gap: 24px;
+}
+
+.related-guides--editorial a.group {
+  border: 1px solid rgba(60, 36, 21, 0.14);
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow: none;
+}
+
+.related-guides--editorial a.group:hover {
+  border-color: rgba(60, 36, 21, 0.3);
+  box-shadow: 0 18px 40px rgba(42, 26, 16, 0.08);
+  transform: translateY(-3px);
+}
+
+/* 图片框：加载前显示暖色渐变底 */
+.related-guides--editorial a.group article > div:first-child {
+  height: 200px;
+  background: linear-gradient(135deg, #f3e6cb 0%, #ead8b6 100%);
+  border-bottom: 1px solid rgba(60, 36, 21, 0.1);
+}
+
+.related-guides--editorial a.group article > div:last-child {
+  padding: 22px 24px 24px;
+}
+
+.related-guides--editorial a.group article > div:last-child > div:first-child {
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.related-guides--editorial a.group article > div:last-child > div:first-child > span:first-child {
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a4f24;
+}
+
+:lang(zh) .related-guides--editorial a.group article > div:last-child > div:first-child > span:first-child {
+  letter-spacing: 0.08em;
+}
+
+.related-guides--editorial a.group article > div:last-child > div:first-child > span + span {
+  font-size: 13px;
+  color: rgba(60, 36, 21, 0.7);
+}
+
+.related-guides--editorial a.group h3 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+@media (min-width: 1024px) {
+  .related-guides--editorial a.group h3 {
+    font-size: 24px;
+  }
+}
+
+:lang(zh) .related-guides--editorial a.group h3 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.related-guides--editorial a.group p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(60, 36, 21, 0.78);
+}
+
+.related-guides--editorial a.group article > div:last-child > span:last-child {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #8a4f24;
+}
+
+/* ---------- 焦点与减少动效 ---------- */
+.ipg a:focus-visible,
+.ipg button:focus-visible,
+.ipg summary:focus-visible,
+.ipg input:focus-visible {
+  outline: 2px solid var(--ipg-maple-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.ipg-band--ink a:focus-visible,
+.ipg-band--ink button:focus-visible,
+.ipg-band--ink summary:focus-visible {
+  outline-color: var(--ipg-accent-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipg-btn,
+  .ipg-link,
+  .ipg-card--hover,
+  .ipg-faq__icon,
+  .ipg-nav__item {
+    transition: none;
+  }
+
+  .ipg-btn:hover,
+  .ipg-card--hover:hover {
+    transform: none;
+  }
+}

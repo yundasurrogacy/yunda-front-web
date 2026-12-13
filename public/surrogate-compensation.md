@@ -1,10 +1,12 @@
-# Surrogate Payment and Escrow Details Summary
+# Surrogate Compensation in the U.S.: Pay, Benefits & FAQs
 
 Canonical page: https://www.yundasurrogacy.com/surrogate-compensation
 Application page: https://www.yundasurrogacy.com/be-surrogate
-Last updated: 2026-11-28
+Last updated: 2026-12-11
 
 ## Quick answer
+
+Surrogate compensation includes more than one number. A complete pay package can include base compensation, allowances, approved reimbursements, medical event payments, and escrow-managed milestones. Final surrogate income depends on eligibility, agreement terms, insurance, match details, medical events, and approved expenses.
 
 Surrogate payment timing is usually agreement-based. An itemized written schedule should separate base compensation, benefits, allowances, approved reimbursements, insurance-related items, and any medical-event terms. An independent escrow or trust provider may release approved payments after the milestones and documentation stated in the agreement.
 
@@ -20,17 +22,23 @@ The exact schedule depends on the written agreement. A schedule may address:
 4. Later pregnancy milestones, approved medical-event items, and documented reimbursements.
 5. Delivery, postpartum support, remaining scheduled payments, and final accounting.
 
+Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps. Surrogates are typically paid as compensation, not a traditional salary.
+
 The agreement should also explain what happens if a match, transfer, pregnancy, or delivery changes, including pregnancy loss, early delivery, complications, multiples, or a cancelled transfer.
 
 ## Compensation and reimbursements
 
-Surrogate compensation is payment for the surrogate’s role, time, and pregnancy journey. Reimbursable expenses are approved costs connected to the journey, such as travel, childcare, maternity clothing, medical co-pays, doctor-ordered bed-rest support, household help, lost wages, or other documented items when applicable. The two categories should be identified separately before transfer.
+Surrogate compensation is payment for the surrogate’s role, time, and pregnancy journey. Reimbursable expenses are approved costs connected to the journey, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, and may require receipts, a physician note, or other documentation. The agreement should identify the two categories separately.
 
-Current site materials list a **2026 customer estimate of $50,000 in base compensation** and an **estimated $11,000 benefits/support package**. These figures are estimate inputs for review, not a universal rate or a guaranteed offer. Eligibility, agreement terms, medical events, approved reimbursements, receipts, actual costs, and program requirements control the final terms.
+Current site materials list a **2026 customer estimate of $50,000 in base compensation**, a **$300 monthly non-reimbursable allowance**, and an **estimated $11,000 benefits/support package** beyond base compensation. These figures are estimate inputs for review, not a universal rate or a guaranteed offer. Eligibility, agreement terms, medical events, approved reimbursements, receipts, actual costs, and program requirements control the final terms.
+
+The page lists these current customer-estimate examples: embryo transfer stipend $2,000 per transfer; signing bonus $1,000 upon contract signing; injection medication stipend $1,200 per cycle; maternity clothing stipend $1,000; surrogate health support $1,000; housekeeping or cleaning stipend $1,200 during pregnancy. Approved reimbursements for travel, childcare, and medical items are case-specific. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items; the agreement should identify the trigger, documentation, approval path, and payment timing for each item.
+
+First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. Compare the complete written package instead of one headline rate.
 
 ## The $142,750 budget is separate
 
-The **$142,750 figure is a 2026 intended-parent project planning estimate**. It is a family-side budget reference and is not surrogate income, surrogate base compensation, a benefits total, or a guaranteed payment. It should remain on intended-parent cost content and should not be used to answer how much a surrogate earns.
+The **$142,750 figure is a 2026 intended-parent project planning estimate**. It is a family-side budget reference and is not surrogate income, surrogate base compensation, a benefits total, or a guaranteed payment. The compensation page does not publish a family funding schedule or treat a family-side budget as surrogate income. For family-side costs, see the Surrogacy Cost Guide: https://www.yundasurrogacy.com/surrogacy-cost
 
 ## Escrow and documentation
 
@@ -55,7 +63,15 @@ California and other states may differ in legal process, agreement review, clini
 - Broad pay, benefits, and support-package questions: https://www.yundasurrogacy.com/surrogate-compensation
 - Applying: https://www.yundasurrogacy.com/be-surrogate
 - Eligibility: https://www.yundasurrogacy.com/surrogate-requirements
+- Screening: https://www.yundasurrogacy.com/screening
+- Surrogate process: https://www.yundasurrogacy.com/journey
+- Surrogate pay in California: https://www.yundasurrogacy.com/become-surrogate-california
+- Becoming a surrogate in Southern California: https://www.yundasurrogacy.com/become-a-surrogate
 - California protection context: https://www.yundasurrogacy.com/surrogacy-protection-california
+- Family-side costs: https://www.yundasurrogacy.com/surrogacy-cost
+- Surrogate cost and average compensation in California: https://www.yundasurrogacy.com/blog/Average-Compensation-Surrogacy-Cost-in-California
+- First-time vs. experienced surrogate pay: https://www.yundasurrogacy.com/blog/First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared
+- Surrogate payment schedule in California: https://www.yundasurrogacy.com/blog/Surrogate-Payment-Schedule-and-Surrogate-Payment-Structure-in-California
 
 ## Before you apply
 

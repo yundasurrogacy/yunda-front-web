@@ -19,16 +19,16 @@ const pageTitle = computed(() => tt(
 ))
 
 const pageDescription = computed(() => tt(
-  'Explore Yunda Surrogacy resources for intended parents, including process, costs, IVF coordination, egg donation, inclusive family-building, and legal protection.',
-  '了解 Yunda Surrogacy 为准父母准备的流程、费用、IVF 协调、捐卵、包容性家庭建立与法律保障资源。',
+  'Yunda Surrogacy guides for intended parents: surrogacy cost, process, IVF clinic coordination, egg donation, LGBTQ+ and single parent paths, legal protection.',
+  'Yunda Surrogacy（孕达代孕）准父母指南：美国代孕费用、流程、IVF 诊所协调、供卵、LGBTQ+ 与单身父母路径，以及法律、保险与托管保障。',
 ))
 
-const dateModified = '2026-06-30'
+const dateModified = '2026-12-11'
 const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 
 const directAnswer = computed(() => tt(
-  'Yunda\'s intended parent hub organizes the decisions families usually need to make before starting a U.S. gestational surrogacy journey: whether surrogacy fits their family-building goals, how IVF or donor eggs may fit into the plan, what the full budget can include, how matching and screening work, and which legal, insurance, escrow, and clinic professionals need to be involved. The page is designed as a starting point, not a substitute for legal, medical, insurance, or financial advice. Intended parents can use it to compare the main paths, choose the next guide, and prepare better questions for a private consultation.',
-  '孕达准父母 Hub 用来整理开始美国妊娠代孕前常见的关键决定：代孕是否适合家庭建立目标、IVF 或捐卵如何衔接、整体预算可能包含哪些项目、匹配与筛查如何推进，以及法律、保险、托管和诊所专业人士分别在什么时候参与。本页是起点，不替代法律、医疗、保险或财务建议。准父母可以先用它比较主要路径，选择下一篇指南，并为私密咨询准备更具体的问题。',
+  'The Yunda Surrogacy intended parent hub organizes the decisions families usually need to make before starting a U.S. gestational surrogacy journey: whether surrogacy fits their family-building goals, how IVF or donor eggs may fit into the plan, what the full budget can include, how matching and screening work, and which legal, insurance, escrow, and clinic professionals need to be involved. The page is designed as a starting point, not a substitute for legal, medical, insurance, or financial advice. Intended parents can use it to compare the main paths, choose the next guide, and prepare better questions for a private consultation.',
+  'Yunda Surrogacy（孕达代孕）准父母指南页用来整理开始美国妊娠代孕前常见的关键决定：代孕是否适合家庭建立目标、IVF 或捐卵如何衔接、整体预算可能包含哪些项目、匹配与筛查如何推进，以及法律、保险、托管和诊所专业人士分别在什么时候参与。本页是起点，不替代法律、医疗、保险或财务建议。准父母可以先用它比较主要路径，选择下一篇指南，并为私密咨询准备更具体的问题。',
 ))
 
 const decisionSteps = computed(() => [
@@ -48,56 +48,56 @@ const decisionSteps = computed(() => [
 
 const trustPoints = computed(() => [
   tt('Bilingual coordination for U.S. and international intended parents.', '面向美国与国际准父母的双语协调。'),
-  tt('Clear separation between Yunda coordination and licensed legal, medical, insurance, escrow, and IVF decisions.', '清楚区分孕达协调服务与持证法律、医疗、保险、托管和 IVF 专业决定。'),
-  tt('Internal links connect each high-stakes topic to a deeper page instead of leaving the hub as a shallow directory.', '每个高风险主题都链接到更深入页面，避免 Hub 只是浅层目录。'),
+  tt('Yunda Surrogacy coordination is kept separate from licensed legal, medical, insurance, escrow and IVF decisions.', 'Yunda Surrogacy 的协调服务与持证法律、医疗、保险、托管和 IVF 专业决定分开。'),
+  tt('Yunda Surrogacy provides education, coordination and case-management support. It is not a law firm, medical provider, IVF clinic, insurance company or escrow company.', 'Yunda Surrogacy 提供教育、协调和个案管理支持，不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。'),
 ])
 
 const guideLinks = computed(() => [
   {
     title: tt('Start a Private Consultation', '开始私密咨询'),
-    description: tt('Begin the parent intake path and share your family-building goals.', '进入准父母咨询入口，说明你的家庭建立目标。'),
+    description: tt('Whether you are in the U.S. or abroad, already have embryos, are still choosing a clinic or need egg donor guidance, the intake form starts a private review within 24–48 hours, with no pressure and no commitment. The application is not a contract; it gives the team enough context to prepare relevant guidance before a consultation.', '无论你在美国还是海外、已经有胚胎、仍在选择诊所，或需要供卵方面的指导，提交咨询表后会在 24–48 小时内进行私密评估，无压力、无承诺。这份申请不是合同，只是让团队了解足够的背景，以便在咨询前准备相关的指导。'),
     to: '/be-parents',
     tag: tt('Apply', '咨询'),
   },
   {
-    title: tt('Understand the Full Process', '了解完整流程'),
-    description: tt('Understand the journey from consultation and IVF coordination to matching, legal clearance, pregnancy, and birth.', '了解从咨询、IVF 协调、匹配、法律清关到孕期和出生的完整流程。'),
+    title: tt('Surrogacy Process Step by Step for Intended Parents', '准父母代孕流程分步说明'),
+    description: tt('The process page follows eight steps, from consultation and IVF clinic coordination through surrogate matching, medical screening, the legal agreement and escrow, embryo transfer, pregnancy and delivery. Most journeys take about 12–16 months overall, but pacing differs by family: clinic requirements, embryo status, screening, legal documents and insurance can all change the timing.', '流程页按八个步骤说明：咨询与规划、IVF 诊所协调、代孕妈妈匹配、医学筛查、法律协议与托管、胚胎移植、孕期与分娩。多数家庭整体周期约 12–16 个月，但节奏因家庭而异；诊所要求、胚胎状态、筛查、法律文件和保险都可能影响时间。'),
     to: '/surrogacy-process',
     tag: tt('Process', '流程'),
   },
   {
-    title: tt('Plan Your Surrogacy Budget', '规划代孕预算'),
-    description: tt('Review agency fees, compensation, escrow, insurance, legal fees, and case-dependent costs.', '查看机构费、补偿、托管、保险、法律费用和个案浮动成本。'),
+    title: tt('Surrogacy Cost and Payment Breakdown', '代孕费用与付款明细'),
+    description: tt('The cost page lists a 2026 estimated program total of $142,750, including a $50,000 agency service fee and $50,000 in base surrogate compensation plus an estimated $11,000 support package. IVF clinic fees and newborn medical care are typically separate. The figures are planning guidance, not a guaranteed quote, and the page shows the three payment stages.', '费用页列出 2026 年项目预估总额 $142,750，其中机构服务费 $50,000，代孕妈妈基础补偿 $50,000，另有预估 $11,000 的福利支持。IVF 诊所费用和新生儿医疗通常单独计算。这些数字用于规划，不是保证报价；页面还列出了三个付款阶段。'),
     to: '/surrogacy-cost',
     tag: tt('Cost', '费用'),
   },
   {
-    title: tt('Explore Egg Donation Options', '了解捐卵方案'),
-    description: tt('Learn how egg donation can fit into an IVF and gestational surrogacy plan.', '了解捐卵如何衔接 IVF 与妊娠代孕计划。'),
+    title: tt('Egg Donor Surrogacy for Intended Parents', '准父母供卵代孕指南'),
+    description: tt('Egg donor surrogacy combines two separate parts of family building: donor eggs are used to create embryos through IVF, and a gestational surrogate carries the pregnancy. The egg donor and the surrogate are different people. Yunda Surrogacy helps organize the handoffs between donor resources, IVF clinics and surrogate matching; medical decisions and donor eligibility stay with the responsible clinics.', '供卵代孕包含两个独立的部分：用捐赠卵子通过 IVF 培育胚胎，再由妊娠代孕妈妈孕育。捐卵者和代孕妈妈是不同的人。Yunda Surrogacy 协助衔接供卵资源、IVF 诊所和代孕妈妈匹配；医疗决定和捐卵者资格由负责的诊所判断。'),
     to: '/egg-donation',
     tag: tt('IVF', 'IVF'),
   },
   {
-    title: tt('Coordinate With IVF Clinics', '协调 IVF 诊所'),
-    description: tt('Explore how clinic coordination, insurance planning, and timeline management work together.', '了解诊所协调、保险规划和时间线管理如何配合。'),
+    title: tt('IVF Clinic Coordination for Surrogacy', '代孕中的 IVF 诊所协调'),
+    description: tt('Already have embryos or an IVF team? You do not need to restart your fertility plan. Yunda Surrogacy connects clinic requirements with surrogate screening, legal clearance and the transfer plan. Still choosing a clinic? The page helps you prepare the right questions and understand how each clinic works with gestational carriers, while licensed fertility specialists make every medical decision.', '已有胚胎或 IVF 团队？不必重新开始你的生育计划。Yunda Surrogacy 衔接诊所要求、代孕妈妈筛查、法律放行与移植计划。仍在选择诊所？页面帮助你整理关键问题，了解各诊所如何处理妊娠代孕个案；所有医疗决定仍由持牌生殖专家作出。'),
     to: '/partner-ivf-clinics',
     tag: tt('Clinics', '诊所'),
   },
   {
-    title: tt('Find Inclusive Family-Building Support', '获得包容性家庭建立支持'),
-    description: tt('Review inclusive surrogacy support for single parents and LGBTQ+ intended parents.', '查看面向单身和 LGBTQ+ 准父母的包容性代孕支持。'),
+    title: tt('LGBTQ+ and Single Parent Surrogacy', 'LGBTQ+ 与单身父母代孕'),
+    description: tt('Yunda Surrogacy supports gay couples, lesbian couples, same-sex parents, LGBTQ+ intended parents and single intended parents with inclusive surrogate matching, donor egg or donor sperm planning, IVF clinic coordination, parentage planning, insurance review, escrow planning and bilingual case management. The page explains what changes for your path and what to plan before matching begins.', 'Yunda Surrogacy 为男同伴侣、女同伴侣、同性父母、LGBTQ+ 准父母和单身准父母提供包容的代孕妈妈匹配、供卵或供精规划、IVF 诊所协调、亲权规划、保险审核、托管规划和双语个案管理。页面说明你的路径有哪些不同，以及匹配前需要规划什么。'),
     to: '/single-parents-lgbtq',
     tag: tt('Inclusive', '包容'),
   },
   {
-    title: tt('Understand Legal, Insurance & Escrow Protection', '了解法律、保险与托管保障'),
-    description: tt('Understand contracts, escrow, insurance, parentage, and coordinated protection in California.', '了解加州合同、托管、保险、亲权确认与协调保障。'),
+    title: tt('California Surrogacy Laws, Escrow and Insurance', '加州代孕法律、托管与保险'),
+    description: tt('This guide helps you prepare questions for attorneys, insurance professionals, clinics and escrow providers about California surrogacy law, agreement review, escrow payments and insurance checks. It does not establish coverage, parentage or payment outcomes. Yunda Surrogacy is not a law firm, insurance company or escrow company; each professional confirms the arrangements for your case.', '这份指南帮助你就加州代孕法律、协议审阅、托管付款和保险核查，向律师、保险专业人士、诊所和托管机构准备问题。它不确定任何承保、亲权或付款结果。Yunda Surrogacy 不是律师事务所、保险公司或托管公司，具体安排由各专业方按个案确认。'),
     to: '/surrogacy-protection-california',
     tag: tt('Legal', '法律'),
   },
   {
-    title: tt('Get California Consultation Guidance', '获取加州咨询指导'),
-    description: tt('A consultation guide for Chinese-speaking intended parents planning a California surrogacy journey.', '面向计划加州代孕旅程的华人准父母咨询说明。'),
+    title: tt('International Surrogacy in the USA', '国际与华语准父母的加州代孕咨询'),
+    description: tt('This page is for Chinese-speaking and international intended parents. It explains what to compare when choosing a California surrogacy agency: written scope, screening standards, professional handoffs, communication, cost categories and a plan for changes. Yunda Surrogacy offers Mandarin communication and translation support, and sends a process milestone checklist and document list after you share your needs.', '本页面向华语和国际准父母，说明选择加州代孕机构时应比较什么：书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和情况变化时的安排。Yunda Surrogacy 提供普通话沟通与翻译协助，你留下需求后会收到流程节点清单和材料清单。'),
     to: '/california-surrogacy-consultation',
     tag: tt('California', '加州'),
   },
@@ -112,7 +112,7 @@ const relatedPerformanceLinks = computed(() => [
   {
     to: '/blog/How-Much-Is-Surrogacy-Understanding-the-Real-Cost-of-Building-a-Family',
     title: tt('How Much Is Surrogacy?', '美国代孕真实费用'),
-    description: tt('A high-intent cost guide for families comparing surrogacy budgets and next steps.', '适合正在比较代孕预算和下一步安排的准父母继续阅读。'),
+    description: tt('What a U.S. surrogacy budget includes and the questions families ask when planning it.', '美国代孕预算包含哪些项目，以及家庭做预算时常见的问题。'),
     image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761881438525-s95lbq.webp',
     date: tt('October 31, 2025', '2025年10月31日'),
   },
@@ -197,11 +197,11 @@ useHead(() => ({
           <div class="hero-grid">
             <div>
               <p class="eyebrow">
-                {{ tt('Intended Parent Hub', '准父母 Hub') }}
+                {{ tt('Intended Parent Hub', '准父母指南') }}
               </p>
               <h1>{{ tt('For Intended Parents', '准父母指南') }}</h1>
               <p class="hero-copy">
-                {{ tt('Use this hub to understand cost, timeline, clinic coordination, legal protection, and inclusive paths before you start a surrogacy journey.', '通过这个 Hub 了解费用、时间线、诊所协调、法律保障与包容性路径，再开始代孕旅程。') }}
+                {{ tt('Use this hub to understand cost, timeline, clinic coordination, legal protection, and inclusive paths before you start a surrogacy journey.', '通过这份指南 了解费用、时间线、诊所协调、法律保障与包容性路径，再开始代孕旅程。') }}
               </p>
               <div class="hero-actions">
                 <NuxtLink :to="localePath('/be-parents')" class="primary-action">
@@ -218,9 +218,9 @@ useHead(() => ({
       </section>
 
       <SeoTrustNote
-        :updated="tt('Last updated: June 30, 2026', '最后更新：2026年6月30日')"
+        :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
         :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
-        :note="tt('This hub provides education and planning context for intended parents. Yunda coordinates surrogacy services, but legal, medical, insurance, escrow, and IVF treatment decisions should be confirmed by the relevant qualified professionals.', '本 Hub 为准父母提供教育与规划说明。孕达负责代孕服务协调，但法律、医疗、保险、托管和 IVF 治疗决定应由对应专业人士确认。')"
+        :note="tt('This hub provides education and planning context for intended parents. Yunda Surrogacy coordinates surrogacy services, but legal, medical, insurance, escrow, and IVF treatment decisions should be confirmed by the relevant qualified professionals.', '本页为准父母提供教育与规划说明。Yunda Surrogacy 负责代孕服务协调，但法律、医疗、保险、托管和 IVF 治疗决定应由对应专业人士确认。')"
         :sources="[
           { label: tt('Surrogacy process', '代孕流程'), href: localePath('/surrogacy-process') },
           { label: tt('Surrogacy cost', '代孕费用'), href: localePath('/surrogacy-cost') },
@@ -234,7 +234,7 @@ useHead(() => ({
           <p class="eyebrow">
             {{ tt('Direct answer', '直接答案') }}
           </p>
-          <h2>{{ tt('How should intended parents use this hub?', '准父母应该如何使用这个 Hub？') }}</h2>
+          <h2>{{ tt('How should intended parents use this hub?', '准父母应该如何使用这份指南？') }}</h2>
           <p>{{ directAnswer }}</p>
         </div>
       </section>
@@ -277,7 +277,7 @@ useHead(() => ({
           <p class="eyebrow">
             {{ tt('Decision path', '决策路径') }}
           </p>
-          <h2>{{ tt('Use the hub by the decision you need to make next', '按下一步决策使用这个 Hub') }}</h2>
+          <h2>{{ tt('Use the hub by the decision you need to make next', '按下一步决策使用这份指南') }}</h2>
         </div>
         <div class="decision-grid">
           <article v-for="item in decisionSteps" :key="item.title" class="decision-card">

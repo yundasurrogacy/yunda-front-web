@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
@@ -10,46 +10,29 @@ import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
- * 2026-12-09：/benefit 并入本页（保留本页 URL、title、H1；沿用 /benefit 的排版与素材）。
- * 排版来源：`修改/2026-06-16/benefit页面改版/benefit页面优化.docx`、`修改/2026-06-18/yunda benefit页面修改.docx`
- * 静态素材：`public/images/pages/benefit/`；首图响应式版本（AVIF + JPG）在 `public/images/pages/surrogate-compensation/`
+ * 2026-12-09：/benefit 并入本页（保留本页 URL、title、H1）。
+ * 2026-12-12：版式按指南页风格重做（共用 ipg- 类 + 本页 cp- 类），文案、链接、标题层级和结构化数据都不变。
+ * 不再使用 `public/images/pages/benefit/` 里的小图标（hero-feature、overview、benefit、timeline 共 19 张）；
+ * 仍在使用的图片：首图（AVIF + JPG，`public/images/pages/surrogate-compensation/`）和结尾合影（`public/images/pages/benefit/cta.jpg`）。
  */
 const HERO_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.jpg 480w, /images/pages/surrogate-compensation/hero-clinic-768.jpg 768w, /images/pages/surrogate-compensation/hero-clinic-1080.jpg 1080w'
 const HERO_AVIF_SRCSET = '/images/pages/surrogate-compensation/hero-clinic-480.avif 480w, /images/pages/surrogate-compensation/hero-clinic-768.avif 768w, /images/pages/surrogate-compensation/hero-clinic-1080.avif 1080w'
 // The variants are upright portrait files (rotation baked in, no EXIF orientation), so the w descriptors are true widths.
-const HERO_SIZES = '(min-width: 1024px) 540px, 92vw'
+// 2026-12-12：桌面端首图在右栏，约 420px 宽；窄屏时接近整屏宽。
+const HERO_SIZES = '(min-width: 1024px) 420px, 92vw'
 const PAGE_ASSETS = {
   hero: '/images/pages/surrogate-compensation/hero-clinic-768.jpg',
   cta: '/images/pages/benefit/cta.jpg',
-  heroFeatures: [
-    '/images/pages/benefit/hero-feature-01.jpg',
-    '/images/pages/benefit/hero-feature-02.jpg',
-    '/images/pages/benefit/hero-feature-03.jpg',
-  ],
-  overview: [
-    '/images/pages/benefit/overview-02.png',
-    '/images/pages/benefit/overview-03.png',
-    '/images/pages/benefit/overview-04.png',
-  ],
-  benefits: [
-    '/images/pages/benefit/benefit-01.png',
-    '/images/pages/benefit/benefit-02.png',
-    '/images/pages/benefit/benefit-03.png',
-    '/images/pages/benefit/benefit-04.png',
-    '/images/pages/benefit/benefit-05.png',
-    '/images/pages/benefit/benefit-06.png',
-    '/images/pages/benefit/benefit-07.png',
-  ],
-  timeline: [
-    '/images/pages/benefit/timeline-01.png',
-    '/images/pages/benefit/timeline-02.png',
-    '/images/pages/benefit/timeline-03.png',
-    '/images/pages/benefit/timeline-04.png',
-    '/images/pages/benefit/timeline-05.png',
-    '/images/pages/benefit/timeline-06.png',
-    '/images/pages/benefit/timeline-07.png',
-  ],
 } as const
+
+// “本页你将了解”的五行各自对应的版块 id（顺序与 onPageItems 一致）
+const ON_PAGE_TARGETS = [
+  'payment-schedule',
+  'compensation-package',
+  'payment-timeline',
+  'protections',
+  'compensation-factors',
+] as const
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -87,7 +70,7 @@ const translations = {
       'How escrow and insurance fit into the process',
       'Why California and other states can have different terms',
     ],
-    trustUpdated: 'Last updated: December 9, 2026',
+    trustUpdated: 'Last updated: December 11, 2026',
     trustReviewedBy: 'Reviewed by Kayla Luo, Vice President, North America',
     trustNote: 'This page explains surrogate compensation, benefits, payment timing, and escrow coordination. Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.',
     trustSourceApply: 'Apply to be a surrogate',
@@ -205,7 +188,7 @@ const translations = {
       '托管和保险如何参与流程',
       '加州与其他州为什么可能不同',
     ],
-    trustUpdated: '最后更新：2026年12月9日',
+    trustUpdated: '最后更新：2026年12月11日',
     trustReviewedBy: 'Kayla Luo（北美区副总裁）审阅',
     trustNote: '本页说明代孕补偿、福利、付款时间与托管协调。实际补偿取决于资格、协议条款、医疗事件、获批报销与项目要求。',
     trustSourceApply: '申请成为代孕妈妈',
@@ -325,6 +308,34 @@ const relatedGuides = computed(() => [
       : 'Learn how medical, psychological, background, and records review fit together.',
     image: '/images/pages/screening/hero.jpg',
   },
+  // 2026-12-11：补三篇本主题文章（规格第 6 节），两种语言的文章都已上线
+  {
+    to: '/blog/Average-Compensation-Surrogacy-Cost-in-California',
+    title: locale.value === 'zh' ? '加州代孕费用与平均补偿' : 'Surrogate Cost and Average Compensation in California',
+    description: locale.value === 'zh'
+      ? '加州代孕的常见费用，以及代孕妈妈补偿在其中的位置。'
+      : 'Typical California surrogacy costs and how surrogate compensation fits into them.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761716620530-82fdj9.webp',
+    date: locale.value === 'zh' ? '2025年10月29日' : 'October 29, 2025',
+  },
+  {
+    to: '/blog/First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared',
+    title: locale.value === 'zh' ? '首次与有经验代孕妈妈的补偿比较' : 'First-Time vs. Experienced Surrogate Pay',
+    description: locale.value === 'zh'
+      ? '经验、病史和书面协议如何影响补偿方案。'
+      : 'How experience, medical history and the written agreement shape a compensation package.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1761377387541-apezqc.jpg',
+    date: locale.value === 'zh' ? '2025年10月25日' : 'October 25, 2025',
+  },
+  {
+    to: '/blog/Surrogate-Payment-Schedule-and-Surrogate-Payment-Structure-in-California',
+    title: locale.value === 'zh' ? '加州代孕付款时间表' : 'Surrogate Payment Schedule in California',
+    description: locale.value === 'zh'
+      ? '加州代孕过程中各笔款项的支付时间，以及时间表如何确定。'
+      : 'When payments are made during a California surrogacy journey and how the schedule is set.',
+    image: 'https://qiniu-resources.weweknow.com/yundasurrogacy-1/1763691586548-zl2okp.webp',
+    date: locale.value === 'zh' ? '2025年11月21日' : 'November 21, 2025',
+  },
 ])
 const pagePath = '/surrogate-compensation'
 
@@ -351,7 +362,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational carrier compensation, benefits, escrow, and payment schedule',
   audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-09',
+  dateModified: '2026-12-11',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Compensation Guidance',
@@ -376,23 +387,24 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   },
 }))
 
-function highlightAmounts(line: string) {
-  return line.replace(/\$\d[\d,]*(\+)?(\/[a-z\u4E00-\u9FFF]+)?/gi, '<span class="benefit-amount">$&</span>')
+// 首屏金额上方的标签：英文两段之间要空格，中文不要
+const heroPayLabel = computed(() => [c.value.heroPayLabelLine1, c.value.heroPayLabelLine2].join(locale.value === 'zh' ? '' : ' '))
+
+function pad(value: number) {
+  return String(value).padStart(2, '0')
 }
 
-const openFaqSet = ref(new Set<number>())
-
-function toggleFaq(index: number) {
-  const next = new Set(openFaqSet.value)
-  if (next.has(index))
-    next.delete(index)
-  else
-    next.add(index)
-  openFaqSet.value = next
+// “$300 /month” 拆成金额和单位两段，只为了让单位用小一号的字；文字本身不变
+function splitAmount(amount: string) {
+  const index = amount.indexOf(' ')
+  return index === -1
+    ? { value: amount, unit: '' }
+    : { value: amount.slice(0, index), unit: amount.slice(index) }
 }
 
-function isFaqOpen(index: number) {
-  return openFaqSet.value.has(index)
+// “Case-specific / 按个案确定”这类不含数字的金额用文字样式
+function isTextAmount(amount: string) {
+  return !/\d/.test(amount)
 }
 
 useHead(() => ({
@@ -411,9 +423,11 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="benefit-page min-h-screen text-[var(--yunda-bark)]">
+  <div class="ipg cp">
     <AppHeader />
+    <!-- ipg-crumbs 让面包屑条和版心对齐（样式在 ip-guide.css），组件和条目不变 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { to: '/surrogates', label: locale === 'zh' ? '代孕妈妈' : 'For Surrogates' },
         { label: locale === 'zh' ? '代孕妈妈补偿' : 'Surrogate Compensation' },
@@ -421,104 +435,91 @@ useHead(() => ({
     />
 
     <main>
-      <!-- 第一屏：对照 docx + 设计稿 -->
-      <section class="benefit-hero benefit-section-spacing relative isolate w-full overflow-hidden">
-        <div class="benefit-section-inner relative z-10 mx-auto max-w-[1400px]">
-          <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-10 xl:gap-14">
-            <div class="lg:pr-2">
-              <h1 class="benefit-type-h1 max-w-[620px]">
-                {{ c.heroTitle }}
-              </h1>
-              <p class="benefit-type-hero-lead mt-5 max-w-[600px] text-[var(--yunda-bark)]/90 lg:mt-6">
-                {{ c.heroSubtitle }}
-              </p>
+      <!-- 首屏（2026-12-12 重做）：深色通栏。左边眉标、H1、导语、基础补偿金额、三条说明和两个按钮；右边带描边框的照片和“本页你将了解”目录 -->
+      <section class="ipg-band ipg-band--ink cp-hero">
+        <span class="ipg-rings cp-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap cp-hero__grid">
+          <div>
+            <p class="ipg-eyebrow">
+              {{ locale === 'zh' ? '代孕妈妈' : 'For Surrogates' }}
+            </p>
+            <h1 class="ipg-h1 cp-hero__title">
+              {{ c.heroTitle }}
+            </h1>
+            <p class="ipg-lead cp-hero__lead">
+              {{ c.heroSubtitle }}
+            </p>
 
-              <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
-                <div
-                  v-for="(feature, index) in c.features"
-                  :key="`feature-${index}`"
-                  class="flex flex-col items-center text-center"
-                >
-                  <img
-                    :src="PAGE_ASSETS.heroFeatures[index]"
-                    alt=""
-                    class="h-14 w-14 object-contain sm:h-16 sm:w-16 lg:h-[4.5rem] lg:w-[4.5rem]"
-                    loading="lazy"
-                  >
-                  <p class="benefit-type-caption mt-4 text-[var(--yunda-bark)]">
-                    {{ feature }}
-                  </p>
-                </div>
-              </div>
-
-              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                <a
-                  href="#compensation-overview"
-                  class="benefit-hero-cta-primary yunda-type-button inline-flex min-h-[52px] w-full items-center justify-center rounded-[6px] px-6 py-3.5 shadow-sm transition-opacity hover:opacity-95 sm:min-w-[220px] sm:w-auto lg:min-w-[240px]"
-                >
-                  {{ c.primaryCta }}
-                </a>
-                <NuxtLink
-                  :to="localePath('/be-surrogate')"
-                  class="benefit-hero-cta-secondary yunda-type-button inline-flex min-h-[52px] w-full items-center justify-center rounded-[6px] border-2 px-6 py-3.5 transition-colors hover:opacity-90 sm:min-w-[220px] sm:w-auto lg:min-w-[260px]"
-                >
-                  {{ c.secondaryCta }}
-                </NuxtLink>
-              </div>
-            </div>
-
-            <div class="benefit-hero-visual relative min-h-[360px] sm:min-h-[420px] lg:min-h-[500px]">
-              <div aria-hidden="true" class="benefit-hero-arch pointer-events-none absolute inset-y-0 right-0 w-[88%] max-w-[520px]" />
-              <OptimizedPicture
-                :src="PAGE_ASSETS.hero"
-                :srcset="HERO_SRCSET"
-                :avif-srcset="HERO_AVIF_SRCSET"
-                :sizes="HERO_SIZES"
-                :alt="c.heroImageAlt"
-                :width="896"
-                :height="1082"
-                picture-class="contents"
-                img-class="benefit-hero-photo relative z-[1] ml-auto h-full w-[92%] max-w-[540px] object-cover object-[center_28%] sm:w-[88%]"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <div class="benefit-hero-pay-card absolute bottom-4 right-2 z-[2] sm:bottom-6 sm:right-4">
-                <p class="benefit-hero-pay-label">
-                  {{ c.heroPayLabelLine1 }}<br>{{ c.heroPayLabelLine2 }}
+            <!-- 手机端顺序：金额、说明、按钮、三条说明；桌面端金额和三条说明并排，按钮在下面 -->
+            <div class="cp-hero__deck">
+              <div class="cp-hero__pay">
+                <p class="ipg-label">
+                  {{ heroPayLabel }}
                 </p>
-                <p class="benefit-hero-pay-amount">
+                <p class="ipg-figure ipg-figure--xl cp-hero__amount">
                   {{ c.heroPayAmount }}
                 </p>
               </div>
+              <!-- 金额旁边复用概览一节的预估说明（同一条文案，不是新文字） -->
+              <p class="cp-hero__caveat">
+                {{ c.overviewNote }}
+              </p>
+              <div class="ipg-btn-row cp-hero__actions">
+                <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                  {{ c.secondaryCta }}
+                </NuxtLink>
+                <a href="#compensation-overview" class="ipg-btn ipg-btn--ghost">
+                  {{ c.primaryCta }}
+                  <Icon name="radix-icons:arrow-down" class="cp-icon" />
+                </a>
+              </div>
+              <ul class="ipg-checklist cp-hero__features">
+                <li v-for="(feature, index) in c.features" :key="`feature-${index}`">
+                  {{ feature }}
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div class="benefit-onpage mt-6 overflow-hidden rounded-[16px] lg:mt-8 lg:rounded-[18px]">
-            <div class="benefit-onpage-grid">
-              <div class="benefit-onpage-heading px-5 py-6 sm:px-6 lg:px-8 lg:py-7">
-                <p class="benefit-type-onpage-heading">
-                  {{ c.onPageTitleLine1 }}<br>{{ c.onPageTitleLine2 }}
-                </p>
-              </div>
-              <div
-                v-for="(item, index) in c.onPageItems"
-                :key="`onpage-${index}`"
-                class="benefit-onpage-item flex flex-col items-center px-4 py-6 text-center sm:px-5 lg:px-6 lg:py-7"
-              >
-                <span class="benefit-onpage-check inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9">
-                  <Icon name="radix-icons:check" class="h-4 w-4 text-white sm:h-5 sm:w-5" />
-                </span>
-                <p class="benefit-type-caption mt-3.5 text-[var(--yunda-bark)]">
-                  {{ item }}
-                </p>
+          <div class="cp-hero__side">
+            <!-- 首图属性由 scripts/verify-priority-images.cjs 检查，不要改 -->
+            <div class="ipg-frame cp-hero__frame">
+              <div class="cp-hero__media">
+                <OptimizedPicture
+                  :src="PAGE_ASSETS.hero"
+                  :srcset="HERO_SRCSET"
+                  :avif-srcset="HERO_AVIF_SRCSET"
+                  :sizes="HERO_SIZES"
+                  :alt="c.heroImageAlt"
+                  :width="896"
+                  :height="1082"
+                  picture-class="contents"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
               </div>
             </div>
+
+            <nav class="cp-toc" aria-labelledby="cp-toc-title">
+              <p id="cp-toc-title" class="ipg-label">
+                {{ c.onPageTitle }}
+              </p>
+              <ul class="cp-toc__list">
+                <li v-for="(item, index) in c.onPageItems" :key="`onpage-${index}`">
+                  <a :href="`#${ON_PAGE_TARGETS[index]}`" class="cp-toc__link">
+                    <span>{{ item }}</span>
+                    <span class="cp-toc__arrow" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
 
-      <div class="mt-8 lg:mt-10">
+      <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
+      <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
           :updated="c.trustUpdated"
           :reviewed-by="c.trustReviewedBy"
@@ -532,238 +533,222 @@ useHead(() => ({
         />
       </div>
 
-      <!-- 第二屏：对照 docx image3 + image4 -->
-      <section id="compensation-overview" class="benefit-section benefit-section-after-hero scroll-mt-28 w-full">
-        <div class="benefit-overview-panel">
-          <div class="benefit-section-inner mx-auto max-w-[1400px]">
-            <div class="benefit-overview-block text-center">
-              <h2 class="benefit-section-title">
+      <!-- 01 概览：三个金额排成一行大数字，细线分隔；预估说明紧跟在数字下面 -->
+      <section id="compensation-overview" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                01
+              </p>
+              <h2 class="ipg-h2 cp-h2 cp-h2--plain">
                 {{ c.overviewTitle }}
               </h2>
-              <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
+            </div>
+            <div class="cp-intro">
+              <p class="ipg-lead">
                 {{ c.overviewIntro }}
               </p>
-              <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
+              <p class="ipg-body">
                 {{ c.overviewIntro2 }}
               </p>
-
-              <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
-                <article
-                  v-for="(card, index) in c.overviewCards"
-                  :key="`overview-${index}`"
-                  class="benefit-overview-card flex h-full flex-col items-center rounded-[20px] px-5 py-7 text-center sm:px-6 sm:py-8"
-                >
-                  <img
-                    :src="PAGE_ASSETS.overview[index]"
-                    alt=""
-                    class="benefit-overview-icon h-[3.75rem] w-[3.75rem] object-contain lg:h-[4.5rem] lg:w-[4.5rem]"
-                    loading="lazy"
-                  >
-                  <h3 class="benefit-type-card-title mt-5">
-                    {{ card.title }}
-                  </h3>
-                  <p class="benefit-type-amount mt-3 text-[28px] lg:text-[32px]">
-                    {{ card.amount }}
-                  </p>
-                  <p class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/84">
-                    {{ card.text }}
-                  </p>
-                </article>
-              </div>
-              <p class="benefit-type-caption mx-auto mt-5 max-w-3xl text-[var(--yunda-bark)]/80">
-                {{ c.overviewNote }}
-              </p>
             </div>
           </div>
-        </div>
 
+          <div class="ipg-panel cp-figures">
+            <ul class="cp-figures__row">
+              <li
+                v-for="(card, index) in c.overviewCards"
+                :key="`overview-${index}`"
+                class="cp-figure"
+              >
+                <h3 class="cp-figure__title">
+                  {{ card.title }}
+                </h3>
+                <p class="ipg-figure cp-figure__amount">
+                  {{ splitAmount(card.amount).value }}<span v-if="splitAmount(card.amount).unit" class="cp-figure__unit">{{ splitAmount(card.amount).unit }}</span>
+                </p>
+                <p class="ipg-body cp-figure__text">
+                  {{ card.text }}
+                </p>
+              </li>
+            </ul>
+            <p class="cp-figures__note">
+              {{ c.overviewNote }}
+            </p>
+          </div>
+        </div>
       </section>
 
-      <!-- 第三屏：对照 docx image5 -->
-      <section id="compensation-package" class="benefit-section benefit-package-section w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="benefit-package-block text-center">
-            <h2 class="benefit-section-title">
+      <!-- 02 补偿方案：左边标题和导语（桌面端吸附），右边账单式清单，金额右对齐；附加项用提示块 -->
+      <section id="compensation-package" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap cp-split">
+          <div class="cp-split__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              02
+            </p>
+            <h2 class="ipg-h2 cp-h2">
               {{ c.packageTitle }}
             </h2>
-            <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
+            <p class="ipg-body cp-split__intro">
               {{ c.packageIntro }}
             </p>
+          </div>
 
-            <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-5">
-              <article
+          <div>
+            <ul class="ipg-panel cp-ledger">
+              <li
                 v-for="(item, index) in c.packageBenefits"
                 :key="`benefit-${index}`"
-                class="benefit-package-card flex h-full flex-col items-center rounded-[20px] px-5 py-7 text-center sm:px-6 sm:py-8"
+                class="cp-ledger__row"
               >
-                <img
-                  :src="PAGE_ASSETS.benefits[index]"
-                  alt=""
-                  class="benefit-package-icon h-[3.75rem] w-[3.75rem] object-contain lg:h-[4.5rem] lg:w-[4.5rem]"
-                  loading="lazy"
-                >
-                <h3 class="benefit-type-card-title mt-5">
-                  {{ item.title }}
-                </h3>
-                <p class="benefit-type-card-body mt-2 text-[var(--yunda-bark)]/72">
-                  {{ item.subtitle }}
-                </p>
-                <p class="benefit-type-amount mt-3 text-[26px] lg:text-[30px]">
-                  {{ item.amount }}
-                </p>
-              </article>
-            </div>
-
-            <article class="benefit-payment-step mt-5 rounded-[20px] px-5 py-6 text-left sm:px-7 sm:py-7 lg:mt-6">
-              <h3 class="benefit-type-card-title">
-                {{ c.addonsTitle }}
-              </h3>
-              <p class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86">
-                {{ c.addonsBody }}
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 影响补偿的因素（原 /surrogate-compensation 保留段落） -->
-      <section id="compensation-factors" class="benefit-section benefit-package-section scroll-mt-28 w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="text-center">
-            <h2 class="benefit-section-title mx-auto max-w-4xl">
-              {{ c.factorsTitle }}
-            </h2>
-            <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
-              {{ c.factorsIntro }}
-            </p>
-            <!-- 2026-12-10：加州的报酬词归加州页，南加州城市的归南加州页（映射方案决定 10） -->
-            <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
-              {{ c.regionLeadCa }}
-              <NuxtLink :to="localePath('/become-surrogate-california')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
-                {{ c.regionLinkCa }}</NuxtLink>{{ c.regionLeadSoCal }}
-              <NuxtLink :to="localePath('/become-a-surrogate')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
-                {{ c.regionLinkSoCal }}</NuxtLink>{{ c.regionTail }}
-            </p>
-          </div>
-          <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-2 lg:gap-5">
-            <article
-              v-for="(factor, index) in c.factors"
-              :key="`factor-${index}`"
-              class="benefit-payment-step rounded-[20px] px-5 py-6 sm:px-7 sm:py-7"
-            >
-              <div class="flex items-start gap-3 sm:gap-4">
-                <span class="benefit-payment-step-badge mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold leading-none text-white sm:h-8 sm:w-8">
-                  {{ index + 1 }}
-                </span>
-                <div class="min-w-0">
-                  <h3 class="benefit-type-card-title">
-                    {{ factor.title }}
-                  </h3>
-                  <p class="benefit-type-card-body mt-2 text-[var(--yunda-bark)]/86">
-                    {{ factor.text }}
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 第四屏：对照 docx image5 + image6 -->
-      <section id="payment-timeline" class="benefit-section benefit-timeline-section w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <h2 class="benefit-section-title benefit-section-title--long mx-auto mb-8 max-w-4xl text-center lg:mb-10">
-            {{ c.timelineTitle }}
-          </h2>
-
-          <div class="benefit-timeline-panel overflow-hidden rounded-[24px] px-4 py-8 sm:px-6 sm:py-10 lg:rounded-[28px] lg:px-10 lg:py-12">
-            <div class="benefit-timeline-track relative lg:mt-2">
-              <div class="benefit-timeline-rail hidden lg:block" aria-hidden="true">
-                <div class="benefit-timeline-line" />
-              </div>
-
-              <div class="benefit-timeline-steps grid grid-cols-1 gap-5 lg:grid-cols-7 lg:gap-3">
-                <article
-                  v-for="(item, index) in c.timelineItems"
-                  :key="`timeline-${index}`"
-                  class="benefit-timeline-step relative flex flex-col items-center text-center lg:items-center"
-                >
-                  <div class="benefit-timeline-node-wrap flex w-full items-center justify-center">
-                    <div
-                      class="benefit-timeline-node relative z-[2] flex items-center justify-center rounded-full"
-                      :class="index === 3 ? 'benefit-timeline-node--featured' : ''"
-                    >
-                      <img
-                        :src="PAGE_ASSETS.timeline[index]"
-                        alt=""
-                        class="benefit-timeline-icon object-contain"
-                        :class="index === 3 ? 'h-10 w-10 lg:h-12 lg:w-12' : 'h-8 w-8 lg:h-10 lg:w-10'"
-                        loading="lazy"
-                      >
-                    </div>
-                  </div>
-                  <h3 class="benefit-type-card-title benefit-type-card-title--compact mt-4 lg:mt-5">
+                <div>
+                  <h3 class="cp-ledger__title">
                     {{ item.title }}
                   </h3>
-                  <div class="mt-2 grid w-full max-w-[220px] gap-1.5 px-1 lg:max-w-none">
-                    <p
-                      v-for="(line, lineIndex) in item.lines"
-                      :key="`timeline-line-${index}-${lineIndex}`"
-                      class="benefit-type-caption text-[var(--yunda-bark)]/88"
-                      v-html="highlightAmounts(line)"
-                    />
-                  </div>
-                  <span
-                    v-if="index < c.timelineItems.length - 1"
-                    class="benefit-timeline-mobile-connector mt-5 block h-8 w-px bg-[color-mix(in_srgb,var(--benefit-timeline-gold)_70%,transparent)] lg:hidden"
-                    aria-hidden="true"
-                  />
-                </article>
-              </div>
-            </div>
+                  <p class="cp-ledger__when">
+                    {{ item.subtitle }}
+                  </p>
+                </div>
+                <p class="ipg-amount cp-ledger__amount" :class="{ 'cp-ledger__amount--text': isTextAmount(item.amount) }">
+                  {{ item.amount }}
+                </p>
+              </li>
+            </ul>
 
-            <div class="mt-9 flex justify-center lg:mt-11">
-              <NuxtLink
-                :to="localePath('/be-surrogate')"
-                class="benefit-timeline-cta yunda-type-button inline-flex min-h-[52px] items-center justify-center rounded-[8px] px-10 py-3.5 uppercase shadow-sm transition-opacity hover:opacity-95 lg:min-h-[56px] lg:px-14"
-              >
-                {{ c.timelineCta }}
-              </NuxtLink>
+            <div class="ipg-callout cp-addons">
+              <h3 class="ipg-h3">
+                {{ c.addonsTitle }}
+              </h3>
+              <p class="ipg-body cp-addons__body">
+                {{ c.addonsBody }}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 付款时间表（原 /surrogate-compensation 保留段落） -->
-      <section id="payment-schedule" class="benefit-section benefit-package-section scroll-mt-28 w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="text-center">
-            <h2 class="benefit-section-title mx-auto max-w-4xl">
+      <!-- 03 影响补偿的因素：编号 01–04 的细线列表 -->
+      <section id="compensation-factors" class="ipg-band ipg-band--sand">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                03
+              </p>
+              <h2 class="ipg-h2 cp-h2">
+                {{ c.factorsTitle }}
+              </h2>
+            </div>
+            <div class="cp-intro">
+              <p class="ipg-lead">
+                {{ c.factorsIntro }}
+              </p>
+              <!-- 2026-12-10：加州的报酬词归加州页，南加州城市的归南加州页（映射方案决定 10） -->
+              <p class="ipg-body">
+                {{ c.regionLeadCa }}
+                <NuxtLink :to="localePath('/become-surrogate-california')" class="ipg-inline-link">
+                  {{ c.regionLinkCa }}</NuxtLink>{{ c.regionLeadSoCal }}
+                <NuxtLink :to="localePath('/become-a-surrogate')" class="ipg-inline-link">
+                  {{ c.regionLinkSoCal }}</NuxtLink>{{ c.regionTail }}
+              </p>
+            </div>
+          </div>
+
+          <ol class="cp-factors">
+            <li
+              v-for="(factor, index) in c.factors"
+              :key="`factor-${index}`"
+              class="cp-factor"
+            >
+              <span class="ipg-num ipg-num--sm cp-factor__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+              <h3 class="ipg-h3">
+                {{ factor.title }}
+              </h3>
+              <p class="ipg-body cp-factor__text">
+                {{ factor.text }}
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 04 付款时间线：深色通栏；手机端竖排，桌面端三列两行，连接线只画在节点之间；下面是申请按钮 -->
+      <section id="payment-timeline" class="ipg-band ipg-band--ink">
+        <div class="ipg-wrap">
+          <div class="cp-timeline__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              04
+            </p>
+            <h2 class="ipg-h2 cp-h2">
+              {{ c.timelineTitle }}
+            </h2>
+          </div>
+
+          <ol class="ipg-timeline cp-steps">
+            <li
+              v-for="(item, index) in c.timelineItems"
+              :key="`timeline-${index}`"
+              class="cp-step"
+            >
+              <span class="ipg-node" aria-hidden="true">{{ index + 1 }}</span>
+              <h3 class="ipg-h3 cp-step__title">
+                {{ item.title }}
+              </h3>
+              <div class="cp-step__body">
+                <p
+                  v-for="(line, lineIndex) in item.lines"
+                  :key="`timeline-line-${index}-${lineIndex}`"
+                  class="ipg-body"
+                >
+                  {{ line }}
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="ipg-btn-row cp-timeline__actions">
+            <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+              {{ c.timelineCta }}
+            </NuxtLink>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 付款时间表：左边标题、导语和家庭侧费用说明，右边两条带分隔线的条目 -->
+      <section id="payment-schedule" class="ipg-band ipg-band--paper">
+        <div class="ipg-wrap cp-split">
+          <div class="cp-split__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              05
+            </p>
+            <h2 class="ipg-h2 cp-h2">
               {{ c.scheduleTitle }}
             </h2>
-            <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
+            <p class="ipg-body cp-split__intro">
               {{ c.scheduleIntro }}
             </p>
-            <p class="benefit-type-intro mx-auto mt-3 max-w-3xl">
+            <p class="ipg-body ipg-callout cp-schedule__note">
               {{ c.scheduleNote }}
               {{ c.scheduleCostLead }}
-              <NuxtLink :to="localePath('/surrogacy-cost')" class="font-semibold text-[var(--yunda-maple)] underline underline-offset-4">
+              <NuxtLink :to="localePath('/surrogacy-cost')" class="ipg-inline-link">
                 {{ c.scheduleCostLink }}</NuxtLink>{{ c.scheduleCostTail }}
             </p>
           </div>
-          <div class="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:mt-10 lg:gap-5">
+
+          <div class="cp-entries">
             <article
               v-for="(card, index) in c.scheduleCards"
               :key="`schedule-${index}`"
-              class="benefit-package-card flex h-full flex-col rounded-[20px] px-5 py-6 text-left sm:px-6 sm:py-7"
+              class="cp-entry"
             >
-              <h3 class="benefit-type-card-title">
+              <h3 class="ipg-h3">
                 {{ card.title }}
               </h3>
-              <p class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86">
+              <p class="ipg-body">
                 {{ card.text }}
               </p>
-              <p v-if="'text2' in card" class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86">
+              <p v-if="'text2' in card" class="ipg-body">
                 {{ card.text2 }}
               </p>
             </article>
@@ -771,30 +756,36 @@ useHead(() => ({
         </div>
       </section>
 
-      <!-- 保险、托管与法律（原 /surrogate-compensation 保留段落） -->
-      <section id="protections" class="benefit-section benefit-package-section scroll-mt-28 w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="text-center">
-            <h2 class="benefit-section-title mx-auto max-w-4xl">
-              {{ c.protectionsTitle }}
-            </h2>
-            <p class="benefit-type-intro mx-auto mt-4 max-w-3xl lg:mt-5">
+      <!-- 06 保险、托管与法律：标题区在上，四个条目排成 2 × 2 的细线网格 -->
+      <section id="protections" class="ipg-band ipg-band--sage">
+        <div class="ipg-wrap">
+          <div class="ipg-head cp-head">
+            <div>
+              <p class="ipg-eyebrow cp-index" aria-hidden="true">
+                06
+              </p>
+              <h2 class="ipg-h2 cp-h2">
+                {{ c.protectionsTitle }}
+              </h2>
+            </div>
+            <p class="ipg-lead cp-lead">
               {{ c.protectionsIntro }}
             </p>
           </div>
-          <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-2 lg:gap-5">
+
+          <div class="cp-protect">
             <article
               v-for="(item, index) in c.protections"
               :key="`protection-${index}`"
-              class="benefit-payment-step rounded-[20px] px-5 py-6 text-left sm:px-7 sm:py-7"
+              class="cp-protect__item"
             >
-              <h3 class="benefit-type-card-title">
+              <h3 class="ipg-h3">
                 {{ item.title }}
               </h3>
               <p
                 v-for="(paragraph, paragraphIndex) in item.paragraphs"
                 :key="`protection-${index}-${paragraphIndex}`"
-                class="benefit-type-card-body mt-3 text-[var(--yunda-bark)]/86"
+                class="ipg-body"
               >
                 {{ paragraph }}
               </p>
@@ -803,99 +794,80 @@ useHead(() => ({
         </div>
       </section>
 
-      <!-- 第六屏：对照 docx image8 -->
-      <section id="faq" class="benefit-section benefit-faq-section w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="benefit-faq-block text-center">
-            <h2 class="benefit-section-title benefit-section-title--faq mx-auto max-w-5xl">
+      <!-- 07 常见问题：单栏，原生 details；答案始终在 HTML 里，第一条默认展开 -->
+      <section id="faq" class="ipg-band ipg-band--cream">
+        <div class="ipg-wrap ipg-wrap--narrow">
+          <div class="cp-faq__head">
+            <p class="ipg-eyebrow cp-index" aria-hidden="true">
+              07
+            </p>
+            <h2 class="ipg-h2 cp-h2">
               {{ c.faqTitle }}
             </h2>
-
-            <div class="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:mt-10 lg:gap-4">
-              <article
-                v-for="(item, index) in c.faqItems"
-                :key="`faq-${index}`"
-                class="benefit-faq-item rounded-[16px]"
-              >
-                <button
-                  type="button"
-                  class="benefit-faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-[1.125rem]"
-                  :aria-expanded="isFaqOpen(index)"
-                  @click="toggleFaq(index)"
-                >
-                  <h3 class="benefit-type-faq-question">
-                    {{ item.q }}
-                  </h3>
-                  <span class="benefit-faq-toggle shrink-0 leading-none" aria-hidden="true">
-                    {{ isFaqOpen(index) ? '−' : '+' }}
-                  </span>
-                </button>
-                <div
-                  v-show="isFaqOpen(index)"
-                  class="benefit-faq-answer border-t border-[color-mix(in_srgb,var(--yunda-bark)_10%,transparent)] px-5 pb-5 pt-3 sm:px-6 sm:pb-6 sm:pt-4"
-                >
-                  <p class="benefit-type-faq-answer">
-                    {{ item.a }}
-                  </p>
-                </div>
-              </article>
-            </div>
+          </div>
+          <div>
+            <details
+              v-for="(item, index) in c.faqItems"
+              :key="`faq-${index}`"
+              class="ipg-faq"
+              :open="index === 0"
+            >
+              <summary>
+                <h3 class="ipg-faq__q">
+                  {{ item.q }}
+                </h3>
+                <span class="ipg-faq__icon" aria-hidden="true" />
+              </summary>
+              <div class="ipg-faq__a">
+                <p class="ipg-body ipg-reading">
+                  {{ item.a }}
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
 
-      <RelatedGuides
-        :title="locale === 'zh' ? '继续确认补偿、资格与申请节奏' : 'Continue With Pay, Eligibility, and Application Timing'"
-        :intro="locale === 'zh' ? '了解福利与补偿后，建议继续确认自己是否符合基础资格、筛查会包含什么，以及申请后每个阶段如何推进。' : 'After reviewing pay and benefits, confirm basic eligibility, screening expectations, and how each application stage moves forward.'"
-        :links="relatedGuides"
-      />
+      <!-- 延伸阅读：组件和参数不变，只改底色 -->
+      <div class="cp-related">
+        <RelatedGuides
+          :title="locale === 'zh' ? '继续确认补偿、资格与申请节奏' : 'Continue With Pay, Eligibility, and Application Timing'"
+          :intro="locale === 'zh' ? '了解福利与补偿后，建议继续确认自己是否符合基础资格、筛查会包含什么，以及申请后每个阶段如何推进。' : 'After reviewing pay and benefits, confirm basic eligibility, screening expectations, and how each application stage moves forward.'"
+          :links="relatedGuides"
+        />
+      </div>
 
-      <!-- 第七屏：对照 docx image10 -->
-      <section class="benefit-section benefit-cta-section benefit-section--last w-full">
-        <div class="benefit-section-inner mx-auto max-w-[1400px]">
-          <div class="benefit-cta overflow-hidden rounded-[24px] lg:rounded-[28px]">
-            <div class="grid lg:grid-cols-2 lg:items-stretch">
-              <div class="benefit-cta-copy flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14 xl:px-14">
-                <h2 class="benefit-section-title benefit-section-title--faq max-w-xl">
-                  {{ c.ctaTitle }}
-                </h2>
-                <p class="benefit-type-intro mt-4 max-w-lg lg:mt-5">
-                  {{ c.ctaBody }}
-                </p>
-                <NuxtLink
-                  :to="localePath('/be-surrogate')"
-                  class="benefit-cta-button yunda-type-button mt-8 inline-flex w-full min-h-[52px] items-center justify-center gap-2 rounded-[8px] px-8 py-3.5 shadow-sm transition-opacity hover:opacity-95 sm:w-fit lg:min-h-[56px]"
-                >
-                  <span>{{ c.ctaButton }}</span>
-                  <Icon name="radix-icons:arrow-right" class="h-4 w-4" />
-                </NuxtLink>
-              </div>
+      <!-- 结尾申请：深色通栏，左边标题、说明和按钮，右边带描边框的合影 -->
+      <section class="ipg-band ipg-band--ink cp-cta">
+        <span class="ipg-rings cp-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap cp-cta__grid">
+          <div>
+            <h2 class="ipg-h2 cp-cta__title">
+              {{ c.ctaTitle }}
+            </h2>
+            <p class="ipg-lead cp-cta__lead">
+              {{ c.ctaBody }}
+            </p>
+            <div class="ipg-btn-row cp-cta__actions">
+              <NuxtLink :to="localePath('/be-surrogate')" class="ipg-btn ipg-btn--primary">
+                <span>{{ c.ctaButton }}</span>
+                <Icon name="radix-icons:arrow-right" class="cp-icon" />
+              </NuxtLink>
+            </div>
+          </div>
 
-              <div class="benefit-cta-visual relative min-h-[260px] overflow-hidden sm:min-h-[300px] lg:min-h-[360px]">
-                <OptimizedPicture
-                  :src="PAGE_ASSETS.cta"
-                  :avif-src="avifSrc(PAGE_ASSETS.cta)"
-                  :alt="c.ctaTitle"
-                  :width="1068"
-                  :height="601"
-                  picture-class="contents"
-                  img-class="benefit-cta-photo-base absolute inset-0 h-full w-full scale-[1.06] object-cover object-[58%_center]"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <OptimizedPicture
-                  :src="PAGE_ASSETS.cta"
-                  :avif-src="avifSrc(PAGE_ASSETS.cta)"
-                  alt=""
-                  :width="1068"
-                  :height="601"
-                  picture-class="contents"
-                  img-class="benefit-cta-photo-blur pointer-events-none absolute inset-0 h-full w-full scale-[1.06] object-cover object-[58%_center]"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div aria-hidden="true" class="benefit-cta-photo-fade pointer-events-none absolute inset-0" />
-              </div>
+          <div class="ipg-frame cp-cta__frame">
+            <div class="cp-cta__media">
+              <OptimizedPicture
+                :src="PAGE_ASSETS.cta"
+                :avif-src="avifSrc(PAGE_ASSETS.cta)"
+                :alt="c.ctaTitle"
+                :width="1068"
+                :height="601"
+                picture-class="contents"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
@@ -906,655 +878,920 @@ useHead(() => ({
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.benefit-page {
-  --benefit-px: 1.5rem;
-  --benefit-px-lg: 2.5rem;
-  --benefit-hero-pt: 1.5rem;
-  --benefit-hero-pt-lg: 2rem;
-  --benefit-hero-pb: 0;
-  --benefit-hero-pb-lg: 0;
-  --benefit-gap-after-hero: 2.5rem;
-  --benefit-gap-after-hero-lg: 3.5rem;
-  --benefit-gap: 2.5rem;
-  --benefit-gap-lg: 3.5rem;
-  --benefit-title-gap: 0;
-  --benefit-last-pb: 2.5rem;
-  --benefit-last-pb-lg: 3.5rem;
-  --benefit-cream: #f9f1e7;
-  --benefit-cream-soft: #fdf8f1;
-  --benefit-cream-card: #faf4ea;
-  --benefit-payment-badge: #b5ad96;
-  --benefit-timeline-gold: #c4a86c;
-  --benefit-timeline-cta: #a8946a;
-  --benefit-sage: #d4ddd6;
-  --benefit-sage-deep: #c8d3cb;
-  --benefit-panel: #e8ece9;
-  background: #fff;
+/*
+ * /surrogate-compensation 页面专用版式（2026-12-12 重做，“数字优先，像一张对账单”）
+ * 共用的 ipg- 类在 assets/css/ip-guide.css；这里只放本页布局和少量覆盖。
+ * 覆盖共用样式的地方：
+ * - 眉标和小标签从 12px 放大到 13px（本轮要求小标签不小于 13px）；
+ * - 时间线不用 .ipg-timeline::before 的整条竖线，改成只画在节点之间的连接线（竖排和桌面横排各一套）；
+ * - 中文页的金额和编号优先用 Cormorant 数字，与英文页一致；
+ * - 窄屏时错位描边框收小到 10px。
+ * 对共用组件（SeoTrustNote、RelatedGuides、OptimizedPicture）只在外面包一层，或改底色和图片裁切。
+ */
+
+/* ---------- 通用 ---------- */
+.cp {
+  min-height: 100vh;
 }
 
-.benefit-section-inner {
-  padding-left: var(--benefit-px);
-  padding-right: var(--benefit-px);
+.cp .ipg-eyebrow,
+.cp .ipg-label {
+  font-size: 13px;
 }
 
-.benefit-hero {
-  background: #fff;
+.cp :is(.ipg-h1, .ipg-h2, .ipg-h3, .cp-ledger__title) {
+  text-wrap: balance;
 }
 
-.benefit-section-spacing {
-  padding-top: var(--benefit-hero-pt);
-  padding-bottom: var(--benefit-hero-pb);
+.cp :is(.ipg-lead, .ipg-body, .ipg-faq__q) {
+  text-wrap: pretty;
 }
 
-.benefit-section {
-  padding-top: var(--benefit-gap);
+/* 中文标题只在标点和空格处换行，放不下时才在字间断开 */
+:lang(zh) .cp :is(.ipg-h1, .ipg-h2, .ipg-h3, .ipg-faq__q, .cp-ledger__title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.benefit-section.benefit-section-after-hero {
-  padding-top: var(--benefit-gap-after-hero);
+/* 结尾的中文 H2 是一整句，没有标点可断：改回普通断行，由 balance 把两行排匀，不会在行尾剩一两个字 */
+:lang(zh) .cp .cp-cta__title {
+  word-break: normal;
 }
 
-.benefit-section--last {
-  padding-bottom: var(--benefit-last-pb);
+/* 概览的中文 H2 同样没有标点可断（12 个字）：窄一些的桌面宽度按屏宽收字号，始终排成一行，不把词拆开 */
+@media (min-width: 1024px) {
+  :lang(zh) .cp .cp-h2--plain {
+    font-size: min(38px, 3.2vw);
+  }
 }
 
-/* 排版对齐：PDF 专题落地页 Token（/surrogacy-process 同级）+ 全局字号 */
-.benefit-type-h1 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 2.375rem;
-  line-height: 1.1;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-hero-lead {
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--yunda-bark);
-}
-
-.benefit-section-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.875rem;
-  line-height: 1.15;
-  color: var(--yunda-bark);
-}
-
-.benefit-section-title--long,
-.benefit-section-title--faq {
-  /* 语义修饰类：字号与 .benefit-section-title 相同 */
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.benefit-type-intro {
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: color-mix(in srgb, var(--yunda-bark) 88%, transparent);
-}
-
-.benefit-type-card-title {
-  font-family: var(--font-text);
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-card-title--compact {
-  font-size: 1rem;
-  line-height: 1.25;
-}
-
-.benefit-type-card-body {
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-subsection-title {
-  font-family: var(--font-text);
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-caption {
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-onpage-heading {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-amount {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--yunda-maple);
-}
-
-.benefit-type-faq-question {
-  font-family: var(--font-text);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.25;
-  color: var(--yunda-bark);
-}
-
-.benefit-type-faq-answer {
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: color-mix(in srgb, var(--yunda-bark) 86%, transparent);
-}
-
-.benefit-section-warm {
-  background: var(--benefit-cream-soft);
-}
-
-.benefit-overview-panel {
-  background: #fff;
-  padding-bottom: 2.5rem;
-}
-
-.benefit-payment-panel {
-  background: #fff;
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-.benefit-package-section {
-  background: #fff;
-}
-
-.benefit-timeline-section {
-  background: #fff;
-}
-
-.benefit-timeline-panel {
-  background: var(--benefit-sage);
-}
-
-.benefit-timeline-rail {
-  position: absolute;
-  top: 0;
-  left: 7.5%;
-  right: 7.5%;
-  z-index: 0;
-  height: var(--benefit-timeline-node-row);
-  pointer-events: none;
-}
-
-.benefit-timeline-line {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  transform: translateY(-50%);
-  background: color-mix(in srgb, var(--benefit-timeline-gold) 82%, #fff 18%);
-}
-
-.benefit-timeline-line::before {
-  content: '';
-  position: absolute;
-  inset: -4px 0;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--benefit-timeline-gold) 90%, #fff 10%) 2.5px,
-    transparent 2.6px
-  );
-  background-size: calc(100% / 6) 100%;
-  background-repeat: repeat-x;
-  background-position: center;
-}
-
-.benefit-timeline-track {
-  --benefit-timeline-node-row: 5rem;
-}
-
-.benefit-timeline-node-wrap {
-  height: var(--benefit-timeline-node-row);
-}
-
+/* 中文 H2 在手机上最长的一段有 13 个字，27px 时比版心宽 1px，收到 26px；更窄的手机按屏宽再缩 */
 @media (max-width: 1023px) {
-  .benefit-timeline-node-wrap {
-    height: auto;
-    min-height: 4.75rem;
-  }
-
-  .benefit-timeline-node--featured {
-    width: 5.5rem;
-    height: 5.5rem;
+  :lang(zh) .cp .ipg-h2 {
+    font-size: min(26px, 6.8vw);
   }
 }
 
-.benefit-timeline-steps {
+:lang(zh) .cp :is(.ipg-figure, .ipg-amount, .ipg-num, .ipg-node, .cp-index) {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+.cp-index {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cp-h2 {
+  margin-top: 16px;
+}
+
+.cp-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.cp-intro {
+  display: grid;
+  gap: 16px;
+}
+
+.cp-intro .ipg-lead,
+.cp-lead {
+  color: rgba(60, 36, 21, 0.9);
+}
+
+@media (min-width: 1024px) {
+  .cp-h2 {
+    margin-top: 20px;
+  }
+
+  /* 标题区改为顶部对齐（共用样式是底部对齐）；右栏让出眉标的高度，第一行和 H2 第一行齐平 */
+  .cp-head {
+    align-items: start;
+  }
+
+  .cp-head > :last-child {
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cp .ipg-frame::before {
+    transform: translate(10px, 10px);
+  }
+}
+
+/* ---------- 首屏 ---------- */
+.cp-hero {
+  padding-block: 40px 64px;
+}
+
+.cp-hero__rings {
+  display: none;
+}
+
+.cp-hero__grid {
   position: relative;
-  z-index: 1;
+  display: grid;
+  gap: 44px;
 }
 
-.benefit-timeline-node {
-  width: 4.75rem;
-  height: 4.75rem;
-  background: var(--benefit-cream-card);
-  border: 1.5px solid color-mix(in srgb, var(--benefit-timeline-gold) 88%, #fff 12%);
-  box-shadow: none;
+.cp-hero__title {
+  margin-top: 20px;
 }
 
-.benefit-timeline-node--featured {
-  width: 6.5rem;
-  height: 6.5rem;
+.cp-hero__lead {
+  max-width: 36em;
+  margin-top: 20px;
+  color: rgba(250, 241, 224, 0.86);
 }
 
-.benefit-timeline-cta {
-  background: var(--benefit-timeline-cta);
+.cp-hero__deck {
+  display: grid;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.cp-hero__amount {
+  margin-top: 10px;
+  font-size: 68px;
+  color: var(--ipg-accent-on-dark);
+}
+
+.cp-hero__caveat {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cp-hero__actions {
+  margin-top: 28px;
+}
+
+.cp-hero__features {
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(250, 241, 224, 0.9);
+}
+
+.cp-hero__side {
+  display: grid;
+  gap: 40px;
+}
+
+.cp-hero__frame {
+  margin-right: 10px;
+}
+
+.cp-hero__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-bark);
+}
+
+.cp-hero__media :deep(img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+/* “本页你将了解”：细线分隔的锚点列表 */
+.cp-toc__list {
+  margin-top: 14px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.cp-toc__list > li {
+  border-bottom: 1px solid var(--ipg-line-light);
+}
+
+.cp-toc__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 11px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: rgba(250, 241, 224, 0.9);
+  transition: color 0.2s ease;
+}
+
+.cp-toc__link:hover {
   color: #fff;
 }
 
-@media (min-width: 1024px) {
-  .benefit-timeline-track {
-    --benefit-timeline-node-row: 7.25rem;
-  }
-
-  .benefit-timeline-node {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
-
-  .benefit-timeline-node--featured {
-    width: 7.25rem;
-    height: 7.25rem;
-  }
+.cp-toc__arrow {
+  flex: none;
+  width: 10px;
+  height: 14px;
+  background: var(--ipg-accent-on-dark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0v12M1 8.5 5 12.5 9 8.5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 0v12M1 8.5 5 12.5 9 8.5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.2s ease;
 }
 
-@media (min-width: 1024px) {
-  .benefit-overview-panel {
-    padding-bottom: 3.5rem;
-  }
-}
-
-.benefit-onpage {
-  background: var(--benefit-sage);
-  border: 1px solid color-mix(in srgb, var(--yunda-bark) 8%, transparent);
-}
-
-.benefit-onpage-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-.benefit-onpage-heading,
-.benefit-onpage-item {
-  border-bottom: 1px solid color-mix(in srgb, var(--yunda-bark) 14%, transparent);
-}
-
-.benefit-onpage-item:last-child {
-  border-bottom: none;
-}
-
-.benefit-onpage-check {
-  background: var(--yunda-maple);
-}
-
-.benefit-hero-visual {
-  isolation: isolate;
-}
-
-.benefit-hero-arch {
-  border-radius: 999px 0 0 999px;
-  background: var(--benefit-sage);
-}
-
-.benefit-hero-photo {
-  min-height: 360px;
-  border-radius: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
-}
-
-.benefit-hero-pay-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 9.75rem;
-  min-height: 9.75rem;
-  padding: 1rem 0.75rem;
-  border-radius: 14px;
-  background: var(--benefit-sage);
-  border: none;
-  box-shadow: 0 6px 20px rgba(55, 40, 25, 0.1);
-  text-align: center;
-}
-
-.benefit-hero-pay-label {
-  font-family: var(--font-text);
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--yunda-bark);
-}
-
-.benefit-hero-pay-amount {
-  margin-top: 0.5rem;
-  font-family: var(--font-text);
-  font-weight: 700;
-  font-size: 1.625rem;
-  line-height: 1;
-  color: var(--yunda-maple);
+.cp-toc__link:hover .cp-toc__arrow {
+  transform: translateY(3px);
 }
 
 @media (min-width: 640px) {
-  .benefit-hero-pay-card {
-    width: 10.5rem;
-    min-height: 10.5rem;
-    padding: 1.125rem 0.875rem;
-    border-radius: 16px;
+  .cp-hero__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
   }
 
-  .benefit-hero-pay-label {
-    font-size: 0.8125rem;
-    line-height: 1.4;
+  .cp-hero__frame {
+    margin-right: 16px;
   }
 
-  .benefit-hero-pay-amount {
-    margin-top: 0.625rem;
-    font-size: 1.875rem;
+  .cp-hero__media {
+    aspect-ratio: 16 / 9;
   }
 }
 
-.benefit-hero-cta-primary {
-  background: var(--yunda-maple);
-  color: #fff;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cp-toc__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 0;
+    border-bottom: 1px solid var(--ipg-line-light);
+  }
+
+  .cp-toc__list > li {
+    border-top: 1px solid var(--ipg-line-light);
+    border-bottom: 0;
+  }
 }
 
-.benefit-hero-cta-secondary {
-  border-color: var(--yunda-maple);
-  background: #fff;
-  color: var(--yunda-maple);
+@media (min-width: 1024px) {
+  .cp-hero {
+    padding-block: 72px 96px;
+  }
+
+  .cp-hero__rings {
+    display: block;
+    top: -280px;
+    right: -200px;
+  }
+
+  .cp-hero__grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .cp-hero__title {
+    margin-top: 22px;
+  }
+
+  .cp-hero__lead {
+    margin-top: 24px;
+  }
+
+  .cp-hero__deck {
+    margin-top: 34px;
+    padding-top: 30px;
+  }
+
+  .cp-hero__amount {
+    font-size: 88px;
+  }
+
+  .cp-hero__actions {
+    margin-top: 32px;
+  }
+
+  .cp-hero__side {
+    gap: 44px;
+    padding-top: 8px;
+  }
+
+  .cp-hero__media {
+    aspect-ratio: 5 / 4;
+  }
+
+  .cp-toc__link {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 15px;
+  }
 }
 
-.benefit-overview-icon,
-.benefit-payment-icon,
-.benefit-package-icon,
-.benefit-timeline-icon {
-  display: block;
-  mix-blend-mode: darken;
+/* 窄一些的桌面宽度：英文 H1 收一号，免得排成四行把金额挤出首屏 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cp-hero__title:not(:lang(zh)) {
+    font-size: 52px;
+  }
 }
 
-.benefit-overview-card {
-  background: var(--benefit-cream-card);
-  border: 1px solid color-mix(in srgb, var(--benefit-timeline-gold) 28%, #ebe4d8);
-  box-shadow: none;
+/* 宽屏：金额和三条说明并排，中间一条竖线；预估说明和按钮在下面通栏 */
+@media (min-width: 1200px) {
+  .cp-hero__deck {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'pay features'
+      'caveat caveat'
+      'actions actions';
+    column-gap: 28px;
+  }
+
+  .cp-hero__pay {
+    grid-area: pay;
+  }
+
+  .cp-hero__caveat {
+    grid-area: caveat;
+    margin-top: 18px;
+  }
+
+  .cp-hero__actions {
+    grid-area: actions;
+  }
+
+  .cp-hero__features {
+    grid-area: features;
+    display: grid;
+    align-self: center;
+    gap: 12px;
+    margin-top: 0;
+    padding-left: 28px;
+    border-left: 1px solid var(--ipg-line-light);
+    font-size: 15px;
+  }
 }
 
-.benefit-payment-step {
-  background: var(--benefit-cream-card);
-  border: none;
-  box-shadow: none;
-}
-
-.benefit-payment-step-badge {
-  background: var(--benefit-payment-badge);
-  font-family: var(--font-text);
-  font-size: 0.8125rem;
-}
-
-.benefit-package-card {
-  background: var(--benefit-cream-card);
-  border: 1px solid color-mix(in srgb, var(--benefit-timeline-gold) 28%, #ebe4d8);
-  box-shadow: none;
-}
-
-.benefit-state-section {
-  background: #fff;
-}
-
-.benefit-faq-section {
-  background: #fff;
-}
-
-.benefit-faq-item {
-  background: var(--benefit-cream-card);
-  border: 1px solid color-mix(in srgb, var(--benefit-timeline-gold) 32%, #ebe4d8);
-  box-shadow: none;
-}
-
-.benefit-faq-trigger {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-}
-
-.benefit-faq-item {
+/* ---------- 01 概览：三个金额 ---------- */
+.cp-figures {
   overflow: hidden;
 }
 
-.benefit-faq-toggle {
-  width: 1.75rem;
-  font-family: var(--font-text);
-  font-size: 1.375rem;
-  font-weight: 300;
-  color: color-mix(in srgb, var(--yunda-bark) 72%, transparent);
-  text-align: center;
+.cp-figures__row {
+  display: grid;
 }
 
-.benefit-state-card {
-  background: var(--benefit-cream-card);
-  border: none;
-  box-shadow: none;
+.cp-figure {
+  padding: 28px 24px;
 }
 
-.benefit-type-state-amount {
+.cp-figure + .cp-figure {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.cp-figure__title {
   font-family: var(--font-text);
+  font-size: 13px;
   font-weight: 700;
-  font-size: 1.625rem;
-  line-height: 1;
-  color: var(--yunda-bark);
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
 }
 
-@media (min-width: 1024px) {
-  .benefit-type-state-amount {
-    font-size: 1.875rem;
-  }
+:lang(zh) .cp-figure__title {
+  font-size: 14px;
+  letter-spacing: 0.12em;
 }
 
-.benefit-state-badge {
-  background: var(--benefit-timeline-gold);
+.cp-figure__amount {
+  margin-top: 14px;
+  font-size: 54px;
 }
 
-.benefit-state-icon {
-  display: block;
-  mix-blend-mode: darken;
+.cp-figure__unit {
+  font-size: 0.42em;
+  letter-spacing: 0;
 }
 
-.benefit-cta-section {
-  background: #fff;
+.cp-figure__text {
+  margin-top: 14px;
 }
 
-.benefit-cta {
-  background: var(--benefit-cream-card);
-  border: none;
-  box-shadow: 0 10px 32px rgba(55, 40, 25, 0.07);
-}
-
-.benefit-cta-button {
-  background: var(--yunda-maple);
-  color: #fff;
-}
-
-.benefit-cta-photo-blur {
-  filter: blur(12px);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    rgba(0, 0, 0, 0.88) 18%,
-    rgba(0, 0, 0, 0.45) 34%,
-    transparent 52%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    rgba(0, 0, 0, 0.88) 18%,
-    rgba(0, 0, 0, 0.45) 34%,
-    transparent 52%,
-    transparent 100%
-  );
-}
-
-.benefit-cta-photo-fade {
-  background: linear-gradient(
-    to right,
-    var(--benefit-cream-card) 0%,
-    color-mix(in srgb, var(--benefit-cream-card) 94%, transparent) 12%,
-    color-mix(in srgb, var(--benefit-cream-card) 55%, transparent) 22%,
-    color-mix(in srgb, var(--benefit-cream-card) 12%, transparent) 36%,
-    transparent 48%,
-    transparent 100%
-  );
-}
-
-@media (max-width: 1023px) {
-  .benefit-cta-photo-blur {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.35) 55%,
-      rgba(0, 0, 0, 0.75) 78%,
-      #000 100%
-    );
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.75) 78%, #000 100%);
-  }
-
-  .benefit-cta-photo-fade {
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--benefit-cream-card) 18%, transparent) 58%,
-      color-mix(in srgb, var(--benefit-cream-card) 72%, transparent) 78%,
-      var(--benefit-cream-card) 100%
-    );
-  }
-}
-
-:deep(.benefit-amount) {
-  color: var(--yunda-maple);
+/* 预估说明是合规提示：紧跟数字，字号和颜色都不弱化 */
+.cp-figures__note {
+  padding: 18px 24px;
+  border-top: 1px solid var(--ipg-line-strong);
+  background: rgba(193, 124, 69, 0.09);
+  box-shadow: inset 3px 0 0 var(--ipg-maple);
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.6;
+  color: var(--ipg-bark);
+}
+
+/* 平板：每个金额一行，左边标题和数字，右边说明 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cp-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'title text'
+      'amount text';
+    column-gap: 32px;
+    padding: 30px 32px;
+  }
+
+  .cp-figure__title {
+    grid-area: title;
+  }
+
+  .cp-figure__amount {
+    grid-area: amount;
+  }
+
+  .cp-figure__text {
+    grid-area: text;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cp-figures__note {
+    padding: 18px 32px;
+  }
 }
 
 @media (min-width: 1024px) {
-  .benefit-section-inner {
-    padding-left: var(--benefit-px-lg);
-    padding-right: var(--benefit-px-lg);
+  .cp-figures__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .benefit-section-spacing {
-    padding-top: var(--benefit-hero-pt-lg);
-    padding-bottom: var(--benefit-hero-pb-lg);
+  .cp-figure {
+    padding: 40px 36px 38px;
   }
 
-  .benefit-section.benefit-section-after-hero {
-    padding-top: var(--benefit-gap-after-hero-lg);
+  .cp-figure + .cp-figure {
+    border-top: 0;
+    border-left: 1px solid var(--ipg-line);
   }
 
-  .benefit-section {
-    padding-top: var(--benefit-gap-lg);
+  .cp-figure__amount {
+    margin-top: 18px;
+    font-size: clamp(58px, 4.7vw, 68px);
   }
 
-  .benefit-section--last {
-    padding-bottom: var(--benefit-last-pb-lg);
+  .cp-figure__text {
+    margin-top: 18px;
   }
 
-  .benefit-type-h1 {
-    font-size: 3.125rem;
+  .cp-figures__note {
+    padding: 20px 36px;
+    font-size: 17px;
+  }
+}
+
+/* ---------- 左标题、右内容的两栏（02 补偿方案、05 付款时间表） ---------- */
+.cp-split {
+  display: grid;
+  gap: 36px;
+}
+
+.cp-split__intro {
+  margin-top: 18px;
+}
+
+/* 桌面端各版块右栏的起点都和 .ipg-head 的右栏对齐（5fr / 6fr，间距 64px） */
+@media (min-width: 1024px) {
+  .cp-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+    align-items: start;
   }
 
-  .benefit-type-hero-lead {
-    font-size: 1.125rem;
-    line-height: 1.75;
+  .cp-split__head {
+    position: sticky;
+    top: 140px;
   }
 
-  .benefit-section-title {
-    font-size: 2.25rem;
-    line-height: 1.15;
+  .cp-split__intro {
+    margin-top: 24px;
+  }
+}
+
+/* 窄一些的桌面宽度：英文 H2 全页收到 40px，左栏里的长标题不至于排到五行 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cp .ipg-h2:not(:lang(zh)) {
+    font-size: 40px;
+  }
+}
+
+/* ---------- 02 补偿方案：账单式清单 ---------- */
+.cp-ledger {
+  padding: 6px 22px;
+}
+
+.cp-ledger__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.cp-ledger__row + .cp-ledger__row {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.cp-ledger__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:lang(zh) .cp-ledger__title {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.cp-ledger__when {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(60, 36, 21, 0.74);
+}
+
+.cp-ledger__amount {
+  flex: none;
+  font-size: 27px;
+  text-align: right;
+}
+
+.cp-ledger__amount--text {
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ipg-accent);
+}
+
+:lang(zh) .cp-ledger__amount--text {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: normal;
+}
+
+.cp-addons {
+  margin-top: 36px;
+}
+
+.cp-addons__body {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .cp-ledger {
+    padding: 10px 36px;
   }
 
-  .benefit-type-intro,
-  .benefit-type-card-body,
-  .benefit-type-faq-answer {
-    font-size: 1.0625rem;
-    line-height: 1.75;
+  .cp-ledger__row {
+    gap: 32px;
+    padding: 22px 0;
   }
 
-  .benefit-type-card-title,
-  .benefit-type-subsection-title {
-    font-size: 1.5rem;
+  .cp-ledger__title {
+    font-size: 24px;
   }
 
-  .benefit-type-card-title--compact {
-    font-size: 1.0625rem;
+  :lang(zh) .cp-ledger__title {
+    font-size: 20px;
   }
 
-  .benefit-type-caption {
-    font-size: 0.875rem;
-    line-height: 1.6;
+  .cp-ledger__amount {
+    font-size: 32px;
   }
 
-  .benefit-type-onpage-heading {
-    font-size: 1.5rem;
-    line-height: 1.25;
+  .cp-ledger__amount--text {
+    font-size: 22px;
   }
 
-  .benefit-type-faq-question {
-    font-size: 1.0625rem;
+  :lang(zh) .cp-ledger__amount--text {
+    font-size: 19px;
   }
 
-  .benefit-payment-step-badge {
-    font-size: 0.875rem;
+  .cp-addons {
+    margin-top: 44px;
+  }
+}
+
+/* ---------- 03 影响补偿的因素：编号列表 ---------- */
+.cp-factors {
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-factor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 18px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.cp-factor__text {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  /* 第三列的宽度等于 .ipg-head 右栏的宽度，正文和上面的导语左边对齐 */
+  .cp-factor {
+    grid-template-columns: 96px minmax(0, 1fr) calc((100% - 64px) * 6 / 11);
+    align-items: start;
+    column-gap: 40px;
+    padding: 40px 0;
   }
 
-  .benefit-onpage-grid {
-    grid-template-columns: minmax(170px, 0.95fr) repeat(5, minmax(0, 1fr));
+  .cp-factor__num {
+    padding-top: 2px;
   }
 
-  .benefit-onpage-heading,
-  .benefit-onpage-item {
-    border-bottom: none;
-    border-right: 1px solid color-mix(in srgb, var(--yunda-bark) 14%, transparent);
+  .cp-factor__text {
+    grid-column: auto;
+  }
+}
+
+/* ---------- 04 付款时间线 ---------- */
+.cp-timeline__head {
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+
+/* 共用样式的整条竖线会一直画到最后一个节点下面，这里关掉，改成节点之间的连接线 */
+.cp-steps::before {
+  display: none;
+}
+
+.cp-step {
+  padding-bottom: 34px;
+}
+
+.cp-step:last-child {
+  padding-bottom: 0;
+}
+
+.cp-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 48px;
+  bottom: 8px;
+  left: 19.5px;
+  width: 1px;
+  background: rgba(227, 178, 135, 0.4);
+}
+
+.cp-step__title {
+  padding-top: 5px;
+}
+
+.cp-step__body {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cp-timeline__actions {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+@media (min-width: 1024px) {
+  .cp-timeline__head {
+    margin-bottom: 64px;
   }
 
-  .benefit-onpage-item:last-child {
-    border-right: none;
+  .cp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 56px;
   }
 
-  .benefit-onpage-heading {
-    align-content: center;
+  /* 每一步占两行（标题、正文），用 subgrid 让同一行三步的正文起点对齐；不支持 subgrid 的浏览器只是不对齐 */
+  .cp-steps > .cp-step {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-content: start;
+    padding: 66px 0 0;
   }
 
-  .benefit-hero-photo {
-    min-height: 500px;
+  .cp-steps > .cp-step:nth-child(n + 4) {
+    margin-top: 60px;
+  }
+
+  /* 连接线从本节点右侧画到同一行下一个节点左侧；每行最后一个不画 */
+  .cp-step:not(:last-child)::after {
+    top: 20px;
+    right: -40px;
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    height: 1px;
+  }
+
+  .cp-step:nth-child(3n)::after {
+    display: none;
+  }
+
+  .cp-step__title {
+    padding-top: 0;
+  }
+
+  .cp-step__body {
+    margin-top: 12px;
+  }
+
+  .cp-timeline__actions {
+    margin-top: 56px;
+    padding-top: 40px;
+  }
+}
+
+/* ---------- 05 付款时间表：带分隔线的条目 ---------- */
+.cp-schedule__note {
+  margin-top: 24px;
+}
+
+.cp-entries {
+  display: grid;
+  gap: 36px;
+}
+
+.cp-entry {
+  padding-top: 26px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-entry > .ipg-body {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .cp-entries {
+    gap: 48px;
+  }
+
+  .cp-entry {
+    padding-top: 32px;
+  }
+
+  .cp-entry > .ipg-body {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- 06 保险、托管与法律：2 × 2 细线网格 ---------- */
+.cp-protect {
+  display: grid;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cp-protect__item {
+  padding: 28px 0;
+}
+
+.cp-protect__item + .cp-protect__item {
+  border-top: 1px solid var(--ipg-line);
+}
+
+.cp-protect__item > .ipg-body {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  /* 竖线落在 .ipg-head 两栏间距的正中，右列文字和上面的导语左边对齐 */
+  .cp-protect {
+    grid-template-columns: calc((100% - 64px) * 5 / 11 + 32px) minmax(0, 1fr);
+  }
+
+  .cp-protect__item {
+    padding: 40px 32px 40px 0;
+  }
+
+  .cp-protect__item + .cp-protect__item {
+    border-top: 0;
+  }
+
+  .cp-protect__item:nth-child(even) {
+    padding: 40px 0 40px 32px;
+    border-left: 1px solid var(--ipg-line);
+  }
+
+  .cp-protect__item:nth-child(n + 3) {
+    border-top: 1px solid var(--ipg-line);
+  }
+
+  .cp-protect__item > .ipg-body {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- 07 常见问题 ---------- */
+.cp-faq__head {
+  margin-bottom: 32px;
+}
+
+@media (min-width: 1024px) {
+  .cp-faq__head {
+    margin-bottom: 48px;
+  }
+
+  /* 共用样式里中文问题一律 18px，桌面端放大到 20px */
+  :lang(zh) .cp .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* ---------- 延伸阅读（RelatedGuides）：只改底色 ---------- */
+.cp-related :deep(section) {
+  background: var(--ipg-paper);
+}
+
+/* ---------- 结尾申请 ---------- */
+.cp-cta__rings {
+  display: none;
+}
+
+.cp-cta__grid {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 44px;
+}
+
+.cp-cta__lead {
+  max-width: 32em;
+  margin-top: 18px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.cp-cta__actions {
+  margin-top: 30px;
+}
+
+.cp-cta__frame {
+  margin-right: 10px;
+}
+
+.cp-cta__media {
+  aspect-ratio: 1068 / 601;
+  overflow: hidden;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-bark);
+}
+
+.cp-cta__media :deep(img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .cp-cta__frame {
+    margin-right: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cp-cta__rings {
+    display: block;
+    bottom: -360px;
+    left: -240px;
+  }
+
+  .cp-cta__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 88px;
+  }
+
+  .cp-cta__lead {
+    margin-top: 22px;
+  }
+
+  .cp-cta__actions {
+    margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-toc__link,
+  .cp-toc__arrow {
+    transition: none;
+  }
+
+  .cp-toc__link:hover .cp-toc__arrow {
+    transform: none;
   }
 }
 </style>

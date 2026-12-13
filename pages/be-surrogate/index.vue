@@ -57,8 +57,8 @@ useHead(() => ({
     {
       name: 'description',
       content: tt(
-        'Start your private surrogate application with Yunda. Learn about compensation, eligibility, legal protection, insurance review, escrow, screening, and matching.',
-        '通过孕达开始私密代孕妈妈申请，了解补偿、资格、法律保护、保险审查、托管、筛查与匹配流程。',
+        'Start your private surrogate application with Yunda Surrogacy. Learn about compensation, eligibility, legal protection, insurance review, escrow and screening.',
+        '通过 Yunda Surrogacy 开始私密代孕妈妈申请，了解补偿、资格、法律保护、保险审查、托管、筛查与匹配流程。',
       ),
     },
     ...(shouldNoindexStepUrl.value
@@ -138,8 +138,8 @@ const v2AfterApplySteps = computed(() => [
 
 const v2FaqItems = computed(() => [
   {
-    q: tt('How much can I earn as a surrogate with Yunda?', '通过孕达成为代孕妈妈可以获得多少补偿？'),
-    a: tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.', '符合条件的代孕妈妈候选人可通过孕达获得 $50,000 基础补偿 + 预估 $11,000 福利支持，包括基础补偿和支持福利。具体金额取决于资格、协议条款、医疗事件、获批报销和项目要求。'),
+    q: tt('How much can I earn as a surrogate with Yunda Surrogacy?', '通过 Yunda Surrogacy 成为代孕妈妈可以获得多少补偿？'),
+    a: tt('Qualified surrogate candidates may receive a $50,000 base compensation amount plus an estimated $11,000 benefits/support package through Yunda Surrogacy. Exact amounts depend on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.', '符合条件的代孕妈妈候选人可通过 Yunda Surrogacy 获得 $50,000 基础补偿 + 预估 $11,000 福利支持，包括基础补偿和支持福利。具体金额取决于资格、协议条款、医疗事件、获批报销和项目要求。'),
   },
   {
     q: tt('Is submitting the application a commitment?', '提交申请是否代表已经承诺？'),
@@ -147,15 +147,15 @@ const v2FaqItems = computed(() => [
   },
   {
     q: tt('Why do you ask detailed health and pregnancy questions?', '为什么需要填写详细健康和怀孕问题？'),
-    a: tt('Detailed health and pregnancy questions help Yunda understand whether surrogacy may be medically appropriate to review further. Final eligibility still depends on OB records, clinic medical clearance, psychological screening, legal review, and program requirements.', '详细健康和怀孕问题帮助孕达初步判断是否值得进一步评估代孕适合度。最终资格仍取决于产科病历、诊所医学清关、心理筛查、法律审核和项目要求。'),
+    a: tt('Detailed health and pregnancy questions help Yunda Surrogacy understand whether surrogacy may be medically appropriate to review further. Final eligibility still depends on OB records, clinic medical clearance, psychological screening, legal review, and program requirements.', '详细健康和怀孕问题帮助 Yunda Surrogacy 初步判断是否值得进一步评估代孕适合度。最终资格仍取决于产科病历、诊所医学清关、心理筛查、法律审核和项目要求。'),
   },
   {
     q: tt('Who sees my application information?', '谁会看到我的申请信息？'),
-    a: tt('Your application information is reviewed privately by the Yunda team for eligibility review and next-step coordination. It is not sold or shared publicly. If you continue, information may be used only as needed for screening, matching, legal, insurance, or medical coordination.', '你的申请信息由孕达团队私密审阅，用于资格评估和后续协调，不会出售或公开分享。如果你继续推进，信息只会在筛查、匹配、法律、保险或医疗协调需要时使用。'),
+    a: tt('Your application information is reviewed privately by the Yunda Surrogacy team for eligibility review and next-step coordination. It is not sold or shared publicly. If you continue, information may be used only as needed for screening, matching, legal, insurance, or medical coordination.', '你的申请信息由 Yunda Surrogacy 团队私密审阅，用于资格评估和后续协调，不会出售或公开分享。如果你继续推进，信息只会在筛查、匹配、法律、保险或医疗协调需要时使用。'),
   },
   {
     q: tt('What happens after I apply?', '提交后会发生什么？'),
-    a: tt('After you apply, Yunda privately reviews your eligibility details and contacts you for follow-up. If you may qualify, the team explains compensation, records review, screening, legal coordination, insurance review, escrow payment protection, and matching before you make a commitment.', '提交后，孕达会私密审核你的资格信息并联系你跟进。如果你可能符合条件，团队会在你做出承诺前说明补偿、病历审核、筛查、法律协调、保险审查、托管付款保障和匹配流程。'),
+    a: tt('After you apply, Yunda Surrogacy privately reviews your eligibility details and contacts you for follow-up. If you may qualify, the team explains compensation, records review, screening, legal coordination, insurance review, escrow payment protection, and matching before you make a commitment.', '提交后，Yunda Surrogacy 会私密审核你的资格信息并联系你跟进。如果你可能符合条件，团队会在你做出承诺前说明补偿、病历审核、筛查、法律协调、保险审查、托管付款保障和匹配流程。'),
   },
 ])
 
@@ -177,8 +177,8 @@ const surrogateCoreServicePageSchemas = computed(() => buildCoreServicePageSchem
   service: {
     name: tt('Surrogate Program', '代孕妈妈项目'),
     description: tt(
-      'Yunda supports qualified surrogate candidates with private eligibility review, compensation education, medical screening coordination, legal coordination, insurance review, escrow payment protection, and matching.',
-      '孕达为符合条件的代孕妈妈候选人提供私密资格评估、补偿说明、医学筛查协调、法律协调、保险审查、托管付款保障和匹配支持。',
+      'Yunda Surrogacy supports qualified surrogate candidates with private eligibility review, compensation education, medical screening coordination, legal coordination, insurance review, escrow payment protection, and matching.',
+      'Yunda Surrogacy 为符合条件的代孕妈妈候选人提供私密资格评估、补偿说明、医学筛查协调、法律协调、保险审查、托管付款保障和匹配支持。',
     ),
     serviceType: tt('Surrogate application and support services', '代孕妈妈申请与支持服务'),
     areaServed: ['California', 'United States'],
@@ -610,6 +610,33 @@ function validateStep13(): true | string {
 // 最后一步：仅当同意勾选时 Submit 才可点击
 const isStep13Valid = computed(() => form.finalConsent)
 
+/**
+ * 换步后让申请卡从新一步的开头显示（2026-12-13）。首屏保持改版前的样子，申请卡仍是内部滚动的卡片：
+ * - 卡片内部滚动回到顶部，新一步从标题开始，而不是停在上一步滚到的位置；
+ * - 卡片顶部已经在页头下方、屏幕上半部分时，页面不动；卡片顶部被页头挡住或在屏幕下半部分以下时，把卡片顶部滚到页头下方。
+ * 只在用户点“下一步 / 上一步”之后执行：onMounted 恢复已保存的步骤时不执行（stepScrollReady 在 onMounted 的最后一行才设为 true）。
+ * flush: 'sync' 让判断发生在步骤改变的那一刻，滚动等 DOM 更新之后再做。不移动焦点，不碰路由和表单。
+ */
+let stepScrollReady = false
+watch(currentStep, () => {
+  if (!stepScrollReady)
+    return
+  nextTick(() => {
+    const card = document.getElementById('gc-application')
+    if (!card)
+      return
+    card.scrollTop = 0
+    const top = card.getBoundingClientRect().top
+    const margin = Number.parseFloat(window.getComputedStyle(card).scrollMarginTop) || 0
+    if (top >= margin - 24 && top <= window.innerHeight / 2)
+      return
+    card.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  })
+}, { flush: 'sync' })
+
 onMounted(async () => {
   const stored = loadFromStorage()
   if (stored?.form) {
@@ -654,6 +681,7 @@ onMounted(async () => {
 
   if (form.delivery_history.length === 0)
     form.delivery_history.push(emptyDelivery())
+  stepScrollReady = true
 })
 
 function goPrev() {
@@ -811,1146 +839,1960 @@ function focusApplication() {
 <template>
   <div class="min-h-screen bg-[var(--yunda-petal)]">
     <AppHeader />
-    <!-- 首屏内容撑开背景，申请区独立滚动，保留当前步骤与草稿。 -->
-    <section class="w-full overflow-x-hidden">
-      <div class="relative min-h-[min(82svh,780px)] w-full lg:min-h-[min(94svh,1080px)]">
-        <img
-          class="pointer-events-none absolute inset-0 block h-full max-w-none w-full object-cover object-center"
-          src="/images/pages/be-surrogate/hero.jpg"
-          :alt="t.landing.heroImageAlt"
-          width="1920"
-          height="1080"
-          decoding="async"
-          fetchpriority="high"
-        >
-        <div
-          class="relative min-h-0 min-w-0 w-full flex flex-col from-black/65 via-black/60 to-black/65 bg-gradient-to-b"
-        >
+    <main>
+      <!--
+        首屏（2026-12-13 按要求保持改版前的样子）：背景照片、斜体标题、两个金额、补偿条件折叠、补偿总览链接、四个入口、
+        内部滚动的申请卡和底部四个关键词，标记和类名与改版前相同（申请卡里 13 步的表单一字未改）。
+        只有两处看不见的改动：校验提示外面一层 aria-live；换步后申请卡从新一步的开头显示（见 script 里的 watch(currentStep)）。
+        首屏以下的各节放在 .ipg.gca 里，首屏不在里面，不受 ip-guide.css 的字体和颜色影响。
+      -->
+      <!-- 首屏内容撑开背景，申请区独立滚动，保留当前步骤与草稿。 -->
+      <section class="w-full overflow-x-hidden">
+        <div class="relative min-h-[min(82svh,780px)] w-full lg:min-h-[min(94svh,1080px)]">
+          <img
+            class="pointer-events-none absolute inset-0 block h-full max-w-none w-full object-cover object-center"
+            src="/images/pages/be-surrogate/hero.jpg"
+            :alt="t.landing.heroImageAlt"
+            width="1920"
+            height="1080"
+            decoding="async"
+            fetchpriority="high"
+          >
           <div
-            class="mx-auto max-w-[1600px] min-w-0 w-full grid grid-cols-1 items-start gap-8 px-4 pb-4 pt-22 sm:px-6 md:pt-26 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-10 lg:pt-18 xl:gap-14 xl:px-14 xl:pt-20"
+            class="relative min-h-0 min-w-0 w-full flex flex-col from-black/65 via-black/60 to-black/65 bg-gradient-to-b"
           >
             <div
-              class="order-1 max-w-xl min-w-0 w-full flex flex-col items-center self-center justify-self-center text-center space-y-4 lg:space-y-3"
-              style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45)"
-            >
-              <h1
-                id="be-surrogate-hero"
-                class="font-display text-[32px] text-white font-semibold italic leading-[1.1] sm:text-[40px] lg:text-[50px] xl:text-[3.2rem] xl:leading-tight"
-              >
-                {{ tt('Apply to Be a Surrogate With Clear Pay, Protection, and Support', '在清晰补偿、保障与支持下申请成为代孕妈妈') }}
-              </h1>
-              <div class="w-full text-left" style="font-family: var(--font-text)">
-                <p class="flex flex-wrap items-baseline justify-center gap-x-3 text-center text-white">
-                  <strong class="text-[48px] text-[var(--yunda-maple)] font-bold leading-tight lg:text-[64px] sm:text-[60px]">$50,000</strong>
-                  <span class="text-4.5 font-semibold">{{ t.landing.heroCompensationBaseDescription }}</span>
-                </p>
-                <p class="mt-1 flex flex-wrap items-baseline justify-center gap-x-3 text-center text-white">
-                  <strong class="text-[36px] text-[var(--yunda-maple)] font-bold leading-tight sm:text-[44px]">$11,000</strong>
-                  <span class="text-4 font-semibold">{{ t.landing.heroCompensationSupportDescription }}</span>
-                </p>
-                <details class="mx-auto mt-3 max-w-120 text-center text-base text-white font-normal leading-[1.75] md:text-[17px]">
-                  <summary class="cursor-pointer underline underline-offset-4">
-                    {{ tt('Compensation Eligibility & Conditions', '补偿资格与条件') }}
-                  </summary>
-                  <p class="mt-2">
-                    {{ t.landing.heroCompensationNote }}
-                  </p>
-                </details>
-                <NuxtLink
-                  :to="localePath('/surrogate-compensation')"
-                  class="mx-auto mt-2 block w-fit text-center text-3.5 text-white underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
-                >
-                  {{ tt('View Compensation & Benefits Overview', '查看补偿与福利总览') }}
-                </NuxtLink>
-              </div>
-              <ul class="grid w-full grid-cols-1 gap-x-5 gap-y-3 min-[380px]:grid-cols-2">
-                <li
-                  v-for="(point, index) in t.landing.heroSupportPoints"
-                  :key="point.label"
-                  class="flex items-center gap-3 border border-white/30 rounded-3 bg-white/15 px-4 py-3 text-left text-3.5 text-white font-semibold leading-snug backdrop-blur-sm sm:text-4"
-                >
-                  <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path :d="heroSupportIcons[index]" />
-                  </svg>
-                  <NuxtLink
-                    :to="localePath(point.to)"
-                    class="underline underline-offset-4 transition hover:text-[var(--yunda-maple)]"
-                  >
-                    {{ point.label }}
-                  </NuxtLink>
-                </li>
-              </ul>
-            </div>
-
-            <div
-              id="gc-application"
-              tabindex="-1"
-              :aria-label="t.pageTitle"
-              class="order-2 mb-2 max-h-[42rem] min-h-0 min-w-0 w-full scroll-mt-28 overflow-y-auto overscroll-y-contain border border-white/30 rounded-5 bg-[rgba(253,251,245,0.96)] shadow-[0_28px_64px_rgba(0,0,0,0.22)] backdrop-blur-md sm:mb-4 lg:mb-0 lg:max-h-[min(80svh,64rem)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              :class="currentStep === 1 ? 'p-4 sm:p-5 md:p-5 lg:p-4 xl:p-5' : 'p-6 sm:p-8 lg:p-10'"
+              class="mx-auto max-w-[1600px] min-w-0 w-full grid grid-cols-1 items-start gap-8 px-4 pb-4 pt-22 sm:px-6 md:pt-26 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-10 lg:pt-18 xl:gap-14 xl:px-14 xl:pt-20"
             >
               <div
-                class="flex items-center justify-between gap-4"
-                :class="currentStep === 1 ? 'mb-2 lg:mb-2' : 'mb-6'"
+                class="order-1 max-w-xl min-w-0 w-full flex flex-col items-center self-center justify-self-center text-center space-y-4 lg:space-y-3"
+                style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45)"
               >
-                <span class="text-[var(--yunda-bark)] text-5 font-medium">
-                  {{ t.stepIndicator(currentStep, TOTAL_STEPS) }}
-                </span>
-                <div class="max-w-80 flex flex-1 gap-2">
-                  <span
-                    v-for="s in TOTAL_STEPS"
-                    :key="s"
-                    class="h-2 flex-1 rounded-full"
-                    :class="currentStep >= s ? 'bg-[var(--yunda-bark)]' : 'bg-gray-200'"
-                  />
-                </div>
-              </div>
-
-              <div v-if="currentStep === 1" class="mb-3 rounded-3 bg-[rgba(234,232,208,0.32)] p-3 text-[var(--yunda-bark)]">
-                <p class="text-4 font-bold leading-snug">
-                  {{ tt('Start With a Private Eligibility Review', '从私密资格评估开始') }}
-                </p>
-                <p class="mt-1 text-3.5 leading-relaxed">
-                  {{ tt('This application helps us understand your health history, pregnancy experience, timeline, and preferences. There is no obligation to move forward.', '这份申请会帮助我们了解你的健康情况、怀孕经历、时间安排和偏好。提交申请不代表你必须继续。') }}
-                </p>
-                <p class="mt-2 text-3 text-[var(--yunda-bark)]/75">
-                  {{ tt('Your progress is saved automatically. You can return later if you need more time.', '进度会自动保存。如果需要更多时间，你可以稍后回来继续填写。') }}
-                </p>
-              </div>
-
-              <!-- Step 1: 一、基本信息（首屏紧凑排版，便于落在背景图区域内） -->
-              <div v-show="currentStep === 1" ref="step1Ref" class="scroll-mt-10 space-y-2 lg:space-y-2 sm:space-y-2">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold sm:text-[22px] lg:text-[24px] lg:leading-snug" style="font-family: var(--font-text)">
-                  {{ t.step1Title }}
-                </h2>
-                <p class="text-3.5 text-[var(--yunda-bark)]/80 leading-relaxed">
-                  {{ tt('First, tell us how to reach you and confirm a few basics. We use this information only to review your fit and guide the next step.', '首先，请告诉我们如何联系你，并确认几个基础信息。我们只会用这些信息评估你是否适合并指导下一步。') }}
-                </p>
-                <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 sm:gap-2 lg:gap-x-10 lg:gap-y-2">
-                  <div data-field="full_name">
-                    <FormInput v-model="form.general_info.full_name" compact :label="t.gcIntake.fullName" required />
-                  </div>
-                  <div data-field="email">
-                    <FormInput v-model="form.general_info.email" compact :label="t.gcIntake.email" type="email" required />
-                  </div>
-                  <div data-field="phone">
-                    <FormPhoneInput
-                      v-model="form.general_info.phone"
-                      v-model:country-code="form.general_info.country_code"
-                      :label="t.gcIntake.phone"
-                      required
-                      default-country="US"
-                    />
-                  </div>
-                  <div data-field="dob">
-                    <FormDatePicker v-model="form.general_info.dob" :label="t.gcIntake.dob" :placeholder="t.datePlaceholder" :locale="locale" :show-format-hint="false" required />
-                  </div>
-                  <div data-field="state_of_residence">
-                    <FormSelect
-                      v-model="form.general_info.state_of_residence"
-                      :label="t.gcIntake.stateOfResidence"
-                      :options="states"
-                      :placeholder="states.length ? t.form.selectStateProvince : t.form.noStatesAvailable"
-                      required
-                    />
-                  </div>
-                  <div data-field="place_of_birth">
-                    <FormInput v-model="form.general_info.place_of_birth" compact :label="t.gcIntake.placeOfBirth" />
-                  </div>
-                  <div data-field="home_address" class="lg:col-span-2">
-                    <FormInput v-model="form.general_info.home_address" compact :label="t.gcIntake.homeAddress" />
-                  </div>
-                  <div data-field="height_weight" class="lg:col-span-2">
-                    <label class="text-[var(--yunda-bark)] mb-2 block text-3.5 leading-5 sm:mb-3 sm:text-4 sm:leading-6">{{ t.gcIntake.heightWeight }} <span class="text-red-500">*</span></label>
-                    <div class="flex flex-wrap gap-4">
-                      <div class="flex items-center gap-2">
-                        <input v-model="form.general_info.height_feet" type="number" min="4" max="7" placeholder="5" class="h-15 w-20 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
-                        <span class="text-gray-600">{{ t.form.units.feet }}</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <input v-model="form.general_info.height_inches" type="number" min="0" max="11" placeholder="6" class="h-15 w-20 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
-                        <span class="text-gray-600">{{ t.form.units.inches }}</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <input v-model="form.general_info.weight" type="number" min="80" max="300" placeholder="140" class="h-15 w-24 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
-                        <span class="text-gray-600">{{ t.form.units.pounds }}</span>
-                      </div>
-                    </div>
-                    <p class="mt-1 text-xs text-gray-500 lg:mt-0.5">
-                      {{ t.form.bmiAutoCalculated }}: {{ computedBMI }}
-                    </p>
-                  </div>
-                  <div data-field="occupation_type">
-                    <p class="mb-1.5 lg:mb-1.5 sm:mb-2">
-                      {{ t.gcIntake.occupationSource }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex flex-wrap gap-3 lg:gap-2">
-                      <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="employed" :label="t.gcIntake.occupationEmployed" />
-                      <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="stay_at_home" :label="t.gcIntake.occupationStayAtHome" />
-                      <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="unemployed" :label="t.gcIntake.occupationUnemployed" />
-                    </div>
-                    <FormInput v-if="form.general_info.occupation_type === 'employed' || form.general_info.occupation_type === 'unemployed'" v-model="form.general_info.occupation_specify" compact class="mt-2" required />
-                  </div>
-                  <div data-field="marital_status">
-                    <p class="mb-1.5 lg:mb-1.5 sm:mb-2">
-                      {{ t.gcIntake.maritalStatus }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex flex-wrap gap-3 lg:gap-2">
-                      <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="married" :label="t.gcIntake.maritalMarried" />
-                      <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="single" :label="t.gcIntake.maritalSingle" />
-                      <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="cohabitating" :label="t.gcIntake.maritalCohabitating" />
-                      <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="divorced" :label="t.gcIntake.maritalDivorced" />
-                    </div>
-                    <FormInput v-if="form.general_info.marital_status === 'single'" v-model="form.general_info.single_partner_info" compact :label="t.gcIntake.singlePartnerInfo" class="mt-2" data-field="single_partner_info" />
-                  </div>
-                  <div data-field="us_citizen_or_resident">
-                    <p class="mb-2 lg:mb-1.5">
-                      {{ t.gcIntake.usCitizenOrResident }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-6 lg:gap-8">
-                      <FormRadio v-model="form.general_info.us_citizen_or_resident" name="us_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.general_info.us_citizen_or_resident" name="us_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="ethnicity" class="lg:col-span-2">
-                    <p class="mb-1.5 lg:mb-1 sm:mb-2">
-                      {{ t.gcIntake.ethnicity.label }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="grid grid-cols-1 gap-2 gap-x-4 lg:grid-cols-3 sm:grid-cols-2">
-                      <FormCheckbox v-model="form.general_info.ethnicity.asian" :label="t.gcIntake.ethnicity.options.asian" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.white" :label="t.gcIntake.ethnicity.options.white" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.black" :label="t.gcIntake.ethnicity.options.black" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.hispanic" :label="t.gcIntake.ethnicity.options.hispanic" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.middleEastern" :label="t.gcIntake.ethnicity.options.middleEastern" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.nativeAmerican" :label="t.gcIntake.ethnicity.options.nativeAmerican" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.pacificIslander" :label="t.gcIntake.ethnicity.options.pacificIslander" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.mixedRace" :label="t.gcIntake.ethnicity.options.mixedRace" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.preferNotToSay" :label="t.gcIntake.ethnicity.options.preferNotToSay" />
-                      <FormCheckbox v-model="form.general_info.ethnicity.other" :label="t.gcIntake.ethnicity.options.other" />
-                    </div>
-                    <FormInput v-if="form.general_info.ethnicity.other" v-model="form.general_info.ethnicity.otherText" compact :label="t.gcIntake.ethnicitySelfDescribe" class="mt-2" data-field="ethnicity_other" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 2: 二、怀孕与分娩史 -->
-              <div v-show="currentStep === 2" ref="step2Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step2Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <FormInput v-model="form.pregnancy_birth_history.total_children" :label="t.gcIntake.totalChildren" type="number" data-field="total_children" required />
-                  <FormInput v-model="form.pregnancy_birth_history.total_vaginal" :label="t.gcIntake.totalVaginal" type="number" />
-                  <FormInput v-model="form.pregnancy_birth_history.total_c_sections" :label="t.gcIntake.totalCSections" type="number" />
-                  <div data-field="miscarriages">
-                    <p class="mb-4">
-                      {{ t.gcIntake.miscarriages }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_birth_history.miscarriages" name="misc_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_birth_history.miscarriages" name="misc_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.pregnancy_birth_history.miscarriages === 'yes'" v-model="form.pregnancy_birth_history.miscarriages_detail" :label="t.gcIntake.miscarriagesDetail" class="mt-4" />
-                  </div>
-                  <div data-field="abortions">
-                    <p class="mb-4">
-                      {{ t.gcIntake.abortions }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_birth_history.abortions" name="abor_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_birth_history.abortions" name="abor_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.pregnancy_birth_history.abortions === 'yes'" v-model="form.pregnancy_birth_history.abortions_detail" :label="t.gcIntake.abortionsDetail" class="mt-4" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 3: 三、分娩记录 -->
-              <div v-show="currentStep === 3" ref="step3Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step3Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="been_surrogate_before">
-                    <p class="mb-4">
-                      {{ t.gcIntake.beenSurrogateBefore }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_birth_history.been_surrogate_before" name="been_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_birth_history.been_surrogate_before" name="been_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.pregnancy_birth_history.been_surrogate_before === 'yes'" v-model="form.pregnancy_birth_history.been_surrogate_when" :label="t.gcIntake.beenSurrogateWhen" class="mt-4" />
-                  </div>
-                </div>
-                <div class="mt-8 space-y-4" data-field="delivery_history">
-                  <div v-for="(d, idx) in form.delivery_history" :key="idx" :data-field="`delivery_${idx}`" class="rounded-3 bg-[rgba(234,232,208,0.15)] p-6">
-                    <div class="mb-4 flex justify-between">
-                      <span class="font-semibold">{{ t.gcIntake.babyNum(idx + 1) }}</span>
-                      <button type="button" class="text-4 text-[var(--yunda-bark)] hover:underline" @click="removeDelivery(idx)">
-                        {{ t.gcIntake.removeDelivery }}
-                      </button>
-                    </div>
-                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                      <FormDatePicker v-model="d.delivery_date" :label="t.gcIntake.deliveryDate" :placeholder="t.datePlaceholder" :locale="locale" />
-                      <FormInput v-model="d.gender" :label="t.gcIntake.gender" />
-                      <FormInput v-model="d.birth_weight" :label="t.gcIntake.birthWeight" />
-                      <FormInput v-model="d.number_of_weeks" :label="t.gcIntake.numberOfWeeks" />
-                      <FormInput v-model="d.delivery_type" :label="t.gcIntake.deliveryType" />
-                      <FormInput v-model="d.hospital" :label="t.gcIntake.deliveryHospital" />
-                    </div>
-                  </div>
-                  <button type="button" class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-bold shadow transition disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90" :disabled="form.delivery_history.length >= 10" @click="addDelivery">
-                    {{ t.gcIntake.addDelivery }}
-                  </button>
-                </div>
-              </div>
-
-              <!-- Step 4: 四、孕期相关病史 -->
-              <div v-show="currentStep === 4" ref="step4Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step4Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="anemia">
-                    <p class="mb-2">
-                      {{ t.gcIntake.anemia }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.anemia" name="anemia_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.anemia" name="anemia_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="severe_vomiting_3mo">
-                    <p class="mb-2">
-                      {{ t.gcIntake.severeVomiting3mo }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.severe_vomiting_3mo" name="sev_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.severe_vomiting_3mo" name="sev_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <FormInput v-model="form.pregnancy_medical.bp_during_pregnancy" :label="t.gcIntake.bpDuringPregnancy" data-field="bp_during_pregnancy" required />
-                  <div data-field="preeclampsia">
-                    <p class="mb-2">
-                      {{ t.gcIntake.preeclampsia }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.preeclampsia" name="pre_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.preeclampsia" name="pre_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="gestational_diabetes">
-                    <p class="mb-2">
-                      {{ t.gcIntake.gestationalDiabetes }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.gestational_diabetes" name="gd_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.gestational_diabetes" name="gd_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="hypertension_pregnancy">
-                    <p class="mb-2">
-                      {{ t.gcIntake.hypertensionPregnancy }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.hypertension_pregnancy" name="hyp_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.hypertension_pregnancy" name="hyp_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="blood_transfusion">
-                    <p class="mb-2">
-                      {{ t.gcIntake.bloodTransfusion }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.blood_transfusion" name="bt_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.blood_transfusion" name="bt_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="seizures">
-                    <p class="mb-2">
-                      {{ t.gcIntake.seizures }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.pregnancy_medical.seizures" name="seiz_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.pregnancy_medical.seizures" name="seiz_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 5: 五、医疗与健康史 -->
-              <div v-show="currentStep === 5" ref="step5Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step5Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="regular_menstrual_cycles">
-                    <p class="mb-2">
-                      {{ t.gcIntake.regularMenstrualCycles }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.regular_menstrual_cycles" name="men_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.medical_health.regular_menstrual_cycles" name="men_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="birth_control">
-                    <p class="mb-2">
-                      {{ t.gcIntake.birthControl }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.birth_control" name="bc_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.medical_health.birth_control" name="bc_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.medical_health.birth_control === 'yes'" v-model="form.medical_health.birth_control_type" :label="t.gcIntake.birthControlType" class="mt-4" data-field="birth_control_type" />
-                  </div>
-                  <div data-field="taking_medications">
-                    <p class="mb-2">
-                      {{ t.gcIntake.takingMedications }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.taking_medications" name="tm_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.medical_health.taking_medications" name="tm_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.medical_health.taking_medications === 'yes'" v-model="form.medical_health.medications_list" :label="t.gcIntake.medicationsList" class="mt-4" data-field="medications_list" />
-                  </div>
-                  <FormInput v-model="form.medical_health.last_pap_smear" :label="t.gcIntake.lastPapSmear" data-field="last_pap_smear" required />
-                  <div data-field="covid_vaccinated">
-                    <p class="mb-2">
-                      {{ t.gcIntake.covidVaccinated }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.covid_vaccinated" name="cov_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.medical_health.covid_vaccinated" name="cov_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="hep_b_vaccinated">
-                    <p class="mb-2">
-                      {{ t.gcIntake.hepBVaccinated }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.hep_b_vaccinated" name="hep_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.medical_health.hep_b_vaccinated" name="hep_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="varicella_vaccinated">
-                    <p class="mb-2">
-                      {{ t.gcIntake.varicellaVaccinated }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.varicella_vaccinated" name="var_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.medical_health.varicella_vaccinated" name="var_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="ongoing_medical_treatment">
-                    <p class="mb-2">
-                      {{ t.gcIntake.ongoingMedicalTreatment }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.ongoing_medical_treatment" name="omt_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.medical_health.ongoing_medical_treatment" name="omt_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="surgeries_past_2y">
-                    <p class="mb-2">
-                      {{ t.gcIntake.surgeriesPast2y }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.medical_health.surgeries_past_2y" name="sur_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.medical_health.surgeries_past_2y" name="sur_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.medical_health.surgeries_past_2y === 'yes'" v-model="form.medical_health.surgeries_specify" :label="t.gcIntake.surgeriesSpecify" class="mt-4" data-field="surgeries_specify" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 6: 六、心理健康史 -->
-              <div v-show="currentStep === 6" ref="step6Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step6Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="anxiety_depression">
-                    <p class="mb-2">
-                      {{ t.gcIntake.anxietyDepression }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.mental_health.anxiety_depression" name="anx_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.mental_health.anxiety_depression" name="anx_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="bipolar_schizo_personality">
-                    <p class="mb-2">
-                      {{ t.gcIntake.bipolarSchizoPersonality }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.mental_health.bipolar_schizo_personality" name="bip_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.mental_health.bipolar_schizo_personality" name="bip_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="adhd">
-                    <p class="mb-2">
-                      {{ t.gcIntake.adhd }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.mental_health.adhd" name="adhd_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.mental_health.adhd" name="adhd_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="meds_anxiety_depression">
-                    <p class="mb-2">
-                      {{ t.gcIntake.medsAnxietyDepression }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.mental_health.meds_anxiety_depression" name="meds_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.mental_health.meds_anxiety_depression" name="meds_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.mental_health.meds_anxiety_depression === 'yes'" v-model="form.mental_health.meds_specify" :label="t.gcIntake.medsSpecify" class="mt-4" data-field="meds_specify" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 7: 七、药物使用史 -->
-              <div v-show="currentStep === 7" ref="step7Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step7Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="drug_use_pregnancy">
-                    <p class="mb-2">
-                      {{ t.gcIntake.drugUsePregnancy }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.substance_use.drug_use_pregnancy" name="drug_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.substance_use.drug_use_pregnancy" name="drug_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <div v-if="form.substance_use.drug_use_pregnancy === 'yes'" class="mt-4 flex flex-wrap gap-4">
-                      <FormCheckbox v-model="form.substance_use.drug_marijuana" :label="t.gcIntake.drugMarijuana" />
-                      <FormCheckbox v-model="form.substance_use.drug_fentanyl" :label="t.gcIntake.drugFentanyl" />
-                      <FormCheckbox v-model="form.substance_use.drug_methamphetamine" :label="t.gcIntake.drugMethamphetamine" />
-                      <FormCheckbox v-model="form.substance_use.drug_mdma" :label="t.gcIntake.drugMDMA" />
-                      <FormInput v-model="form.substance_use.drug_other" :label="t.gcIntake.drugOther" />
-                    </div>
-                  </div>
-                  <div data-field="marijuana_current">
-                    <p class="mb-2">
-                      {{ t.gcIntake.marijuanaCurrent }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.substance_use.marijuana_current" name="marj_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.substance_use.marijuana_current" name="marj_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.substance_use.marijuana_current === 'yes'" v-model="form.substance_use.marijuana_last_use" :label="t.gcIntake.marijuanaLastUse" class="mt-4" data-field="marijuana_last_use" />
-                  </div>
-                  <div data-field="smoked_vaped_pregnancy">
-                    <p class="mb-2">
-                      {{ t.gcIntake.smokedVapedPregnancy }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.substance_use.smoked_vaped_pregnancy" name="smoke_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.substance_use.smoked_vaped_pregnancy" name="smoke_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="alcohol">
-                    <p class="mb-2">
-                      {{ t.gcIntake.alcohol }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.substance_use.alcohol" name="alc_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.substance_use.alcohol" name="alc_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.substance_use.alcohol === 'yes'" v-model="form.substance_use.alcohol_frequency" :label="t.gcIntake.alcoholFrequency" class="mt-4" data-field="alcohol_frequency" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 8: 八、传染病史 -->
-              <div v-show="currentStep === 8" ref="step8Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step8Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="syphilis">
-                    <p class="mb-2">
-                      {{ t.gcIntake.syphilis }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.infectious_disease.syphilis" name="syp_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.infectious_disease.syphilis" name="syp_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="hepatitis_b_c">
-                    <p class="mb-2">
-                      {{ t.gcIntake.hepatitisBC }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.infectious_disease.hepatitis_b_c" name="hepbc_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.infectious_disease.hepatitis_b_c" name="hepbc_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="genital_herpes">
-                    <p class="mb-2">
-                      {{ t.gcIntake.genitalHerpes }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.infectious_disease.genital_herpes" name="herp_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.infectious_disease.genital_herpes" name="herp_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="hiv">
-                    <p class="mb-2">
-                      {{ t.gcIntake.hiv }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.infectious_disease.hiv" name="hiv_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.infectious_disease.hiv" name="hiv_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 9: 九、其他医疗状况 -->
-              <div v-show="currentStep === 9" ref="step9Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step9Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="asthma">
-                    <p class="mb-2">
-                      {{ t.gcIntake.asthma }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.other_medical.asthma" name="ast_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.other_medical.asthma" name="ast_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                    <FormInput v-if="form.other_medical.asthma === 'yes'" v-model="form.other_medical.asthma_inhaler_per_week" :label="t.gcIntake.asthmaInhaler" class="mt-4" data-field="asthma_inhaler_per_week" />
-                  </div>
-                  <div data-field="heart_conditions">
-                    <p class="mb-2">
-                      {{ t.gcIntake.heartConditions }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.other_medical.heart_conditions" name="heart_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.other_medical.heart_conditions" name="heart_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="cancer_history">
-                    <p class="mb-2">
-                      {{ t.gcIntake.cancerHistory }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.other_medical.cancer_history" name="can_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.other_medical.cancer_history" name="can_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="scoliosis">
-                    <p class="mb-2">
-                      {{ t.gcIntake.scoliosis }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.other_medical.scoliosis" name="sco_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.other_medical.scoliosis" name="sco_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="endometrial_ablation">
-                    <p class="mb-2">
-                      {{ t.gcIntake.endometrialAblation }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.other_medical.endometrial_ablation" name="endo_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.other_medical.endometrial_ablation" name="endo_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 10: 十、偏好与匹配考量 -->
-              <div v-show="currentStep === 10" ref="step10Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step10Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <FormInput v-model="form.preferences.availability" :label="t.gcIntake.availability" data-field="availability" required />
-                  <FormInput v-model="form.preferences.health_insurance" :label="t.gcIntake.healthInsurance" data-field="health_insurance" required />
-                  <div data-field="open_twins">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openTwins }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_twins" name="twins_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_twins" name="twins_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_fetal_reduction">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openFetalReduction }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_fetal_reduction" name="red_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_fetal_reduction" name="red_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_termination">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openTermination }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_termination" name="term_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_termination" name="term_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_amniocentesis_cvs">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openAmniocentesisCVS }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_amniocentesis_cvs" name="cvs_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_amniocentesis_cvs" name="cvs_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_same_sex_single_ip">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openSameSexSingleIP }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_same_sex_single_ip" name="ss_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_same_sex_single_ip" name="ss_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="willing_pump_breast_milk">
-                    <p class="mb-2">
-                      {{ t.gcIntake.willingPumpBreastMilk }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.willing_pump_breast_milk" name="pump_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.willing_pump_breast_milk" name="pump_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_ip_hiv">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openIPHIV }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_ip_hiv" name="iphiv_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_ip_hiv" name="iphiv_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                  <div data-field="open_ip_hepatitis_b">
-                    <p class="mb-2">
-                      {{ t.gcIntake.openIPHepatitisB }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.preferences.open_ip_hepatitis_b" name="iphep_v2" value="yes" :label="t.form.yes" />
-                      <FormRadio v-model="form.preferences.open_ip_hepatitis_b" name="iphep_v2" value="no" :label="t.form.no" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 11: 十一、法律与行政 -->
-              <div v-show="currentStep === 11" ref="step11Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step11Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <div data-field="pending_legal">
-                    <p class="mb-2">
-                      {{ t.gcIntake.pendingLegal }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.legal_admin.pending_legal" name="legal_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.legal_admin.pending_legal" name="legal_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="criminal_record">
-                    <p class="mb-2">
-                      {{ t.gcIntake.criminalRecord }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.legal_admin.criminal_record" name="crim_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.legal_admin.criminal_record" name="crim_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <div data-field="government_assistance">
-                    <p class="mb-2">
-                      {{ t.gcIntake.governmentAssistance }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex gap-8">
-                      <FormRadio v-model="form.legal_admin.government_assistance" name="gov_v2" value="no" :label="t.form.no" />
-                      <FormRadio v-model="form.legal_admin.government_assistance" name="gov_v2" value="yes" :label="t.form.yes" />
-                    </div>
-                  </div>
-                  <FormInput v-model="form.legal_admin.emergency_contact" :label="t.gcIntake.emergencyContact" class="lg:col-span-2" data-field="emergency_contact" required />
-                </div>
-              </div>
-
-              <!-- Step 12: 十二、备注 -->
-              <div v-show="currentStep === 12" ref="step12Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step12Title }}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
-                  <FormInput v-model="form.notes.referred_by" :label="t.gcIntake.referredBy" data-field="referred_by" required />
-                  <div data-field="medical_records_source">
-                    <p class="mb-2">
-                      {{ t.gcIntake.medicalRecordsSource }} <span class="text-red-500">*</span>
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                      <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="patient_portal" :label="t.gcIntake.medicalRecordsPatientPortal" />
-                      <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="clinic" :label="t.gcIntake.medicalRecordsClinic" />
-                      <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="other" :label="t.gcIntake.medicalRecordsOther" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 13: 上传照片与同意 -->
-              <div v-show="currentStep === 13" ref="step13Ref" class="scroll-mt-24 space-y-6">
-                <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
-                  {{ t.step13Title }}
-                </h2>
-                <div data-field="uploadPhotos" class="space-y-4">
-                  <p class="rounded-3 bg-[rgba(234,232,208,0.28)] p-4 text-4 text-[var(--yunda-bark)] leading-relaxed">
-                    {{ tt('Photos help our team prepare a complete profile if you move forward after eligibility review. They are reviewed privately by Yunda and are not sold or shared publicly.', '照片会帮助我们在你通过资格评估并决定继续后准备完整资料。照片由孕达团队私密审核，不会出售或公开分享。') }}
-                  </p>
-                  <p class="font-medium">
-                    {{ t.form.uploadPhotos }} <span class="text-red-500">*</span> ({{ t.form.uploadPhotosMinTip }})
-                  </p>
-                  <div v-if="form.uploadPhotos.length" class="flex flex-wrap gap-4">
-                    <div v-for="(photo, idx) in form.uploadPhotos" :key="idx" class="group relative">
-                      <img :src="photo" :alt="`${t.form.uploadPhotos} ${idx + 1}`" class="h-24 w-24 border rounded-2 object-cover">
-                      <button type="button" class="absolute right-1 top-1 h-6 w-6 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-red-500" @click.stop="removePhoto(idx)">
-                        <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    class="flex flex-col cursor-pointer items-center justify-center border-2 rounded-4 border-dashed py-10 transition"
-                    :class="form.uploadPhotos.length >= MAX_UPLOAD_PHOTOS || uploadingPhotos ? 'border-gray-300 cursor-not-allowed bg-gray-50' : 'border-[var(--yunda-bark)] hover:bg-[rgba(234,232,208,0.25)]'"
-                    @dragover.prevent
-                    @drop.prevent="handleDrop"
-                    @click="form.uploadPhotos.length < MAX_UPLOAD_PHOTOS && !uploadingPhotos && fileInputRef?.click()"
-                  >
-                    <span v-if="form.uploadPhotos.length >= MAX_UPLOAD_PHOTOS" class="text-gray-500">{{ t.form.uploadPhotosMaxTip }}</span>
-                    <span v-else-if="uploadingPhotos" class="text-gray-500">{{ t.form.uploadPhotosUploading }}</span>
-                    <template v-else>
-                      <span class="mb-2 block text-6 text-[var(--yunda-bark)]">+</span>
-                      <span class="text-5 text-gray-600">{{ t.form.uploadPhotosTip }}</span>
-                    </template>
-                    <input ref="fileInputRef" type="file" multiple accept="image/*" class="hidden" @change="onPhotoChange">
-                  </div>
-                </div>
-                <p class="text-4 text-[var(--yunda-bark)] leading-relaxed">
-                  {{ tt('Before submitting, please confirm that we may review your information and contact you about your application. This is a request for review, not a contract or commitment.', '提交前，请确认我们可以审核你的信息并就申请与你联系。这是资格评估申请，不是合同或承诺。') }}
-                </p>
-                <div data-field="finalConsent" class="rounded-3 bg-[rgba(234,232,208,0.2)] p-6">
-                  <FormCheckbox
-                    v-model="form.finalConsent"
-                    :label="t.form.finalConsent.text"
-                  />
-                  <p class="mt-2 text-13px italic">
-                    {{ t.form.finalConsent.disclaimer }}
-                  </p>
-                </div>
-              </div>
-
-              <div v-if="validationError" class="mt-4 rounded-3 bg-red-50 px-4 py-3 text-sm text-red-600 sm:mt-6 sm:text-base">
-                {{ validationError }}
-              </div>
-
-              <div class="flex flex-wrap gap-3 sm:gap-4" :class="currentStep === 1 ? 'mt-4 sm:mt-5 lg:mt-4' : 'mt-10 sm:mt-12'">
-                <button
-                  v-if="currentStep > 1"
-                  type="button"
-                  class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] transition hover:opacity-90"
-                  @click="goPrev"
+                <h1
+                  id="be-surrogate-hero"
+                  class="font-display text-[32px] text-white font-semibold italic leading-[1.1] sm:text-[40px] lg:text-[50px] xl:text-[3.2rem] xl:leading-tight"
                 >
-                  {{ t.btnPrev }}
-                </button>
-                <template v-if="currentStep < TOTAL_STEPS">
-                  <button
-                    type="button"
-                    class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-semibold transition disabled:opacity-50 hover:opacity-90"
-                    :disabled="isSubmitting"
-                    @click="goNext"
+                  {{ tt('Apply to Be a Surrogate With Clear Pay, Protection, and Support', '在清晰补偿、保障与支持下申请成为代孕妈妈') }}
+                </h1>
+                <div class="w-full text-left" style="font-family: var(--font-text)">
+                  <p class="flex flex-wrap items-baseline justify-center gap-x-3 text-center text-white">
+                    <strong class="text-[48px] text-[var(--yunda-maple)] font-bold leading-tight lg:text-[64px] sm:text-[60px]">$50,000</strong>
+                    <span class="text-4.5 font-semibold">{{ t.landing.heroCompensationBaseDescription }}</span>
+                  </p>
+                  <p class="mt-1 flex flex-wrap items-baseline justify-center gap-x-3 text-center text-white">
+                    <strong class="text-[36px] text-[var(--yunda-maple)] font-bold leading-tight sm:text-[44px]">$11,000</strong>
+                    <span class="text-4 font-semibold">{{ t.landing.heroCompensationSupportDescription }}</span>
+                  </p>
+                  <details class="mx-auto mt-3 max-w-120 text-center text-base text-white font-normal leading-[1.75] md:text-[17px]">
+                    <summary class="cursor-pointer underline underline-offset-4">
+                      {{ tt('Compensation Eligibility & Conditions', '补偿资格与条件') }}
+                    </summary>
+                    <p class="mt-2">
+                      {{ t.landing.heroCompensationNote }}
+                    </p>
+                  </details>
+                  <NuxtLink
+                    :to="localePath('/surrogate-compensation')"
+                    class="mx-auto mt-2 block w-fit text-center text-3.5 text-white underline underline-offset-4 transition-colors hover:text-[var(--yunda-maple)]"
                   >
-                    {{ t.btnNext }}
-                  </button>
-                </template>
-                <template v-else>
-                  <button
-                    type="button"
-                    class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-semibold transition disabled:opacity-50 hover:opacity-90"
-                    :disabled="!isStep13Valid || isSubmitting || uploadingPhotos"
-                    :class="{ 'opacity-50 cursor-not-allowed': !isStep13Valid }"
-                    @click="submitFinal"
+                    {{ tt('View Compensation & Benefits Overview', '查看补偿与福利总览') }}
+                  </NuxtLink>
+                </div>
+                <ul class="grid w-full grid-cols-1 gap-x-5 gap-y-3 min-[380px]:grid-cols-2">
+                  <li
+                    v-for="(point, index) in t.landing.heroSupportPoints"
+                    :key="point.label"
+                    class="flex items-center gap-3 border border-white/30 rounded-3 bg-white/15 px-4 py-3 text-left text-3.5 text-white font-semibold leading-snug backdrop-blur-sm sm:text-4"
                   >
-                    {{ t.btnSubmit }}
+                    <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path :d="heroSupportIcons[index]" />
+                    </svg>
+                    <NuxtLink
+                      :to="localePath(point.to)"
+                      class="underline underline-offset-4 transition hover:text-[var(--yunda-maple)]"
+                    >
+                      {{ point.label }}
+                    </NuxtLink>
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                id="gc-application"
+                tabindex="-1"
+                :aria-label="t.pageTitle"
+                class="order-2 mb-2 max-h-[42rem] min-h-0 min-w-0 w-full scroll-mt-28 overflow-y-auto overscroll-y-contain border border-white/30 rounded-5 bg-[rgba(253,251,245,0.96)] shadow-[0_28px_64px_rgba(0,0,0,0.22)] backdrop-blur-md sm:mb-4 lg:mb-0 lg:max-h-[min(80svh,64rem)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                :class="currentStep === 1 ? 'p-4 sm:p-5 md:p-5 lg:p-4 xl:p-5' : 'p-6 sm:p-8 lg:p-10'"
+              >
+                <div
+                  class="flex items-center justify-between gap-4"
+                  :class="currentStep === 1 ? 'mb-2 lg:mb-2' : 'mb-6'"
+                >
+                  <span class="text-[var(--yunda-bark)] text-5 font-medium">
+                    {{ t.stepIndicator(currentStep, TOTAL_STEPS) }}
+                  </span>
+                  <div class="max-w-80 flex flex-1 gap-2">
+                    <span
+                      v-for="s in TOTAL_STEPS"
+                      :key="s"
+                      class="h-2 flex-1 rounded-full"
+                      :class="currentStep >= s ? 'bg-[var(--yunda-bark)]' : 'bg-gray-200'"
+                    />
+                  </div>
+                </div>
+
+                <div v-if="currentStep === 1" class="mb-3 rounded-3 bg-[rgba(234,232,208,0.32)] p-3 text-[var(--yunda-bark)]">
+                  <p class="text-4 font-bold leading-snug">
+                    {{ tt('Start With a Private Eligibility Review', '从私密资格评估开始') }}
+                  </p>
+                  <p class="mt-1 text-3.5 leading-relaxed">
+                    {{ tt('This application helps us understand your health history, pregnancy experience, timeline, and preferences. There is no obligation to move forward.', '这份申请会帮助我们了解你的健康情况、怀孕经历、时间安排和偏好。提交申请不代表你必须继续。') }}
+                  </p>
+                  <p class="mt-2 text-3 text-[var(--yunda-bark)]/75">
+                    {{ tt('Your progress is saved automatically. You can return later if you need more time.', '进度会自动保存。如果需要更多时间，你可以稍后回来继续填写。') }}
+                  </p>
+                </div>
+
+                <!-- Step 1: 一、基本信息（首屏紧凑排版，便于落在背景图区域内） -->
+                <div v-show="currentStep === 1" ref="step1Ref" class="scroll-mt-10 space-y-2 lg:space-y-2 sm:space-y-2">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold sm:text-[22px] lg:text-[24px] lg:leading-snug" style="font-family: var(--font-text)">
+                    {{ t.step1Title }}
+                  </h2>
+                  <p class="text-3.5 text-[var(--yunda-bark)]/80 leading-relaxed">
+                    {{ tt('First, tell us how to reach you and confirm a few basics. We use this information only to review your fit and guide the next step.', '首先，请告诉我们如何联系你，并确认几个基础信息。我们只会用这些信息评估你是否适合并指导下一步。') }}
+                  </p>
+                  <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 sm:gap-2 lg:gap-x-10 lg:gap-y-2">
+                    <div data-field="full_name">
+                      <FormInput v-model="form.general_info.full_name" compact :label="t.gcIntake.fullName" required />
+                    </div>
+                    <div data-field="email">
+                      <FormInput v-model="form.general_info.email" compact :label="t.gcIntake.email" type="email" required />
+                    </div>
+                    <div data-field="phone">
+                      <FormPhoneInput
+                        v-model="form.general_info.phone"
+                        v-model:country-code="form.general_info.country_code"
+                        :label="t.gcIntake.phone"
+                        required
+                        default-country="US"
+                      />
+                    </div>
+                    <div data-field="dob">
+                      <FormDatePicker v-model="form.general_info.dob" :label="t.gcIntake.dob" :placeholder="t.datePlaceholder" :locale="locale" :show-format-hint="false" required />
+                    </div>
+                    <div data-field="state_of_residence">
+                      <FormSelect
+                        v-model="form.general_info.state_of_residence"
+                        :label="t.gcIntake.stateOfResidence"
+                        :options="states"
+                        :placeholder="states.length ? t.form.selectStateProvince : t.form.noStatesAvailable"
+                        required
+                      />
+                    </div>
+                    <div data-field="place_of_birth">
+                      <FormInput v-model="form.general_info.place_of_birth" compact :label="t.gcIntake.placeOfBirth" />
+                    </div>
+                    <div data-field="home_address" class="lg:col-span-2">
+                      <FormInput v-model="form.general_info.home_address" compact :label="t.gcIntake.homeAddress" />
+                    </div>
+                    <div data-field="height_weight" class="lg:col-span-2">
+                      <label class="text-[var(--yunda-bark)] mb-2 block text-3.5 leading-5 sm:mb-3 sm:text-4 sm:leading-6">{{ t.gcIntake.heightWeight }} <span class="text-red-500">*</span></label>
+                      <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2">
+                          <input v-model="form.general_info.height_feet" type="number" min="4" max="7" placeholder="5" class="h-15 w-20 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
+                          <span class="text-gray-600">{{ t.form.units.feet }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <input v-model="form.general_info.height_inches" type="number" min="0" max="11" placeholder="6" class="h-15 w-20 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
+                          <span class="text-gray-600">{{ t.form.units.inches }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <input v-model="form.general_info.weight" type="number" min="80" max="300" placeholder="140" class="h-15 w-24 rounded-2.5 border-none bg-[rgba(234.35,232.57,208.37,0.20)] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1),inset_0_-2px_4px_rgba(255,255,255,0.6)] outline-none placeholder:text-black/60 focus:ring-2 focus:ring-[var(--yunda-bark)]">
+                          <span class="text-gray-600">{{ t.form.units.pounds }}</span>
+                        </div>
+                      </div>
+                      <p class="mt-1 text-xs text-gray-500 lg:mt-0.5">
+                        {{ t.form.bmiAutoCalculated }}: {{ computedBMI }}
+                      </p>
+                    </div>
+                    <div data-field="occupation_type">
+                      <p class="mb-1.5 lg:mb-1.5 sm:mb-2">
+                        {{ t.gcIntake.occupationSource }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex flex-wrap gap-3 lg:gap-2">
+                        <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="employed" :label="t.gcIntake.occupationEmployed" />
+                        <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="stay_at_home" :label="t.gcIntake.occupationStayAtHome" />
+                        <FormRadio v-model="form.general_info.occupation_type" name="occ_v2" value="unemployed" :label="t.gcIntake.occupationUnemployed" />
+                      </div>
+                      <FormInput v-if="form.general_info.occupation_type === 'employed' || form.general_info.occupation_type === 'unemployed'" v-model="form.general_info.occupation_specify" compact class="mt-2" required />
+                    </div>
+                    <div data-field="marital_status">
+                      <p class="mb-1.5 lg:mb-1.5 sm:mb-2">
+                        {{ t.gcIntake.maritalStatus }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex flex-wrap gap-3 lg:gap-2">
+                        <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="married" :label="t.gcIntake.maritalMarried" />
+                        <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="single" :label="t.gcIntake.maritalSingle" />
+                        <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="cohabitating" :label="t.gcIntake.maritalCohabitating" />
+                        <FormRadio v-model="form.general_info.marital_status" name="mar_v2" value="divorced" :label="t.gcIntake.maritalDivorced" />
+                      </div>
+                      <FormInput v-if="form.general_info.marital_status === 'single'" v-model="form.general_info.single_partner_info" compact :label="t.gcIntake.singlePartnerInfo" class="mt-2" data-field="single_partner_info" />
+                    </div>
+                    <div data-field="us_citizen_or_resident">
+                      <p class="mb-2 lg:mb-1.5">
+                        {{ t.gcIntake.usCitizenOrResident }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-6 lg:gap-8">
+                        <FormRadio v-model="form.general_info.us_citizen_or_resident" name="us_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.general_info.us_citizen_or_resident" name="us_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="ethnicity" class="lg:col-span-2">
+                      <p class="mb-1.5 lg:mb-1 sm:mb-2">
+                        {{ t.gcIntake.ethnicity.label }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="grid grid-cols-1 gap-2 gap-x-4 lg:grid-cols-3 sm:grid-cols-2">
+                        <FormCheckbox v-model="form.general_info.ethnicity.asian" :label="t.gcIntake.ethnicity.options.asian" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.white" :label="t.gcIntake.ethnicity.options.white" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.black" :label="t.gcIntake.ethnicity.options.black" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.hispanic" :label="t.gcIntake.ethnicity.options.hispanic" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.middleEastern" :label="t.gcIntake.ethnicity.options.middleEastern" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.nativeAmerican" :label="t.gcIntake.ethnicity.options.nativeAmerican" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.pacificIslander" :label="t.gcIntake.ethnicity.options.pacificIslander" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.mixedRace" :label="t.gcIntake.ethnicity.options.mixedRace" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.preferNotToSay" :label="t.gcIntake.ethnicity.options.preferNotToSay" />
+                        <FormCheckbox v-model="form.general_info.ethnicity.other" :label="t.gcIntake.ethnicity.options.other" />
+                      </div>
+                      <FormInput v-if="form.general_info.ethnicity.other" v-model="form.general_info.ethnicity.otherText" compact :label="t.gcIntake.ethnicitySelfDescribe" class="mt-2" data-field="ethnicity_other" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: 二、怀孕与分娩史 -->
+                <div v-show="currentStep === 2" ref="step2Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step2Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <FormInput v-model="form.pregnancy_birth_history.total_children" :label="t.gcIntake.totalChildren" type="number" data-field="total_children" required />
+                    <FormInput v-model="form.pregnancy_birth_history.total_vaginal" :label="t.gcIntake.totalVaginal" type="number" />
+                    <FormInput v-model="form.pregnancy_birth_history.total_c_sections" :label="t.gcIntake.totalCSections" type="number" />
+                    <div data-field="miscarriages">
+                      <p class="mb-4">
+                        {{ t.gcIntake.miscarriages }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_birth_history.miscarriages" name="misc_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_birth_history.miscarriages" name="misc_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.pregnancy_birth_history.miscarriages === 'yes'" v-model="form.pregnancy_birth_history.miscarriages_detail" :label="t.gcIntake.miscarriagesDetail" class="mt-4" />
+                    </div>
+                    <div data-field="abortions">
+                      <p class="mb-4">
+                        {{ t.gcIntake.abortions }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_birth_history.abortions" name="abor_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_birth_history.abortions" name="abor_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.pregnancy_birth_history.abortions === 'yes'" v-model="form.pregnancy_birth_history.abortions_detail" :label="t.gcIntake.abortionsDetail" class="mt-4" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: 三、分娩记录 -->
+                <div v-show="currentStep === 3" ref="step3Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step3Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="been_surrogate_before">
+                      <p class="mb-4">
+                        {{ t.gcIntake.beenSurrogateBefore }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_birth_history.been_surrogate_before" name="been_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_birth_history.been_surrogate_before" name="been_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.pregnancy_birth_history.been_surrogate_before === 'yes'" v-model="form.pregnancy_birth_history.been_surrogate_when" :label="t.gcIntake.beenSurrogateWhen" class="mt-4" />
+                    </div>
+                  </div>
+                  <div class="mt-8 space-y-4" data-field="delivery_history">
+                    <div v-for="(d, idx) in form.delivery_history" :key="idx" :data-field="`delivery_${idx}`" class="rounded-3 bg-[rgba(234,232,208,0.15)] p-6">
+                      <div class="mb-4 flex justify-between">
+                        <span class="font-semibold">{{ t.gcIntake.babyNum(idx + 1) }}</span>
+                        <button type="button" class="text-4 text-[var(--yunda-bark)] hover:underline" @click="removeDelivery(idx)">
+                          {{ t.gcIntake.removeDelivery }}
+                        </button>
+                      </div>
+                      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <FormDatePicker v-model="d.delivery_date" :label="t.gcIntake.deliveryDate" :placeholder="t.datePlaceholder" :locale="locale" />
+                        <FormInput v-model="d.gender" :label="t.gcIntake.gender" />
+                        <FormInput v-model="d.birth_weight" :label="t.gcIntake.birthWeight" />
+                        <FormInput v-model="d.number_of_weeks" :label="t.gcIntake.numberOfWeeks" />
+                        <FormInput v-model="d.delivery_type" :label="t.gcIntake.deliveryType" />
+                        <FormInput v-model="d.hospital" :label="t.gcIntake.deliveryHospital" />
+                      </div>
+                    </div>
+                    <button type="button" class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-bold shadow transition disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90" :disabled="form.delivery_history.length >= 10" @click="addDelivery">
+                      {{ t.gcIntake.addDelivery }}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step 4: 四、孕期相关病史 -->
+                <div v-show="currentStep === 4" ref="step4Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step4Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="anemia">
+                      <p class="mb-2">
+                        {{ t.gcIntake.anemia }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.anemia" name="anemia_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.anemia" name="anemia_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="severe_vomiting_3mo">
+                      <p class="mb-2">
+                        {{ t.gcIntake.severeVomiting3mo }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.severe_vomiting_3mo" name="sev_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.severe_vomiting_3mo" name="sev_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <FormInput v-model="form.pregnancy_medical.bp_during_pregnancy" :label="t.gcIntake.bpDuringPregnancy" data-field="bp_during_pregnancy" required />
+                    <div data-field="preeclampsia">
+                      <p class="mb-2">
+                        {{ t.gcIntake.preeclampsia }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.preeclampsia" name="pre_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.preeclampsia" name="pre_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="gestational_diabetes">
+                      <p class="mb-2">
+                        {{ t.gcIntake.gestationalDiabetes }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.gestational_diabetes" name="gd_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.gestational_diabetes" name="gd_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="hypertension_pregnancy">
+                      <p class="mb-2">
+                        {{ t.gcIntake.hypertensionPregnancy }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.hypertension_pregnancy" name="hyp_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.hypertension_pregnancy" name="hyp_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="blood_transfusion">
+                      <p class="mb-2">
+                        {{ t.gcIntake.bloodTransfusion }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.blood_transfusion" name="bt_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.blood_transfusion" name="bt_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="seizures">
+                      <p class="mb-2">
+                        {{ t.gcIntake.seizures }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.pregnancy_medical.seizures" name="seiz_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.pregnancy_medical.seizures" name="seiz_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 5: 五、医疗与健康史 -->
+                <div v-show="currentStep === 5" ref="step5Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step5Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="regular_menstrual_cycles">
+                      <p class="mb-2">
+                        {{ t.gcIntake.regularMenstrualCycles }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.regular_menstrual_cycles" name="men_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.medical_health.regular_menstrual_cycles" name="men_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="birth_control">
+                      <p class="mb-2">
+                        {{ t.gcIntake.birthControl }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.birth_control" name="bc_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.medical_health.birth_control" name="bc_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.medical_health.birth_control === 'yes'" v-model="form.medical_health.birth_control_type" :label="t.gcIntake.birthControlType" class="mt-4" data-field="birth_control_type" />
+                    </div>
+                    <div data-field="taking_medications">
+                      <p class="mb-2">
+                        {{ t.gcIntake.takingMedications }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.taking_medications" name="tm_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.medical_health.taking_medications" name="tm_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.medical_health.taking_medications === 'yes'" v-model="form.medical_health.medications_list" :label="t.gcIntake.medicationsList" class="mt-4" data-field="medications_list" />
+                    </div>
+                    <FormInput v-model="form.medical_health.last_pap_smear" :label="t.gcIntake.lastPapSmear" data-field="last_pap_smear" required />
+                    <div data-field="covid_vaccinated">
+                      <p class="mb-2">
+                        {{ t.gcIntake.covidVaccinated }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.covid_vaccinated" name="cov_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.medical_health.covid_vaccinated" name="cov_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="hep_b_vaccinated">
+                      <p class="mb-2">
+                        {{ t.gcIntake.hepBVaccinated }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.hep_b_vaccinated" name="hep_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.medical_health.hep_b_vaccinated" name="hep_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="varicella_vaccinated">
+                      <p class="mb-2">
+                        {{ t.gcIntake.varicellaVaccinated }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.varicella_vaccinated" name="var_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.medical_health.varicella_vaccinated" name="var_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="ongoing_medical_treatment">
+                      <p class="mb-2">
+                        {{ t.gcIntake.ongoingMedicalTreatment }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.ongoing_medical_treatment" name="omt_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.medical_health.ongoing_medical_treatment" name="omt_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="surgeries_past_2y">
+                      <p class="mb-2">
+                        {{ t.gcIntake.surgeriesPast2y }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.medical_health.surgeries_past_2y" name="sur_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.medical_health.surgeries_past_2y" name="sur_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.medical_health.surgeries_past_2y === 'yes'" v-model="form.medical_health.surgeries_specify" :label="t.gcIntake.surgeriesSpecify" class="mt-4" data-field="surgeries_specify" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 6: 六、心理健康史 -->
+                <div v-show="currentStep === 6" ref="step6Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step6Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="anxiety_depression">
+                      <p class="mb-2">
+                        {{ t.gcIntake.anxietyDepression }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.mental_health.anxiety_depression" name="anx_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.mental_health.anxiety_depression" name="anx_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="bipolar_schizo_personality">
+                      <p class="mb-2">
+                        {{ t.gcIntake.bipolarSchizoPersonality }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.mental_health.bipolar_schizo_personality" name="bip_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.mental_health.bipolar_schizo_personality" name="bip_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="adhd">
+                      <p class="mb-2">
+                        {{ t.gcIntake.adhd }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.mental_health.adhd" name="adhd_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.mental_health.adhd" name="adhd_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="meds_anxiety_depression">
+                      <p class="mb-2">
+                        {{ t.gcIntake.medsAnxietyDepression }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.mental_health.meds_anxiety_depression" name="meds_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.mental_health.meds_anxiety_depression" name="meds_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.mental_health.meds_anxiety_depression === 'yes'" v-model="form.mental_health.meds_specify" :label="t.gcIntake.medsSpecify" class="mt-4" data-field="meds_specify" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 7: 七、药物使用史 -->
+                <div v-show="currentStep === 7" ref="step7Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step7Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="drug_use_pregnancy">
+                      <p class="mb-2">
+                        {{ t.gcIntake.drugUsePregnancy }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.substance_use.drug_use_pregnancy" name="drug_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.substance_use.drug_use_pregnancy" name="drug_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <div v-if="form.substance_use.drug_use_pregnancy === 'yes'" class="mt-4 flex flex-wrap gap-4">
+                        <FormCheckbox v-model="form.substance_use.drug_marijuana" :label="t.gcIntake.drugMarijuana" />
+                        <FormCheckbox v-model="form.substance_use.drug_fentanyl" :label="t.gcIntake.drugFentanyl" />
+                        <FormCheckbox v-model="form.substance_use.drug_methamphetamine" :label="t.gcIntake.drugMethamphetamine" />
+                        <FormCheckbox v-model="form.substance_use.drug_mdma" :label="t.gcIntake.drugMDMA" />
+                        <FormInput v-model="form.substance_use.drug_other" :label="t.gcIntake.drugOther" />
+                      </div>
+                    </div>
+                    <div data-field="marijuana_current">
+                      <p class="mb-2">
+                        {{ t.gcIntake.marijuanaCurrent }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.substance_use.marijuana_current" name="marj_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.substance_use.marijuana_current" name="marj_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.substance_use.marijuana_current === 'yes'" v-model="form.substance_use.marijuana_last_use" :label="t.gcIntake.marijuanaLastUse" class="mt-4" data-field="marijuana_last_use" />
+                    </div>
+                    <div data-field="smoked_vaped_pregnancy">
+                      <p class="mb-2">
+                        {{ t.gcIntake.smokedVapedPregnancy }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.substance_use.smoked_vaped_pregnancy" name="smoke_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.substance_use.smoked_vaped_pregnancy" name="smoke_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="alcohol">
+                      <p class="mb-2">
+                        {{ t.gcIntake.alcohol }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.substance_use.alcohol" name="alc_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.substance_use.alcohol" name="alc_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.substance_use.alcohol === 'yes'" v-model="form.substance_use.alcohol_frequency" :label="t.gcIntake.alcoholFrequency" class="mt-4" data-field="alcohol_frequency" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 8: 八、传染病史 -->
+                <div v-show="currentStep === 8" ref="step8Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step8Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="syphilis">
+                      <p class="mb-2">
+                        {{ t.gcIntake.syphilis }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.infectious_disease.syphilis" name="syp_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.infectious_disease.syphilis" name="syp_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="hepatitis_b_c">
+                      <p class="mb-2">
+                        {{ t.gcIntake.hepatitisBC }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.infectious_disease.hepatitis_b_c" name="hepbc_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.infectious_disease.hepatitis_b_c" name="hepbc_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="genital_herpes">
+                      <p class="mb-2">
+                        {{ t.gcIntake.genitalHerpes }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.infectious_disease.genital_herpes" name="herp_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.infectious_disease.genital_herpes" name="herp_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="hiv">
+                      <p class="mb-2">
+                        {{ t.gcIntake.hiv }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.infectious_disease.hiv" name="hiv_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.infectious_disease.hiv" name="hiv_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 9: 九、其他医疗状况 -->
+                <div v-show="currentStep === 9" ref="step9Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step9Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="asthma">
+                      <p class="mb-2">
+                        {{ t.gcIntake.asthma }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.other_medical.asthma" name="ast_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.other_medical.asthma" name="ast_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                      <FormInput v-if="form.other_medical.asthma === 'yes'" v-model="form.other_medical.asthma_inhaler_per_week" :label="t.gcIntake.asthmaInhaler" class="mt-4" data-field="asthma_inhaler_per_week" />
+                    </div>
+                    <div data-field="heart_conditions">
+                      <p class="mb-2">
+                        {{ t.gcIntake.heartConditions }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.other_medical.heart_conditions" name="heart_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.other_medical.heart_conditions" name="heart_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="cancer_history">
+                      <p class="mb-2">
+                        {{ t.gcIntake.cancerHistory }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.other_medical.cancer_history" name="can_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.other_medical.cancer_history" name="can_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="scoliosis">
+                      <p class="mb-2">
+                        {{ t.gcIntake.scoliosis }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.other_medical.scoliosis" name="sco_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.other_medical.scoliosis" name="sco_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="endometrial_ablation">
+                      <p class="mb-2">
+                        {{ t.gcIntake.endometrialAblation }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.other_medical.endometrial_ablation" name="endo_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.other_medical.endometrial_ablation" name="endo_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 10: 十、偏好与匹配考量 -->
+                <div v-show="currentStep === 10" ref="step10Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step10Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <FormInput v-model="form.preferences.availability" :label="t.gcIntake.availability" data-field="availability" required />
+                    <FormInput v-model="form.preferences.health_insurance" :label="t.gcIntake.healthInsurance" data-field="health_insurance" required />
+                    <div data-field="open_twins">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openTwins }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_twins" name="twins_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_twins" name="twins_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_fetal_reduction">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openFetalReduction }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_fetal_reduction" name="red_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_fetal_reduction" name="red_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_termination">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openTermination }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_termination" name="term_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_termination" name="term_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_amniocentesis_cvs">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openAmniocentesisCVS }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_amniocentesis_cvs" name="cvs_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_amniocentesis_cvs" name="cvs_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_same_sex_single_ip">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openSameSexSingleIP }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_same_sex_single_ip" name="ss_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_same_sex_single_ip" name="ss_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="willing_pump_breast_milk">
+                      <p class="mb-2">
+                        {{ t.gcIntake.willingPumpBreastMilk }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.willing_pump_breast_milk" name="pump_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.willing_pump_breast_milk" name="pump_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_ip_hiv">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openIPHIV }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_ip_hiv" name="iphiv_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_ip_hiv" name="iphiv_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                    <div data-field="open_ip_hepatitis_b">
+                      <p class="mb-2">
+                        {{ t.gcIntake.openIPHepatitisB }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.preferences.open_ip_hepatitis_b" name="iphep_v2" value="yes" :label="t.form.yes" />
+                        <FormRadio v-model="form.preferences.open_ip_hepatitis_b" name="iphep_v2" value="no" :label="t.form.no" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 11: 十一、法律与行政 -->
+                <div v-show="currentStep === 11" ref="step11Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step11Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <div data-field="pending_legal">
+                      <p class="mb-2">
+                        {{ t.gcIntake.pendingLegal }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.legal_admin.pending_legal" name="legal_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.legal_admin.pending_legal" name="legal_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="criminal_record">
+                      <p class="mb-2">
+                        {{ t.gcIntake.criminalRecord }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.legal_admin.criminal_record" name="crim_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.legal_admin.criminal_record" name="crim_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <div data-field="government_assistance">
+                      <p class="mb-2">
+                        {{ t.gcIntake.governmentAssistance }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex gap-8">
+                        <FormRadio v-model="form.legal_admin.government_assistance" name="gov_v2" value="no" :label="t.form.no" />
+                        <FormRadio v-model="form.legal_admin.government_assistance" name="gov_v2" value="yes" :label="t.form.yes" />
+                      </div>
+                    </div>
+                    <FormInput v-model="form.legal_admin.emergency_contact" :label="t.gcIntake.emergencyContact" class="lg:col-span-2" data-field="emergency_contact" required />
+                  </div>
+                </div>
+
+                <!-- Step 12: 十二、备注 -->
+                <div v-show="currentStep === 12" ref="step12Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step12Title }}
+                  </h2>
+                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-28">
+                    <FormInput v-model="form.notes.referred_by" :label="t.gcIntake.referredBy" data-field="referred_by" required />
+                    <div data-field="medical_records_source">
+                      <p class="mb-2">
+                        {{ t.gcIntake.medicalRecordsSource }} <span class="text-red-500">*</span>
+                      </p>
+                      <div class="flex flex-wrap gap-4">
+                        <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="patient_portal" :label="t.gcIntake.medicalRecordsPatientPortal" />
+                        <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="clinic" :label="t.gcIntake.medicalRecordsClinic" />
+                        <FormRadio v-model="form.notes.medical_records_source" name="mrs_v2" value="other" :label="t.gcIntake.medicalRecordsOther" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 13: 上传照片与同意 -->
+                <div v-show="currentStep === 13" ref="step13Ref" class="scroll-mt-24 space-y-6">
+                  <h2 class="font-sans text-[20px] text-[var(--yunda-bark)] font-bold lg:text-[24px]" style="font-family: var(--font-text)">
+                    {{ t.step13Title }}
+                  </h2>
+                  <div data-field="uploadPhotos" class="space-y-4">
+                    <p class="rounded-3 bg-[rgba(234,232,208,0.28)] p-4 text-4 text-[var(--yunda-bark)] leading-relaxed">
+                      {{ tt('Photos help our team prepare a complete profile if you move forward after eligibility review. They are reviewed privately by Yunda Surrogacy and are not sold or shared publicly.', '照片会帮助我们在你通过资格评估并决定继续后准备完整资料。照片由 Yunda Surrogacy 团队私密审核，不会出售或公开分享。') }}
+                    </p>
+                    <p class="font-medium">
+                      {{ t.form.uploadPhotos }} <span class="text-red-500">*</span> ({{ t.form.uploadPhotosMinTip }})
+                    </p>
+                    <div v-if="form.uploadPhotos.length" class="flex flex-wrap gap-4">
+                      <div v-for="(photo, idx) in form.uploadPhotos" :key="idx" class="group relative">
+                        <img :src="photo" :alt="`${t.form.uploadPhotos} ${idx + 1}`" class="h-24 w-24 border rounded-2 object-cover">
+                        <button type="button" class="absolute right-1 top-1 h-6 w-6 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-red-500" @click.stop="removePhoto(idx)">
+                          <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      class="flex flex-col cursor-pointer items-center justify-center border-2 rounded-4 border-dashed py-10 transition"
+                      :class="form.uploadPhotos.length >= MAX_UPLOAD_PHOTOS || uploadingPhotos ? 'border-gray-300 cursor-not-allowed bg-gray-50' : 'border-[var(--yunda-bark)] hover:bg-[rgba(234,232,208,0.25)]'"
+                      @dragover.prevent
+                      @drop.prevent="handleDrop"
+                      @click="form.uploadPhotos.length < MAX_UPLOAD_PHOTOS && !uploadingPhotos && fileInputRef?.click()"
+                    >
+                      <span v-if="form.uploadPhotos.length >= MAX_UPLOAD_PHOTOS" class="text-gray-500">{{ t.form.uploadPhotosMaxTip }}</span>
+                      <span v-else-if="uploadingPhotos" class="text-gray-500">{{ t.form.uploadPhotosUploading }}</span>
+                      <template v-else>
+                        <span class="mb-2 block text-6 text-[var(--yunda-bark)]">+</span>
+                        <span class="text-5 text-gray-600">{{ t.form.uploadPhotosTip }}</span>
+                      </template>
+                      <input ref="fileInputRef" type="file" multiple accept="image/*" class="hidden" @change="onPhotoChange">
+                    </div>
+                  </div>
+                  <p class="text-4 text-[var(--yunda-bark)] leading-relaxed">
+                    {{ tt('Before submitting, please confirm that we may review your information and contact you about your application. This is a request for review, not a contract or commitment.', '提交前，请确认我们可以审核你的信息并就申请与你联系。这是资格评估申请，不是合同或承诺。') }}
+                  </p>
+                  <div data-field="finalConsent" class="rounded-3 bg-[rgba(234,232,208,0.2)] p-6">
+                    <FormCheckbox
+                      v-model="form.finalConsent"
+                      :label="t.form.finalConsent.text"
+                    />
+                    <p class="mt-2 text-13px italic">
+                      {{ t.form.finalConsent.disclaimer }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 校验提示 <div v-if="validationError">：外面包一层常驻的 aria-live 区域（2026-12-13），提示一出现读屏就会播报；外层没有样式，不影响排版 -->
+                <div aria-live="assertive">
+                  <div v-if="validationError" class="mt-4 rounded-3 bg-red-50 px-4 py-3 text-sm text-red-600 sm:mt-6 sm:text-base">
+                    {{ validationError }}
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 sm:gap-4" :class="currentStep === 1 ? 'mt-4 sm:mt-5 lg:mt-4' : 'mt-10 sm:mt-12'">
+                  <button
+                    v-if="currentStep > 1"
+                    type="button"
+                    class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] transition hover:opacity-90"
+                    @click="goPrev"
+                  >
+                    {{ t.btnPrev }}
                   </button>
-                </template>
+                  <template v-if="currentStep < TOTAL_STEPS">
+                    <button
+                      type="button"
+                      class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-semibold transition disabled:opacity-50 hover:opacity-90"
+                      :disabled="isSubmitting"
+                      @click="goNext"
+                    >
+                      {{ t.btnNext }}
+                    </button>
+                  </template>
+                  <template v-else>
+                    <button
+                      type="button"
+                      class="rounded-2 bg-[var(--yunda-bark)] px-8 py-3 text-[var(--yunda-petal)] font-semibold transition disabled:opacity-50 hover:opacity-90"
+                      :disabled="!isStep13Valid || isSubmitting || uploadingPhotos"
+                      :class="{ 'opacity-50 cursor-not-allowed': !isStep13Valid }"
+                      @click="submitFinal"
+                    >
+                      {{ t.btnSubmit }}
+                    </button>
+                  </template>
+                </div>
               </div>
             </div>
-          </div>
 
-          <p
-            class="shrink-0 px-4 pb-7 pt-3 text-center text-3.5 text-white font-medium leading-[1.65] tracking-wide sm:pb-8 md:text-4.5 sm:text-4"
-            style="font-family: var(--font-text); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55)"
-          >
-            {{ t.landing.heroPillars }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <SeoTrustNote
-      :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
-      :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
-      :note="tt('This page explains Yunda surrogate application support, compensation education, eligibility review, escrow coordination, insurance review, and matching support. Final eligibility depends on medical records, screening, legal review, and program requirements.', '本页说明孕达为代孕妈妈申请者提供的申请支持、补偿说明、资格评估、托管协调、保险审查与匹配支持。最终资格取决于病历、筛查、法律审核与项目要求。')"
-      :sources="[
-        { label: tt('Surrogate requirements', '代孕妈妈资格'), href: localePath('/surrogate-requirements') },
-        { label: tt('Surrogate compensation', '代孕补偿'), href: localePath('/surrogate-compensation') },
-        { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
-        { label: tt('ASRM ethics opinion', 'ASRM 伦理意见'), href: 'https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/' },
-      ]"
-    />
-
-    <section class="bg-[var(--yunda-petal)] px-4 py-12 md:px-16 md:py-16">
-      <div class="mx-auto max-w-320">
-        <h2 class="text-center font-display text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] md:text-[42px]">
-          {{ tt('Understand the Details Before You Move Forward', '继续前先了解关键细节') }}
-        </h2>
-        <p
-          class="mx-auto mt-5 max-w-200 text-center text-base text-[var(--yunda-bark)] font-normal leading-[1.75] md:text-[17px]"
-          style="font-family: var(--font-text)"
-        >
-          {{ tt('These short videos explain the practical topics most surrogate candidates ask about first: insurance, legal coordination, and escrow payment protection.', '这些短视频会说明代孕妈妈候选人最先关心的实际问题：保险、法律协调和托管付款保障。') }}
-        </p>
-        <div class="grid grid-cols-1 mt-12 gap-12 md:grid-cols-3 md:gap-8">
-          <div class="flex flex-col items-center md:px-4">
-            <p class="mb-4 text-5 text-[var(--yunda-bark)] font-bold">
-              {{ t.landing.shortInsurance }}
-            </p>
-            <p class="mb-5 min-h-16 text-center text-base text-[var(--yunda-bark)]/78 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ tt('What coverage review means and why it matters before medical steps begin.', '说明保险审查的含义，以及为什么它应在医疗步骤前明确。') }}
-            </p>
-            <div class="aspect-[9/16] max-w-68 w-full overflow-hidden rounded-4 bg-black shadow-lg">
-              <iframe
-                class="h-full w-full"
-                src="https://www.youtube.com/embed/mOwFngnTZvo"
-                title="Yunda Surrogacy — Insurance"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              />
-            </div>
-          </div>
-          <div class="flex flex-col items-center md:px-4">
-            <p class="mb-4 text-5 text-[var(--yunda-bark)] font-bold">
-              {{ t.landing.shortLegal }}
-            </p>
-            <p class="mb-5 min-h-16 text-center text-base text-[var(--yunda-bark)]/78 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ tt('How legal coordination helps clarify rights, responsibilities, and decisions.', '说明法律协调如何帮助明确权利、责任和决策边界。') }}
-            </p>
-            <div class="aspect-[9/16] max-w-68 w-full overflow-hidden rounded-4 bg-black shadow-lg">
-              <iframe
-                class="h-full w-full"
-                src="https://www.youtube.com/embed/TN4rMZfbhGg"
-                title="Yunda Surrogacy — Legal"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              />
-            </div>
-          </div>
-          <div class="flex flex-col items-center md:px-4">
-            <p class="mb-4 text-5 text-[var(--yunda-bark)] font-bold">
-              {{ t.landing.shortEscrow }}
-            </p>
-            <p class="mb-5 min-h-16 text-center text-base text-[var(--yunda-bark)]/78 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ tt('How escrow helps protect compensation handling during the journey.', '说明托管账户如何在流程中保障补偿付款安排。') }}
-            </p>
-            <div class="aspect-[9/16] max-w-68 w-full overflow-hidden rounded-4 bg-black shadow-lg">
-              <iframe
-                class="h-full w-full"
-                src="https://www.youtube.com/embed/1oBL9IwOONg"
-                title="Yunda Surrogacy — Escrow"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-[var(--yunda-petal)] px-4 pb-12 pt-8 md:px-16 md:pb-16 md:pt-12">
-      <div class="mx-auto max-w-320">
-        <nav id="surrogate-guides" class="grid scroll-mt-32 grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8" :aria-label="t.landing.guidesLabel">
-          <NuxtLink
-            v-for="(guide, index) in t.landing.guides"
-            :key="surrogateGuidePaths[index]"
-            :to="localePath(surrogateGuidePaths[index])"
-            class="flex min-h-20 items-center justify-center gap-4 rounded-3xl bg-[#a85d2a] px-6 py-4 text-white transition-colors duration-200 active:bg-[var(--yunda-bark)] hover:bg-[var(--yunda-bark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--yunda-bark)]"
-          >
-            <svg class="h-8 w-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path v-if="index === 0" d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm12 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM6 9v5a4 4 0 0 0 4 4h5m0-6h3V6h-6" />
-              <path v-else-if="index === 1" d="M9 5H5v16h14V5h-4M9 3h6v4H9V3Zm0 9h6m-6 4h6" />
-              <path v-else d="M21 5c0 1.66-3.13 3-7 3S7 6.66 7 5s3.13-3 7-3 7 1.34 7 3Zm0 0v8c0 1.14-1.48 2.13-3.66 2.64M7 5v3m14 1c0 1.66-3.13 3-7 3M17 13c0 1.66-3.13 3-7 3s-7-1.34-7-3 3.13-3 7-3 7 1.34 7 3Zm-14 0v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6M3 16c0 1.66 3.13 3 7 3s7-1.34 7-3" />
-            </svg>
-            <span class="max-w-56 text-center text-5 font-semibold leading-snug">{{ guide.label }}</span>
-          </NuxtLink>
-        </nav>
-
-        <section class="relative isolate mt-12 min-h-[23rem] overflow-hidden rounded-[6px] bg-[var(--yunda-bark)] shadow-[0_18px_42px_rgba(61,42,31,0.14)] md:min-h-[26rem]" aria-labelledby="surrogate-facebook-group-title">
-          <img
-            class="absolute inset-0 h-full w-full object-cover object-center"
-            src="/images/pages/be-surrogate/facebook-community.jpg"
-            alt=""
-            width="1920"
-            height="1280"
-            loading="lazy"
-            decoding="async"
-          >
-          <div class="absolute inset-0 bg-[rgba(61,42,31,0.64)]" aria-hidden="true" />
-          <div class="relative z-1 min-h-[23rem] w-full flex flex-col items-center justify-center px-6 py-12 text-center md:min-h-[26rem] md:px-12">
-            <p class="mb-4 text-3.5 text-[var(--yunda-maple)] font-bold uppercase tracking-[0.18em]">
-              {{ t.landing.facebookGroupEyebrow }}
-            </p>
-            <h2 id="surrogate-facebook-group-title" class="max-w-220 font-display text-[32px] text-white font-medium leading-[1.15] md:text-[42px]">
-              {{ t.landing.facebookGroupTitle }}
-            </h2>
-            <p class="mx-auto mt-5 max-w-190 text-base text-white/92 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ t.landing.facebookGroupDescription }}
-            </p>
-            <a
-              href="https://www.facebook.com/share/g/19M2Zx7XzD/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-8 inline-flex items-center justify-center rounded-2 bg-[var(--yunda-petal)] px-8 py-3.5 text-4 text-[var(--yunda-bark)] font-semibold tracking-[0.02em] transition hover:bg-[var(--yunda-maple)]"
+            <p
+              class="shrink-0 px-4 pb-7 pt-3 text-center text-3.5 text-white font-medium leading-[1.65] tracking-wide sm:pb-8 md:text-4.5 sm:text-4"
+              style="font-family: var(--font-text); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55)"
             >
-              {{ t.landing.facebookGroupCta }}
-            </a>
+              {{ t.landing.heroPillars }}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ipg gca">
+        <!-- 合作机构（Where Trust Meets Standards）：2026-12-13 按要求放在首屏正下方。共用组件不改，只在外面包一层，用 :deep 调间距、底色和标题字号 -->
+        <div class="gca-assoc">
+          <AssociationSection variant="plain" />
+        </div>
+
+        <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
+        <div class="ipg-trust ipg-wrap">
+          <SeoTrustNote
+            :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
+            :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+            :note="tt('This page explains Yunda Surrogacy’s surrogate application support, compensation education, eligibility review, escrow coordination, insurance review, and matching support. Final eligibility depends on medical records, screening, legal review, and program requirements.', '本页说明 Yunda Surrogacy 为代孕妈妈申请者提供的申请支持、补偿说明、资格评估、托管协调、保险审查与匹配支持。最终资格取决于病历、筛查、法律审核与项目要求。')"
+            :sources="[
+              { label: tt('Surrogate requirements', '代孕妈妈资格'), href: localePath('/surrogate-requirements') },
+              { label: tt('Surrogate compensation', '代孕补偿'), href: localePath('/surrogate-compensation') },
+              { label: tt('ASRM carrier guidance', 'ASRM 妊娠载体指南'), href: 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/' },
+              { label: tt('ASRM ethics opinion', 'ASRM 伦理意见'), href: 'https://www.asrm.org/practice-guidance/ethics-opinions/consideration-of-the-gestational-carrier-an-ethics-committee-opinion-2023/' },
+            ]"
+          />
+        </div>
+
+        <!-- 提交申请后：深色通栏。左边眉标、H2 和说明；右边 01–04 四步和“开始私密评估”（回到申请卡）。照片仍在首屏，这里不重复放 -->
+        <section class="ipg-band ipg-band--ink gca-after">
+          <div class="ipg-wrap gca-after__grid">
+            <div class="gca-after__head">
+              <p class="ipg-eyebrow">
+                {{ tt('After You Apply', '提交申请后') }}
+              </p>
+              <h2 class="ipg-h2 gca-title">
+                {{ tt('What Happens After You Submit the Application', '提交申请后会发生什么') }}
+              </h2>
+              <p class="ipg-lead gca-after__lead">
+                {{ tt('After applying, Yunda Surrogacy reviews your information privately and explains next steps before any commitment. If you may qualify, the team walks you through records, screening, compensation, legal coordination, insurance review, escrow, and matching.', '提交后，Yunda Surrogacy 会私密审核你的信息，并在任何承诺前说明下一步。如果你可能符合条件，团队会解释病历、筛查、补偿、法律协调、保险审查、托管和匹配流程。') }}
+              </p>
+            </div>
+            <div class="gca-after__body">
+              <ol class="gca-steps">
+                <li
+                  v-for="(step, index) in v2AfterApplySteps"
+                  :key="step"
+                  class="gca-step gca-rise"
+                >
+                  <span class="ipg-num gca-step__num" aria-hidden="true">0{{ index + 1 }}</span>
+                  <p class="gca-step__text">
+                    {{ step }}
+                  </p>
+                </li>
+              </ol>
+              <button
+                type="button"
+                class="ipg-btn ipg-btn--primary gca-after__cta"
+                @click="focusApplication"
+              >
+                {{ tt('Start Private Review', '开始私密评估') }}
+              </button>
+            </div>
           </div>
         </section>
 
-        <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p class="text-3.5 text-[var(--yunda-maple)] font-bold uppercase tracking-[0.16em]">
-              {{ tt('Protection and Support', '保障与支持') }}
-            </p>
-            <h2 class="mt-3 font-display text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] md:text-[42px]">
-              {{ tt('You Should Understand Your Protection Before Saying Yes', '在同意前，你应该清楚自己的保障') }}
-            </h2>
-            <p class="mt-5 text-base text-[var(--yunda-bark)] font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ tt('Yunda coordinates the practical details that matter most to surrogate candidates: legal support, insurance review, escrow, screening, and communication.', '孕达会协调代孕妈妈最关心的实际事项：法律支持、保险审查、托管、筛查和沟通。') }}
-            </p>
-          </div>
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div
-              v-for="pillar in v2ProtectionPillars"
-              :key="pillar.title"
-              class="border border-[var(--yunda-bark)]/12 rounded-3 bg-white/55 p-5"
-            >
-              <p class="text-4.5 text-[var(--yunda-bark)] font-bold">
-                {{ pillar.title }}
-              </p>
-              <p class="mt-3 text-base text-[var(--yunda-bark)]/82 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-                {{ pillar.body }}
+        <!-- 保障与支持：纸白色带。标题区左右分栏；四项保障在宽屏排成一行（平板 2 × 2，手机单列），细线分隔 -->
+        <section class="ipg-band ipg-band--paper gca-protect">
+          <div class="ipg-wrap">
+            <div class="ipg-head gca-protect__head">
+              <div>
+                <p class="ipg-eyebrow">
+                  {{ tt('Protection and Support', '保障与支持') }}
+                </p>
+                <h2 class="ipg-h2 gca-title gca-phrase">
+                  {{ tt('You Should Understand Your Protection Before Saying Yes', '在同意前，你应该清楚自己的保障') }}
+                </h2>
+              </div>
+              <p class="ipg-lead gca-protect__lead">
+                {{ tt('Yunda Surrogacy coordinates the practical details that matter most to surrogate candidates: legal support, insurance review, escrow, screening, and communication.', 'Yunda Surrogacy 会协调代孕妈妈最关心的实际事项：法律支持、保险审查、托管、筛查和沟通。') }}
               </p>
             </div>
-          </div>
-        </div>
-
-        <div class="mt-14 rounded-4 bg-[var(--yunda-bark)] px-5 py-8 text-[var(--yunda-petal)] md:px-10 md:py-10">
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.75fr_1.25fr]">
-            <div>
-              <p class="text-3.5 text-[var(--yunda-cream)]/75 font-bold uppercase tracking-[0.16em]">
-                {{ tt('After You Apply', '提交申请后') }}
-              </p>
-              <h2 class="mt-3 font-display text-[32px] font-medium leading-[1.15] md:text-[42px]">
-                {{ tt('What Happens After You Submit the Application', '提交申请后会发生什么') }}
-              </h2>
-              <p class="mt-4 text-base text-[var(--yunda-petal)]/82 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-                {{ tt('After applying, Yunda reviews your information privately and explains next steps before any commitment. If you may qualify, the team walks you through records, screening, compensation, legal coordination, insurance review, escrow, and matching.', '提交后，孕达会私密审核你的信息，并在任何承诺前说明下一步。如果你可能符合条件，团队会解释病历、筛查、补偿、法律协调、保险审查、托管和匹配流程。') }}
-              </p>
-            </div>
-            <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ul class="gca-pillars">
               <li
-                v-for="(step, index) in v2AfterApplySteps"
-                :key="step"
-                class="rounded-3 bg-white/10 p-5"
+                v-for="pillar in v2ProtectionPillars"
+                :key="pillar.title"
+                class="gca-pillar gca-rise"
               >
-                <span class="text-3.5 text-[var(--yunda-cream)]/75 font-bold">0{{ index + 1 }}</span>
-                <p class="mt-3 text-base font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-                  {{ step }}
+                <p class="gca-pillar__title">
+                  {{ pillar.title }}
+                </p>
+                <p class="ipg-body gca-pillar__body">
+                  {{ pillar.body }}
                 </p>
               </li>
-            </ol>
+            </ul>
           </div>
-          <button
-            type="button"
-            class="yunda-type-button shadow-inner-white-soft mt-8 inline-flex items-center justify-center rounded-3 bg-[var(--yunda-petal)] px-8 py-3.5 text-4 text-[var(--yunda-bark)] tracking-[0.02em] transition hover:opacity-90"
-            @click="focusApplication"
-          >
-            {{ tt('Start Private Review', '开始私密评估') }}
-          </button>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <AssociationSection variant="plain" />
+        <!-- 三个短视频：沙色带。iframe 的 src、title、loading 不变；手机上文字在左、竖版视频在右，桌面三列 -->
+        <section class="ipg-band ipg-band--sand gca-videos">
+          <div class="ipg-wrap">
+            <div class="ipg-head gca-videos__head">
+              <h2 class="ipg-h2">
+                {{ tt('Understand the Details Before You Move Forward', '继续前先了解关键细节') }}
+              </h2>
+              <p class="ipg-lead">
+                {{ tt('These short videos explain the practical topics most surrogate candidates ask about first: insurance, legal coordination, and escrow payment protection.', '这些短视频会说明代孕妈妈候选人最先关心的实际问题：保险、法律协调和托管付款保障。') }}
+              </p>
+            </div>
+            <ul class="gca-videos__list">
+              <li class="gca-video gca-rise">
+                <div class="gca-video__text">
+                  <p class="gca-video__title">
+                    {{ t.landing.shortInsurance }}
+                  </p>
+                  <p class="gca-video__desc">
+                    {{ tt('What coverage review means and why it matters before medical steps begin.', '说明保险审查的含义，以及为什么它应在医疗步骤前明确。') }}
+                  </p>
+                </div>
+                <div class="gca-video__frame">
+                  <iframe
+                    class="gca-video__iframe"
+                    src="https://www.youtube.com/embed/mOwFngnTZvo"
+                    title="Yunda Surrogacy — Insurance"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  />
+                </div>
+              </li>
+              <li class="gca-video gca-rise">
+                <div class="gca-video__text">
+                  <p class="gca-video__title">
+                    {{ t.landing.shortLegal }}
+                  </p>
+                  <p class="gca-video__desc">
+                    {{ tt('How legal coordination helps clarify rights, responsibilities, and decisions.', '说明法律协调如何帮助明确权利、责任和决策边界。') }}
+                  </p>
+                </div>
+                <div class="gca-video__frame">
+                  <iframe
+                    class="gca-video__iframe"
+                    src="https://www.youtube.com/embed/TN4rMZfbhGg"
+                    title="Yunda Surrogacy — Legal"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  />
+                </div>
+              </li>
+              <li class="gca-video gca-rise">
+                <div class="gca-video__text">
+                  <p class="gca-video__title">
+                    {{ t.landing.shortEscrow }}
+                  </p>
+                  <p class="gca-video__desc">
+                    {{ tt('How escrow helps protect compensation handling during the journey.', '说明托管账户如何在流程中保障补偿付款安排。') }}
+                  </p>
+                </div>
+                <div class="gca-video__frame">
+                  <iframe
+                    class="gca-video__iframe"
+                    src="https://www.youtube.com/embed/1oBL9IwOONg"
+                    title="Yunda Surrogacy — Escrow"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  />
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
 
+        <!-- 指南与社群：灰绿色带。三篇指南是一行大号链接（id 和 aria-label 不变）；下面是 Facebook 社群面板：深色底，照片在一侧（装饰图，alt 为空） -->
+        <section class="ipg-band ipg-band--sage gca-more">
+          <div class="ipg-wrap">
+            <nav
+              id="surrogate-guides"
+              class="gca-guides"
+              :aria-label="t.landing.guidesLabel"
+            >
+              <NuxtLink
+                v-for="(guide, index) in t.landing.guides"
+                :key="surrogateGuidePaths[index]"
+                :to="localePath(surrogateGuidePaths[index])"
+                class="gca-guide gca-rise"
+              >
+                <span class="gca-guide__label">{{ guide.label }}</span>
+              </NuxtLink>
+            </nav>
 
-    <section class="bg-[var(--yunda-petal)] px-4 py-12 md:px-16 md:py-16">
-      <div class="mx-auto max-w-260">
-        <div class="mx-auto max-w-220 text-center">
-          <p class="text-3.5 text-[var(--yunda-maple)] font-bold uppercase tracking-[0.16em]">
-            {{ tt('Questions Before Applying', '申请前常见问题') }}
-          </p>
-          <h2 class="mt-3 font-display text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] md:text-[42px]">
-            {{ tt('Get Clear Answers Before Sharing Your Application', '填写申请前，先获得清晰答案') }}
-          </h2>
-          <p class="mt-5 text-base text-[var(--yunda-bark)] font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-            {{ tt('The application starts a private review. These answers help clarify pay, privacy, commitment, and what happens next.', '提交申请会开启私密评估。以下内容帮助你先了解补偿、隐私、承诺和后续流程。') }}
-          </p>
-        </div>
+            <section class="gca-community" aria-labelledby="surrogate-facebook-group-title">
+              <img
+                class="gca-community__photo"
+                src="/images/pages/be-surrogate/facebook-community.jpg"
+                alt=""
+                width="1920"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="ipg-on-dark gca-community__body">
+                <p class="ipg-eyebrow">
+                  {{ t.landing.facebookGroupEyebrow }}
+                </p>
+                <h2 id="surrogate-facebook-group-title" class="ipg-h2 gca-community__title gca-phrase">
+                  {{ t.landing.facebookGroupTitle }}
+                </h2>
+                <p class="ipg-body gca-community__text">
+                  {{ t.landing.facebookGroupDescription }}
+                </p>
+                <a
+                  href="https://www.facebook.com/share/g/19M2Zx7XzD/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ipg-btn gca-community__cta"
+                >
+                  {{ t.landing.facebookGroupCta }}
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
 
-        <div class="mt-10 divide-y divide-[var(--yunda-bark)]/12 border-y border-[var(--yunda-bark)]/12">
-          <details
-            v-for="item in v2FaqItems"
-            :key="item.q"
-            class="group py-5"
-          >
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-4.5 text-[var(--yunda-bark)] font-bold leading-snug md:text-5">
-              <span>{{ item.q }}</span>
-              <span class="mt-1 text-6 leading-none transition group-open:rotate-45">+</span>
-            </summary>
-            <p class="mt-4 max-w-220 text-base text-[var(--yunda-bark)]/82 font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-              {{ item.a }}
+        <!-- 申请前常见问题：纸白色带。左边眉标、H2 和说明（桌面吸附），右边原生 details，第一条默认展开，答案始终在服务端 HTML 里；问题不是标题 -->
+        <section class="ipg-band ipg-band--paper gca-faq">
+          <div class="ipg-wrap gca-faq__grid">
+            <div class="gca-faq__head">
+              <p class="ipg-eyebrow">
+                {{ tt('Questions Before Applying', '申请前常见问题') }}
+              </p>
+              <h2 class="ipg-h2 gca-title gca-phrase">
+                {{ tt('Get Clear Answers Before Sharing Your Application', '填写申请前，先获得清晰答案') }}
+              </h2>
+              <p class="ipg-body gca-faq__intro">
+                {{ tt('The application starts a private review. These answers help clarify pay, privacy, commitment, and what happens next.', '提交申请会开启私密评估。以下内容帮助你先了解补偿、隐私、承诺和后续流程。') }}
+              </p>
+            </div>
+            <div class="gca-faq__list">
+              <details
+                v-for="(item, index) in v2FaqItems"
+                :key="item.q"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <span class="ipg-faq__q">{{ item.q }}</span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="ipg-faq__a ipg-body">
+                  {{ item.a }}
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- 结尾行动条：深色通栏，居中的标题、说明和“开始我的申请”（回到申请卡）；同心圆只在桌面显示，在文字右侧外面 -->
+        <section class="ipg-band ipg-band--ink gca-close">
+          <span class="ipg-rings gca-close__rings" aria-hidden="true" />
+          <div class="ipg-wrap gca-close__inner">
+            <h2 class="ipg-h2 gca-close__title">
+              {{ tt('Ready for a Private Eligibility Review?', '准备开始私密资格评估了吗？') }}
+            </h2>
+            <p class="ipg-lead gca-close__lead">
+              {{ tt('Share your application with Yunda Surrogacy and our team will help you understand whether this journey may be a fit.', '向 Yunda Surrogacy 提交申请，我们的团队会帮助你了解这段旅程是否可能适合你。') }}
             </p>
-          </details>
-        </div>
-
-        <div class="mt-12 rounded-4 bg-white/60 px-5 py-8 text-center shadow-[0_14px_34px_rgba(71,48,33,0.08)] md:px-10 md:py-10">
-          <h2 class="font-display text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] md:text-[42px]">
-            {{ tt('Ready for a Private Eligibility Review?', '准备开始私密资格评估了吗？') }}
-          </h2>
-          <p class="mx-auto mt-4 max-w-190 text-base text-[var(--yunda-bark)] font-normal leading-[1.75] md:text-[17px]" style="font-family: var(--font-text)">
-            {{ tt('Share your application with Yunda and our team will help you understand whether this journey may be a fit.', '向孕达提交申请，我们的团队会帮助你了解这段旅程是否可能适合你。') }}
-          </p>
-          <button
-            type="button"
-            class="yunda-type-button shadow-inner-white-soft mt-8 inline-flex items-center justify-center rounded-3 bg-[var(--yunda-bark)] px-8 py-3.5 text-4 text-[var(--yunda-petal)] tracking-[0.02em] transition hover:opacity-90"
-            @click="focusApplication"
-          >
-            {{ tt('Start My Application', '开始我的申请') }}
-          </button>
-        </div>
+            <button
+              type="button"
+              class="ipg-btn ipg-btn--primary gca-close__cta"
+              @click="focusApplication"
+            >
+              {{ tt('Start My Application', '开始我的申请') }}
+            </button>
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
 
     <GcInformationSection />
 
     <AppFooter />
   </div>
 </template>
+
+<style src="@/assets/css/ip-guide.css"></style>
+
+<style scoped>
+/*
+ * 代孕妈妈申请页专用样式（2026-12-13）。首屏（背景照片、标题、金额、补偿条件和申请卡）按要求保持改版前的样子，
+ * 只用模板里的工具类，这里没有它的样式；这里是首屏以下各节（都在 .ipg.gca 里）的样式。
+ * 共用版式来自 ip-guide.css（ipg-），这里只放本页的 gca- 类和几处覆盖：
+ * - .ipg-eyebrow：12px → 13px（小标签不小于 13px）；
+ * - .ipg-h2、.ipg-body / .ipg-lead：加 text-wrap；.ipg-num：中文页也用 Cormorant 数字；
+ * - 本页锚点的 scroll-margin-top 只让出固定页头（共用的 150 / 170px 是给吸顶目录留的，本页没有）；
+ * - 胶囊按钮聚焦时保持圆角（共用的焦点样式把圆角改成 6px）；
+ * - .gca-community 里的颜色按深色底调整。
+ * 动效都写在文件末尾的 prefers-reduced-motion: no-preference 里；随滚动出现的效果再包一层 @supports (animation-timeline: view())。
+ */
+
+/* ---------- 通用 ---------- */
+.ipg-eyebrow {
+  font-size: 13px;
+}
+
+.ipg-h2 {
+  text-wrap: balance;
+}
+
+/* 中文标题没有空格，balance 会为了等长把词拆开；没有标点可断的中文 H2 改用 pretty */
+:lang(zh) .ipg-h2:not(.gca-phrase) {
+  text-wrap: pretty;
+}
+
+.ipg-body,
+.ipg-lead {
+  text-wrap: pretty;
+}
+
+/* 数字在中英文里都用 Cormorant，中文页的数字字形和英文页一致 */
+.ipg-num {
+  font-family: 'Cormorant', var(--font-display);
+}
+
+/* 带标点或空格的中文标题只在这些位置换行；放不下时仍允许任意处换行，不会溢出 */
+:lang(zh) .gca-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.gca {
+  /* 固定页头的高度（手机 80px，平板起 100px），和 ipg-wrap 的左右内边距 */
+  --gca-head: 80px;
+  --gca-pad: 20px;
+  --gca-col-gap: 56px;
+}
+
+@media (min-width: 640px) {
+  .gca {
+    --gca-pad: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  .gca {
+    --gca-head: 100px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gca {
+    --gca-pad: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .gca {
+    --gca-col-gap: 72px;
+  }
+}
+
+.gca-title {
+  margin-top: 16px;
+}
+
+/* 胶囊按钮聚焦时保持圆角（共用样式里的焦点框把圆角改成了 6px） */
+.gca .ipg-btn:focus-visible {
+  border-radius: 999px;
+}
+
+/* 本页没有吸顶目录：锚点只让出固定页头 */
+.gca #surrogate-guides,
+.gca #surrogate-facebook-group-title {
+  scroll-margin-top: calc(var(--gca-head) + 24px);
+}
+
+/* ---------- 提交申请后（深色） ---------- */
+.gca-after__grid {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'head'
+    'body';
+  row-gap: 36px;
+}
+
+.gca-after::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(50% 60% at 0% 100%, rgba(193, 124, 69, 0.18), rgba(193, 124, 69, 0) 72%);
+  pointer-events: none;
+}
+
+.gca-after__head {
+  grid-area: head;
+}
+
+.gca-after__lead {
+  max-width: 34em;
+  margin-top: 18px;
+  color: rgba(250, 241, 224, 0.86);
+}
+
+.gca-after__body {
+  grid-area: body;
+}
+
+.gca-steps {
+  position: relative;
+  display: grid;
+}
+
+.gca-step {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding-block: 20px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.gca-step:last-child {
+  border-bottom: 1px solid var(--ipg-line-light);
+}
+
+.gca-step__num {
+  font-size: 48px;
+  line-height: 0.86;
+}
+
+.gca-step__text {
+  padding-top: 2px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ipg-cream);
+}
+
+:lang(zh) .gca-step__text {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.gca-after__cta {
+  margin-top: 30px;
+}
+
+@media (max-width: 639px) {
+  .gca-after__cta {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gca-after__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'head body';
+    column-gap: 88px;
+    row-gap: 48px;
+    align-items: start;
+  }
+
+  .gca-step {
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 28px;
+    padding-block: 30px;
+  }
+
+  .gca-step__num {
+    font-size: 72px;
+  }
+
+  .gca-step__text {
+    padding-top: 8px;
+    font-size: 27px;
+    line-height: 1.28;
+  }
+
+  :lang(zh) .gca-step__text {
+    font-size: 21px;
+    line-height: 1.65;
+  }
+
+  .gca-after__cta {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- 保障与支持（纸白） ---------- */
+.gca-protect__lead {
+  color: rgba(60, 36, 21, 0.88);
+}
+
+.gca-pillars {
+  display: grid;
+  border-top: 2px solid var(--ipg-bark);
+}
+
+.gca-pillar {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.gca-pillar__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:lang(zh) .gca-pillar__title {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+/* 标题前一个枫色小菱形 */
+.gca-pillar__title::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--ipg-maple);
+  rotate: 45deg;
+}
+
+.gca-pillar__body {
+  margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+  .gca-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+
+  .gca-pillar {
+    padding-block: 30px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gca-pillars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+    border-bottom: 1px solid var(--ipg-line);
+  }
+
+  .gca-pillar {
+    padding: 34px 28px 10px;
+    border-bottom: 0;
+  }
+
+  .gca-pillar:first-child {
+    padding-left: 0;
+  }
+
+  .gca-pillar + .gca-pillar {
+    border-left: 1px solid var(--ipg-line);
+  }
+
+  .gca-pillar__body {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- 短视频（沙色） ---------- */
+.gca-videos__list {
+  display: grid;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.gca-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  column-gap: 18px;
+  align-items: center;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.gca-video__title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+:lang(zh) .gca-video__title {
+  letter-spacing: 0.12em;
+}
+
+.gca-video__desc {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+:lang(zh) .gca-video__desc {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.gca-video__frame {
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  background: var(--ipg-ink);
+  box-shadow: 0 18px 40px rgba(42, 26, 16, 0.18);
+}
+
+.gca-video__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (min-width: 900px) {
+  /* 三列各 300px 宽、两端对齐：竖版视频占满整列，列顶的粗线和视频同宽 */
+  .gca-videos__list {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: space-between;
+    column-gap: 40px;
+    border-top: 0;
+  }
+
+  .gca-video {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    row-gap: 22px;
+    padding: 26px 0 0;
+    border-top: 2px solid var(--ipg-bark);
+    border-bottom: 0;
+  }
+
+  .gca-video__frame {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 20px;
+  }
+
+  .gca-video__desc {
+    font-size: 22px;
+  }
+
+  :lang(zh) .gca-video__desc {
+    font-size: 17px;
+  }
+}
+
+/* ---------- 指南与社群（灰绿） ---------- */
+.gca-guides {
+  display: grid;
+  border-top: 2px solid var(--ipg-bark);
+}
+
+.gca-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--ipg-line-strong);
+  color: var(--ipg-bark);
+}
+
+.gca-guide__label {
+  padding-bottom: 3px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+}
+
+:lang(zh) .gca-guide__label {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+/* 行尾：描边圆圈里一个箭头（装饰） */
+.gca-guide::after {
+  content: '';
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ipg-line-strong);
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%238a4f24' stroke-width='1.4'/%3E%3C/svg%3E")
+    center / 16px 12px no-repeat;
+}
+
+.gca-guide:hover .gca-guide__label,
+.gca-guide:focus-visible .gca-guide__label {
+  background-size: 100% 1px;
+}
+
+.gca-guide:hover::after,
+.gca-guide:focus-visible::after {
+  border-color: var(--ipg-maple-deep);
+  background-color: var(--ipg-maple-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 5h12M8.5 1 12.5 5 8.5 9' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+.gca-community {
+  position: relative;
+  display: grid;
+  margin-top: 44px;
+  overflow: hidden;
+  border-radius: var(--ipg-radius);
+  background: var(--ipg-ink);
+  color: var(--ipg-cream);
+  box-shadow: 0 30px 70px rgba(42, 26, 16, 0.2);
+}
+
+.gca-community__photo {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* 照片和深色文字区之间的渐变过渡 */
+.gca-community::after {
+  content: '';
+  position: absolute;
+  top: 120px;
+  right: 0;
+  left: 0;
+  height: 101px;
+  background: linear-gradient(180deg, rgba(42, 26, 16, 0), var(--ipg-ink));
+  pointer-events: none;
+}
+
+.gca-community__body {
+  position: relative;
+  z-index: 1;
+  padding: 8px 22px 32px;
+}
+
+.gca-community__title {
+  margin-top: 14px;
+}
+
+.gca-community__text {
+  max-width: 34em;
+  margin-top: 14px;
+}
+
+.gca-community__cta {
+  margin-top: 26px;
+  background: var(--ipg-cream);
+  color: var(--ipg-ink);
+}
+
+.gca-community__cta:hover {
+  background: #fff;
+}
+
+.gca-community a:focus-visible {
+  outline-color: var(--ipg-accent-on-dark);
+}
+
+@media (max-width: 639px) {
+  .gca-community__cta {
+    width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .gca-guides {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 0;
+  }
+
+  .gca-guide {
+    min-height: 96px;
+    padding-block: 22px;
+    border-top: 2px solid var(--ipg-bark);
+    border-bottom: 1px solid var(--ipg-line-strong);
+  }
+
+  .gca-community {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    min-height: 440px;
+    margin-top: 64px;
+  }
+
+  .gca-community__photo {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  .gca-community::after {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: calc(100% * 6 / 11 - 1px);
+    width: 140px;
+    height: auto;
+    background: linear-gradient(90deg, var(--ipg-ink), rgba(42, 26, 16, 0));
+  }
+
+  .gca-community__body {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 56px 40px 56px 56px;
+  }
+}
+
+/* ---------- 合作机构（共用组件，只改间距、底色和标题） ---------- */
+.gca-assoc :deep(section[class]) {
+  padding: 56px var(--gca-pad) !important;
+  border-top: 1px solid var(--ipg-line);
+  background: var(--ipg-cream) !important;
+}
+
+.gca-assoc :deep(section > div) {
+  max-width: 1160px;
+}
+
+.gca-assoc :deep(h2) {
+  margin-bottom: 36px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+:lang(zh) .gca-assoc :deep(h2) {
+  font-size: 27px;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  .gca-assoc :deep(section[class]) {
+    padding-block: 88px !important;
+  }
+
+  .gca-assoc :deep(h2) {
+    margin-bottom: 52px;
+    font-size: 46px;
+  }
+
+  :lang(zh) .gca-assoc :deep(h2) {
+    font-size: 38px;
+  }
+}
+
+/* ---------- 常见问题（纸白） ---------- */
+.gca-faq__grid {
+  display: grid;
+  gap: 28px;
+}
+
+.gca-faq__intro {
+  max-width: 34em;
+  margin-top: 16px;
+}
+
+.gca-faq .ipg-faq__q {
+  flex: 1;
+  min-width: 0;
+}
+
+.gca-faq .ipg-faq > summary:hover .ipg-faq__q {
+  color: var(--ipg-accent);
+}
+
+.gca-faq .ipg-faq > summary:hover .ipg-faq__icon {
+  border-color: var(--ipg-maple);
+}
+
+@media (min-width: 1024px) {
+  .gca-faq__grid {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .gca-faq__head {
+    position: sticky;
+    top: calc(var(--gca-head) + 36px);
+  }
+
+  :lang(zh) .gca .ipg-faq__q {
+    font-size: 20px;
+  }
+}
+
+/* ---------- 结尾行动条（深色，居中） ---------- */
+.gca-close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 80% at 50% 100%, rgba(193, 124, 69, 0.22), rgba(193, 124, 69, 0) 72%);
+  pointer-events: none;
+}
+
+.gca-close__rings {
+  display: none;
+  top: 50%;
+  right: -300px;
+  margin-top: -310px;
+}
+
+.gca-close__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.gca-close__title {
+  max-width: 16em;
+}
+
+.gca-close__lead {
+  max-width: 32em;
+  margin-top: 18px;
+  color: rgba(250, 241, 224, 0.86);
+  text-wrap: balance;
+}
+
+.gca-close__cta {
+  margin-top: 30px;
+}
+
+@media (max-width: 639px) {
+  .gca-close__cta {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gca-close {
+    padding-block: 112px;
+  }
+
+  .gca-close__rings {
+    display: block;
+  }
+
+  .gca-close__title {
+    font-size: 58px;
+    line-height: 1.06;
+  }
+
+  :lang(zh) .gca-close__title {
+    font-size: 44px;
+    line-height: 1.3;
+  }
+
+  .gca-close__lead {
+    margin-top: 22px;
+  }
+
+  .gca-close__cta {
+    margin-top: 38px;
+  }
+}
+
+/* ---------- 动效（渐进增强） ----------
+ * 只在用户没有要求减少动效时生效；只动 opacity、transform 和下划线的 background-size，不改变布局。
+ * 随滚动出现的效果只用 animation-timeline: view()，不支持的浏览器直接显示静态页面。首屏没有动效。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* 链接：箭头滑动、下划线画出 */
+  .gca-guide::after {
+    transition:
+      color 0.2s ease,
+      translate 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .gca-guide:hover::after,
+  .gca-guide:focus-visible::after {
+    translate: 4px 0;
+  }
+
+  .gca-guide__label {
+    transition: background-size 0.4s ease;
+  }
+
+  .gca-faq .ipg-faq__q {
+    transition: color 0.2s ease;
+  }
+
+  /* 结尾的同心圆很慢地漂移（只在桌面显示，在文字右侧外面） */
+  .gca-close__rings {
+    animation: gca-drift 24s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* 各块滚动进入视口时上浮并淡入；露出 220px 时已完全显示 */
+    .gca-rise {
+      animation: gca-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      animation-range: entry 0% entry min(100%, 220px);
+    }
+
+    /* 四项保障、三篇指南在宽屏横排时依次出现 */
+    @media (min-width: 900px) {
+      .gca-guide:nth-child(2),
+      .gca-video:nth-child(2) {
+        animation-range: entry 40px entry 260px;
+      }
+
+      .gca-guide:nth-child(3),
+      .gca-video:nth-child(3) {
+        animation-range: entry 80px entry 300px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .gca-pillar:nth-child(2) {
+        animation-range: entry 40px entry 260px;
+      }
+
+      .gca-pillar:nth-child(3) {
+        animation-range: entry 80px entry 300px;
+      }
+
+      .gca-pillar:nth-child(4) {
+        animation-range: entry 120px entry 340px;
+      }
+    }
+  }
+}
+
+@keyframes gca-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes gca-drift {
+  to {
+    transform: translate3d(-18px, 14px, 0) scale(1.04);
+  }
+}
+</style>

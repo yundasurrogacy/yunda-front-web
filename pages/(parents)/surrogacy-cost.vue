@@ -1,60 +1,21 @@
 <script setup lang="ts">
 import { useHead } from '#imports'
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
-import { useScrollAnimation } from '~/composables/useScrollAnimation'
+import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
  * 改版说明：`修改/2026-06-18-2/cost页面改版/cost 页面改版.docx`
- * 静态素材：`public/images/pages/surrogacy-cost/`
+ * 2026-12-11 版式重做：改用 `assets/css/ip-guide.css` 的 ipg- 共用版式，去掉首屏会议照片和各版块的小图标。
+ * 2026-12-12（竞品对标，用户批准第 1、2、3、4、7 项）：加信任证明带、审阅人头像；结尾 CTA 换成办公室实拍照
+ * （`public/images/pages/become-a-surrogate/community-story.jpg`）；环形图按分项金额重算并标出百分比。
  */
-const PAGE_ASSETS = {
-  hero: '/images/pages/surrogacy-cost/hero-conference.jpg',
-  drivers: [
-    '/images/pages/surrogacy-cost/driver-01.png',
-    '/images/pages/surrogacy-cost/driver-02.png',
-    '/images/pages/surrogacy-cost/driver-03.png',
-    '/images/pages/surrogacy-cost/driver-04.png',
-  ],
-  breakdown: [
-    '/images/pages/surrogacy-cost/breakdown-01.png',
-    '/images/pages/surrogacy-cost/breakdown-02.png',
-    '/images/pages/surrogacy-cost/breakdown-03.png',
-    '/images/pages/surrogacy-cost/breakdown-04.png',
-    '/images/pages/surrogacy-cost/breakdown-05.png',
-  ],
-  trustShield: '/images/pages/surrogacy-cost/trust-shield.png',
-  trustCheck: '/images/pages/surrogacy-cost/trust-check.png',
-  notIncluded: [
-    '/images/pages/surrogacy-cost/not-included-01.png',
-    '/images/pages/surrogacy-cost/not-included-02.png',
-    '/images/pages/surrogacy-cost/not-included-03.png',
-    '/images/pages/surrogacy-cost/not-included-04.png',
-  ],
-} as const
-
-interface FixedCost {
-  title: string
-  amount: string
-  description: string
-  subItems?: string[]
-}
-
-interface VariableCost {
-  id: string
-  title: string
-  amount: string
-  description: string
-  bullets?: string[]
-  note?: string
-  caseDependent?: boolean
-}
 
 interface PaymentLineItem {
   text: string
@@ -69,8 +30,6 @@ interface PaymentStep {
   items: PaymentLineItem[]
   note?: string
 }
-
-useScrollAnimation()
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -102,6 +61,7 @@ const translations = {
       { id: 'financing', label: 'Financing & Budget' },
       { id: 'faq', label: 'FAQ' },
     ],
+    navLabel: 'On this page',
     ca: {
       title: 'Surrogacy Cost in California vs. the U.S.: What Changes the Cost?',
       drivers: [
@@ -142,6 +102,13 @@ const translations = {
           description:
             'Covers recruitment, screening, matching, case management, coordination, communication, and support throughout the surrogacy journey.',
         },
+        // 2026-12-12：补上这一行（用户确认），金额取自本页已公开的分项，让明细加总到 $142,750
+        {
+          title: 'Screening & Pregnancy-Stage Coordination',
+          amount: '$8,400',
+          description:
+            'Psychological evaluation $2,500, surrogate background investigation $900, and pregnancy-stage coordination $5,000.',
+        },
         {
           title: 'Trust Account Management',
           amount: '$2,000',
@@ -156,7 +123,8 @@ const translations = {
         },
         {
           title: 'Legal Fees',
-          amount: 'Itemized estimate',
+          // 2026-12-12：由 'Itemized estimate' 改为合计金额：$3,750 + $1,500 + $3,500（本页已公开的分项）
+          amount: '$8,750',
           description:
             'Includes agreement drafting and review, surrogate attorney contract review, and prenatal parentage legal service/PBO. Each line follows the 2026 customer estimate and the written agreement.',
         },
@@ -171,6 +139,7 @@ const translations = {
       fixedIntro: 'These are the main program costs shown in the 2026 estimate. The estimate is for planning and is not a fixed quote:',
       fixedList: [
         'Agency service fee',
+        'Screening and pregnancy-stage coordination',
         'Trust account management',
         'Insurance review and coverage setup',
         'Legal fees',
@@ -196,7 +165,9 @@ const translations = {
         'Legal and parentage services',
         'Insurance and support',
         'Trust management',
+        'Screening and pregnancy-stage coordination',
       ],
+      donutNote: 'Shares of the $142,750 estimate, calculated from the itemized 2026 figures on this page and rounded to whole percentages.',
       fixed: [
         {
           title: '1) Surrogacy Agency Service fee',
@@ -375,8 +346,9 @@ const translations = {
         'Some costs are separate from the surrogacy program estimate. Understanding these items upfront helps you compare quotes more accurately and plan your full budget with confidence.',
       items: [
         {
-          title: 'IVF Clinic Fees',
-          text: 'IVF clinic fees are not included. This may include IVF procedures, embryo creation, medications, monitoring, transfer-related clinic services, and other fertility clinic charges.',
+          id: 'ivf',
+          title: 'IVF Clinic and Donor Egg Costs',
+          text: 'IVF clinic fees are not included and are set by your clinic. They may include IVF procedures, embryo creation, medications, monitoring, transfer-related clinic services, and other fertility clinic charges. Donor egg costs are not included either. If your plan uses donor eggs, donor-program or egg-bank fees and related clinic charges are separate and should be itemized by the clinic or donor program.',
         },
         {
           title: 'Newborn Medical Care',
@@ -512,6 +484,7 @@ const translations = {
       { id: 'financing', label: '融资与预算' },
       { id: 'faq', label: '常见问题' },
     ],
+    navLabel: '本页内容',
     ca: {
       title: '加州 vs 美国：哪些因素影响代孕费用？',
       drivers: [
@@ -551,6 +524,12 @@ const translations = {
           amount: '$50,000',
           description: '涵盖招募、筛选、匹配、个案管理、协调、沟通及全程支持。',
         },
+        // 2026-12-12：补上这一行（用户确认），金额取自本页已公开的分项
+        {
+          title: '筛查与孕期阶段协调',
+          amount: '$8,400',
+          description: '心理评估 $2,500、代孕者背景调查 $900，以及孕期阶段协调 $5,000。',
+        },
         {
           title: '信托账户管理',
           amount: '$2,000',
@@ -563,7 +542,8 @@ const translations = {
         },
         {
           title: '法律费用',
-          amount: '按项目明细列示',
+          // 2026-12-12：由“按项目明细列示”改为合计金额：$3,750 + $1,500 + $3,500
+          amount: '$8,750',
           description: '包含协议起草与审核、代孕律师合同审核及出生前亲权法律服务/PBO。各项以 2026 年客户费用说明和书面协议为准。',
         },
         {
@@ -576,6 +556,7 @@ const translations = {
       fixedIntro: '以下为 2026 年费用预估中的主要项目。该金额用于规划，不是固定报价：',
       fixedList: [
         '机构服务费',
+        '筛查与孕期阶段协调',
         '信托账户管理',
         '保险审查与保障设置',
         '法律费用',
@@ -595,7 +576,8 @@ const translations = {
         '流产相关补偿',
       ],
       donutTitle: '费用通常的分布',
-      donutLegend: ['机构服务费', '代孕补偿', '法律与亲权服务', '保险与支持', '信托管理'],
+      donutLegend: ['机构服务费', '代孕补偿', '法律与亲权服务', '保险与支持', '信托管理', '筛查与孕期阶段协调'],
+      donutNote: '按本页列出的 2026 年分项金额计算，占 $142,750 预估总额的比例，四舍五入取整。',
       fixed: [
         {
           title: '1）代孕机构服务费',
@@ -764,6 +746,7 @@ const translations = {
         '部分费用不在代孕项目估算范围内。提前了解这些项目，有助于更准确比较报价并规划完整预算。',
       items: [
         {
+          id: 'ivf',
           title: 'IVF 诊所费用',
           text: '不含 IVF 诊所费用，可能包括取卵、胚胎创建、用药、监测、移植相关诊所服务及其他生育诊所收费。',
         },
@@ -875,15 +858,34 @@ useHead(() => ({
 const anchors = computed(() => t.value.anchors)
 const activeAnchor = ref(anchors.value[0]?.id || 'top')
 
+const pad = (value: number) => String(value).padStart(2, '0')
+
+/**
+ * 环形图占比（2026-12-12 按本页分项金额重算，合计 $142,750）：
+ * 机构服务费 $50,000；代孕补偿 $50,000 + 预估支持 $11,000 = $61,000；
+ * 法律与亲权 $3,750 + $1,500 + $3,500 = $8,750；保险审核与保费 $2,000 + $600 + $10,000 = $12,600；
+ * 信托管理 $2,000；筛查与孕期阶段协调 = 心理评估 $2,500 + 背景调查 $900 + 孕期阶段协调 $5,000 = $8,400。
+ * 顺序与 donutLegend 一致；四舍五入后合计 100。原来的 35/42/10/10/3 是近似值，且漏了筛查与孕期协调。
+ */
+const donutAmounts = [50000, 61000, 8750, 12600, 2000, 8400]
+const DONUT_TOTAL = 142750
+const donutShares = donutAmounts.map(amount => Math.round((amount / DONUT_TOTAL) * 100))
+const donutStyle = donutShares.map((share, index) => `--p${index + 1}:${share}`).join('; ')
+const donutAriaLabel = computed(() => `${t.value.breakdown.donutTitle}: ${t.value.breakdown.donutLegend
+  .map((label, index) => `${label} ${donutShares[index]}%`)
+  .join(locale.value === 'zh' ? '，' : ', ')}`)
+
+// 各版块眉标复用目录里的编号和名称（01–07）
+const anchorMeta = computed(() =>
+  Object.fromEntries(anchors.value.map((anchor, index) => [anchor.id, { num: pad(index + 1), label: anchor.label }])),
+)
+
+// 首屏面板里三笔付款的比例条，只按已有金额计算宽度
+const amountValue = (amount: string) => Number(amount.replace(/\D/g, '')) || 1
+
 const driverCards = computed(() => t.value.ca.drivers)
 
 const breakdownCards = computed(() => t.value.breakdown.cards)
-
-const fixedCosts = computed<FixedCost[]>(() => t.value.breakdown.fixed)
-
-const variableCosts = computed<VariableCost[]>(() => t.value.breakdown.variable)
-
-const additionalCosts = computed(() => t.value.breakdown.additional)
 
 const paymentSteps = computed<PaymentStep[]>(() => t.value.payments.steps)
 const trustPoints = computed(() => t.value.payments.trustPoints)
@@ -968,12 +970,22 @@ const faqItems = computed(() =>
         {
           question: 'How much does surrogacy cost in California?',
           answer:
-            'Surrogacy cost in California depends on agency coordination, surrogate compensation, legal work, insurance review, escrow, IVF clinic fees, and case-specific medical factors. Intended parents should compare estimates by scope first, then adjust for insurance, embryo status, clinic pathway, and pregnancy scenarios.',
+            'Yunda Surrogacy’s 2026 program planning estimate is $142,750, with IVF clinic fees and newborn medical care separate. Surrogacy cost in California depends on agency coordination, surrogate compensation, legal work, insurance review, escrow, IVF clinic fees, and case-specific medical factors. Intended parents should compare estimates by scope first, then adjust for insurance, embryo status, clinic pathway, and pregnancy scenarios.',
         },
         {
           question: 'How much does surrogacy cost in the U.S.?',
           answer:
-            'Surrogacy cost in the U.S. usually includes agency services, surrogate compensation, legal coordination, insurance planning, escrow administration, allowances, and case-dependent items. State-by-state differences often come from legal process, insurance availability, local compensation expectations, court timing, and clinic logistics.',
+            'Yunda Surrogacy’s 2026 program planning estimate is $142,750, with IVF clinic fees and newborn medical care separate. Surrogacy cost in the U.S. usually includes agency services, surrogate compensation, legal coordination, insurance planning, escrow administration, allowances, and case-dependent items. State-by-state differences often come from legal process, insurance availability, local compensation expectations, court timing, and clinic logistics.',
+        },
+        {
+          question: 'How much does a surrogate cost?',
+          answer:
+            'For intended parents, the cost of working with a surrogate covers the whole program; her compensation is one part of it. Yunda Surrogacy’s 2026 program planning estimate is $142,750. It includes a $50,000 agency service fee, $50,000 in base surrogate compensation plus an estimated $11,000 support package, legal fees, insurance review and premiums, and trust account management. IVF clinic fees and newborn medical care are separate. The estimate is for planning and is not a fixed quote.',
+        },
+        {
+          question: 'How much does a surrogate mother charge?',
+          answer:
+            'In Yunda Surrogacy’s 2026 estimate, base surrogate compensation is $50,000, with an estimated $11,000 support package. Case-dependent items are listed separately, such as $10,000 for twins and $5,000 for a C-section. Final amounts depend on the match and the written agreement. Compensation is one part of the $142,750 program estimate.',
         },
         {
           question: 'What is included in surrogacy cost?',
@@ -1081,7 +1093,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational surrogacy cost planning and cost breakdown',
   audience: 'Intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-06-29',
+  dateModified: '2026-12-12',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Surrogacy Cost Planning Support',
@@ -1105,15 +1117,10 @@ useHead(() => ({
   })),
 }))
 
-const activeReason = ref(reasons.value[0].id)
-const showCaseOnly = ref(false)
-const highlightedPayment = ref<string | null>(null)
-const selectedPaymentId = ref(paymentSteps.value[0]?.id || 'payment-1')
-const showTrustDrawer = ref(false)
 const faqQuery = ref('')
-const faqOpen = ref<Record<string, boolean>>({})
 const stickyVisible = ref(false)
 const stickyClosed = ref(false)
+const navScroller = ref<HTMLElement | null>(null)
 
 const filteredFaqs = computed(() => {
   const query = faqQuery.value.trim().toLowerCase()
@@ -1124,90 +1131,73 @@ const filteredFaqs = computed(() => {
   )
 })
 
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+// 跳转位置由 ip-guide.css 的 scroll-margin-top 让出固定页头和吸顶目录
 function scrollToSection(id: string) {
   if (id === 'top') {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: scrollBehavior() })
     history.replaceState(null, '', '#top')
     return
   }
   const target = document.getElementById(id)
   if (!target)
     return
-  const offset = 120
-  const top = target.getBoundingClientRect().top + window.scrollY - offset
-  window.scrollTo({ top, behavior: 'smooth' })
+  target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
   history.replaceState(null, '', `#${id}`)
 }
 
+// 当前版块 = 顶边已经越过吸顶目录下沿的最后一个锚点
 function updateActiveAnchor() {
-  const offset = 120
-  const positions = anchors.value.map((anchor) => {
+  const threshold = 200
+  let current = anchors.value[0]?.id || 'top'
+  for (const anchor of anchors.value) {
     const element = document.getElementById(anchor.id)
-    if (!element)
-      return { id: anchor.id, distance: Number.POSITIVE_INFINITY }
-    const rect = element.getBoundingClientRect()
-    return { id: anchor.id, distance: Math.abs(rect.top - offset) }
-  })
-  activeAnchor.value = positions.reduce((prev, current) => (current.distance < prev.distance ? current : prev)).id
+    if (element && element.getBoundingClientRect().top <= threshold)
+      current = anchor.id
+  }
+  activeAnchor.value = current
 }
 
+// 手机底部按钮条：滚过首屏后出现，结尾 CTA 进入视口后收起，避免挡住页尾内容
 function updateStickyVisibility() {
   if (stickyClosed.value) {
     stickyVisible.value = false
     return
   }
-  stickyVisible.value = window.scrollY > window.innerHeight * 0.7
+  const hero = document.getElementById('top')
+  const estimate = document.getElementById('estimate')
+  const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight * 0.7
+  const nearEnd = estimate ? estimate.getBoundingClientRect().top < window.innerHeight : false
+  stickyVisible.value = pastHero && !nearEnd
 }
+
+let scrollFrame = 0
 
 function handleScroll() {
-  updateActiveAnchor()
-  updateStickyVisibility()
-}
-
-function highlightPayment(id: string) {
-  highlightedPayment.value = id
-  setTimeout(() => {
-    if (highlightedPayment.value === id)
-      highlightedPayment.value = null
-  }, 2000)
-}
-
-function selectPayment(id: string) {
-  selectedPaymentId.value = id
-  const target = document.getElementById(id)
-  if (!target)
+  if (scrollFrame)
     return
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  highlightPayment(id)
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = 0
+    updateActiveAnchor()
+    updateStickyVisibility()
+  })
 }
+
+// 手机上目录横向滚动时，让当前项保持可见
+watch(activeAnchor, (id) => {
+  const scroller = navScroller.value
+  const item = scroller?.querySelector<HTMLElement>(`[data-anchor="${id}"]`)
+  if (!scroller || !item || scroller.scrollWidth <= scroller.clientWidth)
+    return
+  const offset = item.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+  scroller.scrollTo({ left: scroller.scrollLeft + offset - 20, behavior: scrollBehavior() })
+})
 
 function slugify(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-}
-
-function toggleFaq(id: string) {
-  faqOpen.value = {
-    ...faqOpen.value,
-    [id]: !faqOpen.value[id],
-  }
-  if (faqOpen.value[id]) {
-    history.replaceState(null, '', `#faq-${id}`)
-  }
-  else if (window.location.hash === `#faq-${id}`) {
-    history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
-  }
-}
-
-function openAllFaqs() {
-  const nextState: Record<string, boolean> = {}
-  filteredFaqs.value.forEach((item) => {
-    nextState[slugify(item.question)] = true
-  })
-  faqOpen.value = nextState
-}
-
-function collapseAllFaqs() {
-  faqOpen.value = {}
 }
 
 function restoreStickyState() {
@@ -1219,43 +1209,39 @@ onMounted(async () => {
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('resize', handleScroll, { passive: true })
   await nextTick()
-  handleScroll()
+  updateActiveAnchor()
+  updateStickyVisibility()
 
   const hash = window.location.hash
   if (hash.startsWith('#faq-')) {
-    const id = hash.replace('#faq-', '')
-    faqOpen.value = { ...faqOpen.value, [id]: true }
-    const target = document.getElementById(`faq-${id}`)
-    if (target) {
-      const offset = 120
-      const top = target.getBoundingClientRect().top + window.scrollY - offset
-      window.scrollTo({ top, behavior: 'smooth' })
-    }
+    // 常见问题用原生 details，带锚点打开时先展开对应问题
+    const target = document.getElementById(hash.slice(1))
+    if (target instanceof HTMLDetailsElement)
+      target.open = true
+    target?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
   }
   else if (hash) {
     const id = hash.replace('#', '')
     const anchorIds = anchors.value.map(anchor => anchor.id)
-    if (id === 'top' || id === 'estimate' || anchorIds.includes(id)) {
-      const target = document.getElementById(id)
-      if (target) {
-        const offset = 120
-        const top = target.getBoundingClientRect().top + window.scrollY - offset
-        window.scrollTo({ top, behavior: 'smooth' })
-      }
-    }
+    if (id === 'top' || id === 'estimate' || anchorIds.includes(id))
+      document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
   }
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('resize', handleScroll)
+  if (scrollFrame)
+    window.cancelAnimationFrame(scrollFrame)
 })
 </script>
 
 <template>
-  <div class="bg-[var(--yunda-petal)] text-[var(--yunda-bark)]">
+  <div class="ipg cost-page">
     <AppHeader />
+    <!-- 2026-12-12：ipg-crumbs 让面包屑条融入页面（样式在 ip-guide.css），组件本身不改 -->
     <BreadcrumbNav
+      class="ipg-crumbs"
       :items="[
         { to: '/intended-parents', label: locale === 'zh' ? '准父母' : 'For Intended Parents' },
         { label: locale === 'zh' ? '费用指南' : 'Cost Guide' },
@@ -1263,596 +1249,602 @@ onUnmounted(() => {
     />
 
     <main>
-      <section id="top" class="hero-section">
-        <div class="content-container">
-          <div class="hero-grid">
-            <div class="hero-left scroll-animate">
-              <div class="space-y-4">
-                <h1 class="h1-text">
-                  {{ t.hero.title }}
-                </h1>
-                <p class="body-text max-w-xl">
-                  {{ t.hero.lead }}
-                </p>
-              </div>
-
-              <div class="cta-group">
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="btn-primary"
-                >
-                  {{ t.hero.primary }}
-                </NuxtLink>
-                <NuxtLink
-                  :to="localePath('/be-parents')"
-                  class="btn-secondary"
-                >
-                  {{ t.hero.secondary }}
-                </NuxtLink>
-              </div>
-            </div>
-
-            <div class="hero-right scroll-animate">
-              <aside class="cost-hero-total-card" aria-label="Estimated program total">
-                <p class="cost-hero-total-label">
-                  {{ t.hero.totalLabel }}
-                </p>
-                <p class="cost-hero-total-amount">
-                  {{ t.hero.totalAmount }}
-                </p>
-                <div class="cost-hero-disclaimer">
-                  <span class="cost-hero-disclaimer-icon" aria-hidden="true">!</span>
-                  <p>{{ t.hero.disclaimer }}</p>
-                </div>
-              </aside>
+      <!-- 01 首屏：深色通栏，左边标题与按钮，右边浅色金额面板（总额 + 三笔付款） -->
+      <section id="top" class="ipg-band ipg-band--ink cost-hero">
+        <span class="ipg-rings cost-hero__rings" aria-hidden="true" />
+        <div class="ipg-wrap cost-hero__grid">
+          <div class="cost-hero__copy">
+            <p class="ipg-eyebrow">
+              {{ locale === 'zh' ? '费用指南' : 'Cost Guide' }}
+            </p>
+            <h1 class="ipg-h1 cost-hero__title">
+              {{ t.hero.title }}
+            </h1>
+            <p class="ipg-lead cost-hero__lead">
+              {{ t.hero.lead }}
+            </p>
+            <div class="ipg-btn-row cost-hero__actions">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ t.hero.primary }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--ghost">
+                {{ t.hero.secondary }}
+              </NuxtLink>
             </div>
           </div>
-        </div>
 
-        <div class="cost-anchor-nav-wrapper">
-          <div class="content-container">
-            <nav class="cost-anchor-nav" aria-label="On-page navigation">
-              <button
-                v-for="anchor in anchors"
-                :key="anchor.id"
-                type="button"
-                class="cost-anchor-pill"
-                :class="activeAnchor === anchor.id ? 'cost-anchor-pill-active' : ''"
-                :aria-current="activeAnchor === anchor.id ? 'page' : undefined"
-                @click="scrollToSection(anchor.id)"
-              >
-                {{ anchor.label }}
-              </button>
-            </nav>
-          </div>
+          <aside class="ipg-panel cost-hero__panel" :aria-label="t.hero.totalLabel">
+            <p class="ipg-label">
+              {{ t.hero.totalLabel }}
+            </p>
+            <p class="ipg-figure ipg-figure--xl cost-hero__total">
+              {{ t.hero.totalAmount }}
+            </p>
+            <div class="cost-hero__bar" aria-hidden="true">
+              <span
+                v-for="step in paymentSteps"
+                :key="step.id"
+                :style="{ flexGrow: amountValue(step.amount) }"
+              />
+            </div>
+            <ol class="cost-hero__ledger">
+              <li v-for="step in paymentSteps" :key="step.id">
+                <span class="cost-hero__ledger-label">
+                  {{ step.label }}
+                </span>
+                <span class="ipg-amount">
+                  {{ step.amount }}
+                </span>
+              </li>
+            </ol>
+            <p class="cost-hero__note">
+              {{ t.hero.disclaimer }}
+            </p>
+          </aside>
         </div>
       </section>
 
-      <div class="cost-seo-note-wrap">
-        <SeoTrustNote
-          :updated="locale === 'zh' ? '最后更新：2026年6月29日' : 'Last updated: June 29, 2026'"
-          :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
-          :note="locale === 'zh' ? '本页用于解释代孕费用类别、估算范围和付款规划。实际费用会因 IVF 诊所、保险、法律、医疗情况和个案安排而变化，最终预算应结合专业审查确认。' : 'This page explains surrogacy cost categories, estimate ranges, and payment planning. Actual costs vary by IVF clinic, insurance, legal, medical, and case-specific factors, and final budgets should be confirmed through professional review.'"
-          :sources="[
-            { label: locale === 'zh' ? '代孕流程' : 'Surrogacy process', href: localePath('/surrogacy-process') },
-            { label: locale === 'zh' ? '加州代孕保护' : 'California protection', href: localePath('/surrogacy-protection-california') },
-            { label: locale === 'zh' ? 'CDC ART 说明' : 'CDC ART overview', href: 'https://www.cdc.gov/art/about/index.html' },
-            { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
-          ]"
-        />
-      </div>
+      <!-- 吸顶目录只在正文范围内吸顶，到结尾 CTA 前松开 -->
+      <div class="cost-body">
+        <nav class="ipg-nav" :aria-label="t.navLabel">
+          <div ref="navScroller" class="ipg-wrap ipg-nav__scroller">
+            <ol class="ipg-nav__list">
+              <li v-for="(anchor, index) in anchors" :key="anchor.id">
+                <a
+                  :href="`#${anchor.id}`"
+                  class="ipg-nav__item"
+                  :class="{ 'ipg-nav__item--active': activeAnchor === anchor.id }"
+                  :aria-current="activeAnchor === anchor.id ? 'true' : undefined"
+                  :data-anchor="anchor.id"
+                  @click.prevent="scrollToSection(anchor.id)"
+                >
+                  <span class="ipg-nav__index" aria-hidden="true">
+                    {{ pad(index + 1) }}
+                  </span>
+                  {{ anchor.label }}
+                </a>
+              </li>
+            </ol>
+          </div>
+        </nav>
 
-      <section class="mx-auto max-w-280 px-5 pt-10 lg:px-10 lg:pt-12">
-        <div class="rounded-6 border border-[var(--olive-green)]/35 bg-white/95 p-6 shadow-lg shadow-black/10 lg:p-8">
-          <div class="grid gap-6 lg:grid-cols-3">
-            <div>
-              <p class="small-text font-semibold uppercase tracking-wide text-[var(--yunda-maple)]">
-                {{ locale === 'zh' ? '权威结论' : 'Authority Summary' }}
+        <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
+        <div class="ipg-trust ipg-wrap">
+          <SeoTrustNote
+            :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
+            :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+            reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
+            reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
+            :reviewer-href="`${localePath('/about')}#kayla-luo`"
+            :note="locale === 'zh' ? '本页用于解释代孕费用类别、估算范围和付款规划。实际费用会因 IVF 诊所、保险、法律、医疗情况和个案安排而变化，最终预算应结合专业审查确认。' : 'This page explains surrogacy cost categories, estimate ranges, and payment planning. Actual costs vary by IVF clinic, insurance, legal, medical, and case-specific factors, and final budgets should be confirmed through professional review.'"
+            :sources="[
+              { label: locale === 'zh' ? '代孕流程' : 'Surrogacy process', href: localePath('/surrogacy-process') },
+              { label: locale === 'zh' ? '加州代孕保护' : 'California protection', href: localePath('/surrogacy-protection-california') },
+              { label: locale === 'zh' ? 'CDC ART 说明' : 'CDC ART overview', href: 'https://www.cdc.gov/art/about/index.html' },
+              { label: locale === 'zh' ? '加州家庭法' : 'California Family Code', href: 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=' },
+            ]"
+          />
+        </div>
+
+        <!-- 简短结论：左边眉标 + H2，右边导语 -->
+        <section class="ipg-band ipg-band--paper cost-answer">
+          <div class="ipg-wrap">
+            <div class="ipg-head cost-answer__head">
+              <div>
+                <p class="ipg-eyebrow">
+                  {{ locale === 'zh' ? '权威结论' : 'Authority Summary' }}
+                </p>
+                <h2 class="ipg-h2 cost-h2">
+                  {{ locale === 'zh' ? '代孕费用先看范围，再看总价。' : 'Start with scope, then compare total cost.' }}
+                </h2>
+              </div>
+              <p class="ipg-lead cost-answer__lead">
+                {{ locale === 'zh' ? '加州和美国代孕费用通常由机构协调、代孕妈妈补偿、筛查、法律协调、保险审查、托管或信托账户、IVF 诊所费用、获批报销以及个案医疗或孕期变量共同组成。比较报价时，应先看服务范围，再看总价；IVF 诊所费用、胚胎创建、供卵、新生儿医疗、额外保险、旅行、双胎、剖宫产、卧床或额外移植都可能改变最终预算。Yunda Surrogacy 的公开费用内容用于帮助准父母做规划，不是保证报价。' : 'A surrogacy cost estimate usually combines agency coordination, surrogate compensation, screening support, legal coordination, insurance review, escrow or trust account administration, IVF clinic expenses, approved reimbursements, and case-dependent medical or pregnancy costs. Compare the scope first, then the total number. IVF clinic fees, embryo creation, donor egg services, newborn medical care, extra insurance, travel, twins, C-section, bed rest, or additional transfers may change the final budget. Yunda Surrogacy uses public cost content for planning guidance, not as a guaranteed quote. The safest comparison asks what is included, what is separate, when funds are due, and which professional must confirm each item.' }}
               </p>
-              <h2 class="mt-2 h3-text">
-                {{ locale === 'zh' ? '代孕费用先看范围，再看总价。' : 'Start with scope, then compare total cost.' }}
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 影响费用的四个因素：2 × 2 细线网格 + 镂空编号 -->
+        <section id="ca-vs-us" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap">
+            <div class="cost-head">
+              <p class="ipg-eyebrow">
+                <span class="cost-eyebrow__num" aria-hidden="true">
+                  {{ anchorMeta['ca-vs-us']?.num }}
+                </span>
+                {{ anchorMeta['ca-vs-us']?.label }}
+              </p>
+              <h2 class="ipg-h2 cost-h2">
+                {{ t.ca.title }}
               </h2>
             </div>
-            <p class="body-text lg:col-span-2">
-              {{ locale === 'zh' ? '加州和美国代孕费用通常由机构协调、代孕妈妈补偿、筛查、法律协调、保险审查、托管或信托账户、IVF 诊所费用、获批报销以及个案医疗或孕期变量共同组成。比较报价时，应先看服务范围，再看总价；IVF 诊所费用、胚胎创建、供卵、新生儿医疗、额外保险、旅行、双胎、剖宫产、卧床或额外移植都可能改变最终预算。Yunda Surrogacy 的公开费用内容用于帮助准父母做规划，不是保证报价。' : 'A surrogacy cost estimate usually combines agency coordination, surrogate compensation, screening support, legal coordination, insurance review, escrow or trust account administration, IVF clinic expenses, approved reimbursements, and case-dependent medical or pregnancy costs. Compare the scope first, then the total number. IVF clinic fees, embryo creation, donor egg services, newborn medical care, extra insurance, travel, twins, C-section, bed rest, or additional transfers may change the final budget. Yunda Surrogacy uses public cost content for planning guidance, not as a guaranteed quote. The safest comparison asks what is included, what is separate, when funds are due, and which professional must confirm each item.' }}
-            </p>
-          </div>
-        </div>
-      </section>
 
-      <section id="ca-vs-us" class="section-pad cost-section-after-seo">
-        <div class="content-container section-stack">
-          <h2 class="h2-text cost-section-title-center scroll-animate">
-            {{ t.ca.title }}
-          </h2>
-
-          <div class="cost-driver-grid scroll-animate">
-            <article
-              v-for="(card, index) in driverCards"
-              :key="card.id"
-              class="cost-driver-card"
-            >
-              <div class="cost-driver-icon-wrap" aria-hidden="true">
-                <img
-                  :src="PAGE_ASSETS.drivers[index]"
-                  alt=""
-                  class="cost-driver-icon"
-                  loading="lazy"
-                >
-              </div>
-              <div class="cost-driver-body">
-                <h3 class="h3-text font-semibold">
+            <ol class="cost-drivers">
+              <li v-for="(card, index) in driverCards" :key="card.id" class="cost-driver">
+                <span class="ipg-num cost-driver__num" aria-hidden="true">
+                  {{ pad(index + 1) }}
+                </span>
+                <h3 class="ipg-h3 cost-driver__title">
                   {{ card.title }}
                 </h3>
-                <p class="body-text mt-3 text-[var(--yunda-bark)]/86">
+                <p class="ipg-body cost-driver__text">
                   {{ card.content }}
                 </p>
-                <p v-if="card.id === 'compensation'" class="body-text mt-3 text-[var(--yunda-bark)]/86">
-                  <NuxtLink :to="localePath('/surrogate-compensation')" class="underline">
+                <p v-if="card.id === 'compensation'" class="cost-driver__more">
+                  <NuxtLink :to="localePath('/surrogate-compensation')" class="ipg-link">
                     {{ locale === 'zh' ? '查看代孕妈妈补偿指南' : 'See the surrogate compensation guide' }}
                   </NuxtLink>
                 </p>
-              </div>
-            </article>
+              </li>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="cost-breakdown" class="section-pad cost-breakdown-section bg-[var(--yunda-petal)]">
-        <div class="content-container section-stack">
-          <h2 class="h2-text cost-section-title-center scroll-animate">
-            {{ t.breakdown.title }}
-          </h2>
-
-          <div class="cost-breakdown-cards scroll-animate">
-            <article class="cost-breakdown-total-card">
-              <p class="cost-breakdown-total-label">
-                {{ t.breakdown.totalLabel }}
+        <!-- 03 费用拆分：账单式表格 + 环形图，下面是包含项目与按实际发生两列 -->
+        <section id="cost-breakdown" class="ipg-band ipg-band--paper">
+          <div class="ipg-wrap">
+            <div class="cost-head">
+              <p class="ipg-eyebrow">
+                <span class="cost-eyebrow__num" aria-hidden="true">
+                  {{ anchorMeta['cost-breakdown']?.num }}
+                </span>
+                {{ anchorMeta['cost-breakdown']?.label }}
               </p>
-              <p class="cost-breakdown-total-amount">
-                {{ t.breakdown.totalAmount }}
-              </p>
-            </article>
-
-            <article
-              v-for="(card, index) in breakdownCards"
-              :key="card.title"
-              class="cost-breakdown-item-card"
-            >
-              <div class="cost-breakdown-item-icon-wrap" aria-hidden="true">
-                <img
-                  :src="PAGE_ASSETS.breakdown[index]"
-                  alt=""
-                  class="cost-breakdown-item-icon"
-                  loading="lazy"
-                >
-              </div>
-              <h3 class="cost-breakdown-item-title">
-                {{ card.title }}
-              </h3>
-              <p class="cost-breakdown-item-desc">
-                {{ card.description }}
-              </p>
-              <p class="cost-breakdown-item-amount">
-                {{ card.amount }}
-              </p>
-            </article>
-          </div>
-
-          <div class="cost-breakdown-summary scroll-animate">
-            <div class="cost-breakdown-summary-col">
-              <h3 class="h3-text font-semibold">
-                {{ t.breakdown.fixedTitle }}
-              </h3>
-              <p class="body-text mt-2 text-[var(--yunda-bark)]/82">
-                {{ t.breakdown.fixedIntro }}
-              </p>
-              <ul class="cost-breakdown-list body-text mt-4">
-                <li v-for="item in t.breakdown.fixedList" :key="item">
-                  {{ item }}
-                </li>
-              </ul>
+              <h2 id="cost-breakdown-title" class="ipg-h2 cost-h2">
+                {{ t.breakdown.title }}
+              </h2>
             </div>
 
-            <div class="cost-breakdown-summary-col">
-              <h3 class="h3-text font-semibold">
-                {{ t.breakdown.variableTitle }}
-              </h3>
-              <p class="body-text mt-2 text-[var(--yunda-bark)]/82">
-                {{ t.breakdown.variableIntro }}
-              </p>
-              <ul class="cost-breakdown-list body-text mt-4">
-                <li v-for="item in t.breakdown.variableList" :key="item">
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
+            <div class="cost-breakdown">
+              <table class="ipg-table cost-ledger" aria-labelledby="cost-breakdown-title">
+                <tbody>
+                  <tr v-for="card in breakdownCards" :key="card.title">
+                    <td>
+                      <h3 class="cost-ledger__title">
+                        {{ card.title }}
+                      </h3>
+                      <p class="cost-ledger__desc">
+                        {{ card.description }}
+                      </p>
+                    </td>
+                    <td class="ipg-amount cost-ledger__amount" :class="{ 'cost-ledger__amount--text': !/\d/.test(card.amount) }">
+                      {{ card.amount }}
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="cost-ledger__total-label">
+                      {{ t.breakdown.totalLabel }}
+                    </td>
+                    <td class="ipg-amount cost-ledger__total">
+                      {{ t.breakdown.totalAmount }}
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
 
-            <div class="cost-breakdown-summary-col cost-breakdown-donut-col">
-              <h3 class="h3-text font-semibold">
-                {{ t.breakdown.donutTitle }}
-              </h3>
-              <div class="cost-breakdown-donut-wrap">
+              <div class="ipg-panel cost-donut-card">
+                <h3 class="ipg-h3">
+                  {{ t.breakdown.donutTitle }}
+                </h3>
                 <div
-                  class="chart-slot cost-donut"
+                  class="cost-donut"
                   role="img"
-                  :aria-label="t.breakdown.donutTitle"
-                  style="--p1:35; --p2:42; --p3:10; --p4:10; --p5:3;"
+                  :aria-label="donutAriaLabel"
+                  :style="donutStyle"
                 />
-                <ul class="donut-legend">
+                <ul class="cost-donut__legend">
                   <li v-for="(item, idx) in t.breakdown.donutLegend" :key="item">
-                    <span class="dot" :class="[idx === 0 ? 'dot-fixed' : idx === 1 ? 'dot-comp' : idx === 2 ? 'dot-ins' : idx === 3 ? 'dot-allow' : 'dot-embryo']" />
+                    <span class="cost-donut__dot" :class="`cost-donut__dot--${idx + 1}`" aria-hidden="true" />
+                    <span class="cost-donut__label">{{ item }}</span>
+                    <span class="cost-donut__share">{{ donutShares[idx] }}%</span>
+                  </li>
+                </ul>
+                <p class="ipg-small cost-donut__note">
+                  {{ t.breakdown.donutNote }}
+                </p>
+              </div>
+            </div>
+
+            <div class="cost-scope">
+              <div>
+                <h3 class="ipg-h3">
+                  {{ t.breakdown.fixedTitle }}
+                </h3>
+                <p class="ipg-body cost-scope__intro">
+                  {{ t.breakdown.fixedIntro }}
+                </p>
+                <ul class="ipg-checklist cost-scope__list">
+                  <li v-for="item in t.breakdown.fixedList" :key="item">
+                    {{ item }}
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="ipg-h3">
+                  {{ t.breakdown.variableTitle }}
+                </h3>
+                <p class="ipg-body cost-scope__intro">
+                  {{ t.breakdown.variableIntro }}
+                </p>
+                <ul class="ipg-list cost-scope__list cost-scope__list--split">
+                  <li v-for="item in t.breakdown.variableList" :key="item">
                     {{ item }}
                   </li>
                 </ul>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="payments" class="section-pad cost-payments-section">
-        <div class="content-container section-stack">
-          <div class="scroll-animate cost-payments-intro">
-            <h2 class="h2-text cost-section-title-center">
-              {{ t.payments.title }}
-            </h2>
-            <p class="body-text mx-auto mt-4 max-w-3xl text-center text-[var(--yunda-bark)]/84">
-              {{ t.payments.intro }}
-            </p>
-          </div>
-
-          <div class="scroll-animate">
-            <div class="cost-payments-timeline" role="tablist" aria-label="Payment timeline">
-              <button
-                v-for="(step, index) in paymentSteps"
-                :key="step.id"
-                type="button"
-                role="tab"
-                class="timeline-step"
-                :class="selectedPaymentId === step.id ? 'timeline-step-active' : ''"
-                :aria-selected="selectedPaymentId === step.id"
-                @click="selectPayment(step.id)"
-              >
-                <span class="timeline-step-index">{{ index + 1 }}</span>
-                <span class="timeline-step-label">{{ step.label }}</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="payment-blocks scroll-animate">
-            <article
-              v-for="(payment, index) in paymentSteps"
-              v-show="selectedPaymentId === payment.id"
-              :id="payment.id"
-              :key="payment.id"
-              class="cost-payment-card"
-              role="tabpanel"
-            >
-              <div class="payment-block-header">
-                <span class="payment-index">{{ index + 1 }}</span>
-                <div class="payment-header-text">
-                  <p class="cost-payment-card-title">
-                    {{ payment.title }}
-                  </p>
-                  <p class="cost-payment-card-subtitle">
-                    {{ payment.label }}
-                  </p>
-                </div>
+        <!-- 04 付款时间线：三笔同时可见；桌面横向时间线，手机竖向 -->
+        <section id="payments" class="ipg-band ipg-band--ink cost-pay">
+          <span class="ipg-rings cost-pay__rings" aria-hidden="true" />
+          <div class="ipg-wrap cost-pay__wrap">
+            <div class="ipg-head cost-head--wide">
+              <div>
+                <p class="ipg-eyebrow">
+                  <span class="cost-eyebrow__num" aria-hidden="true">
+                    {{ anchorMeta.payments?.num }}
+                  </span>
+                  {{ anchorMeta.payments?.label }}
+                </p>
+                <h2 class="ipg-h2 cost-h2">
+                  {{ t.payments.title }}
+                </h2>
               </div>
-              <div class="payment-grid">
-                <div class="payment-cell">
-                  <p class="cell-title">
-                    {{ t.payments.labels?.milestone || 'Milestone' }}
+              <p class="ipg-lead cost-pay__intro">
+                {{ t.payments.intro }}
+              </p>
+            </div>
+
+            <ol class="cost-pay__steps">
+              <li
+                v-for="(payment, index) in paymentSteps"
+                :id="payment.id"
+                :key="payment.id"
+                class="cost-pay__step"
+              >
+                <span class="ipg-node cost-pay__node" aria-hidden="true">
+                  {{ index + 1 }}
+                </span>
+                <div class="cost-pay__head">
+                  <p class="ipg-label cost-pay__labels">
+                    <span>
+                      {{ payment.label }}
+                    </span>
+                    <span>
+                      {{ t.payments.labels.deposit }}
+                    </span>
                   </p>
-                  <p class="cell-body font-semibold">
-                    {{ payment.title }}
-                  </p>
-                </div>
-                <div class="payment-cell amount-cell">
-                  <p class="cell-title">
-                    {{ t.payments.labels?.deposit || 'Deposit amount' }}
-                  </p>
-                  <p class="cell-amount">
+                  <p class="ipg-figure ipg-figure--lg cost-pay__amount">
                     {{ payment.amount }}
                   </p>
                 </div>
-                <div class="payment-cell">
-                  <p class="cell-title">
-                    {{ t.payments.labels?.covers || 'What it covers' }}
+                <div class="cost-pay__row">
+                  <p class="ipg-label">
+                    {{ t.payments.labels.milestone }}
                   </p>
-                  <ul class="cell-list">
+                  <h3 class="cost-pay__title">
+                    {{ payment.title }}
+                  </h3>
+                </div>
+                <div class="cost-pay__row">
+                  <p class="ipg-label">
+                    {{ t.payments.labels.covers }}
+                  </p>
+                  <ul class="ipg-list cost-pay__list">
                     <li v-for="item in payment.items" :key="item.text">
-                      - {{ item.text }}
-                      <ul v-if="item.subItems" class="cell-sub">
+                      {{ item.text }}
+                      <ul v-if="item.subItems" class="cost-pay__sublist">
                         <li v-for="sub in item.subItems" :key="sub">
-                          · {{ sub }}
+                          {{ sub }}
                         </li>
                       </ul>
                     </li>
                   </ul>
                 </div>
-                <div class="payment-cell">
-                  <p class="cell-title">
-                    {{ t.payments.labels?.notes || 'Notes' }}
+                <div class="cost-pay__row">
+                  <p class="ipg-label">
+                    {{ t.payments.labels.notes }}
                   </p>
-                  <p class="cell-body text-[var(--yunda-bark)]/80">
+                  <p class="cost-pay__note">
                     {{ payment.note }}
                   </p>
                 </div>
-              </div>
-            </article>
+              </li>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="whats-not-included" class="section-pad cost-whats-not-section">
-        <div class="content-container section-stack">
-          <div class="cost-trust-panel scroll-animate">
-            <div class="cost-trust-shield" aria-hidden="true">
-              <img :src="PAGE_ASSETS.trustShield" alt="" class="h-full w-full object-contain" loading="lazy">
-            </div>
-            <div class="cost-trust-content">
-              <div class="cost-trust-header">
-                <h2 class="h2-text">
-                  {{ t.payments.trustTitle }}
-                </h2>
-                <button
-                  type="button"
-                  class="btn-tertiary hidden sm:inline-flex"
-                  @click="showTrustDrawer = true"
-                >
-                  {{ t.payments.trustButton }}
-                </button>
-              </div>
-              <div class="cost-trust-grid">
-                <article
-                  v-for="point in trustPoints"
-                  :key="point.title"
-                  class="cost-trust-point"
-                >
-                  <div class="cost-trust-point-icon" aria-hidden="true">
-                    <img :src="PAGE_ASSETS.trustCheck" alt="" class="h-full w-full object-contain" loading="lazy">
-                  </div>
-                  <h3 class="cost-trust-point-title">
-                    {{ point.title }}
-                  </h3>
-                  <p class="body-text mt-2 text-[var(--yunda-bark)]/84">
-                    {{ point.text }}
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="scroll-animate text-center">
-            <h2 class="h2-text">
-              {{ t.whatsNotIncluded.title }}
+        <!-- 信托付款：三列要点 -->
+        <section class="ipg-band ipg-band--sage cost-trust">
+          <div class="ipg-wrap">
+            <h2 class="ipg-h2 cost-trust__title">
+              {{ t.payments.trustTitle }}
             </h2>
-            <p class="body-text mx-auto mt-4 max-w-3xl text-[var(--yunda-bark)]/84">
-              {{ t.whatsNotIncluded.intro }}
-            </p>
-          </div>
-
-          <div class="cost-not-included-grid scroll-animate">
-            <article
-              v-for="(item, index) in notIncludedItems"
-              :key="item.title"
-              class="cost-not-included-card"
-            >
-              <div class="cost-not-included-icon-wrap" aria-hidden="true">
-                <img
-                  :src="PAGE_ASSETS.notIncluded[index]"
-                  alt=""
-                  class="cost-not-included-icon"
-                  loading="lazy"
-                >
-              </div>
-              <h3 class="h3-text font-semibold">
-                {{ item.title }}
-              </h3>
-              <p class="body-text mt-3 text-[var(--yunda-bark)]/84">
-                {{ item.text }}
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="why-expensive" class="section-pad cost-why-section bg-[var(--yunda-petal)]">
-        <div class="content-container section-stack">
-          <div class="scroll-animate space-y-4">
-            <h2 class="h2-text">
-              {{ t.why.title }}
-            </h2>
-            <p class="body-text">
-              {{ t.why.intro }}
-            </p>
-          </div>
-
-          <div class="why-grid">
-            <div class="why-list">
-              <article
-                v-for="(reason, index) in reasons"
-                :key="reason.id"
-                class="why-item"
-                :class="activeReason === reason.id ? 'why-item-active' : ''"
-                @click="activeReason = reason.id"
-              >
-                <div class="why-item-head">
-                  <span class="why-badge">{{ index + 1 }}</span>
-                  <p class="why-title">
-                    {{ reason.title }}
-                  </p>
-                  <span class="why-chevron">›</span>
-                </div>
-                <div v-if="activeReason === reason.id" class="why-body">
-                  <p class="body-text">
-                    {{ reason.description }}
-                  </p>
-                  <ul class="body-text space-y-1">
-                    <li v-for="bullet in reason.bullets" :key="bullet">
-                      - {{ bullet }}
-                    </li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-
-            <div class="why-cta-hero scroll-animate">
-              <div class="why-cta-overlay">
-                <p class="h3-text font-semibold">
-                  {{ t.why.title }}
-                </p>
-                <p class="body-text mt-2">
-                  {{ t.hero.lead }}
-                </p>
-                <div class="cta-group">
-                  <NuxtLink :to="localePath('/be-parents')" class="btn-primary">
-                    {{ t.hero.primary }}
-                  </NuxtLink>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="financing" class="section-pad cost-financing-section">
-        <div class="content-container section-stack">
-          <div class="scroll-animate space-y-4">
-            <h2 class="h2-text">
-              {{ t.financing.title }}
-            </h2>
-            <p class="body-text max-w-4xl">
-              {{ t.financing.intro }}
-            </p>
-          </div>
-
-          <div class="grid gap-6 lg:grid-cols-2">
-            <article
-              v-for="item in t.financing.items"
-              :key="item.title"
-              class="card outline-card scroll-animate"
-            >
-              <h3 class="h3-text font-semibold">
-                {{ item.title }}
-              </h3>
-              <p class="body-text mt-3 text-[var(--yunda-bark)]/84">
-                {{ item.text }}
-              </p>
-            </article>
-          </div>
-
-          <p class="small-text max-w-4xl text-[var(--yunda-bark)]/72">
-            {{ t.financing.note }}
-          </p>
-        </div>
-      </section>
-
-      <section id="faq" class="section-pad cost-section-last">
-        <div class="content-container section-stack">
-          <div class="scroll-animate space-y-4">
-            <h2 class="h2-text">
-              {{ t.faq.title }}
-            </h2>
-            <p class="body-text">
-              {{ t.faq.intro }}
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-3">
-              <input
-                v-model="faqQuery"
-                type="search"
-                :placeholder="t.faq.placeholder"
-                aria-label="Search FAQs"
-                class="faq-search"
-              >
-              <span class="small-text text-[var(--yunda-bark)]/70">
-                {{ filteredFaqs.length }} {{ t.faq.matchWord }}
-              </span>
-            </div>
-            <div class="hidden gap-3 md:flex">
-              <button type="button" class="btn-tertiary" @click="openAllFaqs">
-                Open all
-              </button>
-              <button type="button" class="btn-tertiary" @click="collapseAllFaqs">
-                Collapse all
-              </button>
-            </div>
-          </div>
-
-          <div class="faq-grid">
-            <article
-              v-for="item in filteredFaqs"
-              :id="`faq-${slugify(item.question)}`"
-              :key="item.question"
-              class="card outline-card"
-            >
-              <button
-                type="button"
-                class="w-full flex items-center justify-between gap-3 text-left"
-                :aria-expanded="!!faqOpen[slugify(item.question)]"
-                :aria-controls="`faq-panel-${slugify(item.question)}`"
-                @click="toggleFaq(slugify(item.question))"
-              >
-                <h3 class="h3-text font-semibold">
-                  {{ item.question }}
+            <ul class="cost-trust__points">
+              <li v-for="point in trustPoints" :key="point.title" class="cost-trust__point">
+                <h3 class="ipg-h3">
+                  {{ point.title }}
                 </h3>
-                <span class="accordion-icon" :class="faqOpen[slugify(item.question)] ? 'accordion-open' : ''">
-                  v
-                </span>
-              </button>
-              <Transition
-                enter-active-class="transition-all duration-300 ease-out"
-                enter-from-class="opacity-0 max-h-0"
-                enter-to-class="opacity-100 max-h-200"
-                leave-active-class="transition-all duration-200 ease-in"
-                leave-from-class="opacity-100 max-h-200"
-                leave-to-class="opacity-0 max-h-0"
-              >
-                <p
-                  v-show="faqOpen[slugify(item.question)]"
-                  :id="`faq-panel-${slugify(item.question)}`"
-                  class="body-text mt-3"
-                  :aria-hidden="!faqOpen[slugify(item.question)]"
-                >
-                  {{ item.answer }}
+                <p class="ipg-body cost-trust__text">
+                  {{ point.text }}
                 </p>
-              </Transition>
-            </article>
+              </li>
+            </ul>
           </div>
+        </section>
 
-          <div id="estimate" class="card subtle-card footer-cta">
-            <div class="footer-cta-content">
+        <!-- 05 不包含项目：左侧标题吸附，右侧编号清单 -->
+        <section id="whats-not-included" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap cost-excl">
+            <div class="cost-excl__head">
+              <p class="ipg-eyebrow">
+                <span class="cost-eyebrow__num" aria-hidden="true">
+                  {{ anchorMeta['whats-not-included']?.num }}
+                </span>
+                {{ anchorMeta['whats-not-included']?.label }}
+              </p>
+              <h2 class="ipg-h2 cost-h2">
+                {{ t.whatsNotIncluded.title }}
+              </h2>
+              <p class="ipg-lead cost-excl__intro">
+                {{ t.whatsNotIncluded.intro }}
+              </p>
+            </div>
+
+            <ol class="cost-excl__list">
+              <li v-for="(item, index) in notIncludedItems" :key="item.title" class="cost-excl__item">
+                <span class="cost-excl__num" aria-hidden="true">
+                  {{ pad(index + 1) }}
+                </span>
+                <h3 class="ipg-h3 cost-excl__title">
+                  {{ item.title }}
+                </h3>
+                <p class="ipg-body cost-excl__text">
+                  {{ item.text }}
+                </p>
+                <ul v-if="item.id === 'ivf' && locale !== 'zh'" class="cost-excl__links">
+                  <li>
+                    <NuxtLink :to="localePath('/partner-ivf-clinics')" class="ipg-link">
+                      How we coordinate with IVF clinics
+                    </NuxtLink>
+                  </li>
+                  <li>
+                    <NuxtLink :to="localePath('/egg-donation')" class="ipg-link">
+                      Donor egg planning guide
+                    </NuxtLink>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 海外准父母（仅英文页） -->
+        <section v-if="locale !== 'zh'" class="ipg-band ipg-band--sky ipg-band--tight cost-intl">
+          <div class="ipg-wrap ipg-wrap--narrow">
+            <h2 class="ipg-h2 cost-intl__title">
+              Surrogacy Cost for International Intended Parents
+            </h2>
+            <p class="ipg-lead cost-intl__text">
+              Yunda Surrogacy works with intended parents in the United States and abroad. The $142,750 planning estimate and the three payments of $42,400, $66,850 and $33,500 are the same figures shown in our <NuxtLink :to="localePath('/california-surrogacy-consultation')" class="ipg-inline-link">guide for international intended parents</NuxtLink>. If you live outside the United States, plan separately for travel, translation and document timing. Have any insurance plan from your home country reviewed, because an international policy does not automatically replace the surrogate’s U.S. health plan. Our bilingual team supports English and Mandarin communication. Citizenship, passport and immigration rules vary by country and must be confirmed by licensed legal professionals.
+            </p>
+          </div>
+        </section>
+
+        <!-- 为什么费用高：五个原因全部展开，编号行 -->
+        <section id="why-expensive" class="ipg-band ipg-band--paper">
+          <div class="ipg-wrap">
+            <div class="ipg-head">
+              <h2 class="ipg-h2">
+                {{ t.why.title }}
+              </h2>
+              <p class="ipg-lead cost-why__intro">
+                {{ t.why.intro }}
+              </p>
+            </div>
+
+            <!-- 2026-12-12（第三轮第 10 项）：中段放一张站上现有的面谈实拍照，打断长篇文字；装饰图，alt 为空 -->
+            <div class="ipg-frame cost-why__photo">
+              <picture>
+                <source srcset="/images/pages/become-a-surrogate/local-care.webp" type="image/webp">
+                <img
+                  src="/images/pages/become-a-surrogate/local-care.jpg"
+                  alt=""
+                  width="1280"
+                  height="722"
+                  loading="lazy"
+                  decoding="async"
+                  class="ipg-photo"
+                >
+              </picture>
+            </div>
+
+            <ol class="cost-reasons">
+              <li v-for="(reason, index) in reasons" :key="reason.id" class="cost-reason">
+                <span class="ipg-num cost-reason__num" aria-hidden="true">
+                  {{ pad(index + 1) }}
+                </span>
+                <p class="cost-reason__title">
+                  {{ reason.title }}
+                </p>
+                <p class="ipg-body cost-reason__text">
+                  {{ reason.description }}
+                </p>
+                <ul class="ipg-list cost-reason__bullets">
+                  <li v-for="bullet in reason.bullets" :key="bullet">
+                    {{ bullet }}
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="ipg-btn-row cost-reasons__cta">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ t.hero.primary }}
+              </NuxtLink>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 融资与预算：两列细线 + 小号提示 -->
+        <section id="financing" class="ipg-band ipg-band--cream">
+          <div class="ipg-wrap">
+            <div class="ipg-head">
               <div>
-                <p class="h3-text font-semibold">
-                  {{ t.footer.title }}
+                <p class="ipg-eyebrow">
+                  <span class="cost-eyebrow__num" aria-hidden="true">
+                    {{ anchorMeta.financing?.num }}
+                  </span>
+                  {{ anchorMeta.financing?.label }}
                 </p>
-                <p class="body-text mt-2">
-                  {{ t.footer.body }}
-                </p>
+                <h2 class="ipg-h2 cost-h2">
+                  {{ t.financing.title }}
+                </h2>
               </div>
-              <div class="cta-group">
-                <NuxtLink :to="localePath('/be-parents')" class="btn-primary">
-                  {{ t.footer.primary }}
-                </NuxtLink>
-                <NuxtLink :to="localePath('/be-parents')" class="btn-secondary">
-                  {{ t.footer.secondary }}
-                </NuxtLink>
+              <p class="ipg-lead cost-finance__intro">
+                {{ t.financing.intro }}
+              </p>
+            </div>
+
+            <ul class="cost-finance">
+              <li v-for="item in t.financing.items" :key="item.title" class="cost-finance__item">
+                <h3 class="ipg-h3">
+                  {{ item.title }}
+                </h3>
+                <p class="ipg-body cost-finance__text">
+                  {{ item.text }}
+                </p>
+              </li>
+            </ul>
+
+            <p class="ipg-callout cost-finance__note">
+              {{ t.financing.note }}
+            </p>
+          </div>
+        </section>
+
+        <!-- 07 常见问题：左侧标题与搜索吸附，右侧单列原生 details，答案始终在 HTML 里 -->
+        <section id="faq" class="ipg-band ipg-band--paper">
+          <div class="ipg-wrap cost-faq">
+            <div class="cost-faq__head">
+              <p class="ipg-eyebrow">
+                <span class="cost-eyebrow__num" aria-hidden="true">
+                  {{ anchorMeta.faq?.num }}
+                </span>
+                {{ anchorMeta.faq?.label }}
+              </p>
+              <h2 class="ipg-h2 cost-h2">
+                {{ t.faq.title }}
+              </h2>
+              <p class="ipg-lead cost-faq__intro">
+                {{ t.faq.intro }}
+              </p>
+
+              <div class="cost-faq__search">
+                <input
+                  v-model="faqQuery"
+                  type="search"
+                  :placeholder="t.faq.placeholder"
+                  :aria-label="t.faq.placeholder"
+                  class="cost-faq__input"
+                >
+                <p class="cost-faq__count" aria-live="polite">
+                  {{ filteredFaqs.length }} {{ t.faq.matchWord }}
+                </p>
               </div>
             </div>
-            <div
-              class="footer-cta-image"
-              role="img"
-              aria-label="Family photo placeholder"
-            />
+
+            <div class="cost-faq__list">
+              <details
+                v-for="item in filteredFaqs"
+                :id="`faq-${slugify(item.question)}`"
+                :key="item.question"
+                class="ipg-faq"
+              >
+                <summary>
+                  <h3 class="ipg-faq__q">
+                    {{ item.question }}
+                  </h3>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="ipg-faq__a">
+                  <p class="ipg-body">
+                    {{ item.answer }}
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 信任证明带：四个数字 + 机构 logo（共用组件，2026-12-12） -->
+      <IpgProofBand tone="sand" />
+
+      <!-- 结尾 CTA：深色通栏 + 办公室实拍照（装饰图，alt 为空） -->
+      <section id="estimate" class="ipg-band ipg-band--ink cost-cta">
+        <span class="ipg-rings cost-cta__rings" aria-hidden="true" />
+        <div class="ipg-wrap cost-cta__grid">
+          <div>
+            <p class="cost-cta__title">
+              {{ t.footer.title }}
+            </p>
+            <p class="ipg-lead cost-cta__body">
+              {{ t.footer.body }}
+            </p>
+            <div class="ipg-btn-row cost-cta__actions">
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary">
+                {{ t.footer.primary }}
+              </NuxtLink>
+              <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--ghost">
+                {{ t.footer.secondary }}
+              </NuxtLink>
+            </div>
+          </div>
+          <div class="ipg-frame cost-cta__frame">
+            <img
+              src="/images/pages/become-a-surrogate/community-story.jpg"
+              alt=""
+              width="1600"
+              height="1028"
+              loading="lazy"
+              decoding="async"
+              class="cost-cta__photo"
+            >
           </div>
         </div>
       </section>
+
+      <!-- 2026-12-12：related-guides--editorial 换成新版卡片样式（样式在 ip-guide.css），组件本身不改 -->
+
       <RelatedGuides
+
+        class="related-guides--editorial"
         :title="locale === 'zh' ? '继续了解代孕费用与预算' : 'Continue With Surrogacy Cost Planning'"
         :intro="locale === 'zh' ? '如果你正在比较代孕费用，下面的内容可以帮助你进一步理解总预算、补偿项目和加州相关费用差异。' : 'If you are comparing surrogacy costs, these reads help clarify total budget, compensation items, and California cost differences.'"
         :links="relatedPerformanceLinks"
@@ -1861,2056 +1853,1353 @@ onUnmounted(() => {
 
     <AppFooter />
 
+    <!-- 手机底部按钮条：复用首屏两个按钮的文字 -->
     <Transition name="slide-up">
-      <div
-        v-if="stickyVisible"
-        class="sticky-cta hidden md:flex"
-      />
-    </Transition>
-
-    <Transition name="slide-up">
-      <div v-if="stickyVisible" class="sticky-cta-mobile md:hidden">
-        <NuxtLink :to="localePath('/be-parents')" class="btn-primary flex-1 text-center">
-          Estimate
+      <div v-if="stickyVisible" class="cost-sticky ipg-on-dark md:hidden">
+        <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--primary cost-sticky__primary">
+          {{ t.hero.primary }}
         </NuxtLink>
-        <NuxtLink :to="localePath('/be-parents')" class="btn-secondary flex-1 text-center">
-          Apply
+        <NuxtLink :to="localePath('/be-parents')" class="ipg-btn ipg-btn--ghost cost-sticky__ghost">
+          {{ t.hero.secondary }}
         </NuxtLink>
-      </div>
-    </Transition>
-
-    <Transition name="fade">
-      <div v-if="showTrustDrawer" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" @click.self="showTrustDrawer = false">
-        <div class="max-w-xl w-full rounded-4 bg-white p-6 shadow-xl">
-          <div class="flex items-start justify-between gap-4">
-            <h3 class="text-5 font-semibold">
-              How the trust account works
-            </h3>
-            <button type="button" aria-label="Close trust drawer" class="text-4 text-[var(--yunda-bark)]/60 hover:text-[var(--yunda-bark)]" @click="showTrustDrawer = false">
-              x
-            </button>
-          </div>
-          <ol class="mt-4 text-4.25 leading-relaxed space-y-3">
-            <li>1. Deposit: families fund the trust at each milestone.</li>
-            <li>2. Pay-as-incurred: the trust pays approved expenses and releases installments on schedule.</li>
-            <li>3. Reconcile and return: unused funds are reconciled and returned after final accounting.</li>
-          </ol>
-        </div>
       </div>
     </Transition>
   </div>
 </template>
 
+<style src="@/assets/css/ip-guide.css"></style>
+
 <style scoped>
-.content-container {
-  width: 100%;
-  max-width: 1900px;
-  margin: 0 auto;
-  padding-left: clamp(12px, 3vw, 64px);
-  padding-right: clamp(12px, 3vw, 64px);
+/*
+ * /surrogacy-cost 页面样式（2026-12-11 版式重做）
+ * 共用版式在 assets/css/ip-guide.css，这里只写本页的组合。
+ * 覆盖共用样式的地方：
+ * - 费用表的金额允许换行（.ipg-amount 默认不换行，手机上长金额会撑破表格）；
+ * - “权威结论”的 .ipg-head 改为顶部对齐（右侧段落很长）；
+ * - .ipg-link 用 ::before 把点击区域扩到 44px 以上，外观不变；
+ * - 中文页的大号金额和编号优先用 Cormorant 数字，与英文页一致。
+ */
+
+/* ---------- 通用 ---------- */
+.cost-h2 {
+  margin-top: 16px;
 }
 
-.section-pad {
-  --cost-section-pad-y: 1.75rem;
-  padding-top: var(--cost-section-pad-y);
-  padding-bottom: var(--cost-section-pad-y);
-}
-
-@media (min-width: 768px) {
-  .section-pad {
-    --cost-section-pad-y: 2rem;
+@media (min-width: 1024px) {
+  .cost-h2 {
+    margin-top: 20px;
   }
 }
 
-@media (min-width: 1200px) {
-  .section-pad {
-    --cost-section-pad-y: 2.25rem;
+.cost-head {
+  max-width: 880px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .cost-head {
+    margin-bottom: 64px;
   }
 }
 
-.cost-section-after-seo {
-  padding-top: 2rem;
-  padding-bottom: var(--cost-section-pad-y);
+.cost-eyebrow__num {
+  font-variant-numeric: lining-nums;
 }
 
-@media (min-width: 768px) {
-  .cost-section-after-seo {
-    padding-top: 2.25rem;
-  }
+.cost-eyebrow__num::after {
+  content: '\00B7';
+  margin-left: 14px;
 }
 
-@media (min-width: 1200px) {
-  .cost-section-after-seo {
-    padding-top: 2.5rem;
-  }
-}
-
-.cost-section-last {
-  padding-bottom: calc(var(--cost-section-pad-y) + 0.5rem);
-}
-
-.cost-seo-note-wrap :deep(> section) {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-}
-
-.section-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-@media (min-width: 1200px) {
-  .section-stack {
-    gap: 28px;
-  }
-}
-
-.hero-section {
+.ipg-link {
   position: relative;
-  padding: 64px 0 0;
-  background-color: #fff;
-  overflow: hidden;
 }
 
-.hero-section::after {
+.ipg-link::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto 42%;
-  height: 100%;
-  background:
-    linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.92) 18%, rgba(255, 255, 255, 0.35) 52%, rgba(255, 255, 255, 0) 78%),
-    image-set(
-      url('/images/pages/surrogacy-cost/hero-conference.avif') type('image/avif'),
-      url('/images/pages/surrogacy-cost/hero-conference.jpg') type('image/jpeg')
-    ) center right / cover no-repeat;
-  pointer-events: none;
-  z-index: 0;
+  inset: -12px -6px;
 }
 
-@media (max-width: 1023px) {
-  .hero-section {
-    padding-top: 1.5rem;
-    background-color: #fff;
-  }
+:lang(zh) :is(.ipg-figure, .ipg-amount, .ipg-num, .ipg-node, .ipg-nav__index, .cost-excl__num) {
+  font-family: 'Cormorant', var(--font-display);
+}
 
-  .hero-section::after {
-    display: none;
-  }
+/* 标题平衡换行，避免中文标题末行只剩一两个字 */
+:is(.ipg-h1, .ipg-h2, .ipg-h3, .cost-cta__title, .cost-reason__title, .cost-pay__title, .cost-ledger__title) {
+  text-wrap: balance;
+}
 
-  .hero-grid {
-    gap: 1.5rem;
-  }
+:is(.ipg-lead, .ipg-body, .ipg-faq__q) {
+  text-wrap: pretty;
+}
 
-  .hero-left {
-    position: relative;
-    z-index: 1;
-  }
+/* 中文标题只在标点和空格处换行（放不下时才在字间断开），避免把“范围”“加州”这类词拆开 */
+:lang(zh) :is(.ipg-h1, .ipg-h2, .ipg-h3, .ipg-faq__q, .cost-reason__title, .cost-pay__title, .cost-ledger__title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 
-  .hero-right {
-    position: relative;
-    z-index: 1;
-  }
-
-  .cost-hero-total-card {
-    width: 100%;
-    max-width: none;
-  }
-
-  .cost-anchor-nav-wrapper {
-    position: relative;
-    z-index: 1;
-    margin-top: 1.25rem;
+/* 标题长、导语短的版块，让标题列宽一些 */
+@media (min-width: 1024px) {
+  .cost-head--wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
 
-@media (min-width: 768px) {
-  .hero-section {
-    padding: 72px 0 0;
-  }
-}
-
-@media (min-width: 1200px) {
-  .hero-section {
-    padding: 80px 0 0;
-  }
-}
-
-.hero-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 32px;
-  align-items: center;
+/* ---------- 首屏 ---------- */
+.cost-hero {
+  padding-block: 56px 64px;
 }
 
 @media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-    gap: 40px;
+  .cost-hero {
+    padding-block: 96px 112px;
+  }
+}
+
+.cost-hero__rings {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cost-hero__rings {
+    display: block;
+    top: -250px;
+    right: -170px;
+  }
+}
+
+.cost-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 44px;
+}
+
+/* 2026-12-12（第三轮第 8 项）：文字栏加宽、数字面板收窄，让 H1 在桌面端排成三行；
+ * 1200px 以下文字栏不够宽，首屏改为上下排列（面板用平板的左右排版） */
+@media (min-width: 1200px) {
+  .cost-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    column-gap: 64px;
     align-items: center;
   }
 }
 
-.hero-left {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.cost-hero__title {
+  margin-top: 22px;
+}
+
+.cost-hero__lead {
+  max-width: 36em;
+  margin-top: 22px;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cost-hero__actions {
+  margin-top: 34px;
+}
+
+.cost-hero__panel {
+  padding: 28px 24px 24px;
+}
+
+@media (min-width: 640px) {
+  .cost-hero__panel {
+    padding: 40px 40px 32px;
+  }
+}
+
+/* 平板和 1200px 以下的小桌面：面板横排，左边总额，右边三笔付款 */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .cost-hero__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .cost-hero__panel > .ipg-label,
+  .cost-hero__total,
+  .cost-hero__bar {
+    grid-column: 1;
+  }
+
+  .cost-hero__ledger {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cost-hero__note {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+  }
+}
+
+.cost-hero__total {
+  margin-top: 14px;
 }
 
 @media (min-width: 1024px) {
-  .hero-left {
-    max-width: 620px;
+  .cost-hero__total {
+    font-size: 84px;
   }
 }
 
-.hero-right {
+.cost-hero__bar {
   display: flex;
-  justify-content: center;
-}
-
-@media (min-width: 1024px) {
-  .hero-right {
-    justify-content: flex-end;
-  }
-}
-
-.cost-hero-total-card {
-  width: min(100%, 320px);
-  border-radius: 20px;
-  background: #d4ddd6;
-  padding: 1.75rem 1.5rem 1.25rem;
-  box-shadow: 0 16px 36px rgba(39, 31, 24, 0.12);
-}
-
-.cost-hero-total-label {
-  font-size: 0.95rem;
-  line-height: 1.35;
-  color: rgba(39, 31, 24, 0.82);
-}
-
-.cost-hero-total-amount {
-  margin-top: 0.35rem;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(2.5rem, 4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--yunda-bark);
-}
-
-.cost-hero-disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  margin-top: 1.25rem;
-  border-radius: 14px;
-  background: #faf4ea;
-  padding: 0.85rem 0.9rem;
-}
-
-.cost-hero-disclaimer-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: rgba(169, 108, 66, 0.18);
-  color: var(--yunda-maple);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.cost-hero-disclaimer p {
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: rgba(39, 31, 24, 0.82);
-}
-
-.cost-anchor-nav-wrapper {
-  position: relative;
-  z-index: 1;
-  margin-top: 1.5rem;
-  background: #c5c0a0;
-}
-
-.cost-anchor-nav {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding: 0.85rem 0;
-  scrollbar-width: none;
-}
-
-.cost-anchor-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.cost-anchor-pill {
-  flex: 0 0 auto;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  padding: 0.55rem 1rem;
-  font-size: 0.9rem;
-  line-height: 1.2;
-  color: rgba(39, 31, 24, 0.88);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.cost-anchor-pill:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.cost-anchor-pill-active {
-  background: #faf4ea;
-  color: var(--yunda-bark);
-  font-weight: 600;
-}
-
-.cost-section-title-center {
-  text-align: center;
-  margin-inline: auto;
-  max-width: 52rem;
-}
-
-.cost-driver-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .cost-driver-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-.cost-driver-card {
-  display: flex;
-  gap: 1.15rem;
-  align-items: flex-start;
-  border: 1px solid rgba(169, 108, 66, 0.22);
-  border-radius: 18px;
-  background: #faf4ea;
-  padding: 1.35rem 1.2rem;
-}
-
-.cost-driver-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 5.25rem;
-  height: 5.25rem;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .cost-driver-icon-wrap {
-    width: 5.75rem;
-    height: 5.75rem;
-  }
-}
-
-.cost-driver-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.cost-breakdown-cards {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (min-width: 1024px) {
-  .cost-breakdown-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-}
-
-.cost-breakdown-total-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 100%;
-  border-radius: 18px;
-  background: #d4ddd6;
-  padding: 1.5rem 1.25rem;
-  text-align: center;
-}
-
-.cost-breakdown-total-label {
-  font-size: 0.95rem;
-  line-height: 1.35;
-  color: rgba(39, 31, 24, 0.82);
-}
-
-.cost-breakdown-total-amount {
-  margin-top: 0.35rem;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(2rem, 3vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--yunda-bark);
-}
-
-.cost-breakdown-item-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border: 1px solid rgba(169, 108, 66, 0.18);
-  border-radius: 18px;
-  background: #faf4ea;
-  padding: 1.5rem 1rem 1.15rem;
-  min-height: 100%;
-}
-
-.cost-breakdown-item-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .cost-breakdown-item-icon-wrap {
-    width: 6rem;
-    height: 6rem;
-  }
-}
-
-.cost-breakdown-item-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transform: scale(1.42);
-}
-
-.cost-breakdown-item-title {
-  margin-top: 0.65rem;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--yunda-bark);
-}
-
-.cost-breakdown-item-desc {
-  margin-top: 0.55rem;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: rgba(39, 31, 24, 0.78);
-  flex: 1;
-}
-
-.cost-breakdown-item-amount {
-  margin-top: 0.85rem;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--yunda-maple);
-}
-
-.cost-breakdown-summary {
-  display: grid;
-  gap: 1rem;
-  border: 1px solid rgba(169, 108, 66, 0.18);
-  border-radius: 20px;
-  background: #faf4ea;
-  padding: 1.25rem;
-}
-
-@media (min-width: 1024px) {
-  .cost-breakdown-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    padding: 1.5rem;
-    align-items: stretch;
-  }
-
-  .cost-breakdown-donut-col {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .cost-breakdown-donut-col .cost-breakdown-donut-wrap {
-    flex: 1;
-    align-items: center;
-  }
-}
-
-.cost-breakdown-list {
-  list-style: disc;
-  padding-left: 1.1rem;
-}
-
-.cost-breakdown-list li + li {
-  margin-top: 0.35rem;
-}
-
-.cost-breakdown-donut-wrap {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.cost-breakdown-donut-col .cost-breakdown-donut-wrap {
-  margin-top: 0.85rem;
-}
-
-@media (min-width: 1024px) {
-  .cost-breakdown-donut-col .cost-breakdown-donut-wrap {
-    margin-top: 0.75rem;
-  }
-}
-
-.cost-breakdown-donut-wrap .chart-slot {
-  min-height: unset;
-  margin-top: 0;
-}
-
-.cost-breakdown-donut-wrap .cost-donut {
-  width: 10.5rem;
-  min-width: 10.5rem;
-  max-width: 10.5rem;
-  flex-shrink: 0;
-}
-
-.cost-breakdown-donut-wrap .donut-legend {
-  flex: 1;
-  min-width: 0;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  gap: 0.45rem;
-}
-
-@media (min-width: 1024px) {
-  .cost-breakdown-donut-col .cost-breakdown-donut-wrap {
-    gap: 1.15rem;
-  }
-
-  .cost-breakdown-donut-wrap .cost-donut {
-    width: 12.5rem;
-    min-width: 12.5rem;
-    max-width: 12.5rem;
-  }
-
-  .cost-breakdown-donut-wrap .donut-legend {
-    font-size: 0.92rem;
-  }
-}
-
-.cost-trust-panel {
-  display: grid;
-  gap: 1.25rem;
-  align-items: start;
-  border-radius: 22px;
-  background: #e8e6d8;
-  padding: 1.5rem 1.25rem;
-}
-
-@media (min-width: 900px) {
-  .cost-trust-panel {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 1.75rem 1.5rem;
-  }
-}
-
-.cost-trust-shield {
-  width: 6rem;
-  height: 6rem;
-}
-
-@media (min-width: 900px) {
-  .cost-trust-shield {
-    width: 7rem;
-    height: 7rem;
-  }
-}
-
-.cost-trust-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.cost-trust-grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-@media (min-width: 900px) {
-  .cost-trust-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-.cost-trust-point-icon {
-  width: 2.35rem;
-  height: 2.35rem;
-}
-
-.cost-trust-point-title {
-  margin-top: 0.65rem;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--yunda-bark);
-}
-
-.cost-not-included-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .cost-not-included-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .cost-not-included-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.cost-not-included-card {
-  border: 1px solid rgba(169, 108, 66, 0.18);
-  border-radius: 18px;
-  background: #faf4ea;
-  padding: 1.35rem 1rem 1.25rem;
-  text-align: center;
-  min-height: 100%;
-}
-
-.cost-not-included-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  margin-inline: auto;
-  overflow: hidden;
-}
-
-.cost-not-included-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.cost-whats-not-section {
-  background: #fff;
-  --cost-section-pad-y: 2rem;
-  padding-top: var(--cost-section-pad-y);
-  padding-bottom: var(--cost-section-pad-y);
-}
-
-@media (min-width: 768px) {
-  .cost-whats-not-section {
-    --cost-section-pad-y: 2.25rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .cost-whats-not-section {
-    --cost-section-pad-y: 2.5rem;
-  }
-}
-
-.cost-whats-not-section .section-stack {
-  gap: 24px;
-}
-
-@media (min-width: 1200px) {
-  .cost-whats-not-section .section-stack {
-    gap: 28px;
-  }
-}
-
-.cost-payments-section {
-  background: #faf4ea;
-}
-
-.cost-why-section {
-  --cost-section-pad-y: 2rem;
-  padding-top: var(--cost-section-pad-y);
-  padding-bottom: var(--cost-section-pad-y);
-}
-
-@media (min-width: 768px) {
-  .cost-why-section {
-    --cost-section-pad-y: 2.25rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .cost-why-section {
-    --cost-section-pad-y: 2.5rem;
-  }
-}
-
-.cost-payments-intro {
-  text-align: center;
-}
-
-.cost-payments-timeline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.5rem;
-}
-
-.timeline-step {
-  border: none;
-  border-radius: 999px;
-  padding: 0.35rem 0.5rem;
-  text-align: left;
-  background: transparent;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  position: relative;
-  z-index: 1;
-}
-
-.timeline-step::after {
-  content: '';
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin-left: 0.35rem;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 10px solid rgba(169, 108, 66, 0.42);
-}
-
-.timeline-step:last-child::after {
-  display: none;
-}
-
-.timeline-step:hover {
-  transform: translateY(-1px);
-}
-
-.timeline-step:focus-visible {
-  outline: 2px solid rgba(169, 108, 66, 0.3);
-  outline-offset: 2px;
-}
-
-.timeline-step-active .timeline-step-index {
-  background: var(--yunda-maple);
-  border-color: var(--yunda-maple);
-  box-shadow: 0 8px 18px rgba(169, 108, 66, 0.2);
-}
-
-.timeline-step:not(.timeline-step-active) .timeline-step-index {
-  background: rgba(169, 108, 66, 0.38);
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.timeline-step:not(.timeline-step-active) .timeline-step-label {
-  color: rgba(39, 31, 24, 0.62);
-  font-weight: 600;
-}
-
-.timeline-step-index {
-  height: 2.75rem;
-  width: 2.75rem;
-  border-radius: 999px;
-  background: var(--yunda-maple);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1rem;
-  border: 2px solid rgba(169, 108, 66, 0.35);
-  box-shadow: 0 8px 18px rgba(169, 108, 66, 0.18);
-  flex-shrink: 0;
-}
-
-.timeline-step-text {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
+  height: 8px;
+  margin-top: 26px;
 }
 
-.timeline-step-label {
-  font-size: 1rem;
-  color: var(--yunda-bark);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.timeline-step-amount {
-  display: none;
-}
-
-.payment-blocks {
-  display: grid;
-  gap: 20px;
-}
-
-.cost-payment-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  border-radius: 20px;
-  background: #fff;
-  padding: 1.35rem 1.15rem;
-  box-shadow: 0 14px 34px rgba(39, 31, 24, 0.1);
-}
-
-@media (min-width: 768px) {
-  .cost-payment-card {
-    padding: 1.6rem 1.5rem;
-  }
-}
-
-.cost-payment-card-title {
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--yunda-bark);
-}
-
-@media (min-width: 768px) {
-  .cost-payment-card-title {
-    font-size: 1.25rem;
-  }
-}
-
-.cost-payment-card-subtitle {
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: rgba(39, 31, 24, 0.62);
-}
-
-.payment-block {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  box-shadow: 0 12px 28px rgba(39, 31, 24, 0.12);
-}
-
-.payment-block-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.payment-index {
-  height: 2.75rem;
-  width: 2.75rem;
-  border-radius: 12px;
-  background: var(--yunda-maple);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.05rem;
-  box-shadow: 0 8px 18px rgba(169, 108, 66, 0.18);
-  flex-shrink: 0;
-}
-
-.breadcrumb-nav {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: rgba(39, 31, 24, 0.6);
-}
-
-.breadcrumb-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.breadcrumb-list li::after {
-  content: '/';
-  margin-left: 6px;
-  color: rgba(39, 31, 24, 0.4);
-}
-
-.breadcrumb-list li:last-child::after {
-  content: '';
-}
-
-.breadcrumb-list li:last-child {
-  color: rgba(39, 31, 24, 0.75);
-}
-
-.breadcrumb-text {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: rgba(39, 31, 24, 0.6);
-}
-
-.hero-trust-card {
-  max-width: 400px;
-  min-height: 340px;
-  margin-left: auto;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 36px rgba(39, 31, 24, 0.18);
-}
-
-@media (max-width: 1023px) {
-  .hero-trust-card {
-    max-width: 100%;
-  }
-}
-
-.trust-item {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-
-.trust-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+.cost-hero__bar > span {
+  flex-basis: 0;
   border-radius: 999px;
-  background: rgba(169, 108, 66, 0.15);
-  color: var(--yunda-maple);
-  font-size: 0.75rem;
-  font-weight: 700;
+  background: var(--ipg-maple-deep);
 }
 
-.intro-grid {
-  display: grid;
-  gap: 24px;
+.cost-hero__bar > span:nth-child(2) {
+  background: var(--ipg-maple);
 }
 
-.intro-grid > div:first-child {
-  max-width: 760px;
+.cost-hero__bar > span:nth-child(3) {
+  background: var(--ipg-harvest);
 }
 
-.driver-grid {
-  display: grid;
-  gap: 20px;
+.cost-hero__ledger {
+  margin-top: 16px;
 }
 
-@media (min-width: 768px) {
-  .driver-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .driver-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-}
-
-.driver-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  min-height: 340px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 28px rgba(39, 31, 24, 0.12);
+.cost-hero__ledger > li {
   display: flex;
-  align-items: stretch;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
 }
 
-.driver-blur-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-color: var(--yunda-maple);
-  background-blend-mode: multiply;
-  filter: blur(2px);
-  transform: scale(1);
-  opacity: 0.8;
+.cost-hero__ledger > li + li {
+  border-top: 1px solid var(--ipg-line);
 }
 
-.driver-blur-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(169, 108, 66, 0.16), rgba(79, 68, 51, 0.45));
+.cost-hero__ledger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.driver-content {
-  position: relative;
-  z-index: 1;
-  padding: 20px;
-  color: #f8f7f4;
+.cost-hero__ledger-label::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep);
+}
+
+.cost-hero__ledger > li:nth-child(2) .cost-hero__ledger-label::before {
+  background: var(--ipg-maple);
+}
+
+.cost-hero__ledger > li:nth-child(3) .cost-hero__ledger-label::before {
+  background: var(--ipg-harvest);
+}
+
+.cost-hero__note {
   display: flex;
-  flex-direction: column;
   gap: 12px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ipg-line-strong);
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(60, 36, 21, 0.8);
 }
 
-.driver-content h3 {
-  font-weight: 1000;
-  font-size: 1.8rem;
+.cost-hero__note::before {
+  content: '!';
+  content: '!' / '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1px solid var(--ipg-maple);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ipg-accent);
 }
 
-.driver-content .body-text {
-  color: #f0ede6;
-  font-size: 1.1rem;
-  line-height: 1.8rem;
+/* ---------- 简短结论 ---------- */
+.cost-answer__head {
+  align-items: start;
+  margin-bottom: 0;
 }
 
-.chart-slot {
-  width: 100%;
-  min-height: 180px;
-  border-radius: 16px;
-  background: linear-gradient(120deg, rgba(191, 201, 191, 0.3), rgba(251, 240, 218, 0.6));
-  border: 1px dashed rgba(39, 31, 24, 0.15);
-  background-size: cover;
-  background-position: center;
+.cost-answer__lead {
+  color: rgba(60, 36, 21, 0.86);
 }
 
-.cost-table {
-  padding: 0;
-  overflow: hidden;
+/* ---------- 02 影响因素 ---------- */
+.cost-drivers {
   display: grid;
-  box-shadow: 0 16px 32px rgba(39, 31, 24, 0.12);
+  border-bottom: 1px solid var(--ipg-line-strong);
 }
 
 @media (min-width: 1024px) {
-  .cost-table {
+  .cost-drivers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 88px;
   }
 }
 
-.cost-table-column {
-  display: flex;
-  flex-direction: column;
-  border-bottom: 1px solid rgba(39, 31, 24, 0.08);
-  background: rgba(255, 255, 255, 0.92);
+/* 手机：编号与标题同一行，正文占满整行；桌面：编号单独一列 */
+.cost-driver {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 18px;
+  padding-block: 32px 36px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cost-driver__text,
+.cost-driver__more {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 1024px) {
-  .cost-table-column {
-    border-bottom: none;
+  .cost-driver {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 16px;
+    padding-block: 44px 52px;
   }
 
-  .cost-table-column + .cost-table-column {
-    border-left: 1px solid rgba(39, 31, 24, 0.08);
+  .cost-driver__num {
+    grid-row: 1 / -1;
+  }
+
+  .cost-driver__text,
+  .cost-driver__more {
+    grid-column: 2;
   }
 }
 
-.cost-table-header {
-  padding: 16px;
-  background: var(--olive-green);
-  color: var(--white);
-  border-bottom: 1px solid rgba(39, 31, 24, 0.08);
+.cost-driver__text {
+  margin-top: 14px;
 }
 
-.cost-table-column:first-child .cost-table-header {
-  background: var(--olive-green);
+.cost-driver__more {
+  margin-top: 20px;
 }
 
-.cost-table-column:last-child .cost-table-header {
-  background: var(--yunda-maple);
-}
-
-.cost-table-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-}
-
-.cost-table-expand {
-  padding: 16px;
-  border-top: 1px solid rgba(39, 31, 24, 0.08);
-  background: rgba(250, 247, 242, 0.9);
-}
-
-.cost-breakdown-split {
+/* ---------- 03 费用拆分 ---------- */
+.cost-breakdown {
   display: grid;
-  gap: 24px;
+  gap: 48px;
 }
 
-.cost-breakdown-section .h3-text,
-.cost-breakdown-section .row-title,
-.cost-breakdown-section .row-desc,
-.cost-breakdown-section .row-sub,
-.cost-breakdown-section .cost-table-expand summary {
-  color: var(--yunda-bark);
-}
-
-.cost-breakdown-section .amount-badge,
-.cost-breakdown-section .donut-legend,
-.cost-breakdown-section .segmented-button {
-  color: var(--olive-green);
-}
-
-.cost-breakdown-section .segmented-active {
-  background: var(--olive-green);
-  border-color: var(--olive-green);
-  color: #fff;
-}
-
-.cost-breakdown-section .subtle-card .small-text {
-  color: var(--olive-green);
-}
-
-.cost-breakdown-section .amount-badge {
-  background: color-mix(in srgb, var(--olive-green) 18%, transparent);
-}
-
-@media (min-width: 1200px) {
-  .cost-breakdown-split {
-    grid-template-columns: 5fr 1fr;
+@media (min-width: 1024px) {
+  .cost-breakdown {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 72px;
     align-items: start;
   }
 }
 
-.viz-card .chart-slot {
-  min-height: 320px;
-  margin-top: 16px;
+.cost-ledger {
+  border-top: 2px solid var(--ipg-bark);
 }
 
-.viz-body {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.cost-ledger td {
+  padding-block: 22px;
 }
 
 @media (min-width: 1024px) {
-  .viz-body {
-    grid-template-columns: 1fr;
+  .cost-ledger td {
+    padding-block: 28px;
+  }
+}
+
+.cost-ledger__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (min-width: 1024px) {
+  .cost-ledger__title {
+    font-size: 25px;
+  }
+}
+
+:lang(zh) .cost-ledger__title {
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .cost-ledger__title {
+    font-size: 21px;
+  }
+}
+
+.cost-ledger__desc {
+  max-width: 44em;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(60, 36, 21, 0.78);
+}
+
+.cost-ledger__amount {
+  width: 36%;
+  font-size: 21px;
+  white-space: normal;
+}
+
+@media (min-width: 640px) {
+  .cost-ledger__amount {
+    width: 30%;
+    font-size: 26px;
+  }
+}
+
+.cost-ledger__amount--text {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ipg-accent);
+}
+
+:lang(zh) .cost-ledger__amount--text {
+  font-style: normal;
+}
+
+@media (min-width: 640px) {
+  .cost-ledger__amount--text {
+    font-size: 21px;
+  }
+}
+
+.cost-ledger tfoot td {
+  vertical-align: baseline;
+}
+
+/* 手机：标题与金额同一行（放不下时金额自动换到下一行右对齐），说明占满整行 */
+@media (max-width: 639px) {
+  .cost-ledger,
+  .cost-ledger tbody,
+  .cost-ledger tfoot {
+    display: block;
+  }
+
+  .cost-ledger tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--ipg-line);
+  }
+
+  .cost-ledger td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .cost-ledger tbody td:first-child {
+    display: contents;
+  }
+
+  .cost-ledger__title {
+    flex: 1 1 0;
+    min-width: 55%;
+  }
+
+  .cost-ledger__amount {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .cost-ledger__desc {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .cost-ledger tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .cost-ledger tfoot tr {
+    justify-content: space-between;
+    border-top: 2px solid var(--ipg-bark);
+    border-bottom: 0;
+  }
+}
+
+.cost-ledger__total-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ipg-accent);
+}
+
+.cost-ledger__total {
+  font-size: 40px;
+}
+
+@media (min-width: 1024px) {
+  .cost-ledger__total {
+    font-size: 56px;
+  }
+}
+
+.cost-donut-card {
+  padding: 32px 28px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cost-donut-card {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: center;
+    padding: 36px 40px;
+  }
+
+  .cost-donut-card > h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cost-donut-card {
+    position: sticky;
+    top: 190px;
+    padding: 36px 36px 40px;
   }
 }
 
 .cost-donut {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
+  width: min(220px, 72%);
+  aspect-ratio: 1;
+  margin: 28px auto 0;
   border-radius: 50%;
+  /* 六段：顺序与图例一致；最后一段用 360deg 收尾，避免四舍五入留缝 */
   background: conic-gradient(
-    var(--olive-green) 0deg calc(var(--p1) * 1deg * 3.6),
-    var(--yunda-maple) calc(var(--p1) * 1deg * 3.6) calc((var(--p1) + var(--p2)) * 1deg * 3.6),
-    rgba(169, 108, 66, 0.65) calc((var(--p1) + var(--p2)) * 1deg * 3.6)
-      calc((var(--p1) + var(--p2) + var(--p3)) * 1deg * 3.6),
-    rgba(169, 108, 66, 0.35) calc((var(--p1) + var(--p2) + var(--p3)) * 1deg * 3.6)
-      calc((var(--p1) + var(--p2) + var(--p3) + var(--p4)) * 1deg * 3.6),
-    rgba(117, 123, 88, 0.35) calc((var(--p1) + var(--p2) + var(--p3) + var(--p4)) * 1deg * 3.6) 360deg
+    var(--ipg-bark) 0 calc(var(--p1) * 3.6deg),
+    var(--ipg-maple) 0 calc((var(--p1) + var(--p2)) * 3.6deg),
+    var(--ipg-harvest) 0 calc((var(--p1) + var(--p2) + var(--p3)) * 3.6deg),
+    var(--ipg-accent-on-dark) 0 calc((var(--p1) + var(--p2) + var(--p3) + var(--p4)) * 3.6deg),
+    var(--ipg-accent) 0 calc((var(--p1) + var(--p2) + var(--p3) + var(--p4) + var(--p5)) * 3.6deg),
+    #7f9792 0 360deg
   );
-  mask: radial-gradient(circle at center, transparent 48%, black 49%);
-  box-shadow: inset 0 0 0 1px rgba(39, 31, 24, 0.08);
+  -webkit-mask: radial-gradient(circle at center, transparent 56%, #000 57%);
+  mask: radial-gradient(circle at center, transparent 56%, #000 57%);
 }
 
-.donut-legend {
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cost-donut {
+    width: 100%;
+  }
+}
+
+.cost-donut__legend {
   display: grid;
-  gap: 6px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  font-size: 0.95rem;
-  color: rgba(39, 31, 24, 0.85);
-}
-
-.donut-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  display: inline-block;
-}
-
-.dot-fixed {
-  background: var(--olive-green);
-}
-.dot-comp {
-  background: var(--yunda-maple);
-}
-.dot-ins {
-  background: rgba(169, 108, 66, 0.65);
-}
-.dot-allow {
-  background: rgba(169, 108, 66, 0.35);
-}
-.dot-embryo {
-  background: rgba(117, 123, 88, 0.35);
-}
-.cost-line-compact {
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(39, 31, 24, 0.06);
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
   gap: 12px;
+  margin-top: 28px;
 }
 
-.cost-line-compact:last-child {
-  border-bottom: none;
-}
-
-.cost-line-left {
+.cost-donut__legend > li {
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.cost-donut__label {
   flex: 1;
   min-width: 0;
 }
 
-.cost-dot {
-  width: 20px;
-  height: 24px;
-  margin-top: 0;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(220, 230, 240, 0.9));
-  border: 1px solid rgba(26, 76, 143, 0.45);
-  position: relative;
-  box-shadow: 0 4px 10px rgba(26, 76, 143, 0.18);
-}
-
-.cost-dot-variable {
-  border-color: rgba(179, 130, 91, 0.45);
-  box-shadow: 0 2px 6px rgba(179, 130, 91, 0.2);
-}
-
-.cost-dot::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 5px;
-  width: 6px;
-  height: 10px;
-  border: solid rgba(26, 76, 143, 0.9);
-  border-width: 0 2px 2px 0;
-  transform: rotate(35deg);
-}
-
-.cost-dot-variable::after {
-  border-color: rgba(179, 130, 91, 0.9);
-}
-
-.row-title {
-  font-weight: 700;
-  color: var(--yunda-bark);
-}
-
-.row-desc {
-  font-size: 0.95rem;
-  color: rgba(39, 31, 24, 0.8);
-}
-
-.row-sub {
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  color: rgba(39, 31, 24, 0.78);
-}
-
-.row-sub li {
-  font-size: 0.92rem;
-}
-
-.amount-fixed,
-.amount-variable {
-  font-weight: 700;
-  min-width: 28%;
-  font-size: 1.1rem;
-  font-weight: 800;
+.cost-donut__share {
+  flex: none;
+  min-width: 3ch;
+  font-family: 'Cormorant', var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: right;
-  align-self: center;
-  flex-shrink: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ipg-bark);
 }
 
-.amount-fixed {
-  background: rgba(26, 76, 143, 0.1);
-  color: #1a4c8f;
-  border: 1px solid rgba(26, 76, 143, 0.25);
+.cost-donut__note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ipg-line);
 }
 
-.amount-variable {
-  background: rgba(179, 130, 91, 0.12);
-  color: #8d5f3d;
-  border: 1px solid rgba(179, 130, 91, 0.2);
+.cost-donut__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
 }
 
-.download-icon {
-  height: 48px;
-  width: 48px;
-  border-radius: 12px;
-  background: rgba(169, 108, 66, 0.12);
-  border: 1px solid rgba(169, 108, 66, 0.3);
+.cost-donut__dot--1 {
+  background: var(--ipg-bark);
 }
 
-.footer-cta {
+.cost-donut__dot--2 {
+  background: var(--ipg-maple);
+}
+
+.cost-donut__dot--3 {
+  background: var(--ipg-harvest);
+}
+
+.cost-donut__dot--4 {
+  background: var(--ipg-accent-on-dark);
+}
+
+.cost-donut__dot--5 {
+  background: var(--ipg-accent);
+}
+
+.cost-donut__dot--6 {
+  background: #7f9792;
+}
+
+.cost-scope {
   display: grid;
-  gap: 24px;
+  gap: 44px;
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--ipg-line);
 }
 
 @media (min-width: 1024px) {
-  .footer-cta {
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
+  .cost-scope {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 72px;
+    margin-top: 88px;
+    padding-top: 64px;
   }
 }
 
-.footer-cta-content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.cost-scope__intro {
+  margin-top: 12px;
 }
 
-.footer-cta-image {
-  border-radius: 16px;
-  min-height: 200px;
-  background: image-set(
-    url('/images/pages/surrogacy-cost/surrogacy-agreement.webp') type('image/webp'),
-    url('/images/pages/surrogacy-cost/surrogacy-agreement.jpg') type('image/jpeg')
-  ) center/cover no-repeat;
-  border: 1px solid rgba(39, 31, 24, 0.1);
-  background-size: cover;
-  background-position: center;
+.cost-scope__list {
+  margin-top: 24px;
 }
 
-.why-cta {
-  display: grid;
-  gap: 16px;
-}
+@media (min-width: 640px) {
+  .cost-scope__list--split {
+    display: block;
+    columns: 2;
+    column-gap: 40px;
+  }
 
-@media (min-width: 1024px) {
-  .why-cta {
-    grid-template-columns: 1fr;
+  .cost-scope__list--split > li {
+    margin-bottom: 10px;
+    break-inside: avoid;
   }
 }
 
-.why-cta-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.why-cta-image {
-  border-radius: 16px;
-  min-height: 220px;
-  background: linear-gradient(135deg, rgba(169, 108, 66, 0.2), rgba(251, 240, 218, 0.7));
-  border: 1px solid rgba(39, 31, 24, 0.1);
-  background-size: cover;
-  background-position: center;
-}
-
-@media (max-width: 767px) {
-  .why-cta-image {
-    min-height: 180px;
-  }
-}
-
-.why-viz {
-  border-radius: 16px;
-  min-height: 320px;
-  background: linear-gradient(135deg, rgba(169, 108, 66, 0.1), rgba(251, 240, 218, 0.6));
-  border: 1px dashed rgba(39, 31, 24, 0.15);
-  background-size: cover;
-  background-position: center;
-}
-
-@media (max-width: 767px) {
-  .why-viz {
-    min-height: 220px;
-  }
-}
-
-.faq-banner {
-  border-radius: 16px;
-  min-height: 220px;
-  background: linear-gradient(135deg, rgba(191, 201, 191, 0.3), rgba(251, 240, 218, 0.6));
-  border: 1px dashed rgba(39, 31, 24, 0.15);
-  background-size: cover;
-  background-position: center;
-}
-
-@media (max-width: 767px) {
-  .faq-banner {
-    min-height: 160px;
-  }
-}
-
-.download-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.faq-search {
-  width: min(100%, 520px);
-  min-width: 240px;
-  border-radius: 12px;
-  border: 1px solid rgba(39, 31, 24, 0.2);
-  padding: 0.6rem 0.8rem;
-  background: rgba(255, 255, 255, 0.95);
-  font-size: 0.95rem;
-}
-
-.faq-search:focus-visible {
-  outline: 2px solid rgba(169, 108, 66, 0.3);
-  outline-offset: 2px;
-}
-
-.faq-grid {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 768px) {
-  .faq-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(5, auto);
-    grid-auto-flow: column;
-    gap: 24px;
-  }
-}
-
-.cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-@media (max-width: 767px) {
-  .cta-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-
-.gradient-strip {
-  height: 160px;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  background: linear-gradient(180deg, rgba(251, 240, 218, 0.2), rgba(191, 201, 191, 0.5), rgba(251, 240, 218, 0.2));
-}
-
-.card {
-  border-radius: 16px;
-  padding: 24px;
-  border: 1px solid rgba(169, 166, 125, 0.3);
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 28px rgba(39, 31, 24, 0.08);
-}
-
-.card.cost-table {
-  padding: 0;
-}
-
-@media (max-width: 767px) {
-  .card {
-    padding: 20px;
-  }
-}
-
-.outline-card {
-  background: rgba(255, 255, 255, 0.92);
-}
-
-.subtle-card {
-  background: rgba(250, 247, 242, 0.85);
-}
-
-.trust-card {
-  transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.trust-card:hover {
-  border-color: rgba(169, 108, 66, 0.5);
-  box-shadow: 0 16px 32px rgba(39, 31, 24, 0.12);
-}
-
-.h1-text {
-  font-family: var(--font-display);
-  font-size: 2.375rem;
-  line-height: 1.1;
-  font-weight: 600;
-  color: var(--yunda-bark);
-}
-
-@media (min-width: 1024px) {
-  .h1-text {
-    font-size: 3.125rem;
-  }
-}
-
-.h2-text {
-  font-family: var(--font-display);
-  font-size: 1.875rem;
-  line-height: 1.15;
-  font-weight: 500;
-  color: var(--yunda-bark);
-}
-
-@media (min-width: 1024px) {
-  .h2-text {
-    font-size: 2.25rem;
-  }
-}
-
-.h3-text {
-  font-family: var(--font-text);
-  font-size: 1.25rem;
-  line-height: 1.25;
-  font-weight: 700;
-  color: var(--yunda-bark);
-}
-
-@media (min-width: 1024px) {
-  .h3-text {
-    font-size: 1.5rem;
-  }
-}
-
-.body-text {
-  font-family: var(--font-text);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--yunda-bark);
-}
-
-@media (min-width: 1024px) {
-  .body-text {
-    font-size: 1.0625rem;
-  }
-}
-
-.small-text {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
-.micro-text {
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
-
-.cta-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-@media (min-width: 1024px) {
-  .cta-strip {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.cta-strip-content {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.anchor-nav-wrapper {
-  position: sticky;
-  top: 5rem;
-  z-index: 40;
-  margin-top: 32px;
-  border-color: rgba(255, 255, 255, 0.18);
-  background: var(--yunda-bark);
-}
-
-@media (min-width: 768px) {
-  .anchor-nav-wrapper {
-    top: 6.25rem;
-    margin-top: 40px;
-  }
-}
-
-.anchor-nav {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 16px 0;
-  font-family: var(--font-text);
-}
-
-@media (min-width: 768px) {
-  .anchor-nav {
-    justify-content: space-between;
-  }
-}
-
-.anchor-pill {
-  border: none;
-  border-radius: 0;
-  padding: 0.65rem 0.95rem;
-  font-size: 1rem;
-  font-family: var(--font-text);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-  color: var(--yunda-petal);
-  background: transparent;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.anchor-pill-active {
-  color: var(--yunda-petal);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-.anchor-pill:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.4);
-  outline-offset: 2px;
-}
-
-.btn-primary {
-  font-family: var(--font-text);
-  background: var(--yunda-bark);
-  color: var(--yunda-petal);
-  border-radius: 12px;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(39, 31, 24, 0.2);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow: 0 6px 14px rgba(39, 31, 24, 0.18);
-}
-
-.btn-primary.is-disabled,
-.btn-primary[aria-disabled='true'],
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
-  transform: none;
-}
-
-.btn-primary:focus-visible {
-  outline: 2px solid rgba(169, 108, 66, 0.35);
-  outline-offset: 2px;
-}
-
-.btn-secondary {
-  font-family: var(--font-text);
-  border: 2px solid var(--yunda-bark);
-  color: var(--yunda-bark);
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 12px;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-1px);
-  border-color: var(--yunda-maple);
-  color: var(--yunda-bark);
-  background: color-mix(in srgb, var(--yunda-maple) 14%, var(--yunda-petal) 86%);
-}
-
-.btn-secondary:active {
-  transform: translateY(0);
-  box-shadow: 0 6px 14px rgba(39, 31, 24, 0.12);
-}
-
-.btn-secondary.is-disabled,
-.btn-secondary[aria-disabled='true'],
-.btn-secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
-  transform: none;
-}
-
-.btn-secondary:focus-visible {
-  outline: 2px solid rgba(169, 108, 66, 0.3);
-  outline-offset: 2px;
-}
-
-.btn-tertiary {
-  border: 1px solid rgba(39, 31, 24, 0.2);
-  border-radius: 999px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-  background: transparent;
-  cursor: pointer;
-}
-
-.btn-tertiary:hover {
-  background: rgba(169, 108, 66, 0.1);
-}
-
-.segmented-button {
-  border: 1px solid rgba(39, 31, 24, 0.2);
-  border-radius: 999px;
-  padding: 0.4rem 1rem;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-  background: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-}
-
-.segmented-active {
-  background: var(--light-cream);
-  border-color: rgba(169, 108, 66, 0.5);
-  box-shadow: 0 6px 16px rgba(39, 31, 24, 0.12);
-}
-
-.cost-line {
-  transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(39, 31, 24, 0.08);
-  background: rgba(255, 255, 255, 0.8);
-}
-
-.cost-line:hover {
-  background: rgba(251, 240, 218, 0.4);
-  box-shadow: 0 10px 20px rgba(39, 31, 24, 0.1);
-}
-
-.amount-badge {
-  border-radius: 999px;
-  padding: 0.3rem 0.9rem;
-  font-size: 1.5rem;
-  font-weight: 1000;
-  background: rgba(169, 108, 66, 0.1);
-  color: var(--yunda-maple);
-  white-space: nowrap;
-}
-
-.info-dot {
-  height: 1.25rem;
-  width: 1.25rem;
-  border-radius: 999px;
-  border: 1px solid rgba(39, 31, 24, 0.2);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  text-align: center;
-  color: var(--yunda-maple);
-  background: white;
-}
-
-.tooltip-bubble {
-  position: absolute;
-  left: 0;
-  top: 1.5rem;
-  z-index: 10;
-  width: 220px;
-  padding: 0.6rem 0.8rem;
-  background: white;
-  border: 1px solid rgba(39, 31, 24, 0.2);
-  border-radius: 0.75rem;
-  box-shadow: 0 8px 20px rgba(39, 31, 24, 0.15);
-  font-size: 0.85rem;
-}
-
-.why-grid {
-  display: grid;
-  gap: 20px;
-}
-
-@media (min-width: 1024px) {
-  .why-grid {
-    grid-template-columns: 3fr 2fr;
-    align-items: stretch;
-  }
-}
-
-.why-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.why-item {
-  border: 1px solid rgba(39, 31, 24, 0.1);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 20px rgba(39, 31, 24, 0.08);
-  padding: 12px 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.why-item:hover {
-  box-shadow: 0 10px 24px rgba(39, 31, 24, 0.12);
-  transform: translateY(-1px);
-}
-
-.why-item-active {
-  border-color: rgba(169, 108, 66, 0.5);
-  box-shadow: 0 12px 26px rgba(169, 108, 66, 0.16);
-}
-
-.why-item-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.why-badge {
-  height: 32px;
-  min-width: 32px;
-  padding: 0 10px;
-  border-radius: 10px;
-  background: var(--yunda-maple);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  box-shadow: 0 6px 14px rgba(169, 108, 66, 0.18);
-}
-
-.why-title {
-  font-weight: 700;
-  color: var(--yunda-bark);
-  flex: 1;
-}
-
-.why-chevron {
-  color: rgba(39, 31, 24, 0.4);
-  font-size: 1.4rem;
-}
-
-.why-body {
-  margin-top: 10px;
-  padding-left: 44px;
-}
-
-.why-cta-hero {
-  position: relative;
-  min-height: 280px;
-  height: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)),
-    image-set(
-      url('/images/pages/surrogacy-cost/cost-planning-conference.avif') type('image/avif'),
-      url('/images/pages/surrogacy-cost/cost-planning-conference.jpg') type('image/jpeg')
-    );
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 12px 28px rgba(39, 31, 24, 0.12);
-}
-
-.why-cta-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.8),
-    rgba(255, 255, 255, 0.6) 55%,
-    rgba(255, 255, 255, 0) 85%
-  );
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  justify-content: center;
-}
-
-.payment-header-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.payment-grid {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 1024px) {
-  .payment-grid {
-    grid-template-columns: 1.2fr 0.6fr 1.6fr 1fr;
-    align-items: start;
-  }
-}
-
-.payment-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cell-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: rgba(39, 31, 24, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.cell-body {
-  font-size: 1rem;
-  color: var(--yunda-bark);
-  line-height: 1.5rem;
-}
-
-.cell-amount {
-  font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--yunda-maple);
-}
-
-.cell-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 4px;
-  color: var(--yunda-bark);
-}
-
-.cell-sub {
-  margin: 4px 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 2px;
-  font-size: 0.9rem;
-  color: rgba(39, 31, 24, 0.7);
-}
-
-.reason-number {
-  height: 2.5rem;
-  width: 2.5rem;
-  border-radius: 999px;
-  background: rgba(169, 108, 66, 0.15);
-  color: var(--yunda-maple);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-}
-
-.accordion-icon {
-  font-size: 0.85rem;
-  transition: transform 0.2s ease;
-  color: var(--yunda-maple);
-}
-
-.accordion-open {
-  transform: rotate(180deg);
-}
-
-details > summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-details > summary::-webkit-details-marker {
+/* ---------- 04 付款时间线（深色） ---------- */
+.cost-pay__rings {
   display: none;
 }
 
-details > summary::after {
-  content: '+';
-  font-size: 1.25rem;
-  color: var(--yunda-maple);
+@media (min-width: 1024px) {
+  .cost-pay__rings {
+    display: block;
+    bottom: -320px;
+    left: -260px;
+  }
 }
 
-details[open] > summary::after {
-  content: '-';
+.cost-pay__wrap {
+  position: relative;
 }
 
-.sticky-cta {
+.cost-pay__intro {
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cost-pay__steps {
+  position: relative;
+  display: grid;
+  gap: 56px;
+}
+
+.cost-pay__steps::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: 19px;
+  width: 1px;
+  background: var(--ipg-line-light);
+}
+
+.cost-pay__step {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding-left: 64px;
+}
+
+.cost-pay__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 11px;
+}
+
+.cost-pay__labels > span + span {
+  color: rgba(250, 241, 224, 0.66);
+}
+
+.cost-pay__labels > span + span::before {
+  content: '\00B7';
+  margin-right: 12px;
+}
+
+.cost-pay__amount {
+  margin-top: 14px;
+  color: var(--ipg-cream);
+}
+
+.cost-pay__row {
+  padding-top: 20px;
+  border-top: 1px solid var(--ipg-line-light);
+}
+
+.cost-pay__row > .ipg-label + * {
+  margin-top: 10px;
+}
+
+.cost-pay__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ipg-cream);
+}
+
+:lang(zh) .cost-pay__title {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.cost-pay__list {
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cost-pay__list > li::before {
+  background: var(--ipg-accent-on-dark);
+}
+
+.cost-pay__sublist {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  color: rgba(250, 241, 224, 0.74);
+}
+
+.cost-pay__sublist > li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.cost-pay__sublist > li::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+
+.cost-pay__note {
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(250, 241, 224, 0.76);
+}
+
+:lang(zh) .cost-pay__note {
+  font-style: normal;
+}
+
+@media (min-width: 1024px) {
+  .cost-pay__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    column-gap: 56px;
+    row-gap: 0;
+    padding-top: 80px;
+  }
+
+  .cost-pay__steps::before {
+    top: 20px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .cost-pay__step {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 24px;
+    padding-left: 0;
+  }
+
+  .cost-pay__node {
+    top: -80px;
+  }
+
+  .cost-pay__labels {
+    padding-top: 0;
+  }
+}
+
+/* ---------- 信托付款（浅绿） ---------- */
+.cost-trust__title {
+  max-width: 14em;
+}
+
+.cost-trust__points {
+  display: grid;
+  margin-top: 36px;
+}
+
+.cost-trust__point {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 18px;
+  padding-block: 26px;
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cost-trust__point::before {
+  content: '';
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ipg-maple-deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
+}
+
+.cost-trust__text {
+  margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .cost-trust__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    margin-top: 56px;
+  }
+
+  .cost-trust__point {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px 0;
+  }
+
+  .cost-trust__point::before {
+    grid-row: auto;
+    margin-bottom: 22px;
+  }
+}
+
+/* ---------- 05 不包含项目 ---------- */
+.cost-excl {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .cost-excl {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 88px;
+    align-items: start;
+  }
+
+  .cost-excl__head {
+    position: sticky;
+    top: 200px;
+  }
+}
+
+.cost-excl__intro {
+  margin-top: 22px;
+}
+
+.cost-excl__list {
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+.cost-excl__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 16px;
+  padding-block: 30px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.cost-excl__text,
+.cost-excl__links {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .cost-excl__item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    padding-block: 36px 40px;
+  }
+
+  .cost-excl__num {
+    grid-row: 1 / -1;
+  }
+
+  .cost-excl__text,
+  .cost-excl__links {
+    grid-column: 2;
+  }
+}
+
+.cost-excl__num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ipg-accent);
+  font-variant-numeric: lining-nums;
+}
+
+.cost-excl__text {
+  margin-top: 12px;
+}
+
+.cost-excl__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 22px;
+}
+
+/* ---------- 海外准父母（浅蓝，仅英文页） ---------- */
+.cost-intl__title {
+  font-size: 28px;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .cost-intl__title {
+    font-size: 38px;
+  }
+}
+
+.cost-intl__title::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 0 auto 24px;
+  background: var(--ipg-maple);
+}
+
+.cost-intl__text {
+  max-width: 40em;
+  margin: 24px auto 0;
+}
+
+/* ---------- 为什么费用高 ---------- */
+/* 2026-12-12（第三轮第 10 项）：中段实拍照，桌面端 21:9 宽幅，手机 4:3；描边向右下错位 16px，右侧留出同样距离 */
+.cost-why__photo {
+  margin: 0 16px 48px 0;
+}
+
+.cost-why__photo img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-position: 50% 35%;
+}
+
+@media (min-width: 768px) {
+  .cost-why__photo {
+    margin-bottom: 56px;
+  }
+
+  .cost-why__photo img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.cost-reasons {
+  border-top: 1px solid var(--ipg-line-strong);
+}
+
+/* 手机：编号与标题同一行，说明和要点占满整行；桌面：编号 | 标题与说明 | 要点 */
+.cost-reason {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 18px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+.cost-reason__text,
+.cost-reason__bullets {
+  grid-column: 1 / -1;
+}
+
+.cost-reason__bullets {
+  align-self: start;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (min-width: 1024px) {
+  .cost-reason {
+    grid-template-columns: 120px minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 40px;
+    padding-block: 44px 48px;
+  }
+
+  .cost-reason__num {
+    grid-row: 1 / -1;
+  }
+
+  .cost-reason__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cost-reason__text {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .cost-reason__bullets {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    margin-top: 0;
+    padding-top: 6px;
+  }
+}
+
+.cost-reason__title {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (min-width: 1024px) {
+  .cost-reason__title {
+    font-size: 28px;
+  }
+}
+
+:lang(zh) .cost-reason__title {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .cost-reason__title {
+    font-size: 23px;
+  }
+}
+
+.cost-reason__text {
+  margin-top: 12px;
+}
+
+.cost-reasons__cta {
+  margin-top: 44px;
+}
+
+/* ---------- 06 融资与预算 ---------- */
+.cost-finance {
+  display: grid;
+  border-bottom: 1px solid var(--ipg-line);
+}
+
+@media (min-width: 768px) {
+  .cost-finance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cost-finance {
+    column-gap: 88px;
+  }
+}
+
+.cost-finance__item {
+  padding-block: 30px 34px;
+  border-top: 1px solid var(--ipg-line);
+}
+
+@media (min-width: 1024px) {
+  .cost-finance__item {
+    padding-block: 40px 44px;
+  }
+}
+
+.cost-finance__text {
+  margin-top: 12px;
+}
+
+.cost-finance__note {
+  max-width: 62em;
+  margin-top: 40px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(60, 36, 21, 0.78);
+}
+
+/* ---------- 07 常见问题 ---------- */
+.cost-faq {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .cost-faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 80px;
+    align-items: start;
+  }
+
+  .cost-faq__head {
+    position: sticky;
+    top: 190px;
+  }
+}
+
+.cost-faq__intro {
+  margin-top: 20px;
+}
+
+.cost-faq__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+}
+
+.cost-faq__input {
+  flex: 1 1 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px 12px 46px;
+  border: 1px solid var(--ipg-line-strong);
+  border-radius: 999px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='6' fill='none' stroke='%238a4f24' stroke-width='1.6'/%3E%3Cpath d='m13 13 5 5' stroke='%238a4f24' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    18px center / 18px no-repeat;
+  font-size: 16px;
+  color: var(--ipg-bark);
+  transition: border-color 0.2s ease;
+}
+
+.cost-faq__input::placeholder {
+  color: rgba(60, 36, 21, 0.7);
+}
+
+.cost-faq__input:hover,
+.cost-faq__input:focus {
+  border-color: var(--ipg-maple);
+}
+
+.cost-faq__count {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ipg-accent);
+}
+
+/* ---------- 结尾 CTA（深色） ---------- */
+.cost-cta__rings {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cost-cta__rings {
+    display: block;
+    top: -300px;
+    left: -240px;
+  }
+}
+
+.cost-cta__grid {
+  position: relative;
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .cost-cta__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cost-cta__grid {
+    column-gap: 96px;
+  }
+}
+
+.cost-cta__title {
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 1024px) {
+  .cost-cta__title {
+    font-size: 60px;
+  }
+}
+
+:lang(zh) .cost-cta__title {
+  max-width: 9em;
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) .cost-cta__title {
+    font-size: 44px;
+  }
+}
+
+.cost-cta__body {
+  max-width: 34em;
+  margin-top: 22px;
+  color: rgba(250, 241, 224, 0.84);
+}
+
+.cost-cta__actions {
+  margin-top: 36px;
+}
+
+.cost-cta__frame {
+  width: calc(100% - 16px);
+  max-width: 460px;
+}
+
+/* 错位描边向右下偏 16px，右侧留出同样的距离，让描边与版心右缘对齐 */
+@media (min-width: 768px) {
+  .cost-cta__frame {
+    justify-self: end;
+    margin-right: 16px;
+  }
+}
+
+/* 2026-12-12：换成办公室实拍照（暖色），用 img 懒加载，不再写在背景里 */
+.cost-cta__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: var(--ipg-radius);
+}
+
+/* ---------- 手机底部按钮条 ---------- */
+.cost-sticky {
   position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 50;
-}
-
-.sticky-cta-mobile {
-  position: fixed;
+  right: 0;
   bottom: 0;
   left: 0;
-  right: 0;
-  z-index: 50;
+  z-index: 45;
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 -8px 20px rgba(39, 31, 24, 0.12);
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(42, 26, 16, 0.97);
+  box-shadow: 0 -12px 30px rgba(42, 26, 16, 0.22);
+}
+
+.cost-sticky .ipg-btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.cost-sticky__primary {
+  flex: 1 1 auto;
+  box-shadow: none;
+}
+
+.cost-sticky__ghost {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cost-sticky a:focus-visible {
+  outline-color: var(--ipg-accent-on-dark);
+}
+
+@media (min-width: 768px) {
+  .cost-sticky {
+    display: none;
+  }
 }
 
 .slide-up-enter-active,
 .slide-up-leave-active {
-  transition: all 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .slide-up-enter-from,
@@ -3919,75 +3208,10 @@ details[open] > summary::after {
   transform: translateY(16px);
 }
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-.fade-fast-enter-active,
-.fade-fast-leave-active {
-  transition: opacity 0.18s ease-out;
-}
-
-.fade-fast-enter-from,
-.fade-fast-leave-to {
-  opacity: 0;
-}
-
-.scroll-animate-init {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 250ms ease-out,
-    transform 250ms ease-out;
-}
-
-.scroll-animate.animate-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .scroll-animate-init,
-  .scroll-animate.animate-in,
   .slide-up-enter-active,
-  .slide-up-leave-active,
-  .fade-enter-active,
-  .fade-leave-active,
-  .fade-fast-enter-active,
-  .fade-fast-leave-active,
-  .btn-primary,
-  .btn-secondary,
-  .btn-tertiary,
-  .segmented-button,
-  .cost-line,
-  .timeline-step,
-  .accordion-icon,
-  .hero-banner {
-    transition: none !important;
-  }
-
-  .scroll-animate-init,
-  .scroll-animate.animate-in {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .btn-primary:hover,
-  .btn-secondary:hover,
-  .timeline-step:hover,
-  .hero-banner:hover {
-    transform: none !important;
-  }
-
-  .slide-up-enter-from,
-  .slide-up-leave-to {
-    transform: none;
+  .slide-up-leave-active {
+    transition: none;
   }
 }
 </style>
