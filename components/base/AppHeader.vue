@@ -14,12 +14,12 @@ const homePath = computed(() => localePath('/'))
   <header class="site-header site-chrome-theme">
     <NuxtLink :to="homePath" class="site-header__logo" aria-label="Yunda Surrogacy">
       <picture>
-        <source srcset="/images/shared/brand/logo.webp" type="image/webp">
+        <source srcset="/images/shared/brand/logo-horizontal.webp" type="image/webp">
         <img
-          src="/images/shared/brand/logo.png"
+          src="/images/shared/brand/logo-horizontal.png"
           alt="Yunda Surrogacy logo"
-          width="80"
-          height="73"
+          width="132"
+          height="44"
           decoding="async"
         >
       </picture>
@@ -81,7 +81,7 @@ const homePath = computed(() => localePath('/'))
 .site-header__logo img {
   display: block;
   width: auto;
-  height: 52px;
+  height: 40px;
   object-fit: contain;
 }
 
@@ -138,7 +138,13 @@ const homePath = computed(() => localePath('/'))
   }
 
   .site-header__logo img {
-    height: 60px;
+    height: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header__logo img {
+    height: 44px;
   }
 }
 

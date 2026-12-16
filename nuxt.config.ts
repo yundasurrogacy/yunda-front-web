@@ -453,7 +453,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'preload',
-          href: '/images/shared/brand/logo.webp',
+          href: '/images/shared/brand/logo-horizontal.webp',
           as: 'image',
           type: 'image/webp',
           fetchpriority: 'high',

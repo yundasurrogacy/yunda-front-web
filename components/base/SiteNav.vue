@@ -630,13 +630,14 @@ onBeforeUnmount(() => {
 
   /* 最靠右的一栏，窄屏上收窄才不会超出屏幕 */
   .site-nav__item--about .site-nav__dropdown {
-    width: 16rem;
+    width: 15.5rem;
     padding-right: 0.75rem;
   }
 
   .site-nav__contact {
     flex-direction: column;
     align-items: flex-start;
+    font-size: 0.9375rem;
   }
 
   .site-nav__qr {
@@ -654,11 +655,15 @@ onBeforeUnmount(() => {
     width: 18rem;
     padding-right: 1.5rem;
   }
+
+  .site-nav__contact {
+    font-size: 1rem;
+  }
 }
 
 @media (min-width: 1280px) {
   .site-nav__item--donors .site-nav__dropdown {
-    width: 34rem;
+    width: 32rem;
   }
 
   .site-nav__item--donors .site-nav__columns {
