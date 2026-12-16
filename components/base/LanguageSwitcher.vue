@@ -7,11 +7,11 @@ const currentLocale = computed(() => locale.value)
 
 <template>
   <div
-    class="flex items-center gap-1.5 px-2 py-1 text-base text-[#271F18] md:gap-2 md:px-2.5 md:py-1.5 md:text-lg"
+    class="language-switcher flex items-center text-lg text-[#271F18]"
   >
     <button
       type="button"
-      class="transition-opacity hover:opacity-80"
+      class="min-h-11 px-1.5 transition-opacity hover:opacity-80"
       :class="{ 'font-bold': currentLocale === 'en' }"
       aria-label="English"
       :aria-pressed="currentLocale === 'en'"
@@ -22,7 +22,7 @@ const currentLocale = computed(() => locale.value)
     <span class="text-black/35" aria-hidden="true">/</span>
     <button
       type="button"
-      class="transition-opacity hover:opacity-80"
+      class="min-h-11 px-1.5 transition-opacity hover:opacity-80"
       :class="{ 'font-bold': currentLocale === 'zh' }"
       aria-label="简体中文"
       :aria-pressed="currentLocale === 'zh'"
@@ -32,3 +32,9 @@ const currentLocale = computed(() => locale.value)
     </button>
   </div>
 </template>
+
+<style scoped>
+.language-switcher {
+  font-family: var(--site-nav-font, 'Cormorant', serif);
+}
+</style>

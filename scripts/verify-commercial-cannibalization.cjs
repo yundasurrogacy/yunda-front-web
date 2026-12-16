@@ -119,7 +119,7 @@ for (const retired of RETIRED_PATHS) {
 const retiredLinkPattern = /['"`]\/(?:zh\/)?(?:benefit|surrogate-process|eligibility)['"`#?]/
 const mainCompensationLinkFiles = [
   'components/base/AppFooter.vue',
-  'components/base/SideMenu.vue',
+  'components/base/SiteNav.vue',
   'components/be-surrogate/BeSurrogateApplyView.vue',
   'pages/be-surrogate/index.vue',
   'pages/surrogates.vue',
