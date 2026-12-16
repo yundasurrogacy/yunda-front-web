@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 import { spermDonorRequirementsCopy } from './spermDonorRequirementsCopy'
@@ -257,14 +258,16 @@ useHead(() => ({
           <h3 id="requirements-glossary-title" class="yunda-type-h3">
             {{ requirements.glossaryTitle }}
           </h3>
-          <div class="requirements-glossary__terms">
-            <details v-for="entry in requirements.glossary" :key="entry.term" class="requirements-disclosure">
-              <summary>{{ entry.term }}</summary>
-              <p class="yunda-type-body">
-                {{ entry.definition }}
-              </p>
-            </details>
-          </div>
+          <DisclosureGroup class="requirements-glossary__group">
+            <div class="requirements-glossary__terms">
+              <details v-for="entry in requirements.glossary" :key="entry.term" class="requirements-disclosure">
+                <summary>{{ entry.term }}</summary>
+                <p class="yunda-type-body">
+                  {{ entry.definition }}
+                </p>
+              </details>
+            </div>
+          </DisclosureGroup>
         </section>
 
         <details class="requirements-expanded">
@@ -313,14 +316,16 @@ useHead(() => ({
         <h2 id="requirements-faq-title" class="yunda-type-h2">
           {{ requirements.faqTitle }}
         </h2>
-        <div class="requirements-faq__items">
-          <details v-for="item in requirements.faqs" :key="item.q" class="requirements-disclosure">
-            <summary>{{ item.q }}</summary>
-            <p class="yunda-type-body">
-              {{ item.a }}
-            </p>
-          </details>
-        </div>
+        <DisclosureGroup>
+          <div class="requirements-faq__items">
+            <details v-for="item in requirements.faqs" :key="item.q" class="requirements-disclosure">
+              <summary>{{ item.q }}</summary>
+              <p class="yunda-type-body">
+                {{ item.a }}
+              </p>
+            </details>
+          </div>
+        </DisclosureGroup>
       </section>
 
       <nav class="requirements-shell" :aria-label="isChinese ? '捐精相关指南' : 'Related sperm donor guides'">
@@ -625,6 +630,10 @@ useHead(() => ({
 .requirements-glossary__terms {
   gap: 0.5rem 1.5rem;
   margin-top: 0.7rem;
+}
+
+.requirements-glossary__group {
+  margin-block-start: 0.85rem;
 }
 
 .requirements-disclosure {

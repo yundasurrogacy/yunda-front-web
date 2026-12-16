@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -1136,22 +1137,24 @@ useHead(() => ({
             {{ c.faqTitle }}
           </h2>
           <div class="jr-faq">
-            <details
-              v-for="(item, index) in c.faqItems"
-              :key="item.q"
-              class="ipg-faq"
-              :open="index === 0"
-            >
-              <summary>
-                <span class="ipg-faq__q">
-                  {{ item.q }}
-                </span>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <p class="ipg-faq__a ipg-body">
-                {{ item.a }}
-              </p>
-            </details>
+            <DisclosureGroup>
+              <details
+                v-for="(item, index) in c.faqItems"
+                :key="item.q"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <span class="ipg-faq__q">
+                    {{ item.q }}
+                  </span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="ipg-faq__a ipg-body">
+                  {{ item.a }}
+                </p>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

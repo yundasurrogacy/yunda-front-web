@@ -3,8 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
-import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -347,11 +347,11 @@ useHead(() => ({
               {{ c.body }}
             </p>
           </div>
-          <DonorDisclosureGroup data-reveal :is-chinese="locale === 'zh'">
+          <DisclosureGroup data-reveal>
             <details v-for="(item, index) in c.questions" :key="item.question" class="question-row">
               <summary><span aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span><b>{{ item.topic }}</b><i aria-hidden="true">+</i></summary><p>{{ item.question }}</p>
             </details>
-          </DonorDisclosureGroup>
+          </DisclosureGroup>
         </div>
       </section>
 
@@ -364,11 +364,11 @@ useHead(() => ({
               {{ c.faqTitle }}
             </h2>
           </div>
-          <DonorDisclosureGroup class="mt-6" items-class="faq-grid" data-reveal :is-chinese="locale === 'zh'">
+          <DisclosureGroup class="mt-6" items-class="faq-grid" data-reveal>
             <details v-for="faq in c.faqs" :key="faq.q" class="faq-row">
               <summary><span>{{ faq.q }}</span><i aria-hidden="true">+</i></summary><p>{{ faq.a }}</p>
             </details>
-          </DonorDisclosureGroup>
+          </DisclosureGroup>
         </div>
       </section>
 

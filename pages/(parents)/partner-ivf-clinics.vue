@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { RESOURCES_INSTAGRAM_POSTS } from '~/utils/resources-instagram-posts'
@@ -931,17 +932,19 @@ useHead(() => ({
             </h2>
           </div>
           <div class="ivf-faq">
-            <details v-for="faq in c.faqs" :key="faq.q" class="ipg-faq">
-              <summary>
-                <span class="ipg-faq__q">{{ faq.q }}</span>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <div class="ipg-faq__a">
-                <p class="ipg-body">
-                  {{ faq.a }}
-                </p>
-              </div>
-            </details>
+            <DisclosureGroup>
+              <details v-for="faq in c.faqs" :key="faq.q" class="ipg-faq">
+                <summary>
+                  <span class="ipg-faq__q">{{ faq.q }}</span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="ipg-faq__a">
+                  <p class="ipg-body">
+                    {{ faq.a }}
+                  </p>
+                </div>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

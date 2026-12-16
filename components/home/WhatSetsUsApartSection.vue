@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ExpandAllButton from '@/components/base/ExpandAllButton.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 
 useScrollAnimation()
@@ -9,7 +10,8 @@ const localePath = useLocalePath()
 const sectionId = useId()
 const featureList = ref(null)
 
-const openFeatureIndex = ref(0)
+/** 每一条各自开合，互不影响；第一条默认展开 */
+const openItems = ref([0])
 const tt = computed(() => locale.value.startsWith('zh')
   ? {
       title: '我们的与众不同',
@@ -28,7 +30,7 @@ const tt = computed(() => locale.value.startsWith('zh')
       imageAlt: 'Yunda Surrogacy team at ASRM',
       items: [
         { title: 'Clear Process Coordination', descriptionPrefix: 'We help organize information, discuss matching preferences, and follow up on next steps. Read ', descriptionLinkText: 'one surrogate’s experience of the process', descriptionSuffix: ' to see how coordination can fit into a journey. Timing depends on mutual preferences, screening results, and the schedules of independent professionals.', link: '/blog/a-meaningful-step-toward-another-familys-dream' },
-        { title: 'Cost And Role Transparency', descriptionPrefix: 'Understand the stages, scope of support, and read', descriptionLinkText: 'a story from an experienced carrier', descriptionSuffix: '. Specific fees, third-party charges, and payment terms are set out in the relevant agreements and provider information.', link: '/blog/a-new-beginning-with-experience-behind-her' },
+        { title: 'Cost And Role Transparency', descriptionPrefix: 'Understand the stages, scope of support, and read ', descriptionLinkText: 'a story from an experienced carrier', descriptionSuffix: '. Specific fees, third-party charges, and payment terms are set out in the relevant agreements and provider information.', link: '/blog/a-new-beginning-with-experience-behind-her' },
         { title: 'Support Shaped Around You', descriptionPrefix: 'We listen to your family circumstances, communication preferences, and journey goals. Read ', descriptionLinkText: 'a story about communication and trust', descriptionSuffix: ' to see how support can shape the experience. Independent clinics and medical professionals handle medical assessments and treatment plans.', link: '/blog/choosing-trust-along-the-way' },
         { title: 'Coordination With Professionals', descriptionPrefix: 'We help connect you with clinics, independent attorneys, insurance professionals, and escrow providers. Read ', descriptionLinkText: 'how appointment coordination can work in practice', descriptionSuffix: ' while each provider remains responsible for its own professional advice and services.', link: '/blog/a-gift-that-goes-beyond-one-moment' },
       ],
@@ -42,8 +44,16 @@ const iconPaths = [
 ]
 const featureItems = computed(() => tt.value.items)
 
+const allOpen = computed(() => featureItems.value.every((_, index) => openItems.value.includes(index)))
+
 function toggleFeature(index) {
-  openFeatureIndex.value = openFeatureIndex.value === index ? -1 : index
+  openItems.value = openItems.value.includes(index)
+    ? openItems.value.filter(item => item !== index)
+    : [...openItems.value, index]
+}
+
+function toggleAll() {
+  openItems.value = allOpen.value ? [] : featureItems.value.map((_, index) => index)
 }
 
 function focusFeature(index) {
@@ -86,7 +96,8 @@ function focusFeature(index) {
             <p class="feature-description mb-6 text-base text-[var(--yunda-bark)] leading-[1.75] font-sans md:text-[17px]">
               {{ tt.introduction }}
             </p>
-            <div ref="featureList" class="flex flex-col gap-3">
+            <ExpandAllButton :all-open="allOpen" :controls="`${sectionId}-list`" @toggle="toggleAll" />
+            <div :id="`${sectionId}-list`" ref="featureList" class="flex flex-col gap-3">
               <div
                 v-for="(item, index) in featureItems"
                 :key="index"
@@ -96,7 +107,7 @@ function focusFeature(index) {
                   <button
                     :id="`${sectionId}-toggle-${index}`"
                     type="button"
-                    :aria-expanded="openFeatureIndex === index"
+                    :aria-expanded="openItems.includes(index)"
                     :aria-controls="`${sectionId}-panel-${index}`"
                     class="feature-toggle w-full flex items-center gap-3 p-4 text-left text-lg text-[var(--yunda-bark)] font-semibold leading-snug transition-colors hover:bg-[var(--yunda-petal)] md:p-5 md:text-xl"
                     style="font-family: var(--font-text)"
@@ -114,12 +125,12 @@ function focusFeature(index) {
                     <span>
                       {{ item.title }}
                     </span>
-                    <span class="ml-auto h-7 w-7 flex shrink-0 items-center justify-center border border-current rounded-full text-2xl text-[var(--yunda-maple)] leading-none" aria-hidden="true">{{ openFeatureIndex === index ? '−' : '+' }}</span>
+                    <span class="ml-auto h-7 w-7 flex shrink-0 items-center justify-center border border-current rounded-full text-2xl text-[var(--yunda-maple)] leading-none" aria-hidden="true">{{ openItems.includes(index) ? '−' : '+' }}</span>
                   </button>
                 </h3>
 
                 <div
-                  v-show="openFeatureIndex === index"
+                  v-show="openItems.includes(index)"
                   :id="`${sectionId}-panel-${index}`"
                   role="region"
                   :aria-labelledby="`${sectionId}-toggle-${index}`"

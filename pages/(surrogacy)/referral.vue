@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { t, locale } = useI18n()
@@ -235,22 +236,24 @@ const baseGroups = computed(() => t('surrogacyReferral.compensationSection.base'
             {{ $t('surrogacyReferral.faqSection.title') }}
           </h2>
           <div>
-            <details
-              v-for="(faq, index) in faqs"
-              :key="faq.question"
-              class="ipg-faq"
-              :open="index === 0"
-            >
-              <summary>
-                <span class="ipg-faq__q">
-                  {{ faq.question }}
-                </span>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <p class="ipg-faq__a ipg-body">
-                {{ faq.answer }}
-              </p>
-            </details>
+            <DisclosureGroup>
+              <details
+                v-for="(faq, index) in faqs"
+                :key="faq.question"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <span class="ipg-faq__q">
+                    {{ faq.question }}
+                  </span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="ipg-faq__a ipg-body">
+                  {{ faq.answer }}
+                </p>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -1049,17 +1050,19 @@ onUnmounted(() => {
               </h2>
             </div>
             <div>
-              <details v-for="faq in faqs" :key="faq.question" class="sl-faq sl-rule first:border-t-0">
-                <summary class="flex items-center justify-between gap-6 py-7">
-                  <h3 class="sl-h3">
-                    {{ faq.question }}
-                  </h3>
-                  <span class="sl-faq__icon" aria-hidden="true">+</span>
-                </summary>
-                <p class="sl-body pb-8 lg:pr-16">
-                  {{ faq.answer }}
-                </p>
-              </details>
+              <DisclosureGroup>
+                <details v-for="faq in faqs" :key="faq.question" class="sl-faq sl-rule first:border-t-0">
+                  <summary class="flex items-center justify-between gap-6 py-7">
+                    <h3 class="sl-h3">
+                      {{ faq.question }}
+                    </h3>
+                    <span class="sl-faq__icon" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="sl-body pb-8 lg:pr-16">
+                    {{ faq.answer }}
+                  </p>
+                </details>
+              </DisclosureGroup>
             </div>
           </div>
         </section>

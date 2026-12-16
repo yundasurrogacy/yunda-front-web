@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import {
   buildEventSchema,
@@ -536,17 +537,19 @@ useHead(() => ({
             <h2 class="text-[34px] font-semibold leading-tight font-display lg:text-[44px]">
               {{ c.faqTitle }}
             </h2>
-            <div class="mt-8 space-y-3">
-              <details v-for="item in c.faqs" :key="item.q" class="group border border-[var(--yunda-bark)]/13 rounded-[12px] bg-[var(--yunda-petal)]/38">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 text-base font-bold leading-snug lg:px-6 focus-visible:outline-3 focus-visible:outline-[var(--yunda-maple)] focus-visible:outline-offset-2">
-                  {{ item.q }}
-                  <Icon name="radix-icons:chevron-down" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
-                </summary>
-                <p class="px-5 pb-5 text-[15px] text-[var(--yunda-bark)]/78 leading-[1.8] lg:px-6">
-                  {{ item.a }}
-                </p>
-              </details>
-            </div>
+            <DisclosureGroup class="mt-8">
+              <div class="space-y-3">
+                <details v-for="item in c.faqs" :key="item.q" class="group border border-[var(--yunda-bark)]/13 rounded-[12px] bg-[var(--yunda-petal)]/38">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 text-base font-bold leading-snug lg:px-6 focus-visible:outline-3 focus-visible:outline-[var(--yunda-maple)] focus-visible:outline-offset-2">
+                    {{ item.q }}
+                    <Icon name="radix-icons:chevron-down" class="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p class="px-5 pb-5 text-[15px] text-[var(--yunda-bark)]/78 leading-[1.8] lg:px-6">
+                    {{ item.a }}
+                  </p>
+                </details>
+              </div>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import FormCheckbox from '@/components/form/FormCheckbox.vue'
 import FormDatePicker from '@/components/form/FormDatePicker.vue'
@@ -1973,20 +1974,22 @@ function focusApplication() {
               </p>
             </div>
             <div class="gca-faq__list">
-              <details
-                v-for="(item, index) in v2FaqItems"
-                :key="item.q"
-                class="ipg-faq"
-                :open="index === 0"
-              >
-                <summary>
-                  <span class="ipg-faq__q">{{ item.q }}</span>
-                  <span class="ipg-faq__icon" aria-hidden="true" />
-                </summary>
-                <p class="ipg-faq__a ipg-body">
-                  {{ item.a }}
-                </p>
-              </details>
+              <DisclosureGroup>
+                <details
+                  v-for="(item, index) in v2FaqItems"
+                  :key="item.q"
+                  class="ipg-faq"
+                  :open="index === 0"
+                >
+                  <summary>
+                    <span class="ipg-faq__q">{{ item.q }}</span>
+                    <span class="ipg-faq__icon" aria-hidden="true" />
+                  </summary>
+                  <p class="ipg-faq__a ipg-body">
+                    {{ item.a }}
+                  </p>
+                </details>
+              </DisclosureGroup>
             </div>
           </div>
         </section>

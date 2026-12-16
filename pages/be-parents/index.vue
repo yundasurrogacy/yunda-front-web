@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import MessageModal from '@/components/base/MessageModal.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import FormCheckbox from '@/components/form/FormCheckbox.vue'
@@ -1706,17 +1707,19 @@ async function handleSubmit() {
             </p>
           </div>
           <div class="bp-faq__list">
-            <details v-for="item in landingFaqItems" :key="item.question" class="ipg-faq">
-              <summary>
-                <span class="ipg-faq__q">{{ item.question }}</span>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <div class="ipg-faq__a">
-                <p class="ipg-body">
-                  {{ item.answer }}
-                </p>
-              </div>
-            </details>
+            <DisclosureGroup>
+              <details v-for="item in landingFaqItems" :key="item.question" class="ipg-faq">
+                <summary>
+                  <span class="ipg-faq__q">{{ item.question }}</span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="ipg-faq__a">
+                  <p class="ipg-body">
+                    {{ item.answer }}
+                  </p>
+                </div>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

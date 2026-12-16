@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import VideoPlayer from '@/components/base/VideoPlayer.vue'
@@ -749,24 +750,26 @@ useHead(() => ({
             </p>
           </div>
           <div>
-            <details
-              v-for="(item, index) in t.faq.items"
-              :key="index"
-              class="ipg-faq"
-              :open="index === 0"
-            >
-              <summary>
-                <h3 class="ipg-faq__q">
-                  {{ item.question }}
-                </h3>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <div class="ipg-faq__a">
-                <p class="ipg-body ipg-reading">
-                  {{ item.answer }}
-                </p>
-              </div>
-            </details>
+            <DisclosureGroup>
+              <details
+                v-for="(item, index) in t.faq.items"
+                :key="index"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <h3 class="ipg-faq__q">
+                    {{ item.question }}
+                  </h3>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="ipg-faq__a">
+                  <p class="ipg-body ipg-reading">
+                    {{ item.answer }}
+                  </p>
+                </div>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>

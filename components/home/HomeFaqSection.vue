@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ExpandAllButton from '@/components/base/ExpandAllButton.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 
 useScrollAnimation()
@@ -9,7 +10,8 @@ const localePath = useLocalePath()
 const sectionId = useId()
 const faqList = ref(null)
 
-const openFaqIndex = ref(0)
+/** 每一条各自开合，互不影响；第一条默认展开 */
+const openItems = ref([0])
 const tt = computed(() => locale.value.startsWith('zh')
   ? {
       title: '美国代孕机构常见问题：怎么选、多少钱、要多久',
@@ -80,8 +82,16 @@ const tt = computed(() => locale.value.startsWith('zh')
 
 const faqItems = computed(() => tt.value.items)
 
+const allOpen = computed(() => faqItems.value.every((_, index) => openItems.value.includes(index)))
+
 function toggleFaq(index) {
-  openFaqIndex.value = openFaqIndex.value === index ? -1 : index
+  openItems.value = openItems.value.includes(index)
+    ? openItems.value.filter(item => item !== index)
+    : [...openItems.value, index]
+}
+
+function toggleAll() {
+  openItems.value = allOpen.value ? [] : faqItems.value.map((_, index) => index)
 }
 
 function focusFaq(index) {
@@ -97,7 +107,8 @@ function focusFaq(index) {
       <h2 :id="`${sectionId}-heading`" class="home-faq__heading mb-6 text-left text-[32px] text-[var(--yunda-bark)] font-medium leading-[1.15] font-display md:mt-0 md:text-[42px]">
         {{ tt.title }}
       </h2>
-      <div ref="faqList" class="flex flex-col gap-3">
+      <ExpandAllButton :all-open="allOpen" :controls="`${sectionId}-list`" @toggle="toggleAll" />
+      <div :id="`${sectionId}-list`" ref="faqList" class="flex flex-col gap-3">
         <div
           v-for="(item, index) in faqItems"
           :key="index"
@@ -107,7 +118,7 @@ function focusFaq(index) {
             <button
               :id="`${sectionId}-toggle-${index}`"
               type="button"
-              :aria-expanded="openFaqIndex === index"
+              :aria-expanded="openItems.includes(index)"
               :aria-controls="`${sectionId}-panel-${index}`"
               class="feature-toggle home-faq__question w-full flex items-center gap-3 p-4 text-left text-lg text-[var(--yunda-bark)] font-semibold leading-snug transition-colors hover:bg-[var(--yunda-petal)] md:p-5 md:text-xl"
               style="font-family: var(--font-text)"
@@ -120,12 +131,12 @@ function focusFaq(index) {
               <span>
                 {{ item.question }}
               </span>
-              <span class="ml-auto h-7 w-7 flex shrink-0 items-center justify-center border border-current rounded-full text-2xl text-[var(--yunda-maple)] leading-none" aria-hidden="true">{{ openFaqIndex === index ? '−' : '+' }}</span>
+              <span class="ml-auto h-7 w-7 flex shrink-0 items-center justify-center border border-current rounded-full text-2xl text-[var(--yunda-maple)] leading-none" aria-hidden="true">{{ openItems.includes(index) ? '−' : '+' }}</span>
             </button>
           </h3>
 
           <div
-            v-show="openFaqIndex === index"
+            v-show="openItems.includes(index)"
             :id="`${sectionId}-panel-${index}`"
             role="region"
             :aria-labelledby="`${sectionId}-toggle-${index}`"

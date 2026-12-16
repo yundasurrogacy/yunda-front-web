@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
@@ -660,22 +661,24 @@ useHead(() => ({
             {{ c.faqTitle }}
           </h2>
           <div>
-            <details
-              v-for="(item, index) in c.faqItems"
-              :key="`faq-${index}`"
-              class="ipg-faq"
-              :open="index === 0"
-            >
-              <summary>
-                <h3 class="ipg-faq__q">
-                  {{ item.q }}
-                </h3>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <p class="ipg-faq__a ipg-body">
-                {{ item.a }}
-              </p>
-            </details>
+            <DisclosureGroup>
+              <details
+                v-for="(item, index) in c.faqItems"
+                :key="`faq-${index}`"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <h3 class="ipg-faq__q">
+                    {{ item.q }}
+                  </h3>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="ipg-faq__a ipg-body">
+                  {{ item.a }}
+                </p>
+              </details>
+            </DisclosureGroup>
             <p class="ipg-small sc-faq__source">
               {{ c.faqSourceIntro }}
               <a :href="ASRM_GC_RECOMMENDATIONS_URL" target="_blank" rel="noopener noreferrer" class="ipg-inline-link">{{ c.faqSourceLabel }}</a>
@@ -1545,6 +1548,11 @@ useHead(() => ({
 
 .sc-faq .ipg-faq > summary:hover .ipg-faq__icon {
   border-color: var(--ipg-maple);
+}
+
+/* 最后一条下面紧接来源说明，不加底线 */
+.sc-faq .ipg-faq:last-child {
+  border-bottom: 0;
 }
 
 .sc-faq__source {

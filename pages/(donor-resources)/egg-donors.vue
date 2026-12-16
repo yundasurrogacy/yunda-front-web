@@ -3,9 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
-import DonorDisclosureGroup from '@/components/donor/DonorDisclosureGroup.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 const { locale } = useI18n()
@@ -422,7 +422,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
           <h2 class="text-8 font-semibold leading-tight font-display lg:text-11">
             {{ c.faqTitle }}
           </h2>
-          <DonorDisclosureGroup class="mt-6" items-class="grid items-start gap-4 lg:grid-cols-2" :is-chinese="locale === 'zh'">
+          <DisclosureGroup class="mt-6" items-class="grid items-start gap-4 lg:grid-cols-2">
             <details v-for="faq in c.faqs" :key="faq.q" class="group border border-[var(--yunda-bark)]/10 rounded-4 bg-white px-5 py-4 shadow-[0_10px_30px_rgba(61,42,31,0.05)]">
               <summary class="cursor-pointer list-none text-base font-bold leading-7">
                 <span class="flex items-start justify-between gap-4"><span>{{ faq.q }}</span><span class="text-[var(--yunda-maple)] transition group-open:rotate-45" aria-hidden="true">+</span></span>
@@ -431,7 +431,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
                 {{ faq.a }}
               </p>
             </details>
-          </DonorDisclosureGroup>
+          </DisclosureGroup>
         </div>
       </section>
 

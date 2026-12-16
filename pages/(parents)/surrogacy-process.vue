@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
@@ -1312,31 +1313,33 @@ useHead(() => ({
               </p>
             </div>
             <div class="pg-faq">
-              <details v-for="(faq, index) in faqList" :key="faq.q" class="ipg-faq">
-                <summary>
-                  <span class="pg-faq__num" aria-hidden="true">
-                    {{ pad(index + 1) }}
-                  </span>
-                  <span class="ipg-faq__q">
-                    {{ faq.q }}
-                  </span>
-                  <span class="ipg-faq__icon" aria-hidden="true" />
-                </summary>
-                <p class="ipg-faq__a ipg-body">
-                  <template v-for="(seg, segIndex) in faq.answer" :key="`faq-${index}-seg-${segIndex}`">
-                    <NuxtLink
-                      v-if="seg.type === 'link'"
-                      :to="localePath(seg.to || '/')"
-                      class="ipg-inline-link"
-                    >
-                      {{ seg.text }}
-                    </NuxtLink>
-                    <template v-else>
-                      {{ seg.text }}
+              <DisclosureGroup>
+                <details v-for="(faq, index) in faqList" :key="faq.q" class="ipg-faq">
+                  <summary>
+                    <span class="pg-faq__num" aria-hidden="true">
+                      {{ pad(index + 1) }}
+                    </span>
+                    <span class="ipg-faq__q">
+                      {{ faq.q }}
+                    </span>
+                    <span class="ipg-faq__icon" aria-hidden="true" />
+                  </summary>
+                  <p class="ipg-faq__a ipg-body">
+                    <template v-for="(seg, segIndex) in faq.answer" :key="`faq-${index}-seg-${segIndex}`">
+                      <NuxtLink
+                        v-if="seg.type === 'link'"
+                        :to="localePath(seg.to || '/')"
+                        class="ipg-inline-link"
+                      >
+                        {{ seg.text }}
+                      </NuxtLink>
+                      <template v-else>
+                        {{ seg.text }}
+                      </template>
                     </template>
-                  </template>
-                </p>
-              </details>
+                  </p>
+                </details>
+              </DisclosureGroup>
             </div>
           </div>
         </div>

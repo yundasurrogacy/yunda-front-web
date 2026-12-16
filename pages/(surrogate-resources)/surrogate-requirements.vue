@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -904,21 +905,23 @@ useHead(() => ({
               </h2>
             </div>
             <div class="rq-faq">
-              <details
-                v-for="(item, index) in allFaqItems"
-                :key="item.question"
-                class="ipg-faq"
-                :open="index === 0"
-              >
-                <summary>
-                  <span class="rq-faq__num">{{ index + 1 }}.</span>
-                  <span class="ipg-faq__q">{{ item.question }}</span>
-                  <span class="ipg-faq__icon" aria-hidden="true" />
-                </summary>
-                <p class="ipg-faq__a ipg-body">
-                  {{ item.answer }}
-                </p>
-              </details>
+              <DisclosureGroup>
+                <details
+                  v-for="(item, index) in allFaqItems"
+                  :key="item.question"
+                  class="ipg-faq"
+                  :open="index === 0"
+                >
+                  <summary>
+                    <span class="rq-faq__num">{{ index + 1 }}.</span>
+                    <span class="ipg-faq__q">{{ item.question }}</span>
+                    <span class="ipg-faq__icon" aria-hidden="true" />
+                  </summary>
+                  <p class="ipg-faq__a ipg-body">
+                    {{ item.answer }}
+                  </p>
+                </details>
+              </DisclosureGroup>
             </div>
           </div>
         </section>

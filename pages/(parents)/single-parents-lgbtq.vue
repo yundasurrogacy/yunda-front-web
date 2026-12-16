@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -1405,22 +1406,24 @@ useHead(() => ({
             </div>
 
             <div class="sp-faq__list">
-              <details v-for="(item, index) in c.faqs" :key="item.q" class="ipg-faq">
-                <summary>
-                  <span class="sp-faq__num" aria-hidden="true">
-                    {{ pad(index + 1) }}
-                  </span>
-                  <span class="ipg-faq__q">
-                    {{ item.q }}
-                  </span>
-                  <span class="ipg-faq__icon" aria-hidden="true" />
-                </summary>
-                <div class="ipg-faq__a">
-                  <p class="ipg-body">
-                    {{ item.a }}
-                  </p>
-                </div>
-              </details>
+              <DisclosureGroup>
+                <details v-for="(item, index) in c.faqs" :key="item.q" class="ipg-faq">
+                  <summary>
+                    <span class="sp-faq__num" aria-hidden="true">
+                      {{ pad(index + 1) }}
+                    </span>
+                    <span class="ipg-faq__q">
+                      {{ item.q }}
+                    </span>
+                    <span class="ipg-faq__icon" aria-hidden="true" />
+                  </summary>
+                  <div class="ipg-faq__a">
+                    <p class="ipg-body">
+                      {{ item.a }}
+                    </p>
+                  </div>
+                </details>
+              </DisclosureGroup>
             </div>
           </div>
         </section>

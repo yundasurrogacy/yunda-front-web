@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import { buildBreadcrumbListSchema, buildEventSchema, buildFAQPageSchema, buildWebPageSchema } from '~/utils/schema'
 
@@ -382,17 +383,19 @@ useHead(() => ({ title: c.value.title, meta: [{ name: 'description', content: c.
                 {{ c.faqLink }} →
               </NuxtLink>
             </div>
-            <div class="border-y border-[#c8103f] divide-y divide-[#c8103f]">
-              <details v-for="item in c.faqs" :key="item[0]" class="group py-5">
-                <summary class="flex cursor-pointer list-none justify-between gap-5 text-base font-bold leading-snug lg:text-lg">
-                  {{ item[0] }}
-                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-[#c8103f] text-2xl text-[#c8103f]">+</span>
-                </summary>
-                <p class="pt-4 text-sm text-[#36454f]/70 leading-7">
-                  {{ item[1] }}
-                </p>
-              </details>
-            </div>
+            <DisclosureGroup>
+              <div class="border-y border-[#c8103f] divide-y divide-[#c8103f]">
+                <details v-for="item in c.faqs" :key="item[0]" class="group py-5">
+                  <summary class="flex cursor-pointer list-none justify-between gap-5 text-base font-bold leading-snug lg:text-lg">
+                    {{ item[0] }}
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-[#c8103f] text-2xl text-[#c8103f]">+</span>
+                  </summary>
+                  <p class="pt-4 text-sm text-[#36454f]/70 leading-7">
+                    {{ item[1] }}
+                  </p>
+                </details>
+              </div>
+            </DisclosureGroup>
           </div>
           <div class="mt-14 border-t border-[#c8103f] pt-5">
             <div class="flex items-center gap-5 text-xs text-[#c8103f] font-bold tracking-[.3em]">{{ c.archiveLabel }}<span class="h-px flex-1 bg-[#c8103f]" /></div>

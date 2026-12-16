@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
+import DisclosureGroup from '@/components/base/DisclosureGroup.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
@@ -865,22 +866,24 @@ useHead(() => ({
             </h2>
           </div>
           <div class="egg-faq__list">
-            <details
-              v-for="(faq, index) in c.faqs"
-              :key="faq.q"
-              class="ipg-faq"
-              :open="index === 0"
-            >
-              <summary>
-                <span class="ipg-faq__q">{{ faq.q }}</span>
-                <span class="ipg-faq__icon" aria-hidden="true" />
-              </summary>
-              <div class="ipg-faq__a">
-                <p class="ipg-body ipg-reading">
-                  {{ faq.a }}
-                </p>
-              </div>
-            </details>
+            <DisclosureGroup>
+              <details
+                v-for="(faq, index) in c.faqs"
+                :key="faq.q"
+                class="ipg-faq"
+                :open="index === 0"
+              >
+                <summary>
+                  <span class="ipg-faq__q">{{ faq.q }}</span>
+                  <span class="ipg-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="ipg-faq__a">
+                  <p class="ipg-body ipg-reading">
+                    {{ faq.a }}
+                  </p>
+                </div>
+              </details>
+            </DisclosureGroup>
           </div>
         </div>
       </section>
