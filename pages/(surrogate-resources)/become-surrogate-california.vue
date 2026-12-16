@@ -416,10 +416,10 @@ onUnmounted(() => {
         </nav>
 
         <!-- 01 什么是代孕：左侧标题吸附，右侧两段正文，下接通栏照片 -->
-        <section id="what-is" class="sl-band sl-band--cream scroll-mt-36">
+        <section id="what-is" class="sl-band sl-band--cream">
           <div class="sl-wrap">
             <div class="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-              <div class="self-start lg:sticky lg:top-44">
+              <div class="self-start lg:sticky lg:top-[calc(var(--site-header-height)+76px)]">
                 <p class="sl-eyebrow">
                   {{ pad(1) }} · {{ pageSections[0].label }}
                 </p>
@@ -486,7 +486,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 02 为什么选择 Yunda Surrogacy：居中标题 + 三栏竖线分隔 + 深色行动条 -->
-        <section id="why-yunda" class="sl-band sl-band--paper scroll-mt-36">
+        <section id="why-yunda" class="sl-band sl-band--paper">
           <div class="sl-wrap">
             <div class="mx-auto max-w-3xl text-center">
               <p class="sl-eyebrow">
@@ -616,7 +616,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 03 补偿与福利：左侧两段正文，右侧竖幅照片 -->
-        <section id="compensation" class="sl-band sl-band--cream scroll-mt-36">
+        <section id="compensation" class="sl-band sl-band--cream">
           <div class="sl-wrap">
             <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>
@@ -681,7 +681,7 @@ onUnmounted(() => {
                   <Icon name="radix-icons:arrow-right" class="h-4 w-4 shrink-0" />
                 </NuxtLink>
               </div>
-              <div class="mr-5 lg:sticky lg:top-44">
+              <div class="mr-5 lg:sticky lg:top-[calc(var(--site-header-height)+76px)]">
                 <div class="sl-frame">
                   <img
                     src="/images/pages/become-surrogate-california/community-1.jpg"
@@ -723,7 +723,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 04 要求：左侧深色清单面板，右侧两段分隔线正文 -->
-        <section id="requirements" class="sl-band sl-band--paper scroll-mt-36">
+        <section id="requirements" class="sl-band sl-band--paper">
           <div class="sl-wrap">
             <div class="max-w-4xl">
               <p class="sl-eyebrow">
@@ -830,7 +830,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 05 支持系统：三张白卡 + 错位描边照片配「Yunda 的不同之处」 -->
-        <section id="support" class="sl-band sl-band--sand scroll-mt-36">
+        <section id="support" class="sl-band sl-band--sand">
           <div class="sl-wrap">
             <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>
@@ -952,7 +952,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 06 覆盖地区：深色版块 + 互动地图 -->
-        <section id="coverage" class="sl-band sl-band--dark scroll-mt-36">
+        <section id="coverage" class="sl-band sl-band--dark">
           <div class="sl-wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <p class="sl-eyebrow">
@@ -1039,9 +1039,9 @@ onUnmounted(() => {
         </section>
 
         <!-- 07 常见问题：左侧标题吸附，右侧分隔线问答 -->
-        <section id="faq" class="sl-band sl-band--paper scroll-mt-36">
+        <section id="faq" class="sl-band sl-band--paper">
           <div class="sl-wrap grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
-            <div class="self-start lg:sticky lg:top-44">
+            <div class="self-start lg:sticky lg:top-[calc(var(--site-header-height)+76px)]">
               <p class="sl-eyebrow">
                 {{ pad(7) }} · {{ pageSections[6].label }}
               </p>
@@ -1068,7 +1068,7 @@ onUnmounted(() => {
         </section>
 
         <!-- 08 如何申请：五步横向编号 -->
-        <section id="apply" class="sl-band sl-band--cream scroll-mt-36">
+        <section id="apply" class="sl-band sl-band--cream">
           <div class="sl-wrap">
             <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>

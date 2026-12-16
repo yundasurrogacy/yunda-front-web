@@ -1376,7 +1376,7 @@ useHead(() => ({
 
   .cp-split__head {
     position: sticky;
-    top: 140px;
+    top: calc(var(--site-header-height) + 40px);
   }
 
   .cp-split__intro {

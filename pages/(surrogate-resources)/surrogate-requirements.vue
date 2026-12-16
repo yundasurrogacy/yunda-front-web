@@ -1677,7 +1677,7 @@ useHead(() => ({
 
   .rq-process__head {
     position: sticky;
-    top: 188px;
+    top: calc(var(--site-header-height) + 88px);
   }
 
   .rq-timeline > li {

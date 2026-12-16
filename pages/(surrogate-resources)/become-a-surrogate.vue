@@ -731,9 +731,9 @@ useHead(() => {
         </nav>
 
         <!-- 01 为什么选择代孕：左侧标题吸附，右侧四段编号正文 -->
-        <section id="why" class="sl-band sl-band--cream scroll-mt-36">
+        <section id="why" class="sl-band sl-band--cream">
           <div class="sl-wrap grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-            <div class="self-start lg:sticky lg:top-44">
+            <div class="self-start lg:sticky lg:top-[calc(var(--site-header-height)+76px)]">
               <p class="sl-eyebrow">
                 {{ pad(1) }} · {{ pageSections[0].label }}
               </p>
@@ -770,7 +770,7 @@ useHead(() => {
         </section>
 
         <!-- 02 要求与资格：左侧深色清单面板，右侧三段分隔线正文 -->
-        <section id="requirements" class="sl-band sl-band--paper scroll-mt-36">
+        <section id="requirements" class="sl-band sl-band--paper">
           <div class="sl-wrap">
             <div class="max-w-3xl">
               <p class="sl-eyebrow">
@@ -859,7 +859,7 @@ useHead(() => {
         </section>
 
         <!-- 03 步骤与时间线：通栏编号行 -->
-        <section id="journey" class="sl-band sl-band--cream scroll-mt-36">
+        <section id="journey" class="sl-band sl-band--cream">
           <div class="sl-wrap">
             <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>
@@ -919,7 +919,7 @@ useHead(() => {
         </section>
 
         <!-- 04 补偿与福利：深色版块 + 大号金额 -->
-        <section id="compensation" class="sl-band sl-band--dark scroll-mt-36">
+        <section id="compensation" class="sl-band sl-band--dark">
           <span class="sl-rings top-24 hidden -left-72 lg:block" aria-hidden="true" />
           <div class="sl-wrap relative">
             <div class="grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
@@ -1108,7 +1108,7 @@ useHead(() => {
         </section>
 
         <!-- 05 南加州服务地区：大字地名列表；与全州页 /become-surrogate-california 互链 -->
-        <section id="areas" class="sl-band sl-band--sky scroll-mt-36">
+        <section id="areas" class="sl-band sl-band--sky">
           <div class="sl-wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <p class="sl-eyebrow">
@@ -1147,7 +1147,7 @@ useHead(() => {
         </section>
 
         <!-- 06 为什么选择 Yunda：错位描边照片 + 四条编号 -->
-        <section id="why-yunda" class="sl-band sl-band--paper scroll-mt-36">
+        <section id="why-yunda" class="sl-band sl-band--paper">
           <div class="sl-wrap">
             <div class="grid items-center gap-12 lg:grid-cols-[0.96fr_1.04fr] lg:gap-20">
               <div class="sl-frame sl-frame--left ml-5">

@@ -1134,7 +1134,7 @@ useHead(() => ({
   /* 视频跨两行并吸附，长正文旁边不留空洞 */
   .pc-topic__media {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: start;
@@ -1194,7 +1194,7 @@ useHead(() => ({
 
   .pc-faq__head {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
   }
 }
 

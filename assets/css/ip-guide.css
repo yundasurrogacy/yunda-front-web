@@ -65,13 +65,7 @@
 
 /* 锚点跳转时让出固定页头和吸顶目录 */
 .ipg [id] {
-  scroll-margin-top: 150px;
-}
-
-@media (min-width: 768px) {
-  .ipg [id] {
-    scroll-margin-top: 170px;
-  }
+  scroll-margin-top: calc(var(--site-header-height) + 70px);
 }
 
 /* ---------- 通栏色带 ---------- */
@@ -811,17 +805,11 @@
 /* ---------- 吸顶目录 ---------- */
 .ipg-nav {
   position: sticky;
-  top: 80px;
+  top: var(--site-header-height);
   z-index: 40;
   background: rgba(250, 241, 224, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--ipg-line);
-}
-
-@media (min-width: 768px) {
-  .ipg-nav {
-    top: 100px;
-  }
 }
 
 .ipg-nav__scroller {

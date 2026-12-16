@@ -2034,15 +2034,9 @@ async function handleSubmit() {
 }
 
 /* ---------- 申请表 ---------- */
-/* 锚点跳转只让出固定页头（手机 80px、桌面 100px）；本色带自己的上内边距就是留白 */
+/* 锚点跳转只让出固定页头；本色带自己的上内边距就是留白 */
 .bp-page .bp-apply {
-  scroll-margin-top: 80px;
-}
-
-@media (min-width: 768px) {
-  .bp-page .bp-apply {
-    scroll-margin-top: 100px;
-  }
+  scroll-margin-top: var(--site-header-height);
 }
 
 .bp-apply {
@@ -2078,7 +2072,7 @@ async function handleSubmit() {
 @media (min-width: 1024px) and (min-height: 820px) {
   .bp-apply__intro {
     position: sticky;
-    top: 132px;
+    top: calc(var(--site-header-height) + 32px);
   }
 }
 
@@ -2756,7 +2750,7 @@ async function handleSubmit() {
 
   .bp-overview__head {
     position: sticky;
-    top: 150px;
+    top: calc(var(--site-header-height) + 50px);
   }
 }
 
@@ -3318,7 +3312,7 @@ async function handleSubmit() {
 @media (min-width: 1024px) {
   .bp-founder {
     position: sticky;
-    top: 150px;
+    top: calc(var(--site-header-height) + 50px);
   }
 }
 
@@ -3375,7 +3369,7 @@ async function handleSubmit() {
 
   .bp-faq__head {
     position: sticky;
-    top: 150px;
+    top: calc(var(--site-header-height) + 50px);
   }
 
   :lang(zh) .ipg-faq__q {

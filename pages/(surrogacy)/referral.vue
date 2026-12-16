@@ -1143,7 +1143,7 @@ const baseGroups = computed(() => t('surrogacyReferral.compensationSection.base'
 
   .rf-faq__title {
     position: sticky;
-    top: 140px;
+    top: calc(var(--site-header-height) + 40px);
   }
 
   /* 桌面上照片和文字各占一半 */

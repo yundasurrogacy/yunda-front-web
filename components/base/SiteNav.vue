@@ -460,9 +460,7 @@ onBeforeUnmount(() => {
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.3;
-  transition:
-    color 180ms ease,
-    padding-left 180ms ease;
+  transition: color 180ms ease;
 }
 
 .site-nav__column li:last-child .site-nav__link {
@@ -582,7 +580,7 @@ onBeforeUnmount(() => {
   .site-nav__trigger::after {
     position: absolute;
     right: 0;
-    bottom: 1.4rem;
+    bottom: 0.9rem;
     left: 0;
     height: 2px;
     background: var(--yunda-maple);
@@ -600,10 +598,11 @@ onBeforeUnmount(() => {
     width: 10px;
   }
 
+  /* 左移一个内边距，框里的文字就和上面的栏目名左边对齐 */
   .site-nav__dropdown {
     position: absolute;
     top: 100%;
-    left: 50%;
+    left: -1.5rem;
     width: 19.5rem;
     max-height: calc(100dvh - var(--site-header-height) - 1rem);
     padding: 0.6rem 1.5rem 0.9rem;
@@ -612,7 +611,6 @@ onBeforeUnmount(() => {
     background: var(--nav-panel);
     border-top: 2px solid var(--yunda-maple);
     box-shadow: 0 14px 30px rgba(60, 36, 21, 0.16);
-    transform: translateX(-50%);
   }
 
   .site-nav-drop-enter-active,
@@ -625,28 +623,20 @@ onBeforeUnmount(() => {
     opacity: 0;
   }
 
-  .site-nav__item--donors .site-nav__dropdown {
-    width: 34rem;
-  }
-
+  /* 右边的位置放不下两列时，捐卵和捐精上下排 */
   .site-nav__item--donors .site-nav__columns {
-    column-gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  /* 最靠右的一栏，窄屏上收窄才不会超出屏幕 */
   .site-nav__item--about .site-nav__dropdown {
-    right: -3rem;
-    left: auto;
-    width: 25.5rem;
-    transform: none;
-  }
-
-  .site-nav__link:hover {
-    padding-left: 0.35rem;
+    width: 16rem;
+    padding-right: 0.75rem;
   }
 
   .site-nav__contact {
-    gap: 1rem;
-    font-size: 1.0625rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .site-nav__qr {
@@ -658,6 +648,30 @@ onBeforeUnmount(() => {
 @media (min-width: 1024px) {
   .site-nav__trigger {
     font-size: 1.3125rem;
+  }
+
+  .site-nav__item--about .site-nav__dropdown {
+    width: 18rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-nav__item--donors .site-nav__dropdown {
+    width: 34rem;
+  }
+
+  .site-nav__item--donors .site-nav__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .site-nav__item--about .site-nav__dropdown {
+    width: 19.5rem;
+  }
+
+  .site-nav__contact {
+    font-size: 1.0625rem;
   }
 }
 

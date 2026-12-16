@@ -2076,7 +2076,7 @@ useHead(() => ({
 
   .csc-faq__head {
     position: sticky;
-    top: 140px;
+    top: calc(var(--site-header-height) + 40px);
   }
 
   :lang(zh) .ipg-faq__q {

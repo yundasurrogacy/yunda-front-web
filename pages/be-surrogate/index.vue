@@ -2031,7 +2031,7 @@ function focusApplication() {
  * 共用版式来自 ip-guide.css（ipg-），这里只放本页的 gca- 类和几处覆盖：
  * - .ipg-eyebrow：12px → 13px（小标签不小于 13px）；
  * - .ipg-h2、.ipg-body / .ipg-lead：加 text-wrap；.ipg-num：中文页也用 Cormorant 数字；
- * - 本页锚点的 scroll-margin-top 只让出固定页头（共用的 150 / 170px 是给吸顶目录留的，本页没有）；
+ * - 本页锚点的 scroll-margin-top 只让出固定页头（共用的留白多留了吸顶目录的高度，本页没有）；
  * - 胶囊按钮聚焦时保持圆角（共用的焦点样式把圆角改成 6px）；
  * - .gca-community 里的颜色按深色底调整。
  * 动效都写在文件末尾的 prefers-reduced-motion: no-preference 里；随滚动出现的效果再包一层 @supports (animation-timeline: view())。
@@ -2068,8 +2068,7 @@ function focusApplication() {
 }
 
 .gca {
-  /* 固定页头的高度（手机 80px，平板起 100px），和 ipg-wrap 的左右内边距 */
-  --gca-head: 80px;
+  /* ipg-wrap 的左右内边距 */
   --gca-pad: 20px;
   --gca-col-gap: 56px;
 }
@@ -2077,12 +2076,6 @@ function focusApplication() {
 @media (min-width: 640px) {
   .gca {
     --gca-pad: 28px;
-  }
-}
-
-@media (min-width: 768px) {
-  .gca {
-    --gca-head: 100px;
   }
 }
 
@@ -2110,7 +2103,7 @@ function focusApplication() {
 /* 本页没有吸顶目录：锚点只让出固定页头 */
 .gca #surrogate-guides,
 .gca #surrogate-facebook-group-title {
-  scroll-margin-top: calc(var(--gca-head) + 24px);
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
 }
 
 /* ---------- 提交申请后（深色） ---------- */
@@ -2636,7 +2629,7 @@ function focusApplication() {
 
   .gca-faq__head {
     position: sticky;
-    top: calc(var(--gca-head) + 36px);
+    top: calc(var(--site-header-height) + 36px);
   }
 
   :lang(zh) .gca .ipg-faq__q {

@@ -9,7 +9,7 @@ const homePath = computed(() => localePath('/'))
 
 <template>
   <!-- 占位元素，防止内容被固定的 header 遮挡 -->
-  <div class="h-20 w-full md:h-25" />
+  <div class="site-header-space" />
 
   <header class="site-header site-chrome-theme">
     <NuxtLink :to="homePath" class="site-header__logo" aria-label="Yunda Surrogacy">
@@ -45,10 +45,13 @@ const homePath = computed(() => localePath('/'))
 </template>
 
 <style scoped>
-/* 手机：左边 Logo，右边语言和三横线按钮；768px 起中间是横向导航栏 */
+.site-header-space {
+  width: 100%;
+  height: var(--site-header-height);
+}
+
+/* 手机：左边 Logo，右边语言和三横线按钮；768px 起中间是横向导航栏。高度在 layout.css 里定 */
 .site-header {
-  /* 手机 80px、768px 起 100px；各页面的吸顶目录和锚点留白都按这个高度写，改动时要一起改 */
-  --site-header-height: 80px;
   /* 展开和悬停时的文字色：加深的 Maple，浅底上对比度够 4.5:1 */
   --nav-accent: color-mix(in srgb, var(--yunda-maple) 66%, var(--yunda-bark));
   --site-nav-font: 'Cormorant', 'SourceHanSerifCN', serif;
@@ -78,7 +81,7 @@ const homePath = computed(() => localePath('/'))
 .site-header__logo img {
   display: block;
   width: auto;
-  height: 56px;
+  height: 52px;
   object-fit: contain;
 }
 
@@ -117,7 +120,6 @@ const homePath = computed(() => localePath('/'))
 
 @media (min-width: 768px) {
   .site-header {
-    --site-header-height: 100px;
     grid-template-areas: 'logo nav tools';
     grid-template-columns: auto minmax(0, 1fr) auto;
     padding-inline: 1.5rem;
@@ -136,7 +138,7 @@ const homePath = computed(() => localePath('/'))
   }
 
   .site-header__logo img {
-    height: 64px;
+    height: 60px;
   }
 }
 

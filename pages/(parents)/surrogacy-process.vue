@@ -1396,7 +1396,7 @@ useHead(() => ({
 @media (min-width: 1024px) {
   .pg-split__head {
     position: sticky;
-    top: 140px;
+    top: calc(var(--site-header-height) + 40px);
   }
 }
 
@@ -2121,7 +2121,7 @@ useHead(() => ({
 
   .pg-rail__list {
     position: sticky;
-    top: 168px;
+    top: calc(var(--site-header-height) + 68px);
     display: grid;
     justify-items: center;
     gap: 10px;

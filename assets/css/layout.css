@@ -11,6 +11,17 @@ body {
   overflow-x: clip;
 }
 
+/* 固定页头的高度。页头、吸顶目录和锚点留白都引用这个变量，要调高度只改这里 */
+:root {
+  --site-header-height: 64px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --site-header-height: 72px;
+  }
+}
+
 /* Global rhythm: unify section vertical spacing across frontend pages */
 :root {
   --section-space-y-mobile: 3rem; /* py-12 */

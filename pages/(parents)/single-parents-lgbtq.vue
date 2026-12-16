@@ -2555,7 +2555,7 @@ useHead(() => ({
 
   .sp-faq__head {
     position: sticky;
-    top: 190px;
+    top: calc(var(--site-header-height) + 90px);
   }
 }
 

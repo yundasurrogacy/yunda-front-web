@@ -1595,10 +1595,10 @@ useHead(() => ({
   position: relative;
 }
 
-/* 本页没有吸顶目录：跳到某一步时只让出固定页头（手机 80px、桌面 100px）再加一点间距 */
+/* 本页没有吸顶目录：跳到某一步时只让出固定页头再加一点间距 */
 .jr-steps .jr-step,
 .jr-steps .jr-step__grid {
-  scroll-margin-top: 104px;
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
 }
 
 /* 手机：竖线上的圆点，与编号对齐 */
@@ -1719,11 +1719,6 @@ useHead(() => ({
   .jr-steps {
     gap: 64px;
     padding-left: 88px;
-  }
-
-  .jr-steps .jr-step,
-  .jr-steps .jr-step__grid {
-    scroll-margin-top: 128px;
   }
 
   .jr-steps::before {

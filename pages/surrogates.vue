@@ -766,9 +766,9 @@ useHead(() => ({
   border-bottom: 1px solid var(--ipg-line);
 }
 
-/* 本页没有吸顶目录：跳到某一行时只让出固定页头（手机 80px、桌面 100px）再加一点间距 */
+/* 本页没有吸顶目录：跳到某一行时只让出固定页头再加一点间距 */
 .hb-dir .hb-row {
-  scroll-margin-top: 104px;
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
 }
 
 .hb-row__num,
@@ -1004,10 +1004,6 @@ useHead(() => ({
   .hb-row {
     grid-template-columns: 88px minmax(0, 1fr) 56px;
     column-gap: 36px;
-  }
-
-  .hb-dir .hb-row {
-    scroll-margin-top: 128px;
   }
 
   .hb-row__num {

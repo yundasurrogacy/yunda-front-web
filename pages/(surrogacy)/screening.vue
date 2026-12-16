@@ -764,17 +764,10 @@ useHead(() => ({
   }
 }
 
-/* 本页没有吸顶目录：锚点跳转只让出固定页头（手机 80px、桌面 100px）再加一点间距 */
+/* 本页没有吸顶目录：锚点跳转只让出固定页头再加一点间距 */
 #after-apply,
 #faq {
-  scroll-margin-top: 104px;
-}
-
-@media (min-width: 768px) {
-  #after-apply,
-  #faq {
-    scroll-margin-top: 124px;
-  }
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
 }
 
 /* 眉标下面的 H2 */
@@ -1214,7 +1207,7 @@ useHead(() => ({
   .sc-after__aside {
     display: block;
     position: sticky;
-    top: 132px;
+    top: calc(var(--site-header-height) + 32px);
   }
 
   .sc-after__cta {
@@ -1568,7 +1561,7 @@ useHead(() => ({
 
   .sc-faq__title {
     position: sticky;
-    top: 132px;
+    top: calc(var(--site-header-height) + 32px);
   }
 }
 

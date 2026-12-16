@@ -1737,7 +1737,7 @@ useHead(() => ({
 
   .egg-faq__head {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
   }
 
   :lang(zh) .ipg-faq__q {

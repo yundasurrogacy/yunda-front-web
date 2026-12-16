@@ -1217,7 +1217,7 @@ useHead(() => ({
 
   .ivf-collab__head {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
   }
 }
 
@@ -1609,7 +1609,7 @@ useHead(() => ({
 
   .ivf-data {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
   }
 }
 
@@ -1965,7 +1965,7 @@ useHead(() => ({
 
   .ivf-faq-grid__head {
     position: sticky;
-    top: 180px;
+    top: calc(var(--site-header-height) + 80px);
   }
 
   :lang(zh) .ipg-faq__q {

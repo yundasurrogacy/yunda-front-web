@@ -2389,7 +2389,7 @@ onUnmounted(() => {
 @media (min-width: 1024px) {
   .cost-donut-card {
     position: sticky;
-    top: 190px;
+    top: calc(var(--site-header-height) + 90px);
     padding: 36px 36px 40px;
   }
 }
@@ -2757,7 +2757,7 @@ onUnmounted(() => {
 
   .cost-excl__head {
     position: sticky;
-    top: 200px;
+    top: calc(var(--site-header-height) + 100px);
   }
 }
 
@@ -3014,7 +3014,7 @@ onUnmounted(() => {
 
   .cost-faq__head {
     position: sticky;
-    top: 190px;
+    top: calc(var(--site-header-height) + 90px);
   }
 }
 

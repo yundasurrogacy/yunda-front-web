@@ -255,7 +255,7 @@ function toggleMute() {
 @media (max-width: 767px) {
   .video-wrapper {
     aspect-ratio: 9 / 15.2;
-    max-height: calc(100svh - 80px);
+    max-height: calc(100svh - var(--site-header-height));
   }
 }
 
