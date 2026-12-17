@@ -111,7 +111,7 @@ function isInGroup(group: NavGroup) {
 
 /*
  * 768px 起是横向导航栏：鼠标悬停展开，移开收起；点击（触摸、键盘同样）固定展开，再点一次收起。
- * 手机上收进右侧的三横线按钮，点开后四个栏目竖排，逐个展开。
+ * 手机上收进左侧的三横线按钮，点开后四个栏目竖排，逐个展开。
  * 链接始终在服务端 HTML 里，收起时只是不显示。
  */
 const navRoot = ref<HTMLElement | null>(null)
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  margin-right: -8px;
+  margin-left: -8px;
 }
 
 .site-nav__menu-button span {
@@ -546,10 +546,8 @@ onBeforeUnmount(() => {
   .site-nav .site-nav__bar {
     position: static;
     display: flex;
-    max-width: 64rem;
     height: 100%;
-    justify-content: space-evenly;
-    margin-inline: auto;
+    gap: clamp(1.25rem, 2.8vw, 2.75rem);
     padding: 0;
     overflow: visible;
     background: none;

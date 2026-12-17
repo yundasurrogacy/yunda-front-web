@@ -14,12 +14,12 @@ const homePath = computed(() => localePath('/'))
   <header class="site-header site-chrome-theme">
     <NuxtLink :to="homePath" class="site-header__logo" aria-label="Yunda Surrogacy">
       <picture>
-        <source srcset="/images/shared/brand/logo-horizontal.webp" type="image/webp">
+        <source srcset="/images/shared/brand/logo.webp" type="image/webp">
         <img
-          src="/images/shared/brand/logo-horizontal.png"
+          src="/images/shared/brand/logo.png"
           alt="Yunda Surrogacy logo"
-          width="132"
-          height="44"
+          width="80"
+          height="73"
           decoding="async"
         >
       </picture>
@@ -50,7 +50,10 @@ const homePath = computed(() => localePath('/'))
   height: var(--site-header-height);
 }
 
-/* 手机：左边 Logo，右边语言和三横线按钮；768px 起中间是横向导航栏。高度在 layout.css 里定 */
+/*
+ * 手机：左边三横线按钮，正中 Logo，右边语言。
+ * 768px 起 Logo、导航栏、邮箱和语言收成一组，整组居中。高度在 layout.css 里定
+ */
 .site-header {
   /* 展开和悬停时的文字色：加深的 Maple，浅底上对比度够 4.5:1 */
   --nav-accent: color-mix(in srgb, var(--yunda-maple) 66%, var(--yunda-bark));
@@ -62,8 +65,8 @@ const homePath = computed(() => localePath('/'))
   display: grid;
   width: 100%;
   height: var(--site-header-height);
-  grid-template-areas: 'logo tools nav';
-  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'nav logo tools';
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-rows: 100%;
   align-items: center;
   padding-inline: 1.125rem;
@@ -81,21 +84,22 @@ const homePath = computed(() => localePath('/'))
 .site-header__logo img {
   display: block;
   width: auto;
-  height: 40px;
+  height: 52px;
   object-fit: contain;
 }
 
 .site-header__nav {
   grid-area: nav;
+  justify-self: start;
 }
 
 .site-header__tools {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 0.25rem;
   grid-area: tools;
-  margin-right: 0.5rem;
+  justify-self: end;
+  margin-right: -0.375rem;
 }
 
 /* 手机上邮箱在菜单的 About 里 */
@@ -121,7 +125,9 @@ const homePath = computed(() => localePath('/'))
 @media (min-width: 768px) {
   .site-header {
     grid-template-areas: 'logo nav tools';
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: repeat(3, auto);
+    column-gap: clamp(1.25rem, 4vw, 4rem);
+    justify-content: center;
     padding-inline: 1.5rem;
   }
 
@@ -129,28 +135,12 @@ const homePath = computed(() => localePath('/'))
     height: 100%;
   }
 
-  .site-header__tools {
-    margin-right: -0.375rem;
-  }
-
   .site-header__email {
     display: inline-flex;
   }
 
   .site-header__logo img {
-    height: 36px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .site-header__logo img {
-    height: 44px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .site-header {
-    padding-inline: 5rem;
+    height: 60px;
   }
 }
 </style>
