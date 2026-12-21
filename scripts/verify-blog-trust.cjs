@@ -44,10 +44,13 @@ const DISCLAIMER = {
 const YMYL_SECTIONS = new Set([
   'Medical & Health Related',
   'Legal & Regulatory Related',
+  'Egg & Sperm Donation',
+  'Insurance & Financing',
   '医学健康相关',
   '医疗健康相关',
   '法律法规相关',
   '保险与融资相关',
+  '捐精捐卵相关',
 ])
 // A reviewer named Kayla Luo may only be shown for industry process and editorial review.
 const RESTRICTED_REVIEWER = /kayla/i

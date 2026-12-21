@@ -78,10 +78,12 @@ const categoryMapEn: Record<string, string> = {
   教育科普相关: 'Education',
   成功案例相关: 'Success Stories',
   心理情绪相关: 'Mental Wellness',
+  捐精捐卵相关: 'Egg & Sperm Donation',
+  保险与融资相关: 'Insurance & Financing',
 }
 
 // 与 blog 页面一致的分类配置（key + 中文值）
-const categoryOptions = [
+const categoryOptions: Array<{ key: string, value: string, enOnly?: boolean }> = [
   { key: 'categoryRelatedToSurrogate', value: '代孕妈妈相关' },
   { key: 'categoryRelatedToParents', value: '准父母相关' },
   { key: 'categoryRelatedToBrand', value: '孕达品牌相关' },
@@ -92,6 +94,9 @@ const categoryOptions = [
   { key: 'categoryRelatedToEducation', value: '教育科普相关' },
   { key: 'categoryRelatedToSuccess', value: '成功案例相关' },
   { key: 'categoryRelatedToPsychology', value: '心理情绪相关' },
+  { key: 'categoryRelatedToDonor', value: '捐精捐卵相关' },
+  // 目前没有中文版文章，中文站不显示这个标签；有中文文章后去掉 enOnly。
+  { key: 'categoryRelatedToInsurance', value: '保险与融资相关', enOnly: true },
 ]
 
 const defaultCards: BlogItem[] = [
@@ -130,7 +135,9 @@ const defaultCards: BlogItem[] = [
 ]
 
 const activeCategory = ref('all')
-const categoryFixedOrder = categoryOptions.map(option => option.value)
+const categoryFixedOrder = computed(() => categoryOptions
+  .filter(option => locale.value !== 'zh' || !option.enOnly)
+  .map(option => option.value))
 const postsData = ref<BlogItem[]>([])
 const isLoading = ref(false)
 const inMemoryCategoryCache = new Map<string, BlogItem[]>()
@@ -228,7 +235,7 @@ async function loadPostsByCategory(category: string) {
 }
 
 async function prefetchOtherCategories() {
-  for (const category of categoryFixedOrder) {
+  for (const category of categoryFixedOrder.value) {
     if (category === activeCategory.value)
       continue
     if (inMemoryCategoryCache.has(category))
@@ -299,7 +306,7 @@ const localizedPosts = computed(() => posts.value
     return (item.category || '').trim() === activeCategory.value
   }))
 
-const categories = computed(() => ['all', ...categoryFixedOrder])
+const categories = computed(() => ['all', ...categoryFixedOrder.value])
 
 const displayPosts = computed(() => localizedPosts.value.slice(0, 4))
 
