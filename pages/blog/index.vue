@@ -53,6 +53,8 @@ const blogCopyEn = {
     categoryRelatedToEducation: 'Educational & Informative',
     categoryRelatedToSuccess: 'Success Stories Related',
     categoryRelatedToPsychology: 'Psychology & Emotional Related',
+    categoryRelatedToDonor: 'Egg & Sperm Donation',
+    categoryRelatedToInsurance: 'Insurance & Financing',
   },
   authorDefault: 'Yunda Team',
   readMore: 'Read More',
@@ -119,6 +121,8 @@ const blogCopyZh = {
     categoryRelatedToEducation: '教育科普相关',
     categoryRelatedToSuccess: '成功案例相关',
     categoryRelatedToPsychology: '心理情绪相关',
+    categoryRelatedToDonor: '捐精捐卵相关',
+    categoryRelatedToInsurance: '保险与融资相关',
   },
   authorDefault: '孕达团队',
   readMore: '阅读更多',
@@ -340,6 +344,8 @@ interface Blog {
 
 interface BlogListResponse {
   blogs: Blog[]
+  /** 当前语言有文章的分类；只有未筛选、未搜索的请求才返回 */
+  availableCategories?: string[]
   pagination?: {
     currentPage?: number
     totalPages?: number
@@ -384,6 +390,8 @@ const categoryOptions = [
   { key: 'categoryRelatedToEducation', value: '教育科普相关' },
   { key: 'categoryRelatedToSuccess', value: '成功案例相关' },
   { key: 'categoryRelatedToPsychology', value: '心理情绪相关' },
+  { key: 'categoryRelatedToDonor', value: '捐精捐卵相关' },
+  { key: 'categoryRelatedToInsurance', value: '保险与融资相关' },
 ]
 
 const zhMissingBlogRouteSet = new Set(
@@ -434,8 +442,12 @@ async function fetchBlogPageData(): Promise<BlogListResponse> {
   }
 
   const start = (currentPage.value - 1) * itemsPerPage
+  const isUnfiltered = selectedCategory.value === 'all' && !searchQuery.value.trim()
   return {
     blogs: eligibleBlogs.slice(start, start + itemsPerPage),
+    ...(isUnfiltered
+      ? { availableCategories: [...new Set(eligibleBlogs.map(blog => blog.category).filter(Boolean))] }
+      : {}),
     pagination: {
       currentPage: currentPage.value,
       totalPages,
@@ -464,6 +476,13 @@ const {
 const blogs = computed(() => blogsData.value?.blogs || [])
 const pagination = computed(() => blogsData.value?.pagination || { totalPages: 1, totalCount: 0 })
 const totalPages = computed(() => pagination.value?.totalPages || 1)
+
+// 筛选或搜索后的结果不含完整分类，沿用上一次未筛选时的分类。
+const availableCategoryValues = ref<string[]>(blogsData.value?.availableCategories || [])
+watch(blogsData, (data) => {
+  if (data?.availableCategories)
+    availableCategoryValues.value = data.availableCategories
+})
 
 // 根据当前语言获取分类名称
 function getCategoryName(categoryValue: string): string {
@@ -538,7 +557,9 @@ const categories = computed(() => {
     apiCategories.forEach((categoryValue: string) => {
       // 根据中文值找到对应的key
       const categoryOption = categoryOptions.find(option => option.value === categoryValue)
-      if (categoryOption) {
+      // 当前语言没有文章的分类不显示，避免点开是空列表
+      const hasPosts = !availableCategoryValues.value.length || availableCategoryValues.value.includes(categoryValue)
+      if (categoryOption && hasPosts) {
         validCategories.push(categoryOption.key)
       }
     })

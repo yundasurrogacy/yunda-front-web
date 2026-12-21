@@ -46,6 +46,8 @@ const blogCopyEn = {
     categoryRelatedToEducation: 'Educational & Informative',
     categoryRelatedToSuccess: 'Success Stories Related',
     categoryRelatedToPsychology: 'Psychology & Emotional Related',
+    categoryRelatedToDonor: 'Egg & Sperm Donation',
+    categoryRelatedToInsurance: 'Insurance & Financing',
   },
   authorDefault: 'Yunda Surrogacy',
   tagsTitle: 'Related Tags',
@@ -86,6 +88,8 @@ const blogCopyZh = {
     categoryRelatedToEducation: '教育科普相关',
     categoryRelatedToSuccess: '成功案例相关',
     categoryRelatedToPsychology: '心理情绪相关',
+    categoryRelatedToDonor: '捐精捐卵相关',
+    categoryRelatedToInsurance: '保险与融资相关',
   },
   authorDefault: 'Yunda Surrogacy（孕达代孕）',
   tagsTitle: '相关标签',
@@ -286,6 +290,8 @@ const categoryOptions = [
   { key: 'categoryRelatedToEducation', value: '教育科普相关' },
   { key: 'categoryRelatedToSuccess', value: '成功案例相关' },
   { key: 'categoryRelatedToPsychology', value: '心理情绪相关' },
+  { key: 'categoryRelatedToDonor', value: '捐精捐卵相关' },
+  { key: 'categoryRelatedToInsurance', value: '保险与融资相关' },
 ]
 // 鏍规嵁褰撳墠璇█鑾峰彇鍗氬鏍囬
 function getBlogTitle(blogData: Blog | null): string {
@@ -559,10 +565,11 @@ const blogTrust = computed(() => {
 
 /**
  * TM-5: CMS categories that are YMYL. 医疗健康相关 is a variant spelling of the
- * medical category in the CMS; 保险与融资相关 covers insurance and financing posts.
+ * medical category in the CMS; 保险与融资相关 covers insurance and financing posts;
+ * 捐精捐卵相关 covers egg and sperm donation posts.
  * Any other post opts in with "ymyl": true in data/blog-trust.json.
  */
-const ymylCategories = new Set(['医学健康相关', '医疗健康相关', '法律法规相关', '保险与融资相关'])
+const ymylCategories = new Set(['医学健康相关', '医疗健康相关', '法律法规相关', '保险与融资相关', '捐精捐卵相关'])
 const isYmylBlog = computed(() =>
   blogTrust.value.ymyl || ymylCategories.has(String(blog.value?.category || '').trim()),
 )
@@ -1003,8 +1010,10 @@ const isParentFocusedBlog = computed(() => {
   const category = blog.value?.category || ''
   const tags = blogTags.value.join('|')
 
-  return /parent|intended|准父母/i.test(`${category}|${tags}`)
+  return category === '保险与融资相关' || /parent|intended|准父母/i.test(`${category}|${tags}`)
 })
+
+const isDonorBlog = computed(() => blog.value?.category === '捐精捐卵相关')
 
 interface LocalizedCommercialCopy {
   en: string
@@ -1046,6 +1055,16 @@ const relatedGuideLinks = computed(() => {
   const primaryGuide = commercialIntentGuide.value
     ? [{ to: commercialIntentGuide.value.to, label: commercialIntentGuide.value.cta }]
     : []
+
+  if (isDonorBlog.value) {
+    return [
+      ...primaryGuide,
+      { to: localePath('/egg-donation'), label: locale.value === 'zh' ? '卵子捐赠指南' : 'Egg Donation Guide' },
+      { to: localePath('/egg-donor-requirements'), label: locale.value === 'zh' ? '捐卵资格要求' : 'Egg Donor Requirements' },
+      { to: localePath('/sperm-donors'), label: locale.value === 'zh' ? '捐精指南' : 'Sperm Donor Guide' },
+      { to: localePath('/intended-parents'), label: locale.value === 'zh' ? '准父母指南' : 'Intended Parent Guide' },
+    ].filter((guide, index, guides) => guides.findIndex(item => item.to === guide.to) === index)
+  }
 
   if (isParentFocusedBlog.value) {
     return [
