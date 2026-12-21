@@ -211,10 +211,13 @@ const apiProxyTarget = process.env.API_PROXY_TARGET || process.env.NUXT_PUBLIC_A
 export default defineNuxtConfig({
   hooks: {
     'pages:extend': function (pages) {
+      const blogListFile = fileURLToPath(new URL('./pages/blog/index.vue', import.meta.url))
       pages.push({
         name: 'blog-pagination',
         path: '/blog/page/:page',
-        file: fileURLToPath(new URL('./pages/blog/index.vue', import.meta.url)),
+        file: blogListFile,
+        // 手动添加的路由不会读取 definePageMeta，这里沿用列表页的设置（共用页面实例的 key）。
+        meta: { ...pages.find(page => page.file === blogListFile)?.meta },
       })
     },
   },
