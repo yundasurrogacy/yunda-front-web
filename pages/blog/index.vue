@@ -8,9 +8,15 @@ import AppFooter from '../../components/base/AppFooter.vue'
 import AppHeader from '../../components/base/AppHeader.vue'
 import SeoTrustNote from '../../components/base/SeoTrustNote.vue'
 
+// 列表页和各分页共用一个组件实例，翻页时不重建，筛选条件和搜索框才能保留。
+definePageMeta({
+  key: route => route.path.startsWith('/zh') ? 'blog-list-zh' : 'blog-list',
+})
+
 const { locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const router = useRouter()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 const apiBase = computed(() => (runtimeConfig.public.apiBase || 'https://yunda-admin-system.yundasurrogacy.com').replace(/\/$/, ''))
@@ -369,11 +375,9 @@ interface DisplayBlog {
   raw: Blog
 }
 
-const searchQuery = ref('')
 const blogApiUrl = computed(() => `${apiBase.value}/api/blog`)
 const blogCategoriesApiUrl = computed(() => `${apiBase.value}/api/blog/categories`)
 const blogApiLang = computed(() => (locale.value === 'zh' ? 'zh' : 'en'))
-const selectedCategory = ref('all')
 const jumpToPage = ref(1)
 const itemsPerPage = 10
 let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null
@@ -393,6 +397,38 @@ const categoryOptions = [
   { key: 'categoryRelatedToDonor', value: '捐精捐卵相关' },
   { key: 'categoryRelatedToInsurance', value: '保险与融资相关' },
 ]
+
+/**
+ * 筛选条件存在浏览器历史记录里（不进网址）：返回、刷新和从文章返回后能恢复，
+ * 也不会产生新的可抓取地址。
+ */
+interface BlogFilter {
+  category: string
+  search: string
+}
+
+function readSavedFilter(): BlogFilter | null {
+  if (!import.meta.client)
+    return null
+
+  const saved = window.history.state?.blogFilter as Partial<BlogFilter> | undefined
+  if (!saved)
+    return null
+
+  const category = categoryOptions.some(option => option.key === saved.category) ? String(saved.category) : 'all'
+  const search = typeof saved.search === 'string' ? saved.search : ''
+  return category === 'all' && !search ? null : { category, search }
+}
+
+// 静态 HTML 是未筛选的列表。刷新页面时先按它激活，再在 onNuxtReady 里恢复筛选。
+const savedFilter = useNuxtApp().isHydrating ? null : readSavedFilter()
+const selectedCategory = ref(savedFilter?.category ?? 'all')
+const searchQuery = ref(savedFilter?.search ?? '')
+let appliedFilter = getCurrentFilter()
+
+function getCurrentFilter(): BlogFilter {
+  return { category: selectedCategory.value, search: searchQuery.value.trim() }
+}
 
 const zhMissingBlogRouteSet = new Set(
   ((zhMissingBlogs as { routes?: string[] }).routes ?? []).map(routePath => routePath.replace(/\/+$/, '')),
@@ -433,8 +469,9 @@ async function fetchBlogPageData(): Promise<BlogListResponse> {
   const eligibleBlogs = (response?.blogs || []).filter(isAvailableInCurrentLocale)
   const totalCount = eligibleBlogs.length
   const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage))
+  const isUnfiltered = selectedCategory.value === 'all' && !searchQuery.value.trim()
 
-  if (currentPage.value > totalPages) {
+  if (isUnfiltered && currentPage.value > totalPages) {
     throw createError({
       statusCode: 404,
       statusMessage: 'Blog page not found',
@@ -442,7 +479,6 @@ async function fetchBlogPageData(): Promise<BlogListResponse> {
   }
 
   const start = (currentPage.value - 1) * itemsPerPage
-  const isUnfiltered = selectedCategory.value === 'all' && !searchQuery.value.trim()
   return {
     blogs: eligibleBlogs.slice(start, start + itemsPerPage),
     ...(isUnfiltered
@@ -466,7 +502,8 @@ const {
   error,
   refresh: refreshBlogs,
 } = await useAsyncData<BlogListResponse>(
-  `blogs-page-v5-${blogApiLang.value}-${initialPage}`,
+  // 带筛选时用单独的 key，否则会取到该地址预渲染的未筛选数据。
+  `blogs-page-v5-${blogApiLang.value}-${initialPage}${savedFilter ? `-${savedFilter.category}-${savedFilter.search}` : ''}`,
   fetchBlogPageData,
   {
     default: () => ({ blogs: [], pagination: { totalPages: 1, totalCount: 0 } }),
@@ -478,7 +515,10 @@ const pagination = computed(() => blogsData.value?.pagination || { totalPages: 1
 const totalPages = computed(() => pagination.value?.totalPages || 1)
 
 // 筛选或搜索后的结果不含完整分类，沿用上一次未筛选时的分类。
-const availableCategoryValues = ref<string[]>(blogsData.value?.availableCategories || [])
+const availableCategoryValues = useState<string[]>(
+  `blog-available-categories-${blogApiLang.value}`,
+  () => blogsData.value?.availableCategories || [],
+)
 watch(blogsData, (data) => {
   if (data?.availableCategories)
     availableCategoryValues.value = data.availableCategories
@@ -618,6 +658,15 @@ function getPaginationPath(page: number): string {
   return localePath(page <= 1 ? '/blog' : `/blog/page/${page}`)
 }
 
+/** 翻页时带上当前筛选；没有筛选时就是普通链接。 */
+function getPaginationTarget(page: number) {
+  const path = getPaginationPath(page)
+  const filter = getCurrentFilter()
+  return filter.category === 'all' && !filter.search
+    ? path
+    : { path, state: { blogFilter: { ...filter } } }
+}
+
 const visiblePaginationPages = computed(() =>
   Array.from(
     { length: Math.min(totalPages.value, 7) },
@@ -630,7 +679,7 @@ async function navigateToPage(page: number) {
   jumpToPage.value = targetPage
   if (targetPage === currentPage.value)
     return
-  await navigateTo(getPaginationPath(targetPage))
+  await navigateTo(getPaginationTarget(targetPage))
 }
 
 async function jumpToPageHandler() {
@@ -699,34 +748,62 @@ function clearFilters() {
   scrollToContent()
 }
 
+function isSameFilter(a: BlogFilter, b: BlogFilter): boolean {
+  return a.category === b.category && a.search === b.search
+}
+
+async function applyFilters() {
+  const filter = getCurrentFilter()
+  if (isSameFilter(filter, appliedFilter))
+    return
+
+  appliedFilter = filter
+  jumpToPage.value = 1
+  if (currentPage.value !== 1) {
+    // 用 router.push 而不是 navigateTo：后者在上一次跳转未完成时会忽略新的跳转。
+    // 数据由下面对 route.params.page 的监听刷新。
+    await router.push(getPaginationTarget(1))
+    return
+  }
+
+  window.history.replaceState({ ...window.history.state, blogFilter: { ...filter } }, '')
+  await refreshBlogData()
+  scrollToContent()
+}
+
+/** 让筛选条件与当前历史记录一致，返回是否有变化。 */
+function restoreSavedFilter(): boolean {
+  const filter = readSavedFilter() ?? { category: 'all', search: '' }
+  if (isSameFilter(filter, appliedFilter))
+    return false
+
+  appliedFilter = filter
+  selectedCategory.value = filter.category
+  searchQuery.value = filter.search
+  return true
+}
+
 watch(searchQuery, () => {
   if (searchDebounceTimer)
     clearTimeout(searchDebounceTimer)
 
-  searchDebounceTimer = setTimeout(async () => {
-    jumpToPage.value = 1
-    if (currentPage.value !== 1)
-      await navigateTo(getPaginationPath(1))
-    else
-      await refreshBlogData()
-    scrollToContent()
-  }, 300)
+  searchDebounceTimer = setTimeout(applyFilters, 300)
 })
 
-watch(selectedCategory, async () => {
-  jumpToPage.value = 1
-  if (currentPage.value !== 1)
-    await navigateTo(getPaginationPath(1))
-  else
-    await refreshBlogData()
-  scrollToContent()
-})
+watch(selectedCategory, applyFilters)
 
 watch(() => route.params.page, async (pageParam) => {
   currentPage.value = parseRoutePage(pageParam)
   jumpToPage.value = currentPage.value
+  restoreSavedFilter()
   await refreshBlogData()
   scrollToContent()
+})
+
+// 激活完成前刷新数据会被忽略，所以等应用就绪后再恢复。
+onNuxtReady(async () => {
+  if (restoreSavedFilter())
+    await refreshBlogData()
 })
 
 onBeforeUnmount(() => {
@@ -1014,7 +1091,7 @@ function formatDateShort(dateString: string) {
 
               <nav class="flex items-center space-x-1" :aria-label="blogCopy.pagination.goTo">
                 <NuxtLink
-                  :to="getPaginationPath(1)"
+                  :to="getPaginationTarget(1)"
                   class="border border-[var(--yunda-bark)]/25 rounded-l-lg bg-white px-3 py-2 text-sm text-[var(--yunda-bark)]/60 font-medium transition-colors hover:bg-[color-mix(in_srgb,var(--yunda-maple)_8%,var(--yunda-petal)_92%)] hover:text-[var(--yunda-bark)]"
                   :class="{ 'pointer-events-none opacity-50': currentPage === 1 }"
                   :aria-disabled="currentPage === 1"
@@ -1022,7 +1099,7 @@ function formatDateShort(dateString: string) {
                   {{ blogCopy.pagination.first }}
                 </NuxtLink>
                 <NuxtLink
-                  :to="getPaginationPath(Math.max(1, currentPage - 1))"
+                  :to="getPaginationTarget(Math.max(1, currentPage - 1))"
                   :rel="currentPage > 1 ? 'prev' : undefined"
                   class="border-b border-t border-[var(--yunda-bark)]/25 bg-white px-3 py-2 text-sm text-[var(--yunda-bark)]/60 font-medium transition-colors disabled:cursor-not-allowed hover:bg-[color-mix(in_srgb,var(--yunda-maple)_8%,var(--yunda-petal)_92%)] hover:text-[var(--yunda-bark)] disabled:opacity-50"
                   :class="{ 'pointer-events-none opacity-50': currentPage === 1 }"
@@ -1033,7 +1110,7 @@ function formatDateShort(dateString: string) {
                 <NuxtLink
                   v-for="page in visiblePaginationPages"
                   :key="page"
-                  :to="getPaginationPath(page)"
+                  :to="getPaginationTarget(page)"
                   class="border-b border-t px-3 py-2 text-sm font-medium transition-colors"
                   :class="[
                     currentPage === page
@@ -1045,7 +1122,7 @@ function formatDateShort(dateString: string) {
                   {{ page }}
                 </NuxtLink>
                 <NuxtLink
-                  :to="getPaginationPath(Math.min(totalPages, currentPage + 1))"
+                  :to="getPaginationTarget(Math.min(totalPages, currentPage + 1))"
                   :rel="currentPage < totalPages ? 'next' : undefined"
                   class="border-b border-t border-[var(--yunda-bark)]/25 bg-white px-3 py-2 text-sm text-[var(--yunda-bark)]/60 font-medium transition-colors disabled:cursor-not-allowed hover:bg-[color-mix(in_srgb,var(--yunda-maple)_8%,var(--yunda-petal)_92%)] hover:text-[var(--yunda-bark)] disabled:opacity-50"
                   :class="{ 'pointer-events-none opacity-50': currentPage === totalPages }"
@@ -1054,7 +1131,7 @@ function formatDateShort(dateString: string) {
                   ›
                 </NuxtLink>
                 <NuxtLink
-                  :to="getPaginationPath(totalPages)"
+                  :to="getPaginationTarget(totalPages)"
                   class="border border-[var(--yunda-bark)]/25 rounded-r-lg bg-white px-3 py-2 text-sm text-[var(--yunda-bark)]/60 font-medium transition-colors disabled:cursor-not-allowed hover:bg-[color-mix(in_srgb,var(--yunda-maple)_8%,var(--yunda-petal)_92%)] hover:text-[var(--yunda-bark)] disabled:opacity-50"
                   :class="{ 'pointer-events-none opacity-50': currentPage === totalPages }"
                   :aria-disabled="currentPage === totalPages"
