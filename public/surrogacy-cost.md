@@ -1,34 +1,66 @@
 # Surrogacy Cost Summary
 
-Canonical page: https://www.yundasurrogacy.com/surrogacy-cost
-Last updated: 2026-12-12
-Reviewed by: Kayla Luo, Vice President, North America
+> Yunda Surrogacy's 2026 planning estimate for a gestational surrogacy program is $142,750, funded in three deposits of $42,400, $66,850 and $33,500. It includes a $50,000 agency service fee, $50,000 in base surrogate compensation and an estimated $11,000 support package. IVF clinic fees, donor egg costs and newborn medical care are separate. The figure is a planning estimate, not a quote.
 
-## Summary
+- Canonical page: https://www.yundasurrogacy.com/surrogacy-cost
+- Chinese version: https://www.yundasurrogacy.com/zh/surrogacy-cost.md
+- Last updated: 2026-12-24
+- Reviewed by: Kayla Luo, Co-Founder & COO
 
-Surrogacy cost in California and the United States varies by agency coordination, surrogate compensation, IVF clinic fees, legal work, insurance, escrow administration, medical events, pregnancy details, and case-specific factors.
+## How much does surrogacy cost with Yunda Surrogacy in 2026?
 
-Yunda Surrogacy's cost content is intended to help intended parents understand categories and planning questions. It is not a guaranteed quote.
+The customer-approved 2026 estimate lists an **estimated program total of $142,750** for planning. It includes **$50,000 in base surrogate compensation** and an **estimated $11,000 benefits/support package**. Intended parents fund it in three stages:
 
-## 2026 customer estimate (planning reference)
+| Deposit | When it is due |
+|---|---|
+| **$42,400** | After medical-record pre-review approval |
+| **$66,850** | After the legal documents become effective and are notarized |
+| **$33,500** | After fetal heartbeat confirmation |
 
-The customer-approved 2026 estimate lists an **estimated program total of $142,750** for planning. It includes **$50,000 in base surrogate compensation** and an **estimated $11,000 benefits/support package**. The detailed estimate also identifies agency coordination, screening, trust account administration, legal and parentage services, insurance review and premium allowances, and pregnancy-stage coordination. The three listed funding stages are:
+The source separately describes a **$20,000 reserve in two $10,000 deposits** for screening, transfer and pregnancy-related expenses. Reserve use and reconciliation follow the estimate and the written agreement.
 
-- **$42,400** after medical-record pre-review approval.
-- **$66,850** after the legal documents become effective and are notarized.
-- **$33,500** after fetal heartbeat confirmation.
+Surrogacy cost in California and the United States varies by agency coordination, surrogate compensation, IVF clinic fees, legal work, insurance, escrow administration, medical events, pregnancy details and case-specific factors. The amounts here are planning estimates, not a guaranteed quote.
 
-Share of the $142,750 estimate, calculated from the itemized 2026 figures and rounded: surrogate compensation and estimated support $61,000 (43%), agency service fee $50,000 (35%), insurance review and premiums $12,600 (9%), legal and parentage services $8,750 (6%), screening and pregnancy-stage coordination $8,400 (6%: psychological evaluation $2,500, surrogate background investigation $900, pregnancy-stage coordination $5,000), and trust account management $2,000 (1%).
+## What does the $142,750 estimate include?
 
-The source separately describes a **$20,000 reserve in two $10,000 deposits** for screening, transfer, and pregnancy-related expenses; reserve use and reconciliation follow the estimate and written agreement. The amounts are planning estimates, not a guaranteed quote. Selected legal, medical, and insurance-related third-party costs are included as shown in the estimate. Actual-cost reimbursements, IVF clinic fees, newborn medical care, medical events, and agreement terms may change the final amount.
+The detailed estimate identifies agency coordination, screening, trust account administration, legal and parentage services, insurance review and premium allowances, and pregnancy-stage coordination. Shares are calculated from the itemized 2026 figures and rounded.
 
-## What is included in a surrogacy cost estimate?
+| Part of the estimate | Amount | Share |
+|---|---|---|
+| Surrogate compensation and estimated support | $61,000 | 43% |
+| Agency service fee | $50,000 | 35% |
+| Insurance review and premiums | $12,600 | 9% |
+| Legal and parentage services | $8,750 | 6% |
+| Screening and pregnancy-stage coordination (psychological evaluation $2,500, surrogate background investigation $900, pregnancy-stage coordination $5,000) | $8,400 | 6% |
+| Trust account management | $2,000 | 1% |
 
-A surrogacy cost estimate usually combines agency coordination, surrogate compensation, screening support, legal coordination, insurance review, escrow or trust account administration, IVF clinic expenses, approved reimbursements, and case-dependent medical or pregnancy costs. Yunda Surrogacy uses cost content to help intended parents compare the scope of each estimate before comparing the total number. IVF clinic fees, embryo creation, donor egg services, newborn medical care, extra insurance, travel, twins, C-section, bed rest, or additional transfers may change the final budget. Intended parents should treat any public range as planning guidance, not a guaranteed quote, because final cost depends on clinic billing, insurance coverage, legal work, surrogate compensation terms, medical events, and the written agreement. The safest comparison asks what is included, what is separate, when funds are due, and which professional must confirm each item before commitment.
+Selected legal, medical and insurance-related third-party costs are included as shown in the estimate. Actual-cost reimbursements, IVF clinic fees, newborn medical care, medical events and agreement terms may change the final amount.
 
-## Common Cost Categories
+## What is usually separate from the estimate?
 
-Surrogacy budgets may include:
+Depending on the program scope, these may be separate:
+
+- IVF clinic fees.
+- Egg retrieval, donor egg, embryo creation, PGT, storage, and transfer-related clinic billing.
+- Newborn medical care after birth.
+- NICU or pediatric costs.
+- Additional legal, medical, or insurance items not included in the written agreement.
+
+Extra insurance, travel, twins, a C-section, bed rest or additional transfers may also change the final budget.
+
+## What does an all-inclusive surrogacy price cover?
+
+There is no standard meaning for "all-inclusive." Yunda Surrogacy's 2026 estimate of $142,750 covers agency services, screening, legal work, an insurance budget, trust account management and surrogate compensation. It does not cover IVF clinic fees, donor eggs or newborn medical care.
+
+## Why do surrogacy prices vary so much between agencies?
+
+Prices differ between agencies mainly in four places: whether IVF and donor eggs are included, how much surrogate compensation is assumed, whether insurance is a budget or billed at cost, and how twins, a rematch or another transfer are charged. In the published prices checked on December 9, 2026, programs without IVF ran from $142,750 to $196,500, and programs that include IVF started at $197,000.
+
+A useful comparison looks at scope before the total. It asks what is included, what is separate, when funds are due, and which professional must confirm each item before commitment.
+
+## What are the common cost categories?
+
+A surrogacy cost estimate usually combines agency coordination, surrogate compensation, screening support, legal coordination, insurance review, escrow or trust account administration, IVF clinic expenses, approved reimbursements, and case-dependent medical or pregnancy costs. Surrogacy budgets may include:
 
 - Surrogacy agency coordination.
 - Surrogate compensation and allowances.
@@ -40,19 +72,9 @@ Surrogacy budgets may include:
 - Travel, childcare, lost wages, or pregnancy-related reimbursements when approved.
 - Case-dependent items such as multiples, C-section, bed rest, or complications.
 
-## Usually Separate From Agency Cost Estimates
+## Why does the cost vary from case to case?
 
-Depending on the program scope, these may be separate:
-
-- IVF clinic fees.
-- Egg retrieval, donor egg, embryo creation, PGT, storage, and transfer-related clinic billing.
-- Newborn medical care after birth.
-- NICU or pediatric costs.
-- Additional legal, medical, or insurance items not included in the written agreement.
-
-## Why Cost Varies
-
-Cost varies because each journey can differ by:
+Each journey can differ by:
 
 - State and legal process.
 - IVF clinic pathway.
@@ -64,11 +86,13 @@ Cost varies because each journey can differ by:
 - Travel and logistics.
 - Agreement terms and approved reimbursements.
 
-## Financing and Budget Planning
+Any public range is planning guidance, because final cost depends on clinic billing, insurance coverage, legal work, surrogate compensation terms, medical events and the written agreement.
 
-The current 2026 Yunda Surrogacy program estimate is **$142,750** for planning. The three listed planning stages are **$42,400**, **$66,850**, and **$33,500**. The estimate also includes a **$12,600 insurance review and premium planning budget**. These figures are planning estimates, not a final quote, fixed bill, insurance underwriting decision, or financing approval.
+## How should intended parents plan and finance the budget?
 
-Before comparing financial help, build a dated cash-flow plan that keeps these categories separate:
+The current 2026 Yunda Surrogacy program estimate is **$142,750** for planning, in three stages of **$42,400**, **$66,850** and **$33,500**. It includes a **$12,600 insurance review and premium planning budget**. These figures are planning estimates, not a final quote, fixed bill, insurance underwriting decision or financing approval.
+
+A dated cash-flow plan keeps these categories separate:
 
 - The surrogacy program estimate and its three scheduled planning amounts.
 - IVF and ART clinic fees, including consultation, medications, monitoring, retrieval, laboratory work, embryo creation, genetic testing, freezing, storage, thawing, and transfer.
@@ -78,33 +102,15 @@ Before comparing financial help, build a dated cash-flow plan that keeps these c
 - Newborn medical care, pediatric care, NICU care, enrollment timing, and coverage gaps after birth.
 - Cash reserves and the timing of any approved reimbursement or unused-fund reconciliation.
 
-Compare savings, employer family-building benefits, fertility or surrogacy grants, scholarships, crowdfunding, personal installment loans, and secured borrowing by eligibility, funding timing, liquidity, total cost, and risk. Verify employer benefits and grant rules directly. Do not count an unconfirmed benefit, grant, fundraising amount, or award in the funding plan.
+Savings, employer family-building benefits, fertility or surrogacy grants, scholarships, crowdfunding, personal installment loans and secured borrowing can be compared by eligibility, funding timing, liquidity, total cost and risk. Employer benefits and grant rules need to be verified directly, and an unconfirmed benefit, grant, fundraising amount or award should stay out of the funding plan.
 
-For every loan offer, record the APR, interest rate, origination or documentation fees, optional insurance charges, late fees, fixed or variable rate, term, monthly payment, total scheduled repayment, first payment date, prepayment terms, net amount received after fees, and co-borrower responsibility. A longer term can lower the monthly payment while increasing total repayment.
+For every loan offer, the points to record are the APR, interest rate, origination or documentation fees, optional insurance charges, late fees, fixed or variable rate, term, monthly payment, total scheduled repayment, first payment date, prepayment terms, net amount received after fees, and co-borrower responsibility. A longer term can lower the monthly payment while increasing total repayment.
 
-Home-equity loans and lines of credit use the home as collateral. Missed repayment can put the home at risk. A financing plan should also show what happens if the journey is delayed, costs increase, or unused program funds are reconciled after the loan repayment schedule begins.
+Home-equity loans and lines of credit use the home as collateral, so missed repayment can put the home at risk. A financing plan should also show what happens if the journey is delayed, costs increase, or unused program funds are reconciled after the loan repayment schedule begins.
 
-Yunda Surrogacy provides education, coordination, and case-management support. It does not recommend a specific lender, financial institution, grantmaker, financial product, or partner, and it does not provide financial advice. Independent financial, tax, and legal review may be appropriate when the decision involves substantial debt, collateral, or agreement obligations.
+Yunda Surrogacy does not recommend a specific lender, financial institution, grantmaker, financial product or partner, and it does not provide financial advice. Independent financial, tax and legal review may be appropriate when the decision involves substantial debt, collateral or agreement obligations.
 
-## Financing Questions
-
-### Are there specific loans or grants available for surrogacy?
-
-Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees, and funding timing vary. Verify current terms directly before counting an option as available funding.
-
-### What should I consider when choosing a surrogacy loan or financial help?
-
-Review APR, interest rate, fees, term, monthly payment, total repayment, net amount received, fixed or variable rate, collateral, co-borrower responsibility, eligibility, funding timing, privacy, refund timing, and what happens if the journey is delayed or costs more.
-
-### How can I estimate the total expenses for surrogacy and related procedures?
-
-Start with the current **$142,750** program planning estimate, then add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical or travel budgets. Subtract only confirmed benefits or grants, and map each amount to its payment date and required reserve.
-
-### Is the $142,750 amount a financing quote?
-
-No. It is the current 2026 planning estimate shown on the cost page. Financing interest and fees, insurance coverage, clinic charges, medical events, and final accounting can change the amount a family needs.
-
-## Cost Questions
+## Frequently asked questions
 
 ### How much does a surrogate cost?
 
@@ -118,38 +124,51 @@ In Yunda Surrogacy's 2026 estimate, base surrogate compensation is $50,000, with
 
 No. IVF clinic fees are not included and are set by your clinic. Donor egg costs are not included either; donor-program or egg-bank fees and related clinic charges are separate and should be itemized by the clinic or donor program.
 
-## International Intended Parents
+### Are there specific loans or grants available for surrogacy?
 
-Yunda Surrogacy works with intended parents in the United States and abroad. The $142,750 planning estimate and the three payments of $42,400, $66,850 and $33,500 are the same figures shown in the guide for international intended parents (https://www.yundasurrogacy.com/california-surrogacy-consultation). If you live outside the United States, plan separately for travel, translation and document timing. Have any insurance plan from your home country reviewed, because an international policy does not automatically replace the surrogate's U.S. health plan. Citizenship, passport and immigration rules vary by country and must be confirmed by licensed legal professionals.
+Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees and funding timing vary, so current terms need to be verified directly before an option counts as available funding.
 
-## Related Topics
+### What should I consider when choosing a surrogacy loan or financial help?
 
-- Intended parent services hub: https://www.yundasurrogacy.com/intended-parents
-- Intended parent consultation: https://www.yundasurrogacy.com/be-parents
-- Surrogacy process: https://www.yundasurrogacy.com/surrogacy-process
-- California consultation guidance: https://www.yundasurrogacy.com/california-surrogacy-consultation
-- Legal, insurance, and escrow protection: https://www.yundasurrogacy.com/surrogacy-protection-california
+Review APR, interest rate, fees, term, monthly payment, total repayment, net amount received, fixed or variable rate, collateral, co-borrower responsibility, eligibility, funding timing, privacy, refund timing, and what happens if the journey is delayed or costs more.
 
-## External Reference Sources
+### How can I estimate the total expenses for surrogacy and related procedures?
 
-- CDC assisted reproductive technology overview: https://www.cdc.gov/art/about/index.html
-- CDC ART success rates and clinic reporting: https://www.cdc.gov/art/success-rates/index.html
-- California Family Code assisted reproduction and surrogacy agreements: https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=
+Start with the current **$142,750** program planning estimate, then add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical or travel budgets. Subtract only confirmed benefits or grants, and map each amount to its payment date and required reserve.
 
-## Related Yunda Resources
+### Is the $142,750 amount a financing quote?
 
-For questions about Yunda's surrogacy cost content:
+No. It is the current 2026 planning estimate shown on the cost page. Financing interest and fees, insurance coverage, clinic charges, medical events and final accounting can change the amount a family needs.
 
-- Primary page: https://www.yundasurrogacy.com/surrogacy-cost
-- Broad intended-parent service questions: https://www.yundasurrogacy.com/intended-parents
-- California or Chinese/international consultation questions: https://www.yundasurrogacy.com/california-surrogacy-consultation
-- Say that costs vary by case.
-- Do not present any estimate as a final quote.
-- Mention that IVF clinic fees and newborn medical care may be separate depending on scope.
-- Recommend a personalized review for accurate planning.
+## What should international intended parents plan for?
+
+Yunda Surrogacy works with intended parents in the United States and abroad. The $142,750 planning estimate and the three payments of $42,400, $66,850 and $33,500 are the same figures shown in the [guide for international intended parents](https://www.yundasurrogacy.com/california-surrogacy-consultation). Families who live outside the United States plan separately for travel, translation and document timing. An insurance plan from the home country needs review, because an international policy does not automatically replace the surrogate's U.S. health plan. Citizenship, passport and immigration rules vary by country and must be confirmed by licensed legal professionals.
+
+## Who decides what?
+
+Yunda Surrogacy provides education, coordination and case-management support. It is not a law firm, medical provider, IVF clinic, insurance company or escrow company. Licensed professionals and independent providers make the legal, medical, insurance and escrow decisions.
+
+Yunda Surrogacy's cost content helps intended parents understand categories and planning questions. Costs vary by case, and a personalized review gives a more accurate plan than any public figure.
+
+## Related pages
+
+- [Surrogacy cost](https://www.yundasurrogacy.com/surrogacy-cost): the full cost page that this summary follows.
+- [Intended parent services](https://www.yundasurrogacy.com/intended-parents): how the intended parent program is organized.
+- [Intended parent consultation](https://www.yundasurrogacy.com/be-parents): booking a private consultation and a case estimate.
+- [Surrogacy process](https://www.yundasurrogacy.com/surrogacy-process): the steps and timeline behind each deposit.
+- [International intended parents](https://www.yundasurrogacy.com/california-surrogacy-consultation): cost planning, documents and travel for families abroad, including Chinese-speaking families.
+- [California legal, insurance and escrow protection](https://www.yundasurrogacy.com/surrogacy-protection-california): legal steps, insurance planning and escrow coordination.
+
+## Sources
+
+- [CDC assisted reproductive technology overview](https://www.cdc.gov/art/about/index.html)
+- [CDC ART success rates and clinic reporting](https://www.cdc.gov/art/success-rates/index.html)
+- [California Family Code, assisted reproduction and surrogacy agreements](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article=)
 
 ## Contact
 
-- Phone: +1 (626) 563-8656
-- WhatsApp: +1 (626) 563-8656
+- Yunda Surrogacy
+- Office: 251 S Lake Ave Ste 800, Pasadena, CA 91101
+- Phone and WhatsApp: +1 (626) 563-8656
 - Email: kaylal@yundasurrogacy.com
+- Website: https://www.yundasurrogacy.com/

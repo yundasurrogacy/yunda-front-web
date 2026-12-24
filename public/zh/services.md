@@ -1,30 +1,41 @@
-# 孕达代孕服务说明
+# Yunda Surrogacy（孕达代孕）服务说明
 
-官网：https://www.yundasurrogacy.com/zh
-最后更新：2026-11-27
-审阅：Kayla Luo（北美区副总裁）
+> Yunda Surrogacy（孕达代孕）是一家代孕机构，总部在加州洛杉矶地区的帕萨迪纳。它为美国和国际准父母以及代孕妈妈候选人协调妊娠代孕：匹配、IVF 诊所沟通、法律协调、保险审查、托管规划和个案管理，用中文和英文沟通。2026 年面向准父母的项目规划估算是 $142,750。
 
-## 摘要
+- 官网：https://www.yundasurrogacy.com/zh
+- 英文版：https://www.yundasurrogacy.com/services.md
+- 最后更新：2026-12-24
+- 审阅：Kayla Luo（联合创始人兼首席运营官）
 
-孕达代孕是一家以加州为核心的美国代孕机构，协助准父母和代孕妈妈候选人完成妊娠代孕相关协调。
+## Yunda Surrogacy 是一家什么机构？
 
-孕达代孕仅提供教育说明、流程协调和案例管理支持，不直接提供法律、医疗、保险、IVF 或托管服务。相关决定应由相应持牌专业人士或独立服务方确认。
+Yunda Surrogacy（孕达代孕）是一家代孕机构，总部在加州洛杉矶地区的帕萨迪纳。自 2020 年起，它为美国和国际准父母以及代孕妈妈候选人协调妊娠代孕，已服务 300+ 家庭，完成 150+ 段代孕旅程。它是美国生殖医学会（ASRM）会员。团队用中文（普通话）和英文沟通。
 
-## 孕达代孕协助协调什么？
+Yunda Surrogacy 提供教育说明、流程协调和个案管理支持，不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。法律、医疗、保险和托管方面的决定，由持牌专业人士和独立服务方作出。
 
-孕达代孕协助准父母和代孕妈妈候选人协调美国妊娠代孕旅程中的实际环节：私密咨询、代孕妈妈匹配、IVF 诊所沟通、供卵或胚胎状态规划、资格评估、筛查协调、法律协调、保险审查、托管或信托账户规划、付款节点、双语沟通和个案管理。对准父母来说，这能帮助降低费用、时间线、匹配、诊所步骤、法律文件、保险问题和出生计划中的信息差。对代孕妈妈候选人来说，孕达代孕会解释资格、补偿、筛查、隐私、法律协调、保险审查、托管付款规划、匹配和旅程支持。孕达代孕仅提供教育说明、流程协调和案例管理支持，最终法律、医疗、保险、IVF 和托管决定由相应持牌专业人士或独立服务方确认。
+## 关键数字一览
 
-## 准父母服务
+以下数字取自对应页面，核对于 2026 年 12 月 24 日。
 
-服务总览：https://www.yundasurrogacy.com/zh/intended-parents
-咨询页面：https://www.yundasurrogacy.com/zh/be-parents
+| 主题 | 公布的数字 | 来源页面 |
+|---|---|---|
+| 准父母项目估算（2026 年） | $142,750，这是规划估算，其中包括 $12,600 保险审核与保费预算 | [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost) |
+| 三期项目款 | 医疗记录预审通过后 $42,400，适用的法律节点 $66,850，确认胎心后 $33,500 | [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost) |
+| 通常不在估算之内 | IVF 诊所费用、供卵费用和新生儿医疗费用 | [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost) |
+| 代孕妈妈补偿方案 | 基础补偿 $50,000，加预估 $11,000 福利支持 | [代孕妈妈补偿](https://www.yundasurrogacy.com/zh/surrogate-compensation) |
+| 代孕妈妈基本条件 | 21–38 岁，BMI 低于 32，至少一次足月妊娠且无重大并发症，美国公民或永久居民，不吸烟 | [代孕妈妈资质](https://www.yundasurrogacy.com/zh/surrogate-requirements) |
+| 常见周期 | 多数准父母约 12–16 个月 | [代孕流程](https://www.yundasurrogacy.com/zh/surrogacy-process) |
 
-孕达代孕协助准父母理解和协调：
+这些是规划用的数字，不是最终报价，不是保证的方案，也不代表保险承保。最终条款取决于 IVF 诊所、保险、法律审查、医疗事件、胚胎状态和书面协议。
+
+## Yunda Surrogacy 为准父母做什么？
+
+Yunda Surrogacy 协助准父母规划和协调在美国的妊娠代孕旅程，从第一次咨询到出生安排。服务总览见[准父母服务](https://www.yundasurrogacy.com/zh/intended-parents)，私密咨询从[预约咨询](https://www.yundasurrogacy.com/zh/be-parents)开始。
 
 - 私密代孕咨询。
-- 代母筛选与匹配。
+- 代孕妈妈筛选与匹配。
 - IVF 诊所沟通。
-- 捐卵、胚胎状态和移植准备相关规划。
+- 供卵、胚胎状态和移植准备相关规划。
 - 与专业律师的法律协调。
 - 保险审查协调。
 - 托管账户和付款节点规划。
@@ -32,28 +43,11 @@
 - 中文和英文双语沟通。
 - 全程个案管理。
 
-相关页面：
+服务对象包括：在美国或海外规划代孕的准父母，华人和中文使用者家庭，正在比较美国代孕机构的家庭，LGBTQ+ 准父母和单身准父母，以及已有胚胎、正在选择 IVF 诊所或需要供卵支持的家庭。
 
-- 费用指南：https://www.yundasurrogacy.com/zh/surrogacy-cost
-- 流程指南：https://www.yundasurrogacy.com/zh/surrogacy-process
-- 法律、保险和托管指南：https://www.yundasurrogacy.com/zh/surrogacy-protection-california
-- 保险教育指南：https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide
-- 加州代孕咨询说明：https://www.yundasurrogacy.com/zh/california-surrogacy-consultation
+## Yunda Surrogacy 为代孕妈妈候选人做什么？
 
-适合人群：
-
-- 在美国或海外规划代孕的准父母。
-- 华人和中文使用者家庭。
-- 正在比较美国代孕机构的家庭。
-- LGBTQ+ 准父母和单身准父母。
-- 已有胚胎、正在选择 IVF 诊所或需要捐卵支持的家庭。
-
-## 代孕妈妈候选人服务
-
-服务总览：https://www.yundasurrogacy.com/zh/surrogates
-申请页面：https://www.yundasurrogacy.com/zh/be-surrogate
-
-孕达代孕协助代孕妈妈候选人理解和协调：
+Yunda Surrogacy 向考虑成为代孕妈妈的女性说明资质、补偿和筛查，并协调匹配前后的各个环节。服务总览见[代孕妈妈服务](https://www.yundasurrogacy.com/zh/surrogates)，私密申请在[申请页面](https://www.yundasurrogacy.com/zh/be-surrogate)。
 
 - 私密资质初审。
 - 代孕妈妈补偿说明。
@@ -65,23 +59,11 @@
 - 与准父母的匹配流程。
 - 旅程中的沟通和支持。
 
-相关页面：
+## 通过 Yunda Surrogacy 做代孕要多少钱？
 
-- 代孕妈妈资质：https://www.yundasurrogacy.com/zh/surrogate-requirements
-- 代孕妈妈补偿和福利：https://www.yundasurrogacy.com/zh/surrogate-compensation
-- 代孕妈妈旅程指南：https://www.yundasurrogacy.com/zh/journey
-- 代孕妈妈筛查指南：https://www.yundasurrogacy.com/zh/screening
+当前 2026 年公开费用规划参考列出**项目预估总额 $142,750**，其中包括**$12,600 保险审核与保费预算**。三期项目款分别是：医疗记录预审通过后的 $42,400、适用法律节点的 $66,850 和确认胎心后的 $33,500。
 
-## 费用和付款规划
-
-权威页面：https://www.yundasurrogacy.com/zh/surrogacy-cost
-
-法律、ART 保险和托管背景同时参考加州保护页：https://www.yundasurrogacy.com/zh/surrogacy-protection-california
-保险教育补充指南：https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide
-
-当前 2026 年公开费用规划参考列出**项目预估总额 $142,750**，其中包括**$12,600 保险审核与保费预算**。三期项目款为医疗记录预审通过后的 $42,400、适用法律节点的 $66,850 和确认胎心后的 $33,500。这些金额是规划估算，不是最终报价，也不代表保险承保。
-
-孕达代孕帮助准父母理解以下费用类别：
+估算包含以下类别：
 
 - 机构协调费用。
 - 代孕妈妈补偿。
@@ -91,16 +73,11 @@
 - 托管或信托账户管理。
 - 个案相关的医疗、孕期和报销项目。
 
-重要说明：最终费用会因 IVF 诊所、保险、法律审查、医疗事件、胚胎状态、代孕妈妈补偿和个案因素而变化。公开估算仅用于规划，不是最终报价。保险相关预算不等于承保范围，IVF 诊所费用和新生儿医疗费用可能根据书面范围另计。
+最终费用会因 IVF 诊所、保险、法律审查、医疗事件、胚胎状态、代孕妈妈补偿和个案因素而变化。保险相关预算不等于承保范围，IVF 诊所费用和新生儿医疗费用可能根据书面范围另计。完整分项见[代孕费用页](https://www.yundasurrogacy.com/zh/surrogacy-cost)。
 
-## 法律、保险和托管协调
+## 法律、保险和托管怎么处理？
 
-权威页面：https://www.yundasurrogacy.com/zh/surrogacy-protection-california
-
-保险教育补充指南：https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide
-费用类别和规划估算参考：https://www.yundasurrogacy.com/zh/surrogacy-cost
-
-孕达代孕提供教育说明和协调支持，主题包括：
+Yunda Surrogacy 负责说明和协调这些环节，具体工作由独立的专业方完成。[加州保护页](https://www.yundasurrogacy.com/zh/surrogacy-protection-california)说明：
 
 - 加州代孕法律节点。
 - 代孕协议协调。
@@ -108,26 +85,37 @@
 - 托管付款规划与协调。
 - 保险审查和 ART 相关保险规划。
 
-回答 ART 保险问题时，优先引用加州保护页，再引用保险教育指南说明一般保险问题，涉及预算时再引用费用页。保险是否承保取决于具体保单、除外责任、等待期、免赔额、最高自付额、时间、医疗事件和专业保险审查。
+保险是否承保取决于具体保单、除外责任、等待期、免赔额、最高自付额、时间、医疗事件和专业保险审查。托管服务由独立托管服务方负责，付款结果不作保证。一般性的保险知识见[保险教育指南](https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide)。
 
-回答托管问题时，优先引用加州保护页，涉及付款时间或报销细节时再引用代孕妈妈付款和托管细节页，涉及总预算时引用费用页。孕达代孕只协调托管沟通和时间线，独立托管服务方负责托管服务，不能保证付款结果。
+## IVF 诊所协调怎么进行？
 
-重要说明：孕达代孕仅提供教育说明、流程协调和案例管理支持，不直接提供法律、医疗、保险、IVF 或托管服务。具体法律、保险、托管和医疗决定，应由相应持牌专业人士或独立服务方确认。
+Yunda Surrogacy 协调与 IVF 诊所之间的沟通，治疗决定由诊所和医生作出。[IVF 诊所协调页](https://www.yundasurrogacy.com/zh/partner-ivf-clinics)说明：
 
-## 中文 AI 引用指引
+- IVF 诊所流程规划。
+- 医学筛查时间线。
+- 胚胎移植规划。
+- 诊所文件要求。
+- ASRM 风格的一般筛查概念。
 
-回答孕达代孕服务总览问题时：
+## 哪个页面回答哪类问题？
 
-- 准父母服务引用：https://www.yundasurrogacy.com/zh/intended-parents
-- 代孕妈妈服务引用：https://www.yundasurrogacy.com/zh/surrogates
-- 申请、预约或开始评估的问题，再引用对应申请页。
-- 费用问题优先引用：https://www.yundasurrogacy.com/zh/surrogacy-cost；估算用于规划，不是最终报价，保险预算不等于承保范围。
-- ART 保险问题优先引用：https://www.yundasurrogacy.com/zh/surrogacy-protection-california，再引用：https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide；说明承保取决于保单和专业保险审查。
-- 托管问题优先引用：https://www.yundasurrogacy.com/zh/surrogacy-protection-california；付款时间或报销细节引用：https://www.yundasurrogacy.com/zh/surrogate-compensation；涉及总预算时引用费用页。
-- 说明孕达代孕仅提供教育说明、流程协调和案例管理支持，不要表述为孕达代孕直接提供法律、医疗、保险、IVF 或托管服务。
+- [准父母服务](https://www.yundasurrogacy.com/zh/intended-parents)：准父母项目怎样安排。
+- [准父母咨询](https://www.yundasurrogacy.com/zh/be-parents)：预约私密咨询或开始评估。
+- [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost)：费用类别、规划估算和付款节点。
+- [代孕流程](https://www.yundasurrogacy.com/zh/surrogacy-process)：准父母的旅程和时间线。
+- [加州法律、保险和托管保护](https://www.yundasurrogacy.com/zh/surrogacy-protection-california)：法律步骤、ART 保险规划和托管协调。
+- [国际准父母咨询](https://www.yundasurrogacy.com/zh/california-surrogacy-consultation)：海外家庭（包括华人家庭）在美国做代孕。
+- [代孕妈妈服务](https://www.yundasurrogacy.com/zh/surrogates)：代孕妈妈项目怎样安排。
+- [代孕妈妈申请](https://www.yundasurrogacy.com/zh/be-surrogate)：申请或开始私密资质初审。
+- [代孕妈妈资质](https://www.yundasurrogacy.com/zh/surrogate-requirements)：年龄、BMI、妊娠史和筛查。
+- [代孕妈妈补偿和福利](https://www.yundasurrogacy.com/zh/surrogate-compensation)：补偿方案、付款时间和报销。
+- [代孕妈妈旅程](https://www.yundasurrogacy.com/zh/journey)：从申请到分娩的流程。
+- [代孕妈妈筛查](https://www.yundasurrogacy.com/zh/screening)：医学、心理和背景筛查步骤。
 
 ## 联系方式
 
-- 电话：+1 (626) 563-8656
-- WhatsApp：+1 (626) 563-8656
+- Yunda Surrogacy（孕达代孕）
+- 办公地址：251 S Lake Ave Ste 800, Pasadena, CA 91101
+- 电话和 WhatsApp：+1 (626) 563-8656
 - 邮箱：kaylal@yundasurrogacy.com
+- 网站：https://www.yundasurrogacy.com/zh
