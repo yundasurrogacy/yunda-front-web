@@ -42,6 +42,23 @@ Yunda Surrogacy can coordinate with the existing clinic when it accepts gestatio
 
 Yunda Surrogacy can help families prepare questions about third-party reproduction experience, services, location, scheduling, communication, and case handoffs. Each clinic confirms its own availability, fees, medical requirements, and next steps.
 
+## Does Yunda Surrogacy work with intended parents who already have frozen embryos at their own clinic?
+
+Yes. Yunda Surrogacy works with intended parents who already have frozen embryos stored at their own IVF clinic, and you do not have to move to one of the 12 clinics listed on this page. Two conditions apply: your clinic has to accept gestational-carrier cases, and its current requirements have to be met. Once the clinic has reviewed the embryo records, matching can begin. Your clinic decides whether a surrogate is medically cleared.
+
+| Step | What happens | Who confirms it |
+|---|---|---|
+| Records | You share your clinic contact, embryo status and available records, and the clinic reviews the embryo records | Your IVF clinic |
+| Clinic requirements | The clinic sets out its gestational-carrier criteria and screening workflow, and matching follows them. Criteria differ from clinic to clinic, and the clinic doing the transfer has the final word | Your IVF clinic |
+| Where the embryos stay | Embryos do not always have to be moved. The surrogate can go to the clinic that stores them for screening and transfer, or the embryos can be moved to another clinic. The two clinics decide which, each under its own requirements | Your IVF clinic and, if the embryos move, the receiving clinic |
+| Matching | With usable embryos, matching can start once the clinic has reviewed the records, without the 2–3 months that IVF would add | Yunda Surrogacy coordinates; you and the surrogate both agree to the match |
+| After matching | About 2 months of screening, 1–1.5 months of legal and escrow work, 4–6 weeks of transfer preparation and about 9 months of pregnancy | The clinic for medical review, each side's attorney for the agreement, the escrow provider for payments |
+| Cost | Yunda Surrogacy's 2026 program estimate is $142,750 and does not include IVF clinic fees. The surrogate's necessary travel for screening and for the transfer is paid separately as it is incurred | Written estimates from the agency and the clinic |
+
+Yunda Surrogacy coordinates records, appointments and handoffs. It does not provide medical care and does not guarantee clinic acceptance, timing or pregnancy.
+
+The timeline by starting point is on the [surrogacy process page](https://www.yundasurrogacy.com/surrogacy-process#how-long).
+
 ## How does Yunda Surrogacy work with IVF clinics?
 
 - Prepare records for clinic review: organize available case records, confirm requested documents, and coordinate secure handoffs.

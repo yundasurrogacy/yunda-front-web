@@ -13,6 +13,23 @@ Surrogate requirements are the baseline medical, pregnancy-history, lifestyle, l
 
 At Yunda Surrogacy, the first review helps decide whether a candidate should continue to OB record review, clinic medical clearance, psychological screening, legal coordination, insurance review, escrow planning, and matching. Final approval is never based on one website checklist; it depends on clinic clearance, program requirements, legal review, insurance review, and agreement terms. The goal is to protect the candidate, intended parents, and pregnancy plan before anyone makes a commitment or signs formal documents.
 
+## What are the requirements to be a surrogate, and who confirms each one?
+
+Yunda Surrogacy's baseline requirements are age 21–38, a BMI under 32, at least one full-term pregnancy with no major complications, U.S. citizenship or permanent residency, and no smoking, vaping or drug use. Age and BMI are subject to clinic review. These are baseline requirements, not a final approval: the IVF clinic decides medical clearance after reviewing the candidate's OB records and screening results.
+
+| Requirement | Yunda Surrogacy baseline | Who confirms it |
+|---|---|---|
+| Age | 21–38 | The IVF clinic |
+| BMI | Under 32. A BMI of 32 or higher is listed as a temporary delay | The IVF clinic, at medical screening |
+| Pregnancy history | At least one full-term pregnancy with no major complications | The IVF clinic, from the candidate's OB records |
+| Status | U.S. citizen or permanent resident | Yunda Surrogacy, at the first review |
+| Lifestyle | No smoking, vaping or drug use | The clinic, at screening |
+| Transportation and schedule | Reliable transportation and a stable schedule; able to travel for screening and embryo transfer when needed | Yunda Surrogacy, at the first review |
+| Support at home | A stable home with reliable support | Reviewed in the psychological evaluation |
+| Screening | Willing to complete OB records review, medical screening, a psychological evaluation, a background check, and legal and insurance review | The clinic, a licensed mental health professional, independent attorneys and insurance professionals |
+
+These are Yunda Surrogacy's baseline requirements as listed on the surrogate requirements page on December 24, 2026.
+
 ## What are the basic requirements at Yunda Surrogacy?
 
 | Criterion | Baseline |
@@ -40,6 +57,25 @@ Some factors may delay or prevent approval, depending on clinic and program revi
 
 Some issues may be temporary rather than permanent. Examples can include recent childbirth, breastfeeding, recent tattoos or piercings, pending medical records, or timing that is not yet compatible with screening and embryo transfer.
 
+## Can you be a surrogate after a C-section or with a BMI over 30?
+
+Sometimes, yes. A prior C-section does not rule a candidate out as a surrogate by itself, and Yunda Surrogacy's BMI baseline is under 32, not 30. The IVF clinic makes the final decision after reviewing the candidate's OB and delivery records.
+
+| Situation | What is reviewed | Who decides |
+|---|---|---|
+| A prior C-section | How many C-sections the candidate has had, how she healed, and whether her prior pregnancies were otherwise uncomplicated | The IVF clinic, after reviewing the candidate's OB and delivery records |
+| A BMI of 30 or 31 | The candidate's BMI against the baseline of under 32; 30 and 31 are within it | The IVF clinic, at medical screening |
+| A BMI of 32 or higher | Listed as a temporary delay, not a permanent disqualification | The IVF clinic |
+
+- The 2022 recommendations of the American Society for Reproductive Medicine (ASRM) say a gestational carrier should ideally have had at least one term, uncomplicated pregnancy, and ideally no more than five previous deliveries or three cesarean deliveries. These are a professional society's recommendations, not Yunda Surrogacy's or any one clinic's cutoff. A clinic may set a stricter limit, and the IVF clinic decides.
+- With a prior C-section, the clinic reviews the operative report: how many the candidate has had, the type of uterine incision, how she healed, and how long ago her last delivery was.
+- ASRM's 2022 committee opinion does not set a BMI number; each IVF clinic sets its own limit. Yunda Surrogacy's baseline is a BMI under 32, subject to clinic review.
+- A candidate whose BMI is 32 or higher can apply again once it is under 32. The height and weight measured at the clinic's screening are the ones that count.
+
+Based on the requirements listed on the surrogate requirements page and on ASRM's 2022 committee opinion, both read December 24, 2026. Yunda Surrogacy is not a medical provider; the IVF clinic decides medical clearance.
+
+Source: [ASRM, Recommendations for practices using gestational carriers (2022)](https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/)
+
 ## What happens after the application?
 
 Submitting a surrogate application is not a commitment. The process usually includes:
@@ -64,7 +100,11 @@ Usually no. Age minimums exist to protect the candidate's health and support saf
 
 ### If I've had a C-section, can I still be a surrogate?
 
-Sometimes yes. Clinics look at how many C-sections a candidate has had, how she healed, and whether her prior pregnancies were otherwise uncomplicated.
+Sometimes yes. Clinics look at how many C-sections a candidate has had, how she healed, and whether her prior pregnancies were otherwise uncomplicated. For reference, the American Society for Reproductive Medicine (ASRM) recommends ideally no more than three cesarean deliveries, and a clinic may set a stricter limit.
+
+### Can I be a surrogate if my BMI is over 30?
+
+Yunda Surrogacy's baseline is a BMI under 32, subject to clinic review, so a BMI of 30 or 31 is within the baseline. A BMI of 32 or higher is listed as a temporary delay, not a permanent disqualification. The IVF clinic reviews BMI at medical screening and makes the final decision. The American Society for Reproductive Medicine (ASRM) does not set a BMI number in its 2022 committee opinion on gestational carriers, and each IVF clinic sets its own limit. A candidate whose BMI is 32 or higher can apply again once it is under 32.
 
 ### Can I apply if I am breastfeeding or recently gave birth?
 
@@ -76,7 +116,7 @@ Yunda Surrogacy reviews U.S. citizens and permanent residents. State, travel abi
 
 ### How many times can you be a surrogate?
 
-There is no single universal number. It depends on overall pregnancy history, recovery, and the clinic's medical assessment for another journey.
+There is no single universal number. It depends on overall pregnancy history, recovery, and the clinic's medical assessment for another journey. For reference, the American Society for Reproductive Medicine (ASRM) recommends that a gestational carrier ideally have had no more than five previous deliveries or three cesarean deliveries.
 
 ## Who decides what?
 

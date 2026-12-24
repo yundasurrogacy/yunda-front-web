@@ -90,7 +90,29 @@ Any public range is planning guidance, because final cost depends on clinic bill
 
 ## How should intended parents plan and finance the budget?
 
+Surrogacy can be paid for in stages, and both loans and grants exist; many families combine several sources. Yunda Surrogacy's 2026 estimate of $142,750 is paid in three milestone deposits: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation. Grants and loans come from outside organizations; Yunda Surrogacy does not lend money.
+
 The current 2026 Yunda Surrogacy program estimate is **$142,750** for planning, in three stages of **$42,400**, **$66,850** and **$33,500**. It includes a **$12,600 insurance review and premium planning budget**. These figures are planning estimates, not a final quote, fixed bill, insurance underwriting decision or financing approval.
+
+| Option | How it works | What to check first |
+|---|---|---|
+| Milestone payments | Yunda Surrogacy's 2026 estimate is paid in three deposits that follow milestones rather than calendar dates: $42,400, $66,850 and $33,500. IVF clinic fees are billed by your clinic | Which milestone triggers each deposit, and how much cash you need ready before the next one |
+| Baby Quest Foundation grant | Surrogacy grants generally do not exceed $20,000 and are awarded twice a year. They pay future costs such as escrow, legal work, insurance and transfer fees, and do not cover creating embryos | You need embryos already created and an agency chosen before you apply, and the grant must be issued before embryo transfer. Applicants must be permanent U.S. residents |
+| Cade Foundation Family Building Grant | Up to $10,000 per funded family, offered twice a year. A gestational carrier is an eligible use | It requires an infertility diagnosis from your doctor and U.S. citizenship or permanent residency |
+| Gift of Parenthood grant | Up to $20,000, awarded quarterly, for fertility treatment, gestational surrogacy or adoption | Applicants must live in the United States, Canada or the United Kingdom and show financial need |
+| Men Having Babies (GPAP) | The Gay Parenting Assistance Program, run by the nonprofit Men Having Babies, helps gay prospective parents with provider discounts in Stage I and a pro bono program in Stage II. Yunda Surrogacy's profile in the Men Having Babies directory lists a discount | Men Having Babies decides eligibility and places |
+| Employer benefits | Some employers reimburse family-building costs | Ask HR in writing whether the benefit covers gestational surrogacy as well as IVF, and what the lifetime limit is |
+| Loans | Banks, credit unions and specialist lenders offer personal loans and home-equity borrowing. Yunda Surrogacy does not arrange loans | APR, fees, term and total repayment. A home-equity loan uses your home as collateral |
+
+Grant terms are as each organization published them on December 24, 2026, and they change. Yunda Surrogacy does not recommend a specific loan, lender, grant, financial product, or partner, and takes no part in award or lending decisions.
+
+Sources:
+
+- [Baby Quest Foundation: surrogacy grants](https://babyquestfoundation.org/surrogacy/)
+- [Cade Foundation: Family Building Grant](https://cadefoundation.org/familygrant)
+- [Gift of Parenthood: grant program](https://give.giftofparenthood.org/grant-program/)
+- [Men Having Babies: assistance program](https://menhavingbabies.org/assistance/)
+- [RESOLVE: scholarships and grants](https://resolve.org/learn/financial-resources/fertility-treatment-scholarships-and-grants/)
 
 A dated cash-flow plan keeps these categories separate:
 
@@ -126,7 +148,11 @@ No. IVF clinic fees are not included and are set by your clinic. Donor egg costs
 
 ### Are there specific loans or grants available for surrogacy?
 
-Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees and funding timing vary, so current terms need to be verified directly before an option counts as available funding.
+Yes. Grants that list gestational surrogacy include Baby Quest Foundation, where surrogacy grants generally do not exceed $20,000; the Cade Foundation Family Building Grant, up to $10,000 per funded family; and Gift of Parenthood, up to $20,000 and awarded quarterly. Baby Quest and the Cade Foundation require U.S. residence or status, and Gift of Parenthood accepts residents of the United States, Canada and the United Kingdom, so families living elsewhere usually do not qualify. These terms were checked on December 24, 2026. Banks, credit unions and specialist lenders offer loans; Yunda Surrogacy does not lend money or recommend a lender. Count a grant or loan in your budget only once it is confirmed.
+
+### Does Yunda Surrogacy offer payment plans or financing?
+
+The program is paid in three milestone deposits: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation. Together they make up the $142,750 planning estimate, and they follow milestones rather than calendar dates. Yunda Surrogacy does not lend money, arrange loans or recommend a lender. IVF clinic fees are billed separately by your clinic.
 
 ### What should I consider when choosing a surrogacy loan or financial help?
 

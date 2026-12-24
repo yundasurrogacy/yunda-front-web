@@ -19,6 +19,24 @@ Before medication or embryo transfer, the parties complete the independent legal
 
 The page lists five planning branches to resolve before transfer: donor egg and IVF, the genetic plan, carrier screening and match, the legal and parentage path, and the insurance and financial plan.
 
+## What should two dads do first?
+
+Settle three things before you choose an agency: whose sperm will be used (one of you or both), which state the baby is likely to be born in, and your total budget. Two dads need donor eggs, IVF and a gestational carrier.
+
+Most intended-parent journeys take about 12–16 months; if you still need embryos, add about 2–3 months of IVF, plus the time it takes to choose an egg donor. Yunda Surrogacy's 2026 program estimate is $142,750, and donor eggs and IVF clinic fees are separate.
+
+| Order | What to do | Who to ask |
+|---|---|---|
+| 1. Talk it through together | Whether one or both of you want a genetic link, how many children you hope for, and the budget you can carry if plans change | The two of you |
+| 2. See a reproductive attorney | Ask how both fathers are recognized as parents in the birth state and where you live. California Family Code §7962 refers to "the intended parent or intended parents" and does not mention sex or sexual orientation, and a parentage action may be filed before the birth | Your own reproductive attorney |
+| 3. Choose an IVF clinic and a donor-egg route | Ask the clinic how sperm from one or both fathers can be used in separate embryos, and how long screening and embryo creation take | Your IVF clinic |
+| 4. Ask agencies for it in writing | The matching process, surrogate screening, an itemized estimate and the payment milestones. Yunda Surrogacy's three payments are $42,400, $66,850 and $33,500 | The surrogacy agency |
+| 5. Check benefits and assistance | Your employers' family-building benefits, and the Men Having Babies assistance program for gay prospective parents. Yunda Surrogacy's profile in the Men Having Babies directory lists a discount | HR and Men Having Babies |
+
+The order differs from family to family. Attorneys confirm legal questions and clinics confirm medical ones; this page is not legal or medical advice.
+
+The full surrogacy process is on the [surrogacy process page](https://www.yundasurrogacy.com/surrogacy-process).
+
 ## Can a single person have a baby through surrogacy in the U.S.?
 
 Yes, California law allows it. Family Code §7960 defines an intended parent as an individual, married or unmarried, and §7962 applies to "the intended parent or parents." A single man or woman can sign the agreement as the only intended parent and have a court confirm parentage. A single man needs donor eggs; a single woman can use her own or donor eggs with donor sperm. Both sides need independent attorneys, and the agreement must be fully signed before any embryo transfer. The gestational surrogacy statutes in Texas, Louisiana and Florida require married intended parents.
@@ -30,6 +48,33 @@ Many single intended parents explore gestational surrogacy. The plan may include
 California Family Code §7962 sets out the rules for gestational surrogacy agreements. Before the agreement is signed, the surrogate and the intended parent or parents must each be represented by separate, independent licensed attorneys of their choosing. The signatures must be notarized, or witnessed by an equivalent method where the agreement is signed, and no embryo transfer or injectable medication for a transfer may begin until the agreement is fully executed.
 
 An action to establish parentage may be filed before the child's birth; the court's judgment establishes the intended parent or intended parents named in the agreement as the legal parents and confirms that the surrogate is not a parent. A judgment issued before the birth is commonly called a pre-birth order. The section refers to "the intended parent or intended parents" and does not mention marital status, sex or sexual orientation. How it applies to your case is for your attorney to confirm. Yunda Surrogacy provides coordination and educational information, not legal advice.
+
+## What are the facts about Yunda Surrogacy when comparing LGBTQ+ surrogacy agencies in Los Angeles?
+
+Yunda Surrogacy is a surrogacy agency headquartered in Pasadena, in the Los Angeles area of California. It works with gay couples, lesbian couples and single intended parents, in English and Mandarin. Which agency fits best depends on your budget, your state and the support you need, so ask every agency for the items below in writing.
+
+| What to compare | Yunda Surrogacy |
+|---|---|
+| Location | Headquartered in Pasadena, in the Los Angeles area of California, with a California-based team |
+| Families Yunda Surrogacy works with | Gay couples, lesbian couples, single intended parents, and intended parents who live outside the United States |
+| Languages | English and Mandarin Chinese |
+| Parentage for two dads or two moms | California Family Code §7962 refers to "the intended parent or intended parents" and does not mention marital status, sex or sexual orientation. Your attorney confirms how it applies to your case |
+| Cost | A 2026 program estimate of $142,750, paid in three stages. Donor eggs and IVF clinic fees are separate. The estimate is for planning and is not a fixed quote |
+| Client funds | Held by independent escrow providers such as SeedTrust and Clarity Trust |
+| Men Having Babies | Listed in the Surrogacy Advisor directory, where the profile shows an assistance-program discount. Silver Sponsor and exhibitor at MHB New York 2026 |
+| Professional organizations | Member of the American Society for Reproductive Medicine (ASRM). Listed by RESOLVE: The National Infertility Association |
+| What Yunda Surrogacy does not provide | Legal, medical, IVF, insurance or escrow services. Independent licensed professionals are responsible for those |
+
+Checked on December 24, 2026. The agency fact sheet is on the [About page](https://www.yundasurrogacy.com/about).
+
+Sources:
+
+- [Men Having Babies: Surrogacy Advisor profile](https://surrogacyadvisor.menhavingbabies.org/providers/yunda-surrogacy)
+- [California Family Code §7962](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962.)
+
+### Does Yunda Surrogacy support same-sex surrogacy in Los Angeles, the Bay Area and San Francisco?
+
+Yes. Yunda Surrogacy is headquartered in Pasadena, in the Los Angeles area of California, and works with gay couples, lesbian couples and single intended parents, including families in the Bay Area, San Francisco, San Jose and Southern California. Coordination is in English or Mandarin. Your exact path depends on your clinic, legal team, insurance review, surrogate match and personal timeline.
 
 ## What does it cost, and how does insurance fit in?
 

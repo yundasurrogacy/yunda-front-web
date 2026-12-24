@@ -55,28 +55,28 @@ How the topics are split across pages:
 
 - [Intended parent hub](https://www.yundasurrogacy.com/intended-parents): the service structure for intended parents.
 - [Private consultation for intended parents](https://www.yundasurrogacy.com/be-parents): consultation requests, matching support, IVF clinic coordination, legal coordination, insurance review, escrow planning, and ongoing case management.
-- [Surrogacy cost](https://www.yundasurrogacy.com/surrogacy-cost): intended parent cost categories, estimated budget planning, what is usually included, what is usually separate, payment milestones, insurance variables, legal costs, and escrow planning.
-- [Surrogacy cost summary (Markdown)](https://www.yundasurrogacy.com/surrogacy-cost.md): the planning estimate, deposits and exclusions in tables.
+- [Surrogacy cost](https://www.yundasurrogacy.com/surrogacy-cost): intended parent cost categories, estimated budget planning, what is usually included, what is usually separate, payment milestones, grants and loans from outside organizations, insurance variables, legal costs, and escrow planning.
+- [Surrogacy cost summary (Markdown)](https://www.yundasurrogacy.com/surrogacy-cost.md): the planning estimate, deposits and exclusions in tables, and the ways families pay for surrogacy, including grants and loans.
 - [Surrogacy process for intended parents](https://www.yundasurrogacy.com/surrogacy-process): the intended parent journey, consultation, IVF clinic coordination, surrogate matching, screening, legal agreement, escrow, embryo transfer, pregnancy milestones, and timeline expectations.
 - [Surrogacy process summary (Markdown)](https://www.yundasurrogacy.com/surrogacy-process.md): the eight steps and the typical timeline.
 - [International surrogacy in the USA](https://www.yundasurrogacy.com/california-surrogacy-consultation): for intended parents abroad, including Chinese-speaking families: surrogacy in the USA with a California agency, cross-border communication, cost planning, clinic coordination, legal coordination, insurance review, escrow planning, and the birth certificate, passport, citizenship and travel-document steps after a U.S. surrogacy birth.
 - [California surrogacy consultation summary (Markdown)](https://www.yundasurrogacy.com/california-surrogacy-consultation.md): what Yunda Surrogacy does for international intended parents, what the program costs, how matching works, and which documents the baby needs to go home.
-- [IVF clinic coordination](https://www.yundasurrogacy.com/partner-ivf-clinics): IVF clinic coordination, the partner clinics, ASRM-style screening concepts, clinic communication, and medical coordination context.
-- [IVF clinic coordination summary (Markdown)](https://www.yundasurrogacy.com/partner-ivf-clinics.md): the partner clinic list and who decides what.
+- [IVF clinic coordination](https://www.yundasurrogacy.com/partner-ivf-clinics): IVF clinic coordination, the partner clinics, ASRM-style screening concepts, clinic communication, medical coordination context, and how the process works when embryos are already frozen at your own clinic.
+- [IVF clinic coordination summary (Markdown)](https://www.yundasurrogacy.com/partner-ivf-clinics.md): the partner clinic list, embryos already frozen at another clinic, and who decides what.
 - [Egg donation and donor egg surrogacy](https://www.yundasurrogacy.com/egg-donation): donor selection, donor screening context, fresh or frozen donor eggs, IVF clinic coordination, embryo creation planning, and how donor eggs connect with gestational carrier matching.
 - [Egg donation and donor egg surrogacy summary (Markdown)](https://www.yundasurrogacy.com/egg-donation.md): the decision owners, the four planning stages and the fresh versus frozen comparison.
-- [LGBTQ+ and single intended parents](https://www.yundasurrogacy.com/single-parents-lgbtq): family-building paths, donor coordination, parentage planning, and inclusive surrogacy support.
-- [LGBTQ+ and single intended parent summary (Markdown)](https://www.yundasurrogacy.com/single-parents-lgbtq.md): surrogacy for two dads and for single intended parents, what California law requires, and how cost and insurance fit in.
+- [LGBTQ+ and single intended parents](https://www.yundasurrogacy.com/single-parents-lgbtq): family-building paths, first steps for two dads, comparable agency facts, donor coordination, parentage planning, and inclusive surrogacy support.
+- [LGBTQ+ and single intended parent summary (Markdown)](https://www.yundasurrogacy.com/single-parents-lgbtq.md): surrogacy for two dads, including what to settle first, and for single intended parents, what California law requires, and how cost and insurance fit in.
 
 ## Surrogate candidates
 
-- [Surrogate hub](https://www.yundasurrogacy.com/surrogates): the service structure for surrogate candidates.
-- [Surrogate application](https://www.yundasurrogacy.com/be-surrogate): private eligibility review, compensation education, screening coordination, escrow payment protection, legal coordination, insurance review, and matching support.
-- [Surrogate requirements](https://www.yundasurrogacy.com/surrogate-requirements): common surrogate eligibility criteria, age range, pregnancy history, BMI, lifestyle factors, medical screening, psychological screening, legal clearance, and temporary deferrals.
-- [Surrogate requirements summary (Markdown)](https://www.yundasurrogacy.com/surrogate-requirements.md): the baseline criteria in a table and what can delay approval.
-- [Surrogate compensation and benefits](https://www.yundasurrogacy.com/surrogate-compensation): surrogate compensation, benefits, the support package, allowances, why pay can vary, payment timing, escrow or trust account concepts, reimbursement handling, and agreement-based compensation details.
+- [Surrogate hub](https://www.yundasurrogacy.com/surrogates): the service structure for surrogate candidates, safety, and the legal and financial protections for surrogates in California.
+- [Surrogate application](https://www.yundasurrogacy.com/be-surrogate): the support a first-time surrogate receives, private eligibility review, compensation education, screening coordination, escrow payment protection, legal coordination, insurance review, and matching support.
+- [Surrogate requirements](https://www.yundasurrogacy.com/surrogate-requirements): common surrogate eligibility criteria, age range, pregnancy history, C-section history, BMI including a BMI over 30, lifestyle factors, medical screening, psychological screening, legal clearance, and temporary deferrals.
+- [Surrogate requirements summary (Markdown)](https://www.yundasurrogacy.com/surrogate-requirements.md): the baseline criteria in a table, who confirms each one, C-section and BMI questions, and what can delay approval.
+- [Surrogate compensation and benefits](https://www.yundasurrogacy.com/surrogate-compensation): surrogate compensation, benefits, the support package, allowances, why pay can vary, how compensation compares between agencies, what is paid before pregnancy is confirmed, payment timing, escrow or trust account concepts, reimbursement handling, and agreement-based compensation details.
 - [Surrogate compensation and benefits summary (Markdown)](https://www.yundasurrogacy.com/surrogate-benefits.md): the package, item by item.
-- [Surrogate payment and escrow details summary (Markdown)](https://www.yundasurrogacy.com/surrogate-compensation.md): payment timing, reimbursements and escrow.
+- [Surrogate payment and escrow details summary (Markdown)](https://www.yundasurrogacy.com/surrogate-compensation.md): payment timing, what is paid before pregnancy is confirmed, reimbursements, and escrow under California Family Code §7961.
 - [Surrogate journey](https://www.yundasurrogacy.com/journey): the surrogate candidate journey from application to birth, the matching experience, and what happens before medical, legal, insurance, and escrow coordination.
 - [Surrogate journey summary (Markdown)](https://www.yundasurrogacy.com/surrogate-journey.md): the eight stages and the typical timeline.
 - [Surrogate screening](https://www.yundasurrogacy.com/screening): the screening steps after an application.
@@ -84,8 +84,8 @@ How the topics are split across pages:
 
 ## Legal, insurance and escrow
 
-- [California legal, escrow and insurance protection](https://www.yundasurrogacy.com/surrogacy-protection-california): which U.S. states allow surrogacy, why many families choose California, and California-focused education on legal coordination, pre-birth order concepts, surrogacy agreement coordination, escrow payment protection, and ART insurance planning.
-- [California legal, insurance and escrow protection summary (Markdown)](https://www.yundasurrogacy.com/surrogacy-protection-california.md): who is responsible for what, the California legal process, pre-birth orders under California Family Code §7962, insurance coverage, and escrow.
+- [California legal, escrow and insurance protection](https://www.yundasurrogacy.com/surrogacy-protection-california): which U.S. states allow surrogacy, why many families choose California, and California-focused education on legal coordination, pre-birth order concepts, surrogacy agreement coordination, how surrogacy escrow works and how to choose an escrow provider, and ART insurance planning.
+- [California legal, insurance and escrow protection summary (Markdown)](https://www.yundasurrogacy.com/surrogacy-protection-california.md): who is responsible for what, the California legal process, pre-birth orders under California Family Code §7962, insurance coverage, and how escrow works under California Family Code §7961.
 - [Insurance education guide](https://www.yundasurrogacy.com/blog/insurance-and-art-risk-guide-2026): general education on insurance coverage and ART risk.
 
 ## Resources and events
@@ -104,31 +104,31 @@ How the topics are split across pages:
 - [中文网站结构说明（Markdown）](https://www.yundasurrogacy.com/zh/site-architecture.md): 按主题列出的公开页面。
 - [准父母服务总览](https://www.yundasurrogacy.com/zh/intended-parents): 准父母服务的结构。
 - [准父母咨询](https://www.yundasurrogacy.com/zh/be-parents): 咨询和申请。
-- [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost): 费用类别、规划估算、包含和另计的项目。费用估算仅用于规划，不是最终报价；保险预算不等于承保范围；IVF 诊所费用和新生儿医疗费用可能另计。
-- [中文代孕费用说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogacy-cost.md): 规划估算、分期和不包含的项目。
+- [代孕费用](https://www.yundasurrogacy.com/zh/surrogacy-cost): 费用类别、规划估算、包含和另计的项目，以及资助和贷款等支付办法。费用估算仅用于规划，不是最终报价；保险预算不等于承保范围；IVF 诊所费用和新生儿医疗费用可能另计。
+- [中文代孕费用说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogacy-cost.md): 规划估算、分期、不包含的项目，以及资助和贷款等支付办法。
 - [代孕流程](https://www.yundasurrogacy.com/zh/surrogacy-process): 准父母的代孕流程。
 - [中文准父母代孕流程说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogacy-process.md): 八个步骤和通常的时间。
 - [加州代孕咨询](https://www.yundasurrogacy.com/zh/california-surrogacy-consultation): 华人和跨境准父母的咨询，以及代孕出生孩子的国籍、出生证明、护照和回国证件。
 - [中文加州代孕咨询说明（Markdown）](https://www.yundasurrogacy.com/zh/california-surrogacy-consultation.md): Yunda Surrogacy 为国际准父母做什么、项目费用、匹配怎么进行，以及宝宝回国需要哪些证件。
-- [IVF 诊所协调](https://www.yundasurrogacy.com/zh/partner-ivf-clinics): IVF 诊所协调和合作诊所。
-- [中文 IVF 诊所协调说明（Markdown）](https://www.yundasurrogacy.com/zh/partner-ivf-clinics.md): 合作诊所名单和各方职责。
+- [IVF 诊所协调](https://www.yundasurrogacy.com/zh/partner-ivf-clinics): IVF 诊所协调、合作诊所，以及胚胎已冻存在自己诊所时怎么做。
+- [中文 IVF 诊所协调说明（Markdown）](https://www.yundasurrogacy.com/zh/partner-ivf-clinics.md): 合作诊所名单、已有冷冻胚胎时的做法和各方职责。
 - [卵子捐赠和供卵代孕](https://www.yundasurrogacy.com/zh/egg-donation): 供卵规划、供体筛查、新鲜和冷冻卵子、胚胎规划。
 - [中文卵子捐赠和供卵代孕说明（Markdown）](https://www.yundasurrogacy.com/zh/egg-donation.md): 各项决定由谁负责、四个规划阶段、新鲜和冷冻卵子的比较。
-- [LGBTQ+ 和单身准父母](https://www.yundasurrogacy.com/zh/single-parents-lgbtq): LGBTQ+ 和单身准父母的成家路径，包括单身人士能不能代孕、需要什么条件。
-- [中文 LGBTQ+ 和单身准父母代孕说明（Markdown）](https://www.yundasurrogacy.com/zh/single-parents-lgbtq.md): 两位爸爸和单身人士的代孕、加州法律的要求，以及费用和保险。
-- [代孕妈妈服务总览](https://www.yundasurrogacy.com/zh/surrogates): 代孕妈妈服务的结构。
-- [代孕妈妈申请](https://www.yundasurrogacy.com/zh/be-surrogate): 申请和私密资质初审。
-- [代孕妈妈资质](https://www.yundasurrogacy.com/zh/surrogate-requirements): 年龄、妊娠史、BMI、生活方式和筛查要求。
-- [中文代孕妈妈资质说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-requirements.md): 基础条件表和可能暂缓的情况。
-- [代孕妈妈补偿和福利](https://www.yundasurrogacy.com/zh/surrogate-compensation): 补偿、福利、付款时间、托管账户和报销细节都在这一个页面。
+- [LGBTQ+ 和单身准父母](https://www.yundasurrogacy.com/zh/single-parents-lgbtq): LGBTQ+ 和单身准父母的成家路径，包括两位爸爸先定哪几件事、可比较的机构事实，以及单身人士能不能代孕、需要什么条件。
+- [中文 LGBTQ+ 和单身准父母代孕说明（Markdown）](https://www.yundasurrogacy.com/zh/single-parents-lgbtq.md): 两位爸爸（含先定哪几件事）和单身人士的代孕、加州法律的要求，以及费用和保险。
+- [代孕妈妈服务总览](https://www.yundasurrogacy.com/zh/surrogates): 代孕妈妈服务的结构、安全性，以及加州的法律和资金保护。
+- [代孕妈妈申请](https://www.yundasurrogacy.com/zh/be-surrogate): 申请和私密资质初审，以及第一次做代孕妈妈能得到的支持。
+- [代孕妈妈资质](https://www.yundasurrogacy.com/zh/surrogate-requirements): 年龄、妊娠史、剖宫产史、BMI（含超过 30 的情况）、生活方式和筛查要求。
+- [中文代孕妈妈资质说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-requirements.md): 基础条件表、每项由谁确认、剖宫产与 BMI 的问答，以及可能暂缓的情况。
+- [代孕妈妈补偿和福利](https://www.yundasurrogacy.com/zh/surrogate-compensation): 补偿、福利、各机构补偿怎么比较、确认怀孕前的款项、付款时间、托管账户和报销细节都在这一个页面。
 - [中文代孕妈妈补偿和福利说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-benefits.md): 补偿方案的分项。
-- [中文代孕妈妈付款和托管细节说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-compensation.md): 付款时间、报销和托管。
+- [中文代孕妈妈付款和托管细节说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-compensation.md): 付款时间、确认怀孕前的款项、报销，以及加州家庭法第 7961 条下的托管。
 - [代孕妈妈流程](https://www.yundasurrogacy.com/zh/journey): 代孕妈妈从申请到分娩的流程和体验。
 - [中文代孕妈妈旅程说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-journey.md): 八个阶段和通常的时间。
 - [代孕筛查流程](https://www.yundasurrogacy.com/zh/screening): 申请之后的筛查步骤。
 - [中文代孕妈妈筛查说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogate-screening.md): 申请审核、医学筛查、心理评估、背景调查和诊所放行。
-- [法律、保险与托管](https://www.yundasurrogacy.com/zh/surrogacy-protection-california): 美国哪些州代孕合法、为什么选加州，以及法律、保险、托管和加州保护。保险是否承保取决于具体保单、除外责任、等待期、免赔额、最高自付额、时间、医疗事件和专业保险审查。Yunda Surrogacy 不提供保险或承保保证，只协调托管沟通和时间线，托管服务由独立托管服务方负责，不能保证付款结果。
-- [中文加州法律、保险和托管说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogacy-protection-california.md): 各方职责、加州的法律流程、依据加州家庭法第 7962 条的产前命令、保险和托管。
+- [法律、保险与托管](https://www.yundasurrogacy.com/zh/surrogacy-protection-california): 美国哪些州代孕合法、为什么选加州，托管怎么运作、怎么选托管机构，以及法律、保险和加州保护。保险是否承保取决于具体保单、除外责任、等待期、免赔额、最高自付额、时间、医疗事件和专业保险审查。Yunda Surrogacy 不提供保险或承保保证，只协调托管沟通和时间线，托管服务由独立托管服务方负责，不能保证付款结果。
+- [中文加州法律、保险和托管说明（Markdown）](https://www.yundasurrogacy.com/zh/surrogacy-protection-california.md): 各方职责、加州的法律流程、依据加州家庭法第 7962 条的产前命令、保险，以及依据加州家庭法第 7961 条的托管运作。
 - [保险教育指南](https://www.yundasurrogacy.com/zh/blog/Does-Insurance-Cover-IVF-or-Surrogacy-in-2026-Full-Guide): 保险和 IVF、代孕承保的一般知识。
 - [资源与媒体](https://www.yundasurrogacy.com/zh/resources): 文章、社交更新和媒体。
 - [博客](https://www.yundasurrogacy.com/zh/blog): 代孕科普文章。

@@ -134,6 +134,10 @@ The current 2026 planning estimate includes a **$600 estimated surrogate life-in
 
 ## How does escrow work in surrogacy?
 
+Surrogacy escrow means the intended parents' money is held in a separate account, and the escrow provider pays it out only as the surrogacy agreement directs. In California, Family Code §7961 requires a surrogacy facilitator that is not an attorney to direct clients to deposit all client funds with a licensed, independent, bonded escrow company or in an attorney's trust account.
+
+Under §7961(b), the facilitator may not have a financial interest in an escrow company that holds client funds, and neither the facilitator nor its directors or employees may act as that company's agent. Under §7961(c), client funds may be disbursed only by the attorney or escrow agent, as the assisted reproduction agreement and the fund management agreement set out. §7961(d) does not apply to funds that are not provided for in the fund management agreement and are paid directly to a medical doctor or psychologist for their services.
+
 An escrow or trust account generally records, administers, and pays surrogate compensation, reimbursements, insurance premiums, and other approved expenses according to the written agreement and approved milestones. An independent escrow or trust-account provider may:
 
 - Hold funds under its account terms and applicable instructions.
@@ -141,7 +145,39 @@ An escrow or trust account generally records, administers, and pays surrogate co
 - Record compensation, approved reimbursements, insurance-related amounts, and other authorized expenses.
 - Provide statements, receipts, or reconciliation information according to its process.
 
+| Stage | How it works | What to ask the escrow provider |
+|---|---|---|
+| Opening the account | Before the first deposit, the escrow provider sets up an account for this one case | Is it independent of the agency? What license, bond and insurance does it hold, and will it show them in writing? Where are client funds held, and are they kept apart from the company's own money? |
+| Funding | Intended parents deposit funds at the agreed milestones. Yunda Surrogacy's 2026 estimate uses three: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation | What minimum balance must the account keep, when is a top-up needed, and which payment methods are accepted? |
+| Payments during pregnancy | The provider pays the surrogate's compensation, allowances and approved reimbursements as the agreement directs | Who checks each payment against the contract, and how soon after a request is it paid? |
+| Statements | The provider records every deposit and payment | Can the intended parents and the surrogate see the balance and transactions online at any time? |
+| Closing and refund | After the last payments, the provider does a final accounting and returns unused funds to the intended parents | How long does the account stay open after the birth, what happens if the journey ends early, and is there a closing fee? |
+
+Yunda Surrogacy is not an escrow company. The independent escrow providers it works with include SeedTrust and Clarity Trust, and the written agreement names the one used in each case.
+
 Yunda Surrogacy may coordinate the funding timeline, communication, and document handoffs. Yunda Surrogacy does not hold client funds, administer an escrow account, decide independent releases, or guarantee a payment outcome. The provider's terms and the written agreement control. How surrogate pay is structured is explained in the [surrogate compensation guide](https://www.yundasurrogacy.com/surrogate-compensation).
+
+Based on California Family Code §7961, read on December 24, 2026. This section is for planning and is not legal advice. Have your attorney review the escrow agreement together with the surrogacy agreement.
+
+Source: [California Family Code §7961](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7961.)
+
+## How do I choose a surrogacy escrow provider?
+
+Ask each provider for the same things in writing: whether it is independent of the agency; what license, bond and insurance it holds; where client funds are kept and whether they are separate from the company's own money; who checks each payment against the contract and how quickly it is paid; whether you can see the balance online; and what it charges. Yunda Surrogacy is not an escrow company, and the independent providers it works with include SeedTrust and Clarity Trust. Have your attorney review the escrow agreement before you fund the account.
+
+Fees published on each provider's website, checked December 24, 2026:
+
+| Escrow provider | Published fee |
+|---|---|
+| SeedTrust | $2,000 for a surrogacy journey; $2,250 for an independent journey |
+| Clarity Trust | $1,750 for an agency-managed journey; $2,000 for an independent journey |
+
+Yunda Surrogacy's 2026 estimate budgets $2,000 for trust account management.
+
+Sources:
+
+- [SeedTrust: intended parents and fees](https://seedtrustescrow.com/intended-parents/)
+- [Clarity Trust: fees](https://www.claritytrustservices.com/our-fees)
 
 ## What should be verified before committing?
 

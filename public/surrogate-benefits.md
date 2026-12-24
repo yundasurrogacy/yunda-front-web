@@ -40,7 +40,18 @@ Compensation and reimbursement are separate categories. Compensation is payment 
 
 ## Which events are handled separately?
 
-Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The intended-parent cost estimate lists $10,000 for twins and $5,000 for a C-section as case-dependent items. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.
+Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. Yunda Surrogacy's 2026 intended-parent cost estimate lists these amounts:
+
+| Event | Amount in the intended-parent cost estimate |
+|---|---|
+| Twins | $10,000 |
+| C-section | $5,000 |
+| Mock cycle | $500 |
+| Cancelled cycle | $500 |
+| Miscarriage-related compensation, before 12 weeks | $1,000 ($2,000 with a D&C) |
+| Miscarriage-related compensation, after 12 weeks or for a stillbirth | $2,000 |
+
+The estimate lists twins, a C-section, a mock cycle and a cancelled cycle as case-dependent items. Bed rest and wage loss follow the written agreement. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item. The written agreement sets the final terms.
 
 ## Is the $142,750 figure surrogate pay?
 

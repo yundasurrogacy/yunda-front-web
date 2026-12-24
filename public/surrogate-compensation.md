@@ -26,6 +26,21 @@ The page lists these current customer-estimate examples:
 
 First-time and repeat surrogates may have different program terms, but experience alone does not set the final package. The complete written package is a better basis for comparison than one headline rate.
 
+## Which surrogacy agencies pay surrogates the most?
+
+No independent source ranks surrogacy agencies by pay. Agencies publish figures on different bases: some quote base pay, some a total that includes allowances, and some an "up to" number that assumes prior surrogacy experience or events such as twins or a C-section. Yunda Surrogacy does not rank other agencies and does not claim to pay the most. Its 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support.
+
+The complete written packages should be compared line by line instead of by one headline number. The table below sorts the items on the compensation page by how they are paid.
+
+| How it is paid | Yunda Surrogacy, 2026 estimate |
+|---|---|
+| Listed with a set amount | Base compensation $50,000; monthly allowance $300; signing bonus $1,000; maternity clothing stipend $1,000; surrogate health support $1,000; housekeeping or cleaning stipend $1,200, from week 28 of pregnancy |
+| Paid each time it happens | Embryo transfer stipend $2,000 per transfer; injection medication stipend $1,200 per cycle |
+| Depends on an event | The intended-parent cost estimate lists $10,000 for twins, $5,000 for a C-section, $500 for a mock cycle and $500 for a cancelled cycle as case-dependent items. Bed rest and wage loss follow the written agreement. The maternity clothing stipend adds $200 for multiples, and breast milk pumping is listed at $300 per week where the agreement provides for it |
+| Repaid against documentation | Approved travel, childcare and medical items, case-specific |
+
+Figures are Yunda Surrogacy's 2026 estimate as listed on the compensation page on December 24, 2026. They are estimates for review, not a universal rate or a guaranteed offer; the written agreement sets the final terms.
+
 ## When are surrogates paid?
 
 Surrogate payment timing is usually agreement-based, and the exact schedule depends on the written agreement. An itemized written schedule should separate base compensation, benefits, allowances, approved reimbursements, insurance-related items, and any medical-event terms. A schedule may address:
@@ -44,7 +59,7 @@ The agreement should also explain what happens if a match, transfer, pregnancy, 
 
 Surrogate compensation is payment for the surrogate's role, time, and pregnancy journey. Reimbursable expenses are approved costs connected to the journey, such as childcare during required visits, doctor-ordered bed-rest support, or monitoring-related travel, and may require receipts, a physician note, or other documentation. The agreement should identify the two categories separately.
 
-Approved reimbursements for travel, childcare, and medical items are case-specific. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.
+Approved reimbursements for travel, childcare, and medical items are case-specific. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The intended-parent cost estimate lists $10,000 for twins and $5,000 for a C-section as case-dependent items, plus $500 for a mock cycle and $500 for a cancelled cycle. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.
 
 ## Is the $142,750 figure surrogate income?
 
@@ -64,6 +79,14 @@ An independent escrow or trust provider may release approved payments after the 
 
 The provider, controls, release timing, and recordkeeping depend on the provider's scope and the written agreement. Yunda Surrogacy can coordinate communication and documentation around the process.
 
+California Family Code §7961 requires a non-attorney surrogacy facilitator, such as an agency, to direct clients to deposit all client funds either in an independent, bonded escrow depository maintained by a licensed, independent, bonded escrow company or in a trust account maintained by an attorney. The facilitator may not have a financial interest in the escrow company. Yunda Surrogacy is not an escrow company; independent providers such as SeedTrust and Clarity Trust hold the funds and release payments under the agreement.
+
+## Does the surrogate have her own attorney?
+
+Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.
+
+In California, Family Code §7962 requires the surrogate and the intended parents to be represented by separate independent licensed attorneys of their choosing before signing, and it bars any embryo transfer, or injectable medication to prepare for one, until the agreement is fully signed. In Yunda Surrogacy's 2026 intended-parent cost estimate, the surrogate's attorney contract review is a legal line in the intended parents' budget.
+
 ## How do insurance and state differences affect pay?
 
 Insurance professionals should review whether an existing plan can be used for a gestational-surrogacy journey, along with exclusions, deductibles, coinsurance, premiums, claims handling, supplemental coverage, and cash-pay contingencies. A plan label or state location alone does not establish coverage.
@@ -78,11 +101,15 @@ Surrogates are typically paid as compensation, not a traditional salary. That me
 
 ### Can surrogates get paid monthly?
 
-Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps.
+Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps. Yunda Surrogacy's 2026 intended-parent cost estimate notes that base surrogate compensation is commonly paid in equal monthly amounts over 10 months under the agreement.
 
 ### Do surrogates get paid if they miscarry?
 
-It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early.
+It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early. Yunda Surrogacy's 2026 intended-parent cost estimate lists miscarriage-related compensation of $1,000 before 12 weeks ($2,000 with a D&C) and $2,000 after 12 weeks or for a stillbirth. The written agreement sets the final terms.
+
+### What do surrogates get paid before pregnancy is confirmed?
+
+In Yunda Surrogacy's 2026 estimate, three items are tied to steps that come before a confirmed pregnancy: a $1,000 signing bonus upon contract signing, a $2,000 embryo transfer stipend per transfer, and a $1,200 injection medication stipend per cycle. The $300 monthly allowance follows the timing in the written agreement, and base compensation installments may start after the pregnancy milestone stated in the agreement.
 
 ### How much do surrogates make a year?
 
@@ -120,6 +147,7 @@ The agreement, independent counsel, clinic, insurance professional, and escrow p
 - [Surrogate cost and average compensation in California](https://www.yundasurrogacy.com/blog/Average-Compensation-Surrogacy-Cost-in-California)
 - [First-time vs. experienced surrogate pay](https://www.yundasurrogacy.com/blog/First-Time-vs-Experienced-Surrogates-2025-Pay-Benefits-Compared)
 - [Surrogate payment schedule in California](https://www.yundasurrogacy.com/blog/Surrogate-Payment-Schedule-and-Surrogate-Payment-Structure-in-California)
+- [How to compare two compensation offers line by line](https://www.yundasurrogacy.com/blog/Highest-Paying-Surrogacy-Agencies-in-2026-What-to-Compare)
 
 ## Contact
 
