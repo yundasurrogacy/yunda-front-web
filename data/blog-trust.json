@@ -578,6 +578,38 @@
     ],
     "review": null
   },
+  "How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign": {
+    "contentCheckedDate": "2026-12-24",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "California Family Code §7961 (text via California.Public.Law mirror, which cites leginfo as accessed Dec. 14, 2026; leginfo.legislature.ca.gov could not be reached on 2026-12-24)",
+        "url": "https://california.public.law/codes/family_code_section_7961",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror, which cites leginfo as accessed Dec. 14, 2026; leginfo.legislature.ca.gov could not be reached on 2026-12-24)",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogacy Process Step by Step for Intended Parents (company process page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-process",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Yunda Surrogacy: California Surrogacy Laws, Escrow & Insurance (company page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-protection-california",
+        "checked": "2026-12-24"
+      }
+    ],
+    "review": null
+  },
   "Is-Surrogacy-Legal-in-California-What-Surrogates-Should-Know-Before-Signing-a-Contract": {
     "contentCheckedDate": "2026-12-10",
     "ymyl": true,
@@ -1164,6 +1196,70 @@
         "label": "ART Risk Solutions",
         "url": "https://artrisksolutions.com/",
         "checked": "2026-12-10"
+      }
+    ],
+    "review": null
+  },
+  "independent-vs-agency-surrogacy": {
+    "contentCheckedDate": "2026-12-24",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror, which cites leginfo as accessed Dec. 14, 2026; leginfo.legislature.ca.gov could not be reached on 2026-12-24)",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "California Family Code §7961 (text via California.Public.Law mirror, which cites leginfo as accessed Dec. 14, 2026; leginfo.legislature.ca.gov could not be reached on 2026-12-24)",
+        "url": "https://california.public.law/codes/family_code_section_7961",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Clarity Trust: Surrogacy Escrow Costs and Fees",
+        "url": "https://www.claritytrustservices.com/our-fees",
+        "checked": "2026-12-24"
+      }
+    ],
+    "review": null
+  },
+  "insurance-and-art-risk-guide-2026": {
+    "contentCheckedDate": "2026-12-24",
+    "ymyl": true,
+    "sources": [
+      {
+        "label": "California Family Code §7962 (text via California.Public.Law mirror, which cites leginfo as accessed Dec. 14, 2026; leginfo.legislature.ca.gov could not be reached on 2026-12-24)",
+        "url": "https://california.public.law/codes/family_code_section_7962",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "California Health and Safety Code §1374.55 (text via California.Public.Law mirror, which shows the section as updated Jun. 30, 2025)",
+        "url": "https://california.public.law/codes/health_and_safety_code_section_1374.55",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "California Insurance Code §10119.6 (text via California.Public.Law mirror)",
+        "url": "https://california.public.law/codes/insurance_code_section_10119.6",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "KFF: Coverage and Use of Fertility Services in the U.S. (page updated Aug 9, 2025)",
+        "url": "https://www.kff.org/womens-health-policy/coverage-and-use-of-fertility-services-in-the-u-s/",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "ART Risk Solutions: home page",
+        "url": "https://artrisksolutions.com/",
+        "checked": "2026-12-24"
+      },
+      {
+        "label": "Yunda Surrogacy: Surrogacy Cost in California & the U.S. (company cost page)",
+        "url": "https://www.yundasurrogacy.com/surrogacy-cost",
+        "checked": "2026-12-24"
       }
     ],
     "review": null
