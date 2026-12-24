@@ -488,7 +488,7 @@ onUnmounted(() => {
       />
 
       <!-- 直接答案（2026-12-24，EN-SU-01）：标题就是问题；先给结论，再给五步表（做什么、谁来决定）和去哪里申请。不进吸顶目录，下面各节的编号不变 -->
-      <section id="quick-answer" class="sl-band sl-band--paper">
+      <section id="quick-answer" class="sl-band sl-band--paper scroll-mt-36">
         <div class="sl-wrap">
           <div class="grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
             <div>
