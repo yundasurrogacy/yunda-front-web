@@ -323,7 +323,7 @@ const translations = {
       ['What we do not provide', 'Legal, medical, IVF, insurance or escrow services. Independent licensed professionals are responsible for those'],
     ],
     compareFootnote:
-      'Checked on December 24, 2026. Memberships and directory listings are not certifications, ratings or endorsements.',
+      'Checked on December 24, 2026.',
     compareLink: 'See the agency fact sheet on the About page',
     compareSourcesLabel: 'Sources:',
     compareSources: [
@@ -703,7 +703,7 @@ const translations = {
       ['行业组织', '美国生殖医学会（ASRM）会员；RESOLVE: The National Infertility Association 公开列出'],
       ['不提供的服务', '法律、医疗、IVF、保险和托管服务，由独立的持牌专业机构负责'],
     ],
-    compareFootnote: '以上各项核对于 2026 年 12 月 24 日。会员身份和目录收录不代表认证、评级或推荐。',
+    compareFootnote: '以上各项核对于 2026 年 12 月 24 日。',
     compareLink: '查看“关于我们”页的机构概况',
     compareSourcesLabel: '来源：',
     compareSources: [
