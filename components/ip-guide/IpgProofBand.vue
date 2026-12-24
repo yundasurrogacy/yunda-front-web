@@ -4,7 +4,8 @@ import { useI18n } from 'vue-i18n'
 
 /**
  * 准父母指南三页（费用 / 流程 / 法律保险托管）共用的信任证明带（2026-12-12，竞品对标第 1、4 项，用户已批准）。
- * - 数字：用户 2026-12-11 确认，服务 300+ 家庭、完成 150+ 段代孕旅程、从业 5 年。
+ * - 数字：用户 2026-12-11 确认，服务 300+ 家庭、完成 150+ 段代孕旅程；2026-12-23 确认公司自 2020 年开始，
+ *   所以“5 年”改写成起始年份，不用每年改。
  *   “满意度 9.5/10”在能说明统计方式之前不展示。
  * - ASRM：用户 2026-12-10 批准的说法是 “Yunda Surrogacy is an ASRM member”，只写 member，不写 certified。
  * - 机构 logo、链接和尺寸与首页 components/home/StatsSection.vue 相同（用户 2026-12-10 确认可署名，ASRM logo 有书面授权）；
@@ -21,13 +22,13 @@ const stats = computed(() => locale.value === 'zh'
   ? [
       { value: '300+', label: '服务家庭' },
       { value: '150+', label: '完成的代孕旅程' },
-      { value: '5', label: '年代孕行业经验' },
+      { value: '2020', label: '年开始协调代孕旅程' },
       { value: 'ASRM', label: '美国生殖医学会（ASRM）会员' },
     ]
   : [
       { value: '300+', label: 'families served' },
       { value: '150+', label: 'surrogacy journeys completed' },
-      { value: '5', label: 'years in surrogacy' },
+      { value: '2020', label: 'the year we started coordinating journeys' },
       { value: 'ASRM', label: 'Member of the American Society for Reproductive Medicine' },
     ])
 

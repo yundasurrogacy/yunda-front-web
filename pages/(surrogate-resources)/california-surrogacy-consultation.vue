@@ -5,6 +5,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -160,7 +161,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('How do international parents choose a U.S. state for surrogacy?', '国际准父母如何选择在美国哪个州代孕？'),
-    a: tt('U.S. rules vary by state. Surrogacy timelines and documents can be affected by state law, court practice, clinic workflow and case facts. Qualified counsel reviews the legal path and helps identify a fit for your case.', '美国各州规则不同。代孕的时间线和文件会受到州法律、法院实践、诊所安排和个案事实的影响。应由合格律师评估法律路径，并判断哪种安排适合你的情况。'),
+    a: tt('Check three things first: whether the state recognizes compensated gestational agreements, whether it limits intended parents by marriage or nationality, and whether parentage can be confirmed before the birth. California’s Family Code §§7960 and 7962 set no marriage, sex or residency requirement. Florida differs: since July 1, 2026, a contract there is void if any party is a citizen or resident of a “foreign country of concern,” a list that includes China. Texas and Louisiana require married intended parents. An attorney in the state confirms how the rules apply to you.', '先看三件事：这个州承不承认带补偿的妊娠代孕合同，对准父母的婚姻和国籍有没有限制，亲权能不能在孩子出生前确认。加州家庭法第 7960、7962 条对婚姻状况、性别和居住地都没有限制。佛罗里达不同：从 2026 年 7 月 1 日起，合同任何一方是中国等“受关注外国”的公民或居民，代孕合同无效。得克萨斯和路易斯安那要求准父母已婚。具体怎么适用，由当地律师确认。'),
   },
   {
     q: tt('How should international intended parents prepare?', '国际准父母应该如何准备？'),
@@ -168,7 +169,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('Is surrogacy legal in the U.S.? Why choose California?', '美国代孕合法吗？加州为什么被很多家庭选择？'),
-    a: tt('U.S. rules vary by state. Qualified counsel reviews the legal path and helps identify a fit for your case.', '美国各州规则不同。我们会结合家庭情况协助整理信息，并由合格律师评估适合的法律路径。'),
+    a: tt('Each state decides, because there is no federal surrogacy law. Of the 23 jurisdictions we checked on December 9, 2026, 16 expressly allow and regulate gestational surrogacy, 4 allow it with limits, and 3 make the contracts void or prohibited. Many families choose California because its statute sets out what the agreement needs, lets a court confirm parentage before the birth, and does not limit intended parents by marital status, sex, genetic link or residence.', '由各州决定，没有联邦代孕法。在我们 2026 年 12 月 9 日核对的 23 个辖区里，16 个明确允许并规范妊娠代孕，4 个有条件允许，3 个的合同无效或被禁止。很多家庭选加州，是因为法条写明了协议要满足什么条件，法院可以在孩子出生前确认亲权，对准父母的婚姻状况、性别、基因关系和居住地也没有限制。'),
   },
   {
     q: tt('What should I consider when choosing a surrogacy agency in California?', '选择加州代孕机构时应考虑什么？'),
@@ -176,7 +177,7 @@ const faqItems = computed(() => [
   },
   {
     q: tt('Where is your team based? Do you support Los Angeles locally?', '你们是哪里团队？是否有洛杉矶本地支持？'),
-    a: tt('Our team is based in California; Yunda Surrogacy was founded in Los Angeles. We coordinate surrogacy programs for U.S. and international families with bilingual project support.', '我们的团队在加州，Yunda Surrogacy 创立于洛杉矶。我们为美国本土和国际家庭提供代孕项目协调与双语项目支持。'),
+    a: tt('Our headquarters is in Los Angeles, California. Since 2020 Yunda Surrogacy has coordinated surrogacy programs for U.S. and international families, and the team works in English and Mandarin.', '总部在加州洛杉矶。Yunda Surrogacy（孕达代孕）自 2020 年起为美国本土和国际家庭协调代孕项目，团队用中文（普通话）和英文沟通。'),
   },
   {
     q: tt('How do you screen surrogates? How reliable is the process?', '代母/代孕妈妈怎么筛选？靠谱不靠谱怎么判断？'),
@@ -215,10 +216,56 @@ const faqItems = computed(() => [
     a: tt('The 2026 customer estimate lists $3,500 for prenatal parentage legal service/PBO, in addition to agreement drafting, surrogate attorney review, and other counsel fees. The legal path depends on the state and independent counsel.', '2026 年客户费用说明列出出生前亲权法律服务/PBO $3,500，此外还有协议起草、代孕妈妈律师审核及其他律师费用。具体法律路径以州规则和独立律师意见为准。'),
   },
   {
+    q: tt('Is a baby born through surrogacy in the U.S. a U.S. citizen?', '美国代孕出生的孩子是什么国籍？'),
+    a: tt('A child born in the United States is generally a U.S. citizen under the Fourteenth Amendment. Executive Order 14418 (August 2026) targets some children when neither parent is a U.S. citizen, including those born through paid surrogacy. A federal district court barred its enforcement in November 2026, and the government has appealed. Whether the child also holds your nationality depends on your country’s law. The document checklist is in the birth certificate and passport section on this page.', '在美国出生的孩子一般取得美国国籍。第 14418 号行政命令（2026 年 8 月）针对一部分父母双方都不是美国公民的孩子，包括付费代孕出生的；11 月联邦地区法院禁止执行，政府已经上诉。有没有中国国籍，看父母的国籍和是否定居国外，依据是《国籍法》第五条。证件清单见本页的国籍和回国手续一节。'),
+  },
+  {
     q: tt('What support is provided after birth?', '宝宝出生后有哪些支持？（证件/行政协助）'),
     a: tt('Program materials may include administrative help with birth-certificate documents, translation, and post-birth file organization. Confirm the scope and any third-party fees for the individual case.', '项目材料可能包含出生证明文件、翻译和产后文件整理方面的行政协助。具体范围和第三方费用应结合个案确认。'),
   },
 ])
+
+/*
+ * 国籍、证件和回国（2026-12-23，对应提示词 ZH-IP-05、EN-IN-05）。中文版按中国家庭写，英文版按各国准父母写。
+ * 行政命令按全文第 2(c)(ii) 条写，禁令范围和上诉依据 ACLU of D.C. 的 Nathan v. Trump 案件页（2026-12-09 更新）；政策还在变，
+ * 每次改本页都要重新核对日期。属于法律内容，上线前由律师过目。
+ */
+const birthDocuments = computed(() => ({
+  title: tt('How do international parents get the birth certificate and passport after a U.S. surrogacy birth?', '美国代孕出生的孩子是什么国籍，回国要办哪些手续？'),
+  answer: tt('Work through four documents in order: the court judgment of parentage, the California birth certificate, the baby’s U.S. passport, and the travel document or visa your home country needs. A child born in the United States is generally a U.S. citizen under the Fourteenth Amendment. Whether the child also holds your nationality depends on your country’s law.', '在美国出生的孩子，一般依美国宪法第十四修正案取得美国国籍。有没有中国国籍，看父母的国籍和是否定居国外，依据是《国籍法》第五条。回国前通常要依次办好亲权判决、加州出生证明和美国护照，再办中国旅行证或签证。'),
+  details: [
+    tt('One 2026 change to watch: Executive Order 14418, issued on August 6, tells federal agencies not to recognize the citizenship of some children when neither parent is a U.S. citizen, including children born to a paid surrogate in the United States. On November 25, in Nathan v. Trump, a federal district court barred the government from enforcing it against affected children born in the U.S. on or after August 6, 2026. The government has appealed and asked for that ruling to be put on hold, so this can still change. Ask an immigration attorney about current practice before you sign, and again before the due date.', '2026 年有一项变化要留意：8 月 6 日的第 14418 号行政命令要求，父母双方都不是美国公民时，联邦机构不承认一部分孩子的公民身份，付费请代孕妈妈在美国生育的情况也在内。11 月 25 日，联邦地区法院在 Nathan v. Trump 案中禁止政府对 2026 年 8 月 6 日及以后在美国出生、受这项命令影响的孩子执行它。政府已经上诉，并申请中止这道禁令，结果还可能变化。签约前和预产期前，都要请移民律师确认当时的做法。'),
+  ],
+  columns: [tt('Document', '文件'), tt('Who issues or reviews it', '由谁办理或审核'), tt('What to check early', '提前确认什么')],
+  rows: isZh.value
+    ? [
+        ['亲权判决', '你的律师提交，加州法院作出', '协议符合家庭法第 7962 条时，可以在孩子出生前申请'],
+        ['加州出生证明', '医院登记，县或州的人口登记部门签发', '父母姓名、认证副本要几份，以及要不要附加证明书（Apostille）'],
+        ['美国护照', '美国国务院', '未满 16 岁的孩子一般由父母陪同到场申请，不能到场的一方要提交经过公证的同意书。第 14418 号行政命令的诉讼进展也可能影响受理'],
+        ['中国旅行证或签证', '中国驻美使领馆', '父母双方或一方是中国公民、且没有定居国外的，一般办旅行证；父母已取得外国永久居留权的，一般办签证。使馆的办理问答要求代孕出生的孩子另交出生证明、DNA 报告和经州认证的法院判决原件，以所在领区的最新清单为准'],
+        ['回国后的户口', '户籍所在地公安机关', '各地要求不同，出发前先问清楚'],
+      ]
+    : [
+        ['Judgment of parentage', 'Filed by your attorney, issued by a California court', 'When the agreement meets Family Code §7962, the case can be filed before the birth'],
+        ['California birth certificate', 'Registered by the hospital, issued by the county or state vital records office', 'Parents’ names, how many certified copies you need, and whether your country asks for an apostille'],
+        ['U.S. passport', 'U.S. Department of State', 'A child under 16 usually applies in person with both parents, and a parent who cannot attend gives notarized consent. The litigation over Executive Order 14418 may affect processing'],
+        ['Entry document for your country', 'Your embassy or consulate', 'Whether it issues a passport, travel document or visa, and which court papers, translations or DNA evidence it asks for'],
+        ['Registration at home', 'Your local authority', 'Whether the U.S. judgment is recognized there or parentage has to be established again'],
+      ],
+  notes: [tt('Yunda Surrogacy helps organize documents, translations and milestones. It does not give legal or immigration advice, and it does not guarantee a citizenship, passport or travel outcome.', 'Yunda Surrogacy（孕达代孕）协助整理资料、安排翻译和提醒节点，不提供法律或移民意见，也不保证国籍、护照或旅行证的结果。')],
+  footnote: tt('Checked December 23, 2026. Policies and consular lists change, so confirm the current requirements before you apply.', '核对日期：2026 年 12 月 23 日。政策和领区清单会变，办理前以官方最新要求为准。'),
+  sourcesLabel: tt('Sources:', '来源：'),
+  sources: [
+    { label: tt('Executive Order 14418, full text', '第 14418 号行政命令全文'), href: 'https://www.presidency.ucsb.edu/documents/executive-order-14418-continuing-protect-the-meaning-and-value-american-citizenship' },
+    { label: tt('Nathan v. Trump case page (ACLU of D.C.)', 'Nathan v. Trump 案件页（ACLU of D.C.）'), href: 'https://www.acludc.org/cases/nathan-v-trump-birthright-citizenship-part-ii/' },
+    ...(isZh.value
+      ? [
+          { label: '《中华人民共和国国籍法》', href: 'https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013967/content.html' },
+          { label: '中国驻美使馆：护照、旅行证问答', href: 'https://us.china-embassy.gov.cn/chn/lsfw/zj/hzlxz/202106/t20210624_9035361.htm' },
+        ]
+      : []),
+  ],
+}))
 
 /*
  * 2026-12-13 版式重做（第三批）：下面几个函数只把原有文案切成几段分别排版，
@@ -355,7 +402,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
     })),
   },
   locale: locale.value,
-  dateModified: '2026-12-13',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
 }))
 
@@ -393,15 +440,9 @@ useHead(() => ({
             <h1 class="ipg-h1 csc-hero__title">
               {{ tt('International Surrogacy in the USA: A Guide for Intended Parents Abroad', '加州代孕咨询｜美国代孕机构（中文顾问）') }}
             </h1>
-            <p v-if="!isZh" class="ipg-lead csc-hero__lead">
-              Yunda Surrogacy is a California surrogacy agency that works with intended parents who live outside the United States as well as U.S. families. Our bilingual team supports English and Mandarin communication and helps international intended parents understand the U.S. surrogacy process.
-            </p>
-            <!-- 2026-12-13 用户反馈“首屏太长”：中文版没有上面那段英文导语，所以这段“选择加州代孕机构时……”留在首屏当导语；
-                 英文版这段和三条要点移到审阅细带下面的导读块（.csc-intro），文字和链接都没改 -->
-            <p v-if="isZh" class="ipg-lead csc-hero__lead">
-              {{ tt('Choosing a ', '选择') }}<NuxtLink :to="localePath('/')" class="ipg-inline-link">
-                {{ tt('California surrogacy agency', '加州代孕机构') }}
-              </NuxtLink>{{ tt(' starts with written scope, screening standards, professional handoffs, communication, cost categories, and a plan for changes. Yunda Surrogacy provides education, bilingual communication, case management, and coordination across surrogate screening, IVF-clinic handoffs, independent legal review, insurance questions, escrow planning, and parentage timelines. Clinics, attorneys, insurance professionals, and escrow providers make their own professional decisions.', '时，应先确认书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和个案变化时的处理方式。Yunda Surrogacy 提供教育、双语沟通、个案管理，并协调代孕妈妈筛查、IVF 诊所衔接、独立法律审阅、保险问题、托管规划和亲权时间线。诊所、律师、保险专业人士和托管机构分别作出各自的专业决定。') }}
+            <!-- 2026-12-23：中英文首屏用同一结构，先说清楚我们是谁；“选择加州代孕机构时……”一段两种语言都放在下面的导读块 -->
+            <p class="ipg-lead csc-hero__lead">
+              {{ tt('Yunda Surrogacy is a surrogacy agency headquartered in Los Angeles that has worked with intended parents in the United States and abroad since 2020. Our bilingual team supports English and Mandarin communication and helps international intended parents understand the U.S. surrogacy process.', 'Yunda Surrogacy（孕达代孕）是总部位于洛杉矶的代孕机构，自 2020 年起为美国和国际准父母协调加州代孕。团队用中文（普通话）和英文沟通，帮你看懂流程、费用、法律步骤和宝宝出生后的证件。') }}
             </p>
             <div class="ipg-btn-row csc-hero__actions">
               <NuxtLink :to="qualificationUrl" class="ipg-btn ipg-btn--primary">
@@ -430,8 +471,8 @@ useHead(() => ({
       <!-- 审阅说明细带（第 2 项）：参数不变，只改更新日期（第 3 项），加审阅人头像和简介链接；样式见 ip-guide.css 的 .ipg-trust -->
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
-          :updated="tt('Last updated: December 13, 2026', '最后更新：2026年12月13日')"
-          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :updated="tt('Last updated: December 24, 2026', '最后更新：2026年12月24日')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
           reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
           :reviewer-href="`${localePath('/about')}#kayla-luo`"
@@ -445,11 +486,11 @@ useHead(() => ({
         />
       </div>
 
-      <!-- 导读块（2026-12-13 用户反馈“首屏太长”后从首屏移出）：英文版左边“Choosing a California surrogacy agency …”一段、右边三条要点；
-           中文版只有三条要点（那段在首屏当导语），排成三栏。文字、链接和勾号都与原来相同 -->
-      <section class="ipg-band ipg-band--cream csc-intro" :class="{ 'csc-intro--points-only': isZh }">
+      <!-- 导读块（2026-12-13 用户反馈“首屏太长”后从首屏移出；2026-12-23 起中英文结构相同）：
+           左边“选择加州代孕机构时……”一段，右边三条要点 -->
+      <section class="ipg-band ipg-band--cream csc-intro">
         <div class="ipg-wrap csc-intro__grid">
-          <p v-if="!isZh" class="ipg-lead csc-intro__body">
+          <p class="ipg-lead csc-intro__body">
             {{ tt('Choosing a ', '选择') }}<NuxtLink :to="localePath('/')" class="ipg-inline-link">
               {{ tt('California surrogacy agency', '加州代孕机构') }}
             </NuxtLink>{{ tt(' starts with written scope, screening standards, professional handoffs, communication, cost categories, and a plan for changes. Yunda Surrogacy provides education, bilingual communication, case management, and coordination across surrogate screening, IVF-clinic handoffs, independent legal review, insurance questions, escrow planning, and parentage timelines. Clinics, attorneys, insurance professionals, and escrow providers make their own professional decisions.', '时，应先确认书面服务范围、筛查标准、专业方衔接、沟通方式、费用类别和个案变化时的处理方式。Yunda Surrogacy 提供教育、双语沟通、个案管理，并协调代孕妈妈筛查、IVF 诊所衔接、独立法律审阅、保险问题、托管规划和亲权时间线。诊所、律师、保险专业人士和托管机构分别作出各自的专业决定。') }}
@@ -713,11 +754,30 @@ useHead(() => ({
         </div>
       </section>
 
-      <!-- 08 常见问题：桌面端左边标题和原有按钮吸附，右边单列原生 details（答案始终在服务端 HTML 里，第一条默认展开） -->
+      <!-- 08 国籍、证件和回国（2026-12-23） -->
+      <IpgAnswerBlock
+        id="birth-documents"
+        tone="sand"
+        :title="birthDocuments.title"
+        :answer="birthDocuments.answer"
+        :details="birthDocuments.details"
+        :columns="birthDocuments.columns"
+        :rows="birthDocuments.rows"
+        :notes="birthDocuments.notes"
+        :footnote="birthDocuments.footnote"
+        :sources-label="birthDocuments.sourcesLabel"
+        :sources="birthDocuments.sources"
+      >
+        <template #eyebrow>
+          <span class="ipg-eyebrow csc-chapter" data-n="08" aria-hidden="true" />
+        </template>
+      </IpgAnswerBlock>
+
+      <!-- 09 常见问题：桌面端左边标题和原有按钮吸附，右边单列原生 details（答案始终在服务端 HTML 里，第一条默认展开） -->
       <section class="ipg-band ipg-band--paper">
         <div class="ipg-wrap csc-faq">
           <div class="csc-faq__head">
-            <span class="ipg-eyebrow csc-chapter" data-n="08" aria-hidden="true" />
+            <span class="ipg-eyebrow csc-chapter" data-n="09" aria-hidden="true" />
             <h2 class="ipg-h2 csc-h2">
               {{ tt('U.S. Surrogacy FAQs for International Intended Parents', '美国代孕（加州）常见问题') }}
             </h2>
@@ -1034,16 +1094,6 @@ useHead(() => ({
     column-gap: 72px;
     align-items: start;
     padding-top: 44px;
-  }
-
-  /* 中文版只有三条要点：排成三栏 */
-  .csc-intro--points-only .csc-intro__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .csc-intro--points-only .csc-intro__points {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 40px;
   }
 }
 

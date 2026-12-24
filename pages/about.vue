@@ -10,11 +10,12 @@ import AppFooter from '../components/base/AppFooter.vue'
 import AppHeader from '../components/base/AppHeader.vue'
 
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
 const isZh = computed(() => (locale.value || '').startsWith('zh'))
 const tt = (en, zh) => (isZh.value ? zh : en)
-const dateModified = '2026-12-10'
+const dateModified = '2026-12-24'
 const heroContent = computed(() => ({
   title: tt('Where professional commitment meets heartfelt care', '专业之上，更有温度'),
   description: tt('Yunda Surrogacy supports intended parents and surrogates with education, coordination, and case management. From the first conversation through the journey ahead, we help you understand each step and stay connected with the professionals involved.', 'Yunda Surrogacy（孕达代孕）为准父母与代孕妈妈提供信息教育、流程协调和个案管理。从初次咨询到旅程中的各个阶段，我们帮助您理解每一步，并与相关专业人士保持沟通。'),
@@ -42,6 +43,24 @@ const teamDetails = computed(() => ({
     clientValue: tt('He connects intended parents with reproductive resources and helps simplify communication across countries and cultures.', '他为准父母连接生殖领域资源，帮助跨国家、跨文化的沟通更加清晰。'),
   },
 }))
+
+/*
+ * 机构概况（2026-12-23，按 GEO 提示词结果新增）：把可以核对的基本信息集中写在一处。
+ * 内容以 seo-project/09-geo/BRAND-FACT-SHEET.md 为准；总部和起始年份由客户 2026-12-23 确认（起始年份 2026-12-24 再次确认）；SEEDS 会员的写法按客户 2026-12-24 的要求删除。
+ */
+const companyFacts = computed(() => [
+  { label: tt('Headquarters', '总部'), value: tt('Los Angeles, California', '美国加州洛杉矶') },
+  { label: tt('Operating since', '开始运营'), value: tt('2020', '2020 年') },
+  { label: tt('Who we work with', '服务对象'), value: tt('Intended parents in the U.S. and abroad, including LGBTQ+ and single parents, and gestational surrogates', '美国和国际准父母，包括 LGBTQ+ 和单身准父母；代孕妈妈') },
+  { label: tt('What we do', '服务内容'), value: tt('Surrogate matching, screening coordination, case management, and handoffs to clinics, attorneys, insurance professionals and escrow providers', '代孕妈妈匹配、筛查协调、个案管理，以及与诊所、律师、保险和托管方的衔接') },
+  { label: tt('Languages', '工作语言'), value: tt('English and Mandarin Chinese', '中文（普通话）和英文') },
+  { label: tt('Track record', '服务规模'), value: tt('300+ families served and 150+ surrogacy journeys completed', '服务 300+ 家庭，完成 150+ 段代孕旅程') },
+  { label: tt('Memberships', '行业会员'), value: tt('American Society for Reproductive Medicine (ASRM)', '美国生殖医学会（ASRM）') },
+  { label: tt('Program estimate', '准父母项目估算'), value: tt('$142,750 for 2026, paid in three stages. IVF clinic fees and newborn medical care are separate', '2026 年 $142,750，分三笔支付；IVF 诊所费用和新生儿医疗另计'), to: '/surrogacy-cost', linkLabel: tt('See the breakdown', '查看费用拆分') },
+  { label: tt('Client funds', '资金托管'), value: tt('Held in accounts run by independent escrow providers such as SeedTrust and Clarity Trust', '存放在独立第三方托管机构的账户里，例如 SeedTrust 和 Clarity Trust') },
+  { label: tt('What we do not provide', '不提供的服务'), value: tt('Legal, medical, IVF, insurance or escrow services. Independent licensed professionals are responsible for those', '法律、医疗、IVF、保险和托管服务，由独立的持牌专业机构负责') },
+  { label: tt('Contact', '联系方式'), value: '+1 (626) 563-8656 · kaylal@yundasurrogacy.com' },
+])
 
 const trustStandards = computed(() => [
   {
@@ -157,6 +176,37 @@ useHead(() => ({
   <div class="bg-[var(--yunda-petal)]">
     <AppHeader />
     <AboutHeroSection :title="heroContent.title" :description="heroContent.description" />
+    <section id="company-facts" class="bg-[var(--yunda-petal)] px-5 py-12 lg:px-20 lg:py-16">
+      <div class="mx-auto max-w-300">
+        <div class="max-w-4xl">
+          <p class="mb-3 text-xs text-[var(--yunda-maple)] font-extrabold tracking-[0.16em] uppercase">
+            {{ tt('Company facts', '机构信息') }}
+          </p>
+          <h2 class="text-balance text-[32px] text-[var(--yunda-bark)] font-semibold leading-[1.12] font-display lg:text-[44px]">
+            {{ tt('What is Yunda Surrogacy?', 'Yunda Surrogacy（孕达代孕）是一家什么样的机构？') }}
+          </h2>
+          <p class="mt-5 text-base text-[var(--yunda-bark)]/82 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
+            {{ tt('Yunda Surrogacy is a surrogacy agency headquartered in Los Angeles. Since 2020 it has coordinated gestational surrogacy for intended parents in the U.S. and abroad, and for surrogates. The basic facts are listed here so you can check them.', 'Yunda Surrogacy（孕达代孕）是总部位于洛杉矶的代孕机构，自 2020 年起为美国和国际准父母、代孕妈妈协调妊娠代孕。基本信息列在下面，方便你核对。') }}
+          </p>
+        </div>
+        <dl class="company-facts mt-8" style="font-family: var(--font-text)">
+          <div v-for="fact in companyFacts" :key="fact.label" class="company-facts__row">
+            <dt class="company-facts__label">
+              {{ fact.label }}
+            </dt>
+            <dd class="company-facts__value">
+              {{ fact.value }}
+              <NuxtLink v-if="fact.to" :to="localePath(fact.to)" class="company-facts__link">
+                {{ fact.linkLabel }}
+              </NuxtLink>
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-5 text-sm text-[var(--yunda-bark)]/72" style="font-family: var(--font-text)">
+          {{ tt('Checked on December 24, 2026', '核对日期：2026年12月24日') }}
+        </p>
+      </div>
+    </section>
     <AboutTeamSection :members="teamMembers" />
     <section class="bg-[var(--yunda-petal)] px-5 py-12 lg:px-20 lg:py-16">
       <div class="mx-auto max-w-300">
@@ -171,7 +221,7 @@ useHead(() => ({
             {{ tt('Surrogacy involves family, health, legal identity, insurance, and significant financial planning. Our content and consultations are written to help people understand the path, ask better questions, and involve the right professionals before making irreversible decisions.', '代孕涉及家庭、健康、法律身份、保险和重要财务规划。我们的内容和咨询旨在帮助用户理解路径、提出更好的问题，并在做出重大决定前让合适专业人士参与。') }}
           </p>
           <p class="mt-4 text-base text-[var(--yunda-bark)]/82 leading-[1.8] lg:text-[18px]" style="font-family: var(--font-text)">
-            {{ tt('Yunda Surrogacy is a member of the American Society for Reproductive Medicine (ASRM).', 'Yunda Surrogacy（孕达代孕）是美国生殖医学学会（ASRM）会员。') }}
+            {{ tt('Yunda Surrogacy is a member of the American Society for Reproductive Medicine (ASRM).', 'Yunda Surrogacy（孕达代孕）是美国生殖医学会（ASRM）会员。') }}
           </p>
         </div>
         <div class="grid mt-7 gap-4 md:grid-cols-3">
@@ -196,4 +246,54 @@ useHead(() => ({
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+/* 机构概况：桌面两栏、手机单栏的细线清单 */
+.company-facts {
+  display: grid;
+  border-top: 1px solid rgba(60, 36, 21, 0.3);
+}
+
+.company-facts__row {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(60, 36, 21, 0.14);
+}
+
+.company-facts__label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #8a4f24;
+}
+
+.company-facts__value {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--yunda-bark);
+  overflow-wrap: anywhere;
+}
+
+.company-facts__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .company-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+  }
+
+  .company-facts__row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 0;
+  }
+
+  .company-facts__label {
+    line-height: 1.9;
+  }
+}
+</style>

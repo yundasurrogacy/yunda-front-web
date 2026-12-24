@@ -20,6 +20,13 @@ const tt = computed(() => locale.value.startsWith('zh')
           linkText: '如何选择代孕机构并避免受骗',
           link: '/blog/How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign',
         },
+        // 2026-12-23：回答“适合谁、不适合谁”。AI 引用过我们的机构清单文章，却只推荐了同行，缺的就是这一段。
+        {
+          question: 'Yunda Surrogacy 适合哪些准父母？',
+          answer: '比较适合四类准父母：想在加州做妊娠代孕的；需要中文（普通话）和英文双语沟通的，包括住在美国以外的家庭；希望签约前就看到分项费用和三笔付款节点的；单身和 LGBTQ+ 准父母。如果你想让一家机构同时负责诊所治疗、法律和资金托管，或者要求签约时锁定固定总价，我们可能不适合：这几项由独立的专业机构负责，公开的 $142,750 是规划估算。',
+          linkText: '查看加州代孕咨询说明',
+          link: '/california-surrogacy-consultation',
+        },
         {
           question: '美国代孕多少钱？',
           answer: '2026 年客户费用说明列出的项目预估总额为 $142,750，其中包括 $50,000 机构服务费、$50,000 代孕妈妈基础补偿和预估 $11,000 的福利支持。IVF 诊所费用和新生儿医疗通常单独计算。费用会因胚胎情况、诊所选择和保险安排而不同，这个数字用于规划，不是保证报价。',
@@ -52,6 +59,12 @@ const tt = computed(() => locale.value.startsWith('zh')
           answer: 'Compare what each agency puts in writing: scope of service, screening and matching processes, professional handoffs, communication, cost categories, escrow responsibilities and what happens when case facts change. For any quote, ask what is included, what is separate, when funds are due and which professional must confirm each item. Clinics, attorneys, insurance professionals and escrow providers confirm their own decisions.',
           linkText: 'How to choose a surrogacy agency and avoid scams',
           link: '/blog/How-to-Verify-Surrogacy-Agency-Credentials-Before-You-Sign',
+        },
+        {
+          question: 'Who is Yunda Surrogacy a good fit for?',
+          answer: 'Yunda Surrogacy tends to suit four groups of intended parents: those planning gestational surrogacy in California; families who need English and Mandarin coordination, including those living outside the U.S.; people who want an itemized estimate and three milestone payments set out before they sign; and single and LGBTQ+ parents. It may not suit you if you want one company to provide clinic treatment, legal work and escrow itself, or a fixed total price at signing. Independent professionals handle those services, and the published $142,750 is a planning estimate.',
+          linkText: 'See how we support international intended parents',
+          link: '/california-surrogacy-consultation',
         },
         {
           question: 'How much does surrogacy cost?',

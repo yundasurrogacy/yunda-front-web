@@ -5,6 +5,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -77,6 +78,7 @@ const translations = {
       { id: 'overview', label: 'Overview' },
       { id: 'who-this-is-for', label: 'Who This Is For' },
       { id: 'two-dads-flow', label: 'Two Dads Flow' },
+      { id: 'single-parents', label: 'Single Parents' },
       { id: 'what-changes', label: 'What Changes' },
       { id: 'service-area', label: 'Service Area' },
       { id: 'planning-path', label: 'Planning Path' },
@@ -318,6 +320,22 @@ const translations = {
           'Use this to compare states for LGBTQ+ surrogacy.',
       },
     ],
+    // 单身准父母（2026-12-23，对应提示词 EN-LG-05、ZH-IP-10）。条文依据加州家庭法第 7960、7962 条；
+    // 其他州依据州法地图 2026-12-09 核对的法条。
+    singleTitle: 'Can a single person have a baby through surrogacy in the U.S.?',
+    singleAnswer: 'Yes. California law allows it. Family Code §7960 defines an intended parent as an individual, married or unmarried, and §7962 applies to “the intended parent or parents.” A single man or woman can sign the agreement as the only intended parent and have a court confirm parentage.',
+    singleDetails: ['Not every state works this way. The gestational surrogacy statutes in Texas, Louisiana and Florida require married intended parents, so ask an attorney in that state before you choose where to match.'],
+    singleColumns: ['What you need', 'What it involves', 'Who confirms it'],
+    singleRows: [
+      ['Embryos', 'A single man needs donor eggs. A single woman can use her own eggs or donor eggs, with donor sperm. If you already have embryos, start with the clinic records', 'Your IVF clinic'],
+      ['Separate attorneys', 'You and the surrogate each have an independent attorney before signing, and signatures are notarized', 'Both attorneys (§7962)'],
+      ['Signing before treatment', 'No embryo transfer, and no injectable medication for it, until the agreement is fully signed', 'Attorneys and clinic (§7962)'],
+      ['Parentage', 'The case can be filed before the birth, and the judgment names you as the legal parent', 'Your attorney and the court'],
+      ['Budget', 'Yunda Surrogacy’s 2026 program estimate is $142,750. IVF, donor eggs or sperm and newborn medical care are separate', 'Written estimates from the agency and the clinic'],
+      ['If you live abroad', 'Ask early about the child’s citizenship, passport and entry papers for your country', 'An immigration attorney and your consulate'],
+    ],
+    singleFootnote: 'Based on California Family Code §§7960 and 7962, and on other states’ statutes checked December 9, 2026. This is not legal advice.',
+    singleLink: 'See the birth certificate and passport steps',
     faqTitle: 'LGBTQ+ and Single Parent Surrogacy FAQ',
     faqIntro:
       'Short answers for intended parents comparing California gay surrogacy, LGBTQ+ surrogacy agencies, same-sex surrogacy in Los Angeles, parentage planning, insurance review, cost and international next steps.',
@@ -328,7 +346,7 @@ const translations = {
       },
       {
         q: 'Can a single parent pursue surrogacy?',
-        a: 'Yes. Many single intended parents explore gestational surrogacy. The plan may include donor eggs or donor sperm, IVF clinic coordination, parentage planning, insurance review and a clear support plan for pregnancy and birth.',
+        a: 'Yes. California Family Code §7960 defines an intended parent as an individual, married or unmarried, so a single man or woman can sign as the only intended parent and have a court confirm parentage. The plan usually also covers donor eggs or donor sperm, IVF clinic coordination, insurance review and support during pregnancy and birth. Texas, Louisiana and Florida require married intended parents.',
       },
       {
         q: 'How does gay surrogacy work for two dads?',
@@ -348,7 +366,7 @@ const translations = {
       },
       {
         q: 'How much does LGBTQ+ or gay surrogacy cost in California?',
-        a: 'Costs vary by IVF needs, donor eggs or donor sperm, surrogate-related costs, legal work, insurance review, escrow, travel and agency coordination. Yunda Surrogacy\'s cost guide should be used for the detailed budget breakdown.',
+        a: 'Yunda Surrogacy’s 2026 program estimate is $142,750, paid in three stages. Two dads and single dads usually add donor eggs and IVF clinic fees, and newborn medical care is separate; the clinic, donor program and hospital quote those. The figure is for planning and is not a fixed quote. The cost guide has the full breakdown.',
       },
       {
         q: 'What should I know about gay surrogate insurance?',
@@ -390,6 +408,7 @@ const translations = {
       { id: 'overview', label: '概览' },
       { id: 'who-this-is-for', label: '适合谁' },
       { id: 'two-dads-flow', label: '两位爸爸流程' },
+      { id: 'single-parents', label: '单身准父母' },
       { id: 'what-changes', label: '路径差异' },
       { id: 'service-area', label: '服务地区' },
       { id: 'planning-path', label: '规划路径' },
@@ -625,6 +644,20 @@ const translations = {
         description: '比较各州对 LGBTQ+ 代孕的安排。',
       },
     ],
+    singleTitle: '单身人士可以去美国代孕吗？需要什么条件？',
+    singleAnswer: '可以，加州法律允许单身准父母。加州家庭法第 7960 条把准父母定义为“已婚或未婚的个人”，第 7962 条适用于一位或多位准父母。单身男性和单身女性都可以作为唯一的准父母签署代孕协议，并由法院确认亲权。',
+    singleDetails: ['不是每个州都这样。得克萨斯、路易斯安那和佛罗里达的妊娠代孕法条都要求准父母已婚，选州之前先请当地律师确认。'],
+    singleColumns: ['需要准备', '具体要求', '由谁确认'],
+    singleRows: [
+      ['胚胎', '单身男性需要供卵；单身女性可以用自己的卵子或供卵，再加供精。已有胚胎的，先核对诊所记录', 'IVF 诊所'],
+      ['各自的律师', '你和代孕妈妈在签约前分别由独立律师代理，签名经过公证', '双方律师（第 7962 条）'],
+      ['先签约再治疗', '协议全部签好之前，不能移植胚胎，也不能为移植开始注射用药', '律师和诊所（第 7962 条）'],
+      ['亲权', '可以在孩子出生前提起亲子关系诉讼，由判决写明你是法定父母', '律师和法院'],
+      ['预算', 'Yunda Surrogacy 2026 年项目估算 $142,750；IVF、供卵或供精、新生儿医疗另计', '机构和诊所分别给出书面明细'],
+      ['住在美国以外', '提前问清孩子的国籍、护照和回国证件', '移民律师和本国使领馆'],
+    ],
+    singleFootnote: '依据加州家庭法第 7960、7962 条；其他州依据 2026 年 12 月 9 日核对的法条。不构成法律意见。',
+    singleLink: '查看国籍、证件和回国手续',
     faqTitle: 'LGBTQ+ 与单身父母代孕常见问题',
     faqIntro:
       '为正在比较加州男同志代孕、LGBTQ+ 代孕机构、洛杉矶同性伴侣代孕、亲权规划、保险审核、费用和国际家庭下一步的准父母提供简明回答。',
@@ -635,7 +668,7 @@ const translations = {
       },
       {
         q: '单身准父母可以通过代孕成为父母吗？',
-        a: '可以。许多单身准父母会选择妊娠代孕。方案可能包括供卵或供精、IVF 诊所协调、亲权规划、保险审核，以及孕期和分娩阶段的支持计划。',
+        a: '可以。加州家庭法第 7960 条把准父母定义为已婚或未婚的个人，单身男性和女性都可以作为唯一的准父母签约，并由法院确认亲权。方案通常还包括供卵或供精、IVF 诊所协调、保险审核，以及孕期和分娩阶段的支持安排。得克萨斯、路易斯安那和佛罗里达要求准父母已婚。',
       },
       {
         q: '两位爸爸的男同志代孕通常怎么进行？',
@@ -655,7 +688,7 @@ const translations = {
       },
       {
         q: '加州 LGBTQ+ 或男同志代孕费用是多少？',
-        a: '费用会因 IVF 需求、供卵或供精、代孕妈妈相关费用、法律工作、保险审核、托管、旅行和机构协调而不同。详细预算请查看 Yunda Surrogacy 费用指南。',
+        a: 'Yunda Surrogacy 2026 年的项目估算是 $142,750，分三笔支付。两位爸爸或单身爸爸通常还要加上供卵和 IVF 诊所费用，新生儿医疗也另计，这几项由诊所、供卵项目和医院分别报价。这是规划估算，不是固定报价，完整拆分见费用指南。',
       },
       {
         q: '男同志代孕保险需要注意什么？',
@@ -748,7 +781,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: pagePath,
   name: c.value.heroTitle,
   description: c.value.seoDescription,
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: 'LGBTQ-friendly and single parent gestational surrogacy support in California',
   audience: [
@@ -888,8 +921,8 @@ useHead(() => ({
       <!-- 审阅说明细带（第 2 项）：组件和参数不变，只加审阅人头像和简介链接；样式见 ip-guide.css 的 .ipg-trust -->
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
-          :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
-          :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+          :updated="locale === 'zh' ? '最后更新：2026年12月24日' : 'Last updated: December 24, 2026'"
+          :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
           reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
           reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
           :reviewer-href="`${localePath('/about')}#kayla-luo`"
@@ -1107,7 +1140,30 @@ useHead(() => ({
           </div>
         </section>
 
-        <!-- 04 路径差异：四条全部展开（不再用手风琴），编号细线行：编号 | H3 | 正文与链接 -->
+        <!-- 04 单身准父母（2026-12-23）：直接答案 + 条件表 -->
+        <IpgAnswerBlock
+          id="single-parents"
+          tone="cream"
+          :title="c.singleTitle"
+          :answer="c.singleAnswer"
+          :details="c.singleDetails"
+          :columns="c.singleColumns"
+          :rows="c.singleRows"
+          wide-middle
+          :footnote="c.singleFootnote"
+          :link="{ label: c.singleLink, to: `${localePath('/california-surrogacy-consultation')}#birth-documents` }"
+        >
+          <template #eyebrow>
+            <p class="ipg-eyebrow">
+              <span class="sp-eyebrow__num" aria-hidden="true">
+                {{ navMeta['single-parents']?.num }}
+              </span>
+              {{ navMeta['single-parents']?.label }}
+            </p>
+          </template>
+        </IpgAnswerBlock>
+
+        <!-- 05 路径差异：四条全部展开（不再用手风琴），编号细线行：编号 | H3 | 正文与链接 -->
         <section id="what-changes" class="ipg-band ipg-band--sage">
           <div class="ipg-wrap">
             <div class="ipg-head">

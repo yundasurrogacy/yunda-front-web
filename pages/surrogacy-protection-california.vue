@@ -8,6 +8,7 @@ import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
 import VideoPlayer from '@/components/base/VideoPlayer.vue'
 import VideoPlayerWithCover from '@/components/base/VideoPlayerWithCover.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas, buildVideoObjectSchema } from '~/utils/schema'
 
@@ -93,6 +94,27 @@ const translations = {
       subtitle: '更愿意电话沟通？致电我们：+1 (626) 563-8656',
       button: '预约免费咨询',
     },
+    // 2026-12-23：哪些州允许代孕（提示词 ZH-IP-08、EN-LI-02）。分类沿用州法地图 2026-12-09 逐条核对的结果，
+    // 佛罗里达一条另按 ASRM 的说明核对。州法会变，改动前先更新州法地图。
+    states: {
+      eyebrow: '各州规定',
+      title: '美国哪些州代孕合法？为什么很多人选加州？',
+      answer: '美国没有联邦代孕法，合不合法由各州决定。我们在 2026 年 12 月 9 日核对了 23 个辖区：16 个（15 个州加华盛顿特区）明确允许并规范妊娠代孕，4 个只对部分家庭或不带补偿的情况开放，3 个的代孕合同无效或被禁止。其余的州没有逐一核对。',
+      details: ['很多准父母选加州，是因为家庭法第 7960 条和第 7962 条写得比较完整：准父母可以已婚或未婚，法条不区分性别，不要求基因关系，也没有居住地要求；协议符合条件时，法院可以在孩子出生前确认亲权。'],
+      columns: ['法律状态', '辖区', '准父母要注意什么'],
+      rows: [
+        ['法律明确允许', '加利福尼亚、科罗拉多、康涅狄格、特拉华、华盛顿特区、伊利诺伊、缅因、马萨诸塞、密歇根、内华达、新罕布什尔、新泽西、纽约、罗得岛、佛蒙特、华盛顿州', '协议要符合该州的条件。缅因、密歇根和华盛顿州要求与本州有联系；纽约对准父母的公民或永久居民身份和居住地有要求'],
+        ['有条件允许', '佛罗里达、路易斯安那、得克萨斯、弗吉尼亚', '前三个州都要求准父母已婚，路易斯安那不允许补偿。佛罗里达从 2026 年 7 月 1 日起规定：合同任何一方是中国等“受关注外国”的公民或居民，代孕合同无效'],
+        ['合同无效或禁止', '亚利桑那、印第安纳、内布拉斯加', '内布拉斯加针对的是带补偿的合同。考虑这些州之前，先问当地律师'],
+      ],
+      footnote: '核对日期：2026 年 12 月 9 日，佛罗里达新规为 12 月 23 日。马萨诸塞和印第安纳依据 ASRM 与 2024 年的同行评审文献，其余依据法条。代孕妈妈居住地、治疗地和分娩地都可能影响适用哪个州的法律，签约前由相关州的律师确认。本表不是法律意见。',
+      link: '查看各州法条说明',
+      sourcesLabel: '来源：',
+      sources: [
+        { label: 'ASRM：限制外国准父母的州法', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/the-current-landscape-of-internationalforeign-intended-parentage-ip-exclusion-laws/' },
+        { label: 'ASRM：美国妊娠载体政策', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
+      ],
+    },
     // 2026-12-12：产前命令是/否矩阵（竞品对标第 6 项，用户批准，律师已确认法律要点）。
     // 内容按加州家庭法第 7960、7962 条条文写（FindLaw 版本，截至 2026-01-01），每条标出款项。
     pbo: {
@@ -123,6 +145,10 @@ const translations = {
     faq: {
       title: '常见问题',
       items: [
+        {
+          question: '美国代孕合法吗？',
+          answer: '由各州决定，没有联邦代孕法。在我们 2026 年 12 月 9 日核对的 23 个辖区里，16 个明确允许并规范妊娠代孕，包括加州；4 个有条件允许；3 个的合同无效或被禁止。加州的依据是家庭法第 7960 条和第 7962 条。',
+        },
         {
           question: '加州代孕需要确认哪些法律事项？',
           answer: '加州妊娠代孕的法律路径和文件要求应结合个案确认。准父母和代孕者通常需要独立律师审阅协议、亲权安排及 PBO 时间线。Yunda Surrogacy提供协调和教育信息，不替代律师的法律意见。',
@@ -219,6 +245,25 @@ const translations = {
     },
     // 2026-12-12: pre-birth order yes/no matrix (benchmark item 6, approved; attorneys confirmed the legal points).
     // Written from California Family Code §7960 and §7962 (FindLaw copy, current as of 2026-01-01), with subdivisions cited.
+    states: {
+      eyebrow: 'State by state',
+      title: 'Which U.S. states allow surrogacy, and why do many families choose California?',
+      answer: 'There is no federal surrogacy law, so each state decides. We checked 23 jurisdictions on December 9, 2026: 16 (15 states and Washington, D.C.) expressly allow and regulate gestational surrogacy, 4 allow it only for some families or without compensation, and 3 make surrogacy contracts void or prohibited. We did not check every other state.',
+      details: ['Many families choose California because Family Code §§7960 and 7962 set the rules out in full. Intended parents may be married or unmarried, and the statute does not distinguish by sex, require a genetic link or set a residency requirement. When the agreement complies, a court can confirm parentage before the birth.'],
+      columns: ['Legal position', 'Jurisdictions', 'What intended parents should know'],
+      rows: [
+        ['Allowed by statute', 'California, Colorado, Connecticut, Delaware, District of Columbia, Illinois, Maine, Massachusetts, Michigan, Nevada, New Hampshire, New Jersey, New York, Rhode Island, Vermont, Washington', 'The agreement has to meet that state’s conditions. Maine, Michigan and Washington require a connection to the state. New York sets citizenship or permanent-residence and residency conditions for intended parents'],
+        ['Allowed with limits', 'Florida, Louisiana, Texas, Virginia', 'Florida, Louisiana and Texas require married intended parents, and Louisiana bars compensation. Since July 1, 2026, a Florida contract is void if any party is a citizen or resident of a “foreign country of concern,” a list that includes China'],
+        ['Void or prohibited', 'Arizona, Indiana, Nebraska', 'Nebraska’s rule covers contracts that pay compensation. Ask an attorney in the state before you consider any of these'],
+      ],
+      footnote: 'Checked December 9, 2026, and December 23 for the Florida change. Massachusetts and Indiana are reported from ASRM and a 2024 peer-reviewed review; the rest from the statutes. The surrogate’s home state, the treatment state and the birth state can all matter, so have an attorney in each one confirm before you sign. This is not legal advice.',
+      link: 'Read the state-by-state law map',
+      sourcesLabel: 'Sources:',
+      sources: [
+        { label: 'ASRM: laws that exclude foreign intended parents', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/the-current-landscape-of-internationalforeign-intended-parentage-ip-exclusion-laws/' },
+        { label: 'ASRM: gestational carrier policy in the United States', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
+      ],
+    },
     pbo: {
       eyebrow: 'California Family Code §7962',
       title: 'Who Can Get a Pre-Birth Order in California?',
@@ -247,6 +292,10 @@ const translations = {
     faq: {
       title: 'Frequently Asked Questions',
       items: [
+        {
+          question: 'Is surrogacy legal in the United States?',
+          answer: 'It depends on the state, because there is no federal surrogacy law. Of the 23 jurisdictions we checked on December 9, 2026, 16 expressly allow and regulate gestational surrogacy, including California, 4 allow it with limits, and 3 make surrogacy contracts void or prohibited. California’s rules are in Family Code §§7960 and 7962.',
+        },
         {
           question: 'What legal points should be confirmed for California surrogacy?',
           answer: 'The legal path and document requirements for gestational surrogacy in California should be confirmed for each case. Intended parents and gestational carriers commonly use independent attorneys to review the agreement, parentage plan, and PBO timeline. Yunda Surrogacy provides coordination and educational information, not legal advice.',
@@ -433,7 +482,7 @@ const coreServicePageSchemas = computed(() => {
     about: isZh ? '加州妊娠代孕法律、托管、流程与保险说明' : 'California gestational surrogacy protection, escrow, legal process, and insurance guidance',
     audience: isZh ? '准父母和代孕妈妈' : 'Intended parents and gestational carriers',
     inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-    dateModified: '2026-12-12',
+    dateModified: '2026-12-24',
     reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
     service: {
       name: isZh ? '加州妊娠代孕保护说明' : 'California Gestational Surrogacy Protection Guidance',
@@ -561,8 +610,8 @@ useHead(() => ({
       <div class="ipg-trust">
         <div class="ipg-wrap">
           <SeoTrustNote
-            :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
-            :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+            :updated="locale === 'zh' ? '最后更新：2026年12月24日' : 'Last updated: December 24, 2026'"
+            :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
             reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
             reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
             :reviewer-href="`${localePath('/about')}#kayla-luo`"
@@ -655,6 +704,23 @@ useHead(() => ({
             </div>
           </div>
         </section>
+
+        <!-- 哪些州允许代孕（2026-12-23）：放在第 1 个主题“不同州的流程如何变化”之后 -->
+        <IpgAnswerBlock
+          v-if="index === 0"
+          id="states"
+          tone="sage"
+          :eyebrow="t.states.eyebrow"
+          :title="t.states.title"
+          :answer="t.states.answer"
+          :details="t.states.details"
+          :columns="t.states.columns"
+          :rows="t.states.rows"
+          :footnote="t.states.footnote"
+          :link="{ label: t.states.link, to: localePath('/blog/2026-Surrogacy-Law-Map-States-That-Protect-Intended-Parents') }"
+          :sources-label="t.states.sourcesLabel"
+          :sources="t.states.sources"
+        />
 
         <!-- 产前命令是/否矩阵（2026-12-12）：放在第 2 个主题（协议内容）之后；文字见 translations 的 pbo，按家庭法第 7960、7962 条写 -->
         <section v-if="index === 1" id="pre-birth-order" class="ipg-band ipg-band--sand pc-pbo">

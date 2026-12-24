@@ -7,6 +7,7 @@ import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -439,6 +440,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         answer: [{ type: 'text', text: 'In California, the intended-parent process usually moves from consultation and embryo or donor planning through IVF-clinic coordination, surrogate screening and matching, independent legal review, insurance review, escrow planning, embryo transfer, pregnancy monitoring, delivery, and parentage coordination. The order and timing depend on clinic requirements, embryo status, screening, legal documents, insurance, travel, and case-specific factors.' }],
       },
       {
+        q: 'How long does the surrogacy process take?',
+        answer: [{ type: 'text', text: 'Most intended-parent journeys take about 12–16 months, including about nine months of pregnancy. Families with embryos can go straight to matching; families without them add about 2–3 months of IVF first. Clinic requirements, matching, screening, legal documents and insurance can all change the timing.' }],
+      },
+      {
         q: 'What is IVF surrogacy?',
         answer: [{ type: 'text', text: 'IVF surrogacy, also called gestational surrogacy, means an embryo is created through IVF and transferred to a gestational surrogate. The surrogate carries the pregnancy but is not genetically related to the baby.' }],
       },
@@ -700,6 +705,10 @@ const translations: Record<'en' | 'zh', LocaleBlock> = {
         answer: [{ type: 'text', text: '在加州，准父母流程通常从咨询和胚胎或供卵规划开始，依次衔接 IVF 诊所协调、代孕妈妈筛查与匹配、独立法律审阅、保险审查、托管规划、胚胎移植、孕期监测、分娩和亲权协调。具体顺序和时间取决于诊所要求、胚胎状态、筛查、法律文件、保险、旅行与个案因素。' }],
       },
       {
+        q: '代孕流程需要多久？',
+        answer: [{ type: 'text', text: '多数准父母的旅程约 12–16 个月，其中孕期约 9 个月。已有胚胎的可以直接开始匹配；还没有胚胎的，要先加约 2–3 个月的 IVF。诊所要求、匹配、筛查、法律文件和保险都可能改变时间。' }],
+      },
+      {
         q: '什么是 IVF 代孕？',
         answer: [{ type: 'text', text: 'IVF 代孕，也叫妊娠代孕，指通过 IVF 创建胚胎并移植给妊娠代孕妈妈。代孕妈妈负责怀孕和分娩，但与宝宝没有遗传关系。' }],
       },
@@ -833,6 +842,42 @@ const ctaBandPrimary = computed(() => t.value.ctaBandPrimary)
 const ctaBandSecondary = computed(() => t.value.ctaBandSecondary)
 const faqTitle = computed(() => t.value.faqTitle)
 const faqList = computed(() => t.value.faq)
+/*
+ * “要多久、去几次”的直接答案（2026-12-23，对应提示词 ZH-IP-04、EN-LI-04、EN-AG-08）。
+ * 时长都取自本页已有的八个步骤，没有新增数字。
+ */
+const timeAnswer = computed(() => locale.value === 'zh'
+  ? {
+      eyebrow: '时间规划',
+      title: '第一次去美国做代孕，大概要多久，要去几次？',
+      answer: '多数准父母的旅程约 12–16 个月，其中孕期约 9 个月。起点影响最大：已有可用胚胎的，可以直接开始匹配；还没有胚胎的，要先加上约 2–3 个月的 IVF。匹配时间因人而异。',
+      details: ['不需要一直待在美国。通常要安排赴美的有两个节点：在美国诊所取卵或取精、建立胚胎（如果选择在美国做），以及宝宝出生和办理证件。具体日期由诊所和律师确认。'],
+      columns: ['你的起点', '先做什么', '规划时长'],
+      rows: [
+        ['已有冷冻胚胎', '诊所审核胚胎记录后就可以开始匹配', '匹配之后，筛查约 2 个月，法律与托管 1–1.5 个月，移植准备 4–6 周，孕期约 9 个月'],
+        ['还没有胚胎', '先在诊所做 IVF', '同样的阶段，再加约 2–3 个月'],
+        ['需要供卵或供精', '先选定捐赠者并完成筛查，再做 IVF', '同样的阶段，再加 IVF 和捐赠者的时间，由诊所或供卵项目确认'],
+        ['移植没有成功，或需要重新匹配', '诊所重新安排周期，或重新开始匹配', '都会延长。签约前问清重新匹配和再次移植的条款'],
+      ],
+      footnote: '各阶段会重叠，不能简单相加。这些是规划参考，不是承诺。',
+      linkLabel: '查看每个阶段的时间线说明',
+    }
+  : {
+      eyebrow: 'Timing',
+      title: 'How long does surrogacy take from start to birth?',
+      answer: 'Most intended-parent journeys take about 12–16 months, and pregnancy accounts for about nine of them. Where you start matters most. If you already have usable embryos, you can go straight to matching. If you do not, add about 2–3 months of IVF first. Matching time varies from family to family.',
+      details: ['If you live outside the U.S., you do not need to stay for the whole journey. Two points usually call for travel: creating embryos at a U.S. clinic, if you choose to do that here, and the birth with the paperwork that follows. Your clinic and attorney confirm the dates.'],
+      columns: ['Where you start', 'What happens first', 'Planning time'],
+      rows: [
+        ['You have frozen embryos', 'The clinic reviews the embryo records, then matching can begin', 'After matching: about 2 months of screening, 1–1.5 months of legal and escrow work, 4–6 weeks of transfer preparation and about 9 months of pregnancy'],
+        ['You need to create embryos', 'IVF at your clinic', 'The same stages, plus about 2–3 months'],
+        ['You need donor eggs or sperm', 'Choose and screen a donor, then IVF', 'The same stages, plus IVF and the donor’s own timeline, which the clinic or donor program confirms'],
+        ['A transfer does not work, or you need a rematch', 'The clinic plans another cycle, or matching starts again', 'Longer in both cases. Ask about rematch and repeat-transfer terms before you sign'],
+      ],
+      footnote: 'Stages overlap, so do not add them up as a fixed total. These are planning ranges, not promises.',
+      linkLabel: 'Read the stage-by-stage timeline',
+    })
+
 const relatedPerformanceLinks = computed(() => [
   {
     to: '/blog/How-Long-Does-the-Surrogacy-Process-Take-From-Start-to-Finish',
@@ -886,7 +931,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational surrogacy process for intended parents',
   audience: 'Intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Surrogacy Process Support for Intended Parents',
@@ -1007,8 +1052,8 @@ useHead(() => ({
       <!-- 审阅说明细带：样式见 ip-guide.css 的 .ipg-trust；2026-12-12 加审阅人头像和简介链接 -->
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
-          :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
-          :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+          :updated="locale === 'zh' ? '最后更新：2026年12月24日' : 'Last updated: December 24, 2026'"
+          :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
           reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
           reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
           :reviewer-href="`${localePath('/about')}#kayla-luo`"
@@ -1050,6 +1095,20 @@ useHead(() => ({
           </div>
         </div>
       </section>
+
+      <!-- 要多久、去几次（2026-12-23） -->
+      <IpgAnswerBlock
+        id="how-long"
+        tone="sand"
+        :eyebrow="timeAnswer.eyebrow"
+        :title="timeAnswer.title"
+        :answer="timeAnswer.answer"
+        :details="timeAnswer.details"
+        :columns="timeAnswer.columns"
+        :rows="timeAnswer.rows"
+        :footnote="timeAnswer.footnote"
+        :link="{ label: timeAnswer.linkLabel, to: localePath('/blog/How-Long-Does-the-Surrogacy-Process-Take-From-Start-to-Finish') }"
+      />
 
       <!-- 分步说明：竖向时间线；左栏镂空编号 + 时长 + 小插画，右栏 H3 与三栏（你要做什么 / Yunda Surrogacy 的工作 / 你将获得） -->
       <section class="ipg-band ipg-band--cream pg-steps-band">

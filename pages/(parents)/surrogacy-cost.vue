@@ -464,7 +464,7 @@ const translations = {
   },
   zh: {
     metaTitle: '加州代孕费用：美国代孕要花多少钱？',
-    metaDesc: '代孕费用会因保险、法律流程、医疗因素和代孕者补偿而变化，尤其在加州。',
+    metaDesc: '加州代孕费用：Yunda Surrogacy 2026 年项目预估总额 $142,750，IVF 诊所费用和新生儿医疗另计。查看费用拆分、三笔付款节点和不包含的项目。',
     breadcrumb: ['准父母指南', '代孕费用'],
     hero: {
       title: '加州代孕费用：美国代孕要花多少钱？',
@@ -898,22 +898,32 @@ const faqItems = computed(() =>
         {
           question: '加州代孕要花多少钱？',
           answer:
-            '加州代孕费用通常由机构协调、代孕补偿、法律、保险、托管、IVF 诊所和个案医疗因素共同决定。正确比较费用时，应先看每个报价包含哪些范围，再根据保险、胚胎状态、诊所路径和孕期情况调整预算。',
+            'Yunda Surrogacy 2026 年的项目规划估算是 $142,750，IVF 诊所费用和新生儿医疗另计。加州的总额主要由机构服务费、代孕妈妈补偿、法律、保险、信托管理和个案医疗情况决定。比较报价时先看包含范围，再按胚胎状态、保险和孕期情况调整预算。',
         },
         {
           question: '美国代孕要花多少钱？',
           answer:
-            '美国代孕费用通常包含机构服务、代孕补偿、法律协调、保险规划、托管管理、津贴和个案相关项目。不同州的主要差异在法律流程、保险可用性、当地补偿预期、法院时间和诊所安排，因此不能只看一个总价。',
+            '要把两部分加起来：代孕项目费和 IVF 诊所费。项目费方面，Yunda Surrogacy 2026 年的估算是 $142,750；我们在 2026 年 12 月 9 日核对过的几家公开标价的美国机构里，不含 IVF 诊所费的项目价在 $142,750 到 $196,500 之间。IVF 诊所费、供卵和新生儿医疗由诊所、供卵项目和医院分别收取。各州的差别主要在法律流程、保险和当地补偿水平。',
         },
         {
           question: '代孕费用包含什么？',
           answer:
-            '代孕费用通常包含机构协调、代母招募与匹配、筛查支持、代孕补偿预算、津贴、法律协议协调、亲子关系步骤、保险审查和托管管理。具体是否包含 IVF、新生儿医疗或额外保险，必须看项目范围。',
+            '以 $142,750 的 2026 年估算为例，包括：机构服务费 $50,000，筛查与孕期协调 $8,400，信托账户管理 $2,000，保险审查与保费预算 $12,600，法律费用 $8,750，代孕妈妈基础补偿 $50,000 和预估 $11,000 福利支持。其他机构的范围可能不同，要以书面清单为准。',
         },
         {
           question: '代孕费用不包含什么？',
           answer:
-            '很多代孕项目不包含 IVF 诊所费用和新生儿出生后的医疗费用。IVF 可能包括取卵、供卵、胚胎创建、PGT、冷冻、储存和移植；新生儿医疗可能包括 NICU、儿科护理和保险生效前后的账单。',
+            '$142,750 不包含三类费用：IVF 诊所费用（取卵、胚胎创建、检测、冷冻、储存和移植）、供卵、新生儿出生后的医疗。另外，双胎 $10,000、剖宫产 $5,000，以及卧床、误工、托儿和筛查移植差旅等按个案发生，也不在总额里。',
+        },
+        {
+          question: '洛杉矶代孕机构的全包价格是多少，一般包括哪些费用？',
+          answer:
+            '“全包”没有统一标准，要看合同写了什么。Yunda Surrogacy 总部在洛杉矶，2026 年公开的项目估算是 $142,750，包括机构服务、筛查、法律、保险预算、信托管理和代孕妈妈补偿，不包括 IVF 诊所费、供卵和新生儿医疗。看到“全包价”时，请对方书面写明：这三项算不算在内，双胎、重新匹配或再次移植怎么收费，没用完的钱退不退。',
+        },
+        {
+          question: '为什么不同代孕机构的报价差这么多？',
+          answer:
+            '因为各家放进总价的项目不一样。差别通常在四处：是否包含 IVF 诊所费和供卵；代孕妈妈补偿按多少估算；保险是列预算还是按实际账单支付；双胎、重新匹配和再次移植怎么收费。我们在 2026 年 12 月 9 日核对过的公开价格里，不含 IVF 的项目价在 $142,750 到 $196,500 之间，包含 IVF 的从 $197,000 起。请各家按同一张清单填写，再比总价。',
         },
         {
           question: '为什么代孕费用高？',
@@ -928,7 +938,7 @@ const faqItems = computed(() =>
         {
           question: '代孕付款怎么进行？什么时候付？',
           answer:
-            '代孕付款通常按里程碑分阶段进入托管或信托账户，再根据协议支付给相关方。分期节点可能包括协议阶段、医学清关、法律文件生效、移植、验孕和心跳确认，具体金额以协议和个案预算为准。',
+            '分三笔存入信托账户：医疗记录预审通过后 $42,400，法律文件生效、代孕协议公证后 $66,850，确认胎心后 $33,500。之后按协议从账户支付给相关方，代孕妈妈的基础补偿常见为分 10 个月等额支付。费用说明另列总计 $20,000 的预存金（分两期各 $10,000），用于筛查、移植和孕期的实际支出。没有用完的资金在最终结算后退回。',
         },
         {
           question: 'IVF 是否包含？IVF + 代孕一共要多少钱？',
@@ -990,12 +1000,22 @@ const faqItems = computed(() =>
         {
           question: 'What is included in surrogacy cost?',
           answer:
-            'Surrogacy cost may include agency coordination, surrogate recruitment and matching, screening support, surrogate compensation budgeting, allowances, legal agreement coordination, parentage steps, insurance review, and escrow administration. Whether IVF, newborn care, or extra insurance is included depends on the written scope.',
+            'In Yunda Surrogacy’s 2026 estimate, $142,750 includes a $50,000 agency service fee, $8,400 for screening and pregnancy-stage coordination, $2,000 for trust account management, $12,600 for insurance review and premium planning, $8,750 in legal fees, $50,000 in base surrogate compensation and an estimated $11,000 support package. Other agencies draw the line differently, so ask for the written list.',
         },
         {
           question: 'What is not included in surrogacy cost?',
           answer:
-            'Many surrogacy programs do not include IVF clinic fees or newborn medical care after birth. IVF costs can include retrieval, donor eggs, embryo creation, PGT, freezing, storage, and transfer; newborn care may include NICU, pediatric care, and insurance-related billing.',
+            'The $142,750 estimate leaves out three things: IVF clinic fees (retrieval, embryo creation, testing, freezing, storage and transfer), donor eggs, and newborn medical care. Case-dependent items are also separate, such as $10,000 for twins, $5,000 for a C-section, bed rest, lost wages, childcare, and travel for screening and transfer.',
+        },
+        {
+          question: 'Why do surrogacy prices vary so much between agencies?',
+          answer:
+            'Agencies put different things in the headline price. The gaps usually come from four places: whether IVF clinic fees and donor eggs are included, how much surrogate compensation is assumed, whether insurance is a budget or billed at actual cost, and how twins, a rematch or another transfer are charged. In the published prices we checked on December 9, 2026, programs without IVF ran from $142,750 to $196,500, and programs that include IVF started at $197,000. Ask each agency to fill in the same list before you compare totals.',
+        },
+        {
+          question: 'What does an all-inclusive surrogacy price in Los Angeles usually cover?',
+          answer:
+            'There is no standard meaning for “all-inclusive,” so go by the contract. Yunda Surrogacy is headquartered in Los Angeles, and its 2026 estimate of $142,750 covers agency services, screening, legal work, an insurance budget, trust account management and surrogate compensation. It does not cover IVF clinic fees, donor eggs or newborn medical care. When you see an all-inclusive price, ask in writing whether those three are in it, what twins, a rematch or a second transfer would cost, and whether unused funds are returned.',
         },
         {
           question: 'Why is surrogacy expensive?',
@@ -1010,7 +1030,7 @@ const faqItems = computed(() =>
         {
           question: 'How do surrogacy payments work? When do I pay?',
           answer:
-            'Surrogacy payments are usually made in stages tied to milestones and held through a trust or escrow account. Deposits may be tied to agreement signing, medical clearance, legal clearance, transfer, pregnancy confirmation, and heartbeat confirmation, with exact amounts defined by the agreement.',
+            'You make three deposits into a trust account: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective and the surrogacy agreement is notarized, and $33,500 after heartbeat confirmation. The account then pays each party under the agreement; base surrogate compensation is commonly paid in equal monthly amounts over 10 months. The estimate also lists a $20,000 reserve, in two deposits of $10,000, for actual screening, transfer and pregnancy expenses. Unused funds are returned after the final accounting.',
         },
         {
           question: 'Is IVF included? How much does IVF and surrogacy cost together?',
@@ -1093,7 +1113,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational surrogacy cost planning and cost breakdown',
   audience: 'Intended parents',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Surrogacy Cost Planning Support',
@@ -1331,8 +1351,8 @@ onUnmounted(() => {
         <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
         <div class="ipg-trust ipg-wrap">
           <SeoTrustNote
-            :updated="locale === 'zh' ? '最后更新：2026年12月12日' : 'Last updated: December 12, 2026'"
-            :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+            :updated="locale === 'zh' ? '最后更新：2026年12月24日' : 'Last updated: December 24, 2026'"
+            :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
             reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
             reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
             :reviewer-href="`${localePath('/about')}#kayla-luo`"
@@ -1359,7 +1379,7 @@ onUnmounted(() => {
                 </h2>
               </div>
               <p class="ipg-lead cost-answer__lead">
-                {{ locale === 'zh' ? '加州和美国代孕费用通常由机构协调、代孕妈妈补偿、筛查、法律协调、保险审查、托管或信托账户、IVF 诊所费用、获批报销以及个案医疗或孕期变量共同组成。比较报价时，应先看服务范围，再看总价；IVF 诊所费用、胚胎创建、供卵、新生儿医疗、额外保险、旅行、双胎、剖宫产、卧床或额外移植都可能改变最终预算。Yunda Surrogacy 的公开费用内容用于帮助准父母做规划，不是保证报价。' : 'A surrogacy cost estimate usually combines agency coordination, surrogate compensation, screening support, legal coordination, insurance review, escrow or trust account administration, IVF clinic expenses, approved reimbursements, and case-dependent medical or pregnancy costs. Compare the scope first, then the total number. IVF clinic fees, embryo creation, donor egg services, newborn medical care, extra insurance, travel, twins, C-section, bed rest, or additional transfers may change the final budget. Yunda Surrogacy uses public cost content for planning guidance, not as a guaranteed quote. The safest comparison asks what is included, what is separate, when funds are due, and which professional must confirm each item.' }}
+                {{ locale === 'zh' ? '按 Yunda Surrogacy 2026 年的规划估算，在加州做代孕的项目总额是 $142,750，分三笔支付：$42,400、$66,850 和 $33,500。这笔钱包括 $50,000 机构服务费、代孕妈妈 $50,000 基础补偿和约 $11,000 福利支持，以及筛查、法律、保险和信托账户管理。IVF 诊所费用、供卵和新生儿医疗不在其中，要另外做预算；双胎、剖宫产、卧床或再次移植也会增加费用。这是规划估算，不是报价。比较不同机构时，先核对各自包含哪些项目，再比总价。' : 'Yunda Surrogacy’s 2026 planning estimate for a California surrogacy program is $142,750, paid in three stages of $42,400, $66,850 and $33,500. It covers the $50,000 agency fee, $50,000 in base surrogate compensation plus about $11,000 in support, and the screening, legal, insurance and trust account costs. IVF clinic fees, donor eggs and newborn medical care are separate, and twins, a C-section, bed rest or another transfer can add to the total. It is an estimate for planning, not a quote. When you compare agencies, check what each price includes before you compare totals.' }}
               </p>
             </div>
           </div>
