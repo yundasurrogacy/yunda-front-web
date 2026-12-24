@@ -12,6 +12,8 @@ import { buildCoreServicePageSchemas } from '~/utils/schema'
 /**
  * 2026-12-09：/benefit 并入本页（保留本页 URL、title、H1）。
  * 2026-12-12：版式按指南页风格重做（共用 ipg- 类 + 本页 cp- 类），文案、链接、标题层级和结构化数据都不变。
+ * 2026-12-24：补上客户确认的三项细节（品牌事实底稿 F20、F22）：孕期服装津贴多胎增加 $200、家政/清洁津贴从孕期第 28 周起、
+ * 协议适用时泵奶每周 $300。中英文一致；页面日期和 Schema 的 dateModified 同步改为 2026-12-24。
  * 不再使用 `public/images/pages/benefit/` 里的小图标（hero-feature、overview、benefit、timeline 共 19 张）；
  * 仍在使用的图片：首图（AVIF + JPG，`public/images/pages/surrogate-compensation/`）和结尾合影（`public/images/pages/benefit/cta.jpg`）。
  */
@@ -70,8 +72,8 @@ const translations = {
       'How escrow and insurance fit into the process',
       'Why California and other states can have different terms',
     ],
-    trustUpdated: 'Last updated: December 11, 2026',
-    trustReviewedBy: 'Reviewed by Kayla Luo, Vice President, North America',
+    trustUpdated: 'Last updated: December 24, 2026',
+    trustReviewedBy: 'Reviewed by Kayla Luo, Co-Founder & COO',
     trustNote: 'This page explains surrogate compensation, benefits, payment timing, and escrow coordination. Actual compensation depends on eligibility, agreement terms, medical events, approved reimbursements, and program requirements.',
     trustSourceApply: 'Apply to be a surrogate',
     trustSourceRequirements: 'Surrogate requirements',
@@ -93,12 +95,12 @@ const translations = {
       { title: 'Signing Bonus', subtitle: 'Upon Contract Signing', amount: '$1,000' },
       { title: 'Injection Medication Stipend', subtitle: 'Per Cycle', amount: '$1,200' },
       { title: 'Approved Reimbursements', subtitle: 'Travel, Childcare & Medical Items', amount: 'Case-specific' },
-      { title: 'Maternity Clothing Stipend', subtitle: 'During Pregnancy', amount: '$1,000' },
+      { title: 'Maternity Clothing Stipend', subtitle: 'Plus $200 for Multiples', amount: '$1,000' },
       { title: 'Surrogate Health Support', subtitle: 'Wellness & Self-Care', amount: '$1,000' },
-      { title: 'Housekeeping / Cleaning Stipend', subtitle: 'During Pregnancy', amount: '$1,200' },
+      { title: 'Housekeeping / Cleaning Stipend', subtitle: 'From Week 28 of Pregnancy', amount: '$1,200' },
     ],
     addonsTitle: 'Bonuses and medical add-ons',
-    addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
+    addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
     factorsTitle: 'What Affects Your Surrogate Pay? Surrogate Compensation Factors',
     factorsIntro: 'Surrogate pay changes by case. Your total surrogate compensation reflects experience, location, and medical needs. The full package also includes support for approved surrogacy expenses and a clear surrogate payment schedule. In short, paid surrogacy rewards time, health, and responsibility—not just miles traveled.',
     regionLeadCa: 'Looking at pay in California? See',
@@ -188,8 +190,8 @@ const translations = {
       '托管和保险如何参与流程',
       '加州与其他州为什么可能不同',
     ],
-    trustUpdated: '最后更新：2026年12月11日',
-    trustReviewedBy: 'Kayla Luo（北美区副总裁）审阅',
+    trustUpdated: '最后更新：2026年12月24日',
+    trustReviewedBy: 'Kayla Luo（联合创始人兼首席运营官）审阅',
     trustNote: '本页说明代孕补偿、福利、付款时间与托管协调。实际补偿取决于资格、协议条款、医疗事件、获批报销与项目要求。',
     trustSourceApply: '申请成为代孕妈妈',
     trustSourceRequirements: '代孕妈妈资格',
@@ -211,12 +213,12 @@ const translations = {
       { title: '签约奖金', subtitle: '合同签署后', amount: '$1,000' },
       { title: '注射用药津贴', subtitle: '每个周期', amount: '$1,200' },
       { title: '获批报销', subtitle: '出行、托育与医疗项目', amount: '按个案确定' },
-      { title: '孕期服装津贴', subtitle: '孕期期间', amount: '$1,000' },
+      { title: '孕期服装津贴', subtitle: '多胎增加 $200', amount: '$1,000' },
       { title: '代孕健康支持', subtitle: '身心照护', amount: '$1,000' },
-      { title: '家政/清洁津贴', subtitle: '孕期期间', amount: '$1,200' },
+      { title: '家政/清洁津贴', subtitle: '孕期第 28 周起', amount: '$1,200' },
     ],
     addonsTitle: '奖金与医疗附加项',
-    addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
+    addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议适用时，泵奶按每周 $300 计。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
     factorsTitle: '哪些因素影响补偿？代孕补偿因素',
     factorsIntro: '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。',
     regionLeadCa: '想了解加州的补偿？请看',
@@ -362,7 +364,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Gestational carrier compensation, benefits, escrow, and payment schedule',
   audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'Gestational Carrier Compensation Guidance',
