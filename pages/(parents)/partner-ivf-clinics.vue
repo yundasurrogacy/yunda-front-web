@@ -6,6 +6,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { RESOURCES_INSTAGRAM_POSTS } from '~/utils/resources-instagram-posts'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
@@ -14,7 +15,8 @@ const localePath = useLocalePath()
 const { locale } = useI18n()
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = computed(() => (runtimeConfig.public.siteUrl || '').replace(/\/$/, ''))
-const dateModified = '2026-12-12'
+// 2026-12-24：新增“已有冷冻胚胎”直接答案版块，页面日期和 dateModified 一起更新
+const dateModified = '2026-12-24'
 const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 
 interface SurrogateUpdateCard {
@@ -78,6 +80,31 @@ const translations = {
         ],
       },
     ],
+    // 2026-12-24 (prompt EN-LI-05): intended parents who already have frozen embryos at their own clinic.
+    // Coordination level only. Every statement is already on the site: this page's clinic-list note and FAQ, the process page
+    // timeline (#how-long) and the cost page travel lines.
+    // 2026-12-24, later: the user said "全部都确定了" about the open review items, so two points from the medical framework were added:
+    // M1 (the "Where the embryos stay" row, same meaning as the live post /blog/already-have-embryos-before-surrogate-matching)
+    // and M4 (criteria differ by clinic). M2, M3 and M5 are still not written; see
+    // seo-project/05-content/briefs/2026-12-24-medical-framework-frozen-embryos.md.
+    embryos: {
+      eyebrow: 'Already have embryos',
+      title: 'Does Yunda Surrogacy work with intended parents who already have frozen embryos at their own clinic?',
+      answer:
+        'Yes. Yunda Surrogacy works with intended parents who already have frozen embryos stored at their own IVF clinic, and you do not have to move to one of the 12 clinics listed on this page. Two conditions apply: your clinic has to accept gestational-carrier cases, and its current requirements have to be met. Once the clinic has reviewed the embryo records, matching can begin. Your clinic decides whether a surrogate is medically cleared.',
+      columns: ['Step', 'What happens', 'Who confirms it'],
+      rows: [
+        ['Records', 'You share your clinic contact, embryo status and available records, and the clinic reviews the embryo records', 'Your IVF clinic'],
+        ['Clinic requirements', 'The clinic sets out its gestational-carrier criteria and screening workflow, and matching follows them. Criteria differ from clinic to clinic, and the clinic doing the transfer has the final word', 'Your IVF clinic'],
+        ['Where the embryos stay', 'Embryos do not always have to be moved. The surrogate can go to the clinic that stores them for screening and transfer, or the embryos can be moved to another clinic. The two clinics decide which, each under its own requirements', 'Your IVF clinic and, if the embryos move, the receiving clinic'],
+        ['Matching', 'With usable embryos, matching can start once the clinic has reviewed the records, without the 2–3 months that IVF would add', 'Yunda Surrogacy coordinates; you and the surrogate both agree to the match'],
+        ['After matching', 'About 2 months of screening, 1–1.5 months of legal and escrow work, 4–6 weeks of transfer preparation and about 9 months of pregnancy', 'The clinic for medical review, each side’s attorney for the agreement, the escrow provider for payments'],
+        ['Cost', 'Yunda Surrogacy’s 2026 program estimate is $142,750 and does not include IVF clinic fees. The surrogate’s necessary travel for screening and for the transfer is paid separately as it is incurred', 'Written estimates from the agency and the clinic'],
+      ],
+      footnote:
+        'Yunda Surrogacy coordinates records, appointments and handoffs. It does not provide medical care and does not guarantee clinic acceptance, timing or pregnancy.',
+      link: 'See the timeline by starting point',
+    },
     clinicsEyebrow: 'Clinic collaboration',
     clinicsTitle: 'How Yunda Surrogacy Works With IVF Clinics',
     clinicsIntro:
@@ -205,7 +232,7 @@ const translations = {
       { label: 'Legal, insurance, and escrow coordination', to: '/surrogacy-protection-california' },
       { label: 'Surrogacy cost categories', to: '/surrogacy-cost' },
     ],
-    trustUpdated: 'Last updated: December 12, 2026',
+    trustUpdated: 'Last updated: December 24, 2026',
     trustReviewed: 'Reviewed by Kayla Luo, Co-Founder & COO',
     trustNote:
       'Yunda Surrogacy provides education, coordination, and case-management support. Yunda Surrogacy is not an IVF clinic, medical provider, law firm, insurance company, or escrow company. Clinics and licensed professionals make their own medical, legal, insurance, and financial determinations.',
@@ -218,6 +245,11 @@ const translations = {
       {
         q: 'Can I keep my current IVF clinic for surrogacy?',
         a: 'Often, yes, if the clinic currently accepts gestational-carrier cases and its requirements can be met. The clinic must confirm medical eligibility, records, screening, services, and timing.',
+      },
+      // 2026-12-24 (prompt EN-LI-05): same answer as the #frozen-embryos block above
+      {
+        q: 'I already have frozen embryos at my own clinic. Can I work with Yunda Surrogacy?',
+        a: 'Yes. Yunda Surrogacy works with intended parents whose frozen embryos are stored at their own IVF clinic. You do not have to move to one of the 12 clinics listed on this page, provided your clinic accepts gestational-carrier cases and its current requirements can be met. Once the clinic has reviewed the embryo records, matching can begin, and the clinic decides whether a surrogate is medically cleared.',
       },
       {
         q: 'What if I have embryos but no surrogate?',
@@ -281,6 +313,28 @@ const translations = {
         ],
       },
     ],
+    // 2026-12-24（提示词 EN-LI-05）：已有冷冻胚胎、也有自己诊所的家庭，与英文同步，中文先定稿。
+    // 只写协调层面的内容，全部取自站内已有说法（本页合作诊所说明和问答、流程页的时间表、费用页的差旅项）。
+    // 2026-12-24 稍后：用户对待确认事项回复“全部都确定了”，据此补上医学框架里的两项：M1（“胚胎放在哪里”一行，
+    // 意思与已上线文章 /blog/already-have-embryos-before-surrogate-matching 相同）和 M4（各家诊所标准不同）。
+    // M2、M3、M5 仍然没有写，见 seo-project/05-content/briefs/2026-12-24-medical-framework-frozen-embryos.md。
+    embryos: {
+      eyebrow: '已有胚胎',
+      title: '已经有冷冻胚胎、也有自己的诊所，Yunda Surrogacy 接收吗？',
+      answer:
+        '可以。已经有冷冻胚胎、也有自己诊所的准父母，Yunda Surrogacy 同样接收，不必换到本页名单上的 12 家诊所。前提有两条：你的诊所接收妊娠代孕个案，并且它现行的要求能够满足。诊所核对胚胎记录后就可以开始匹配。代孕妈妈在医学上是否合适，由你的诊所决定。',
+      columns: ['环节', '怎么做', '谁确认'],
+      rows: [
+        ['核对资料', '把诊所联系人、胚胎状态和现有资料交给我们，由诊所核对胚胎记录', '你的 IVF 诊所'],
+        ['诊所的要求', '诊所说明它对代孕妈妈的标准和筛查流程，匹配按这些要求进行。各家诊所的标准不一样，以负责移植的诊所为准', '你的 IVF 诊所'],
+        ['胚胎放在哪里', '胚胎不一定要转运。可以由代孕妈妈到存放胚胎的诊所做筛查和移植，也可以把胚胎转到另一家诊所。用哪一种，由两家诊所按各自的要求决定', '你的 IVF 诊所；胚胎转运时还有接收的诊所'],
+        ['匹配', '已有可用胚胎的，诊所核对完记录就可以开始匹配，不用先加 2–3 个月的 IVF', 'Yunda Surrogacy 协调，准父母和代孕妈妈双方同意'],
+        ['匹配之后', '筛查约 2 个月，法律与托管 1–1.5 个月，移植准备 4–6 周，孕期约 9 个月', '诊所负责医学审核，双方各自的律师负责协议，托管机构负责付款'],
+        ['费用', 'Yunda Surrogacy 2026 年的项目估算是 $142,750，不含 IVF 诊所费用。代孕妈妈为筛查和移植出行的必要差旅，按实际发生另行支付', '机构和诊所分别给出书面明细'],
+      ],
+      footnote: 'Yunda Surrogacy 负责资料、预约和各方之间的衔接，不提供医疗服务，也不保证诊所接收、时间或妊娠结果。',
+      link: '查看按起点分的时间表',
+    },
     clinicsEyebrow: '诊所协作',
     clinicsTitle: 'Yunda Surrogacy 如何与 IVF 诊所协作',
     clinicsIntro: '无论你已有 IVF 诊所，还是仍在比较选择，Yunda Surrogacy 都会围绕诊所要求协调非医疗工作。医学审核、治疗和临床决定仍由诊所负责。',
@@ -388,7 +442,7 @@ const translations = {
       { label: '法律、保险与托管协调', to: '/surrogacy-protection-california' },
       { label: '代孕费用类别', to: '/surrogacy-cost' },
     ],
-    trustUpdated: '最后更新：2026年12月12日',
+    trustUpdated: '最后更新：2026年12月24日',
     trustReviewed: 'Kayla Luo（联合创始人兼首席运营官）审阅',
     trustNote: 'Yunda Surrogacy 提供教育说明、协调与个案管理支持。Yunda Surrogacy 不是 IVF 诊所、医疗机构、律师事务所、保险公司或托管机构。医疗、法律、保险与财务决定由相应诊所和持牌专业人士作出。',
     sourceAsrm: 'ASRM 妊娠代孕指南',
@@ -400,6 +454,11 @@ const translations = {
       {
         q: '代孕时可以继续使用我现在的 IVF 诊所吗？',
         a: '通常可以，前提是诊所目前接收妊娠代孕个案，并且能够满足其要求。医学资格、资料、筛查、服务和时间安排均须由诊所确认。',
+      },
+      // 2026-12-24（提示词 EN-LI-05）：与上面 #frozen-embryos 版块的回答一致
+      {
+        q: '我已经有冷冻胚胎，也有自己的诊所，可以找 Yunda Surrogacy 吗？',
+        a: '可以。胚胎存放在自己诊所的准父母，Yunda Surrogacy 同样接收，不必换到本页名单上的 12 家诊所，前提是你的诊所接收妊娠代孕个案，并且它现行的要求能够满足。诊所核对胚胎记录后就可以开始匹配；代孕妈妈在医学上是否合适，由诊所决定。',
       },
       {
         q: '我已有胚胎，但还没有代孕妈妈怎么办？',
@@ -659,6 +718,21 @@ useHead(() => ({
           </ol>
         </div>
       </section>
+
+      <!-- 已有冷冻胚胎、也有自己诊所的家庭（2026-12-24，提示词 EN-LI-05）：直接答案 + 五行的表，只写协调层面的内容；
+           链接到流程页 12-23 加的“按起点分的时间表”（#how-long） -->
+      <IpgAnswerBlock
+        id="frozen-embryos"
+        tone="sand"
+        :eyebrow="c.embryos.eyebrow"
+        :title="c.embryos.title"
+        :answer="c.embryos.answer"
+        :columns="c.embryos.columns"
+        :rows="c.embryos.rows"
+        wide-middle
+        :footnote="c.embryos.footnote"
+        :link="{ label: c.embryos.link, to: `${localePath('/surrogacy-process')}#how-long` }"
+      />
 
       <!-- Yunda Surrogacy 如何与 IVF 诊所协作：桌面端左边眉标、H2 和导语（吸附），右边四项排成 2 × 2 细线网格，每项一个线描图标 -->
       <section id="clinic-references" class="ipg-band ipg-band--cream">

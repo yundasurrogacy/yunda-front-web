@@ -115,6 +115,37 @@ const translations = {
         { label: 'ASRM：美国妊娠载体政策', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
       ],
     },
+    // 2026-12-24：托管怎么运作、怎么选托管机构（提示词 EN-LI-03）。法条按加州家庭法第 7961 条原文写
+    // （2026-12-24 读 california.public.law 的转载，州议会官网当天打不开），已列入律师清单。
+    // 两家托管机构的收费取自各自官网，2026-12-24 核对；合作关系见事实底稿 F28。
+    escrow: {
+      eyebrow: '资金托管',
+      title: '代孕托管怎么运作？怎么选托管机构？',
+      answer: '代孕托管是把准父母的钱放在一个单独的账户里，由托管机构只按代孕协议的约定付款。在加州，家庭法第 7961 条要求不是律师的代孕中介让客户把全部客户资金存入持牌、独立并有保证金的托管公司，或者律师的信托账户。',
+      details: [
+        '按第 7961 条第 (b) 款，中介不得在持有客户资金的托管公司里有经济利益，中介及其董事、员工也不得担任该公司的代理人。按第 (c) 款，客户资金只能由律师或托管人按辅助生殖协议和资金管理协议的约定支付。按第 (d) 款，本条不适用于同时符合两个条件的款项：资金管理协议里没有约定，并且直接付给医生或心理医生作为其服务费。',
+        'Yunda Surrogacy 不是托管公司。合作的独立托管机构包括 SeedTrust 和 Clarity Trust，具体个案用哪一家，以书面协议写明的为准。',
+      ],
+      columns: ['阶段', '怎么运作', '向托管机构问清什么'],
+      rows: [
+        ['开户', '第一笔款存入之前，托管机构为这一个案开立账户', '是否独立于代孕机构；持有什么执照、保证金和保险，能否出具书面证明；资金存在哪里，是否与公司自有资金分开'],
+        ['存入资金', '准父母按约定的节点把钱存入账户。Yunda Surrogacy 2026 年的估算分三笔：医疗记录预审通过后 $42,400，法律文件生效后 $66,850，确认胎心后 $33,500', '账户要保持多少最低余额，什么情况下需要补款，接受哪些付款方式'],
+        ['孕期付款', '托管机构按协议支付代孕妈妈的补偿、津贴和获批的报销', '每笔付款由谁对照合同审核，收到申请后多久付出'],
+        ['对账', '托管机构记录每一笔存入和支出', '准父母和代孕妈妈能不能随时在线查看余额和明细'],
+        ['结算退款', '所有款项付清后做最终结算，没有用完的资金退回准父母', '孩子出生后账户保留多久，旅程提前结束时怎么处理，有没有结清费用'],
+      ],
+      notes: [
+        '两家机构官网公布的收费（2026 年 12 月 24 日查看）：SeedTrust 每段代孕旅程 $2,000，独立个案 $2,250；Clarity Trust 机构个案 $1,750，独立个案 $2,000。',
+        'Yunda Surrogacy 2026 年的费用估算里，信托账户管理一项是 $2,000。',
+      ],
+      footnote: '依据加州家庭法第 7961 条，条文查看于 2026 年 12 月 24 日。本节供规划参考，不构成法律意见。托管协议和代孕协议请由你的律师一并审阅。',
+      sourcesLabel: '来源：',
+      sources: [
+        { label: '加州家庭法第 7961 条', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7961.' },
+        { label: 'SeedTrust：准父母须知与收费', href: 'https://seedtrustescrow.com/intended-parents/' },
+        { label: 'Clarity Trust：收费', href: 'https://www.claritytrustservices.com/our-fees' },
+      ],
+    },
     // 2026-12-12：产前命令是/否矩阵（竞品对标第 6 项，用户批准，律师已确认法律要点）。
     // 内容按加州家庭法第 7960、7962 条条文写（FindLaw 版本，截至 2026-01-01），每条标出款项。
     pbo: {
@@ -157,9 +188,14 @@ const translations = {
           question: '什么是产前命令（PBO）？',
           answer: '产前命令（PBO）是亲权规划中的法院步骤，用于处理准父母法律父母身份的确认。是否需要、何时提交以及文件要求，会因法院、个案和律师安排而变化，应由相应律师确认。',
         },
+        // 2026-12-24（提示词 EN-LI-03）：这一问改成直接回答，并新增“怎么选托管机构”。法条表述与上面的 escrow 版块一致。
         {
           question: '托管如何管理代孕付款？',
-          answer: '托管通常由第三方根据书面协议、批准条件和付款里程碑管理资金，并记录代孕补偿、报销、保险保费及其他获批支出。具体释放条件、收据要求和结算方式，应向托管服务方和协议中的相关方确认。',
+          answer: '准父母把钱存入单独的托管或信托账户，托管机构按书面协议支付代孕妈妈的补偿、报销、保险保费和其他获批支出。Yunda Surrogacy 2026 年的估算分三笔存入：$42,400、$66,850 和 $33,500，各对应一个里程碑。加州家庭法第 7961 条要求不是律师的代孕中介让客户把全部客户资金存入持牌、独立并有保证金的托管公司，或者律师的信托账户。最终结算后，没有用完的资金退回准父母。',
+        },
+        {
+          question: '怎么选代孕托管机构？',
+          answer: '请每一家书面回答同样几件事：是否独立于代孕机构；持有什么执照、保证金和保险；客户资金存在哪里，是否与公司自有资金分开；每笔付款由谁对照合同审核，多久付出；能不能在线查看余额；收多少费用。Yunda Surrogacy 不是托管公司，合作的独立托管机构包括 SeedTrust 和 Clarity Trust。存入资金之前，请你的律师审阅托管协议。',
         },
         {
           question: '代孕费用是否由保险覆盖？',
@@ -264,6 +300,37 @@ const translations = {
         { label: 'ASRM: gestational carrier policy in the United States', href: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states/' },
       ],
     },
+    // 2026-12-24: how escrow works and how to choose a provider (prompt EN-LI-03). The legal sentences follow the text of
+    // California Family Code §7961 (read 2026-12-24 on california.public.law; the legislature's site did not load) and are on the attorney list.
+    // Provider fees are from each provider's own site, checked 2026-12-24. The relationship is fact F28 in the brand fact sheet.
+    escrow: {
+      eyebrow: 'Escrow',
+      title: 'How does surrogacy escrow work, and how do you choose an escrow provider?',
+      answer: 'Surrogacy escrow means the intended parents’ money is held in a separate account, and the escrow provider pays it out only as the surrogacy agreement directs. In California, Family Code §7961 requires a surrogacy facilitator that is not an attorney to direct clients to deposit all client funds with a licensed, independent, bonded escrow company or in an attorney’s trust account.',
+      details: [
+        'Under §7961(b), the facilitator may not have a financial interest in an escrow company that holds client funds, and neither the facilitator nor its directors or employees may act as that company’s agent. Under §7961(c), client funds may be disbursed only by the attorney or escrow agent, as the assisted reproduction agreement and the fund management agreement set out. §7961(d) does not apply to funds that are not provided for in the fund management agreement and are paid directly to a medical doctor or psychologist for their services.',
+        'Yunda Surrogacy is not an escrow company. The independent escrow providers it works with include SeedTrust and Clarity Trust, and the written agreement names the one used in each case.',
+      ],
+      columns: ['Stage', 'How it works', 'What to ask the escrow provider'],
+      rows: [
+        ['Opening the account', 'Before the first deposit, the escrow provider sets up an account for this one case', 'Is it independent of the agency? What license, bond and insurance does it hold, and will it show them in writing? Where are client funds held, and are they kept apart from the company’s own money?'],
+        ['Funding', 'Intended parents deposit funds at the agreed milestones. Yunda Surrogacy’s 2026 estimate uses three: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation', 'What minimum balance must the account keep, when is a top-up needed, and which payment methods are accepted?'],
+        ['Payments during pregnancy', 'The provider pays the surrogate’s compensation, allowances and approved reimbursements as the agreement directs', 'Who checks each payment against the contract, and how soon after a request is it paid?'],
+        ['Statements', 'The provider records every deposit and payment', 'Can the intended parents and the surrogate see the balance and transactions online at any time?'],
+        ['Closing and refund', 'After the last payments, the provider does a final accounting and returns unused funds to the intended parents', 'How long does the account stay open after the birth, what happens if the journey ends early, and is there a closing fee?'],
+      ],
+      notes: [
+        'Fees published on each provider’s website, checked December 24, 2026: SeedTrust lists $2,000 for a surrogacy journey and $2,250 for an independent journey; Clarity Trust lists $1,750 for an agency-managed journey and $2,000 for an independent journey.',
+        'Yunda Surrogacy’s 2026 estimate budgets $2,000 for trust account management.',
+      ],
+      footnote: 'Based on California Family Code §7961, read on December 24, 2026. This section is for planning and is not legal advice. Have your attorney review the escrow agreement together with the surrogacy agreement.',
+      sourcesLabel: 'Sources:',
+      sources: [
+        { label: 'California Family Code §7961', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7961.' },
+        { label: 'SeedTrust: intended parents and fees', href: 'https://seedtrustescrow.com/intended-parents/' },
+        { label: 'Clarity Trust: fees', href: 'https://www.claritytrustservices.com/our-fees' },
+      ],
+    },
     pbo: {
       eyebrow: 'California Family Code §7962',
       title: 'Who Can Get a Pre-Birth Order in California?',
@@ -304,9 +371,14 @@ const translations = {
           question: 'What is a pre-birth order (PBO)?',
           answer: 'A pre-birth order, or PBO, is a court-related parentage step concerning the intended parents’ legal parent status before or around birth. Whether it applies, when it is filed, and which documents are required can vary by case, court, and attorney instructions.',
         },
+        // 2026-12-24 (prompt EN-LI-03): this answer now states the mechanism directly, and "how to choose a provider" is a new question.
         {
           question: 'How are surrogacy payments managed through escrow?',
-          answer: 'Escrow generally places funds with a third party and administers approved payments according to the written agreement and its milestones. It can create records for surrogate compensation, reimbursements, insurance premiums, and other approved expenses. Confirm release conditions, documentation, and final accounting with the escrow provider and the relevant agreement.',
+          answer: 'Intended parents deposit funds into a separate escrow or trust account, and the escrow provider pays the surrogate’s compensation, reimbursements, insurance premiums and other approved expenses as the written agreement directs. Yunda Surrogacy’s 2026 estimate uses three deposits of $42,400, $66,850 and $33,500, each tied to a milestone. California Family Code §7961 requires a surrogacy facilitator that is not an attorney to direct clients to deposit all client funds with a licensed, independent, bonded escrow company or in an attorney’s trust account. Unused funds go back to the intended parents after the final accounting.',
+        },
+        {
+          question: 'How do I choose a surrogacy escrow provider?',
+          answer: 'Ask each provider for the same things in writing: whether it is independent of the agency; what license, bond and insurance it holds; where client funds are kept and whether they are separate from the company’s own money; who checks each payment against the contract and how quickly it is paid; whether you can see the balance online; and what it charges. Yunda Surrogacy is not an escrow company, and the independent providers it works with include SeedTrust and Clarity Trust. Have your attorney review the escrow agreement before you fund the account.',
         },
         {
           question: 'Are surrogacy costs covered by insurance?',
@@ -778,6 +850,24 @@ useHead(() => ({
             </p>
           </div>
         </section>
+
+        <!-- 托管怎么运作、怎么选托管机构（2026-12-24，提示词 EN-LI-03）：放在第 3 个主题“托管协调”之后；
+             文字见 translations 的 escrow，法条按家庭法第 7961 条写 -->
+        <IpgAnswerBlock
+          v-if="index === 2"
+          id="escrow-how-it-works"
+          tone="sky"
+          :eyebrow="t.escrow.eyebrow"
+          :title="t.escrow.title"
+          :answer="t.escrow.answer"
+          :details="t.escrow.details"
+          :columns="t.escrow.columns"
+          :rows="t.escrow.rows"
+          :notes="t.escrow.notes"
+          :footnote="t.escrow.footnote"
+          :sources-label="t.escrow.sourcesLabel"
+          :sources="t.escrow.sources"
+        />
       </template>
 
       <!-- 总览视频：放在四个主题之后。2026-12-12 加短标签；封面换成视频第 625 秒的一帧（原来是橙粉色占位图） -->

@@ -27,6 +27,14 @@ const tt = computed(() => locale.value.startsWith('zh')
           linkText: '查看加州代孕咨询说明',
           link: '/california-surrogacy-consultation',
         },
+        // 2026-12-24（提示词 EN-AG-06）：问“大型机构之外怎么选”。只在问题里点名两家同行，写法中性，不写对方的缺点；
+        // Yunda Surrogacy 的事实取自事实底稿 F06、F05、F16、F17、F28。
+        {
+          question: '除了 Circle Surrogacy、Growing Generations 这样的大型机构，还可以怎么选？',
+          answer: '这两家都是成立多年的全国性机构，常见的替代选择是规模较小的机构。不管看哪一家，都按四项书面内容来比：报价包含哪些费用，匹配一般要等多久，重新匹配和再次移植怎么收费，资金由谁托管。Yunda Surrogacy 是其中一家：总部在洛杉矶，用英文和中文沟通，2026 年项目估算 $142,750 按里程碑分三笔支付，资金由独立托管机构管理。如果你要在签约时锁定固定总价，大型机构的固定价格方案可能更合适。',
+          linkText: '查看美国代孕机构比较',
+          link: '/blog/What-Are-the-Top-Surrogacy-Agencies-in-the-United-States',
+        },
         {
           question: '美国代孕多少钱？',
           answer: '2026 年客户费用说明列出的项目预估总额为 $142,750，其中包括 $50,000 机构服务费、$50,000 代孕妈妈基础补偿和预估 $11,000 的福利支持。IVF 诊所费用和新生儿医疗通常单独计算。费用会因胚胎情况、诊所选择和保险安排而不同，这个数字用于规划，不是保证报价。',
@@ -65,6 +73,13 @@ const tt = computed(() => locale.value.startsWith('zh')
           answer: 'Yunda Surrogacy tends to suit four groups of intended parents: those planning gestational surrogacy in California; families who need English and Mandarin coordination, including those living outside the U.S.; people who want an itemized estimate and three milestone payments set out before they sign; and single and LGBTQ+ parents. It may not suit you if you want one company to provide clinic treatment, legal work and escrow itself, or a fixed total price at signing. Independent professionals handle those services, and the published $142,750 is a planning estimate.',
           linkText: 'See how we support international intended parents',
           link: '/california-surrogacy-consultation',
+        },
+        // 2026-12-24 (prompt EN-AG-06): alternatives to large agencies. The two agencies are named in the question only, in neutral terms.
+        {
+          question: 'What are alternatives to large national agencies such as Circle Surrogacy and Growing Generations?',
+          answer: 'Smaller agencies are the usual alternative to long-established national agencies like these two. Compare any of them on four things in writing: what the price includes, the typical time to match, what a rematch or another transfer costs, and who holds the funds. Yunda Surrogacy is one such agency. It is headquartered in Los Angeles, works in English and Mandarin, lists a 2026 program estimate of $142,750 paid in three milestone deposits, and has client funds held by independent escrow providers. If you want a fixed total price at signing, a fixed-cost program at a larger agency may suit you better.',
+          linkText: 'Compare U.S. surrogacy agencies',
+          link: '/blog/What-Are-the-Top-Surrogacy-Agencies-in-the-United-States',
         },
         {
           question: 'How much does surrogacy cost?',

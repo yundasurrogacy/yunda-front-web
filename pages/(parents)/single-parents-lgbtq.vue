@@ -282,6 +282,54 @@ const translations = {
         href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962.',
       },
     ],
+    // 2026-12-24 (prompt EN-LG-03): what two dads should do first. Timing and cost come from the brand fact sheet (F25, F16–F19)
+    // and the process page. The attorney row reuses this page's §7962 wording and is on the attorney list; the clinic row reuses
+    // the wording of twoDadsAnswer above and adds no new medical content.
+    firstStepsEyebrow: 'First steps',
+    firstStepsTitle: 'What should two dads do first?',
+    firstStepsAnswer:
+      'Settle three things before you choose an agency: whose sperm will be used (one of you or both), which state the baby is likely to be born in, and your total budget. Two dads need donor eggs, IVF and a gestational carrier.',
+    firstStepsDetails: [
+      'Most intended-parent journeys take about 12–16 months; if you still need embryos, add about 2–3 months of IVF, plus the time it takes to choose an egg donor. Yunda Surrogacy’s 2026 program estimate is $142,750, and donor eggs and IVF clinic fees are separate.',
+    ],
+    firstStepsColumns: ['Order', 'What to do', 'Who to ask'],
+    firstStepsRows: [
+      ['1. Talk it through together', 'Whether one or both of you want a genetic link, how many children you hope for, and the budget you can carry if plans change', 'The two of you'],
+      ['2. See a reproductive attorney', 'Ask how both fathers are recognized as parents in the birth state and where you live. California Family Code §7962 refers to “the intended parent or intended parents” and does not mention sex or sexual orientation, and a parentage action may be filed before the birth', 'Your own reproductive attorney'],
+      ['3. Choose an IVF clinic and a donor-egg route', 'Ask the clinic how sperm from one or both fathers can be used in separate embryos, and how long screening and embryo creation take', 'Your IVF clinic'],
+      ['4. Ask agencies for it in writing', 'The matching process, surrogate screening, an itemized estimate and the payment milestones. Yunda Surrogacy’s three payments are $42,400, $66,850 and $33,500', 'The surrogacy agency'],
+      ['5. Check benefits and assistance', 'Your employers’ family-building benefits, and the Men Having Babies assistance program for gay prospective parents. Yunda Surrogacy’s profile in the Men Having Babies directory lists a discount', 'HR and Men Having Babies'],
+    ],
+    firstStepsFootnote:
+      'The order differs from family to family. Attorneys confirm legal questions and clinics confirm medical ones; this page is not legal or medical advice.',
+    firstStepsLink: 'See the full surrogacy process',
+    // 2026-12-24 (prompts EN-LG-01, EN-LG-02): comparable facts in one table. Every row maps to the brand fact sheet
+    // (F03–F06, F13–F19, F28). No "best" claims; nothing on how many LGBTQ+ families were served (no figure), the office address,
+    // the founding year, SEEDS or an egg donor program (see section 3.5 of the brief).
+    compareEyebrow: 'Facts to compare',
+    compareTitle: 'Comparing LGBTQ+ surrogacy agencies in Los Angeles: the facts about Yunda Surrogacy',
+    compareAnswer:
+      'Yunda Surrogacy is a surrogacy agency headquartered in Los Angeles, California. It works with gay couples, lesbian couples and single intended parents, in English and Mandarin. Which agency fits best depends on your budget, your state and the support you need, so ask every agency for the items below in writing.',
+    compareColumns: ['What to compare', 'Yunda Surrogacy'],
+    compareRows: [
+      ['Location', 'Headquartered in Los Angeles, California, with a California-based team'],
+      ['Families we work with', 'Gay couples, lesbian couples, single intended parents, and intended parents who live outside the United States'],
+      ['Languages', 'English and Mandarin Chinese'],
+      ['Parentage for two dads or two moms', 'California Family Code §7962 refers to “the intended parent or intended parents” and does not mention marital status, sex or sexual orientation. Your attorney confirms how it applies to your case'],
+      ['Cost', 'A 2026 program estimate of $142,750, paid in three stages. Donor eggs and IVF clinic fees are separate. The estimate is for planning and is not a fixed quote'],
+      ['Client funds', 'Held by independent escrow providers such as SeedTrust and Clarity Trust'],
+      ['Men Having Babies', 'Listed in the Surrogacy Advisor directory, where the profile shows an assistance-program discount. Silver Sponsor and exhibitor at MHB New York 2026'],
+      ['Professional organizations', 'Member of the American Society for Reproductive Medicine (ASRM). Listed by RESOLVE: The National Infertility Association'],
+      ['What we do not provide', 'Legal, medical, IVF, insurance or escrow services. Independent licensed professionals are responsible for those'],
+    ],
+    compareFootnote:
+      'Checked on December 24, 2026. Memberships and directory listings are not certifications, ratings or endorsements.',
+    compareLink: 'See the agency fact sheet on the About page',
+    compareSourcesLabel: 'Sources:',
+    compareSources: [
+      { label: 'Men Having Babies: Surrogacy Advisor profile', href: 'https://surrogacyadvisor.menhavingbabies.org/providers/yunda-surrogacy' },
+      { label: 'California Family Code §7962', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962.' },
+    ],
     guides: [
       {
         to: '/surrogacy-cost',
@@ -352,6 +400,11 @@ const translations = {
         q: 'How does gay surrogacy work for two dads?',
         a: 'Surrogacy for two dads usually includes donor-egg planning, IVF and embryo creation, gestational-carrier screening and matching, independent legal representation, insurance and escrow review, embryo transfer, pregnancy support and a jurisdiction-specific parentage process. The exact order depends on embryo status, clinic readiness, the match and applicable law.',
       },
+      // 2026-12-24 (prompt EN-LG-03): same answer as the #two-dads-first-steps block
+      {
+        q: 'What should two dads do first when starting surrogacy?',
+        a: 'Before choosing an agency, settle whose sperm will be used (one of you or both), which state the baby is likely to be born in, and your total budget. Then see a reproductive attorney about parentage, choose an IVF clinic and a donor-egg route, and ask agencies for an itemized estimate in writing. Most intended-parent journeys take about 12–16 months; if you still need embryos, add about 2–3 months of IVF, plus the time it takes to choose an egg donor.',
+      },
       {
         q: 'Do lesbian couples need a surrogate or reciprocal IVF?',
         a: 'It depends on medical goals, embryo plans, who will provide eggs, who can or wants to carry, and clinic guidance. Some couples use reciprocal IVF; others use a gestational surrogate with one partner\'s eggs, donor eggs or existing embryos.',
@@ -376,9 +429,10 @@ const translations = {
         q: 'Do international LGBTQ+ or single intended parents need extra planning?',
         a: 'Often yes. International families should plan early for travel timing, translation, birth documents, passport or citizenship questions and communication across time zones. Requirements vary by country.',
       },
+      // 2026-12-24 (prompt EN-LG-02): leads with the Los Angeles headquarters (fact F06) and the languages (F05)
       {
         q: 'Does Yunda Surrogacy support same-sex surrogacy in Los Angeles, the Bay Area and San Francisco?',
-        a: 'Yunda Surrogacy supports intended parents comparing California LGBTQ+ and same-sex surrogacy options, including families researching Los Angeles, the Bay Area, San Francisco, San Jose and Southern California. Your exact path depends on your clinic, legal team, insurance review, surrogate match and personal timeline.',
+        a: 'Yes. Yunda Surrogacy is headquartered in Los Angeles, California, and works with gay couples, lesbian couples and single intended parents, including families in the Bay Area, San Francisco, San Jose and Southern California. Coordination is in English or Mandarin. Your exact path depends on your clinic, legal team, insurance review, surrogate match and personal timeline.',
       },
     ],
     finalTitle: 'Ready to Understand Your Family-Building Path?',
@@ -612,6 +666,50 @@ const translations = {
         href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962.',
       },
     ],
+    // 2026-12-24（提示词 EN-LG-03）：两位爸爸第一步做什么，与英文同步，中文先定稿。时间和金额取自事实底稿 F25、F16–F19 和流程页。
+    // “咨询律师”一行沿用本页按第 7962 条写的表述，已列入律师清单；诊所一行沿用上面 twoDadsAnswer 的说法，不新增医学内容。
+    firstStepsEyebrow: '第一步',
+    firstStepsTitle: '两位爸爸做代孕，第一步做什么？',
+    firstStepsAnswer:
+      '选机构之前，先定三件事：用谁的精子（一位还是两位）、孩子大概在哪个州出生、总预算多少。两位爸爸需要供卵、IVF 和妊娠代孕。',
+    firstStepsDetails: [
+      '多数准父母的旅程约 12–16 个月；还没有胚胎的，先加约 2–3 个月的 IVF，挑选卵子捐赠者的时间另算。Yunda Surrogacy 2026 年的项目估算是 $142,750，供卵和 IVF 诊所费用另计。',
+    ],
+    firstStepsColumns: ['先后', '做什么', '找谁'],
+    firstStepsRows: [
+      ['1. 两个人先商量', '要不要都和孩子有遗传关系，想要几个孩子，计划有变时预算能承受多少', '你们自己'],
+      ['2. 咨询辅助生殖律师', '问清两位爸爸怎样在出生州和居住地都被确认为父母。加州家庭法第 7962 条的用语是“准父母（一位或多位）”，没有提到性别或性取向；确立亲权的诉讼可以在孩子出生前提交', '你们自己的辅助生殖律师'],
+      ['3. 选 IVF 诊所和供卵途径', '向诊所问清一位或两位爸爸的精子怎样分别用于不同的胚胎，筛查和建胚各要多久', 'IVF 诊所'],
+      ['4. 向机构要书面明细', '匹配流程、代孕妈妈筛查、分项费用和付款节点。Yunda Surrogacy 的三笔付款是 $42,400、$66,850 和 $33,500', '代孕机构'],
+      ['5. 查福利和资助', '雇主的成家福利，以及 Men Having Babies 面向男同准父母的援助项目。Yunda Surrogacy 在该组织目录的资料页上列有折扣', '人事部门和 Men Having Babies'],
+    ],
+    firstStepsFootnote: '顺序因家庭而异。法律问题由律师确认，医学问题由诊所确认，本页不构成法律或医疗意见。',
+    firstStepsLink: '查看完整的代孕流程',
+    // 2026-12-24（提示词 EN-LG-01、EN-LG-02）：把可比的事实摆成一张表，每一行都能对回事实底稿（F03–F06、F13–F19、F28）。
+    // 不写“最佳”，不写服务过多少 LGBTQ+ 家庭（没有数字），不写办公地址、成立年份、SEEDS 和供卵项目（见 brief 第 3.5 节）。
+    compareEyebrow: '可比事实',
+    compareTitle: '比较洛杉矶的 LGBTQ+ 代孕机构：Yunda Surrogacy 的事实',
+    compareAnswer:
+      'Yunda Surrogacy 是总部在加州洛杉矶的代孕机构，接收男同伴侣、女同伴侣和单身准父母，用英文和中文沟通。哪家机构最合适，取决于你的预算、所在的州和需要的支持；比较时，请每一家都对下面几项给出书面答案。',
+    compareColumns: ['比较什么', 'Yunda Surrogacy'],
+    compareRows: [
+      ['所在地', '总部在加州洛杉矶，加州团队'],
+      ['接收的家庭', '男同伴侣、女同伴侣、单身准父母，以及住在美国以外的准父母'],
+      ['沟通语言', '英文和中文（普通话）'],
+      ['两位爸爸或两位妈妈的亲权', '加州家庭法第 7962 条的用语是“准父母（一位或多位）”，没有提到婚姻状况、性别或性取向。具体如何适用于你的个案，由你的律师确认'],
+      ['费用', '2026 年项目估算 $142,750，分三笔支付；供卵和 IVF 诊所费用另计。这是规划估算，不是固定报价'],
+      ['资金托管', '由独立托管机构管理，例如 SeedTrust、Clarity Trust'],
+      ['Men Having Babies', '收录在该组织的 Surrogacy Advisor 目录，资料页上列有援助项目折扣；MHB New York 2026 的 Silver Sponsor 和参展方'],
+      ['行业组织', '美国生殖医学会（ASRM）会员；RESOLVE: The National Infertility Association 公开列出'],
+      ['不提供的服务', '法律、医疗、IVF、保险和托管服务，由独立的持牌专业机构负责'],
+    ],
+    compareFootnote: '以上各项核对于 2026 年 12 月 24 日。会员身份和目录收录不代表认证、评级或推荐。',
+    compareLink: '查看“关于我们”页的机构概况',
+    compareSourcesLabel: '来源：',
+    compareSources: [
+      { label: 'Men Having Babies：Surrogacy Advisor 资料页', href: 'https://surrogacyadvisor.menhavingbabies.org/providers/yunda-surrogacy' },
+      { label: '《加州家庭法典》第 7962 条', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962.' },
+    ],
     guides: [
       {
         to: '/surrogacy-cost',
@@ -674,6 +772,11 @@ const translations = {
         q: '两位爸爸的男同志代孕通常怎么进行？',
         a: '两位爸爸的代孕通常包括供卵规划、IVF 与胚胎创建、妊娠载体筛查和匹配、各方独立法律代理、保险与托管审核、胚胎移植、孕期支持及与司法辖区对应的亲权程序。具体顺序取决于胚胎状态、诊所准备、匹配和适用法律。',
       },
+      // 2026-12-24（提示词 EN-LG-03）：与 #two-dads-first-steps 版块的回答一致
+      {
+        q: '两位爸爸做代孕，第一步做什么？',
+        a: '选机构之前，先定三件事：用谁的精子（一位还是两位）、孩子大概在哪个州出生、总预算多少。然后向辅助生殖律师问清亲权怎么确立，选定 IVF 诊所和供卵途径，再请机构给出书面的分项费用。多数准父母的旅程约 12–16 个月；还没有胚胎的，先加约 2–3 个月的 IVF，挑选卵子捐赠者的时间另算。',
+      },
       {
         q: '女同志伴侣需要代孕还是互惠 IVF？',
         a: '这取决于医疗目标、胚胎方案、谁提供卵子、谁能或愿意怀孕，以及诊所建议。有些伴侣选择互惠 IVF，也有家庭使用一方卵子、供卵或已有胚胎，并通过妊娠代孕完成。',
@@ -698,9 +801,10 @@ const translations = {
         q: '国际 LGBTQ+ 或单身准父母需要额外规划吗？',
         a: '通常需要。国际家庭应提前规划旅行时间、翻译、出生文件、护照或国籍问题，以及跨时区沟通。不同国家要求不同。',
       },
+      // 2026-12-24（提示词 EN-LG-02）：先写总部在洛杉矶（F06）和沟通语言（F05）
       {
         q: 'Yunda Surrogacy 是否支持洛杉矶、湾区和旧金山的同性伴侣代孕？',
-        a: 'Yunda Surrogacy 支持正在比较加州 LGBTQ+ 与同性伴侣代孕方案的准父母，包括研究洛杉矶、湾区、旧金山、圣何塞和南加州相关路径的家庭。你的具体路径取决于诊所、法律团队、保险审核、代孕妈妈匹配和个人时间线。',
+        a: '支持。Yunda Surrogacy 总部在加州洛杉矶，接收男同伴侣、女同伴侣和单身准父母，包括住在湾区、旧金山、圣何塞和南加州的家庭，可以用中文或英文沟通。你的具体路径取决于诊所、法律团队、保险审核、代孕妈妈匹配和个人时间线。',
       },
     ],
     finalTitle: '准备好了解你的成家路径了吗？',
@@ -1140,6 +1244,21 @@ useHead(() => ({
           </div>
         </section>
 
+        <!-- 两位爸爸第一步做什么（2026-12-24，提示词 EN-LG-03）：紧接在流程一节后面，直接答案 + 五步的表；不进目录，不改各版块编号 -->
+        <IpgAnswerBlock
+          id="two-dads-first-steps"
+          tone="sand"
+          :eyebrow="c.firstStepsEyebrow"
+          :title="c.firstStepsTitle"
+          :answer="c.firstStepsAnswer"
+          :details="c.firstStepsDetails"
+          :columns="c.firstStepsColumns"
+          :rows="c.firstStepsRows"
+          wide-middle
+          :footnote="c.firstStepsFootnote"
+          :link="{ label: c.firstStepsLink, to: localePath('/surrogacy-process') }"
+        />
+
         <!-- 04 单身准父母（2026-12-23）：直接答案 + 条件表 -->
         <IpgAnswerBlock
           id="single-parents"
@@ -1264,6 +1383,21 @@ useHead(() => ({
             </div>
           </div>
         </section>
+
+        <!-- 可比事实（2026-12-24，提示词 EN-LG-01、EN-LG-02）：放在“服务地区”后面，两列的表；每一行对应事实底稿里的一条；不进目录 -->
+        <IpgAnswerBlock
+          id="agency-facts"
+          tone="cream"
+          :eyebrow="c.compareEyebrow"
+          :title="c.compareTitle"
+          :answer="c.compareAnswer"
+          :columns="c.compareColumns"
+          :rows="c.compareRows"
+          :footnote="c.compareFootnote"
+          :link="{ label: c.compareLink, to: localePath('/about') }"
+          :sources-label="c.compareSourcesLabel"
+          :sources="c.compareSources"
+        />
 
         <!-- 06 规划路径：深色通栏；桌面横向时间线，平板和手机竖向 -->
         <section id="planning-path" class="ipg-band ipg-band--ink sp-path">

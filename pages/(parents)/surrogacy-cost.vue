@@ -7,6 +7,7 @@ import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import IpgProofBand from '@/components/ip-guide/IpgProofBand.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -420,10 +421,35 @@ const translations = {
         },
       ],
     },
+    // 2026-12-24（提示词 EN-CO-04）：标题不变。标题下先回答“能不能分期、有没有贷款和资助”，再给一张“几种办法”的表。
+    // 资助项目的金额和条件取自各机构官网，2026-12-24 核对；来源见 seo-project/05-content/briefs/2026-12-24-geo-prompts-ip-pages-brief.md。
+    // 原来 intro 末尾“不推荐具体贷款……”一句移到 footnote，文字不变。
     financing: {
       title: 'How to Finance Surrogacy Costs: Loans, Grants & Budget Planning',
+      answer:
+        'Surrogacy can be paid for in stages, and both loans and grants exist; many families combine several sources. Yunda Surrogacy’s 2026 estimate of $142,750 is paid in three milestone deposits: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation. Grants and loans come from outside organizations; Yunda Surrogacy does not lend money.',
       intro:
-        'Build a dated cash-flow plan before comparing financial help. The current 2026 program estimate of $142,750 is for planning. Add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical budgets before deciding how much funding may be needed. Yunda Surrogacy does not recommend a specific loan, lender, grant, financial product, or partner.',
+        'Build a dated cash-flow plan before comparing financial help. The current 2026 program estimate of $142,750 is for planning. Add separate IVF/ART, donor egg, embryo, newborn, and case-dependent medical budgets before deciding how much funding may be needed.',
+      columns: ['Option', 'How it works', 'What to check first'],
+      rows: [
+        ['Milestone payments', 'Yunda Surrogacy’s 2026 estimate is paid in three deposits that follow milestones rather than calendar dates: $42,400, $66,850 and $33,500. IVF clinic fees are billed by your clinic', 'Which milestone triggers each deposit, and how much cash you need ready before the next one'],
+        ['Baby Quest Foundation grant', 'Surrogacy grants generally do not exceed $20,000 and are awarded twice a year. They pay future costs such as escrow, legal work, insurance and transfer fees, and do not cover creating embryos', 'You need embryos already created and an agency chosen before you apply, and the grant must be issued before embryo transfer. Applicants must be permanent U.S. residents'],
+        ['Cade Foundation Family Building Grant', 'Up to $10,000 per funded family, offered twice a year. A gestational carrier is an eligible use', 'It requires an infertility diagnosis from your doctor and U.S. citizenship or permanent residency'],
+        ['Gift of Parenthood grant', 'Up to $20,000, awarded quarterly, for fertility treatment, gestational surrogacy or adoption', 'Applicants must live in the United States, Canada or the United Kingdom and show financial need'],
+        ['Men Having Babies (GPAP)', 'The Gay Parenting Assistance Program, run by the nonprofit Men Having Babies, helps gay prospective parents with provider discounts in Stage I and a pro bono program in Stage II. Yunda Surrogacy’s profile in the Men Having Babies directory lists a discount', 'Men Having Babies decides eligibility and places'],
+        ['Employer benefits', 'Some employers reimburse family-building costs', 'Ask HR in writing whether the benefit covers gestational surrogacy as well as IVF, and what the lifetime limit is'],
+        ['Loans', 'Banks, credit unions and specialist lenders offer personal loans and home-equity borrowing. Yunda Surrogacy does not arrange loans', 'APR, fees, term and total repayment. A home-equity loan uses your home as collateral'],
+      ],
+      footnote:
+        'Grant terms are as each organization published them on December 24, 2026, and they change. Yunda Surrogacy does not recommend a specific loan, lender, grant, financial product, or partner, and takes no part in award or lending decisions.',
+      sourcesLabel: 'Sources:',
+      sources: [
+        { label: 'Baby Quest Foundation: surrogacy grants', href: 'https://babyquestfoundation.org/surrogacy/' },
+        { label: 'Cade Foundation: Family Building Grant', href: 'https://cadefoundation.org/familygrant' },
+        { label: 'Gift of Parenthood: grant program', href: 'https://give.giftofparenthood.org/grant-program/' },
+        { label: 'Men Having Babies: assistance program', href: 'https://menhavingbabies.org/assistance/' },
+        { label: 'RESOLVE: scholarships and grants', href: 'https://resolve.org/learn/financial-resources/fertility-treatment-scholarships-and-grants/' },
+      ],
       items: [
         {
           title: 'Compare the full funding mix',
@@ -804,10 +830,33 @@ const translations = {
         },
       ],
     },
+    // 2026-12-24（提示词 EN-CO-04）：与英文同步，中文先定稿。原来 intro 末尾“不推荐具体贷款……”一句移到 footnote，文字不变。
     financing: {
       title: '代孕融资与预算：贷款、补助和现金流规划',
+      answer:
+        '代孕费用可以分期支付，也有贷款和资助，很多家庭是几种办法一起用。Yunda Surrogacy 2026 年的项目估算 $142,750 按里程碑分三笔存入：医疗记录预审通过后 $42,400，法律文件生效后 $66,850，确认胎心后 $33,500。贷款和资助来自外部机构，Yunda Surrogacy 不放贷。',
       intro:
-        '在比较资金帮助前，先建立按日期和里程碑列示的现金流计划。当前 2026 年项目预估总额 $142,750 仅供规划。应把 IVF/ART、供卵、胚胎、新生儿和个案医疗预算单独列出。Yunda Surrogacy 不推荐具体贷款、金融机构、grant、金融产品或合作方。',
+        '在比较资金帮助前，先建立按日期和里程碑列示的现金流计划。当前 2026 年项目预估总额 $142,750 仅供规划。应把 IVF/ART、供卵、胚胎、新生儿和个案医疗预算单独列出。',
+      columns: ['办法', '怎么运作', '先核对什么'],
+      rows: [
+        ['按里程碑付款', 'Yunda Surrogacy 2026 年的估算分三笔存入，跟着里程碑走，不按日历日期：$42,400、$66,850、$33,500。IVF 诊所费用由诊所另外收取', '每一笔由哪个节点触发，下一笔到期前要准备好多少现金'],
+        ['Baby Quest Foundation 资助', '代孕资助一般不超过 $20,000，每年评审两次。只支付之后发生的费用，例如托管、法律、保险和移植费用，不包括建胚', '申请前要已经有胚胎并选定机构，资助须在胚胎移植前发放；申请人须为美国常住居民（permanent U.S. resident）'],
+        ['Cade Foundation 成家资助', '每个获资助家庭最多 $10,000，每年两期，可以用于妊娠代孕', '须有医生出具的不孕诊断，申请人须为美国公民或永久居民'],
+        ['Gift of Parenthood 资助', '最多 $20,000，按季度评审，可用于生育治疗、妊娠代孕或收养', '申请人须住在美国、加拿大或英国，并说明经济需要'],
+        ['Men Having Babies 援助项目（GPAP）', '由非营利组织 Men Having Babies 开办，面向男同准父母：第一阶段是参与机构提供的折扣，第二阶段是公益援助。Yunda Surrogacy 在该组织目录的资料页上列有折扣', '资格和名额由 Men Having Babies 决定'],
+        ['雇主福利', '有些雇主报销成家相关的费用', '请人事部门书面说明：妊娠代孕算不算在内（不只是 IVF），终身上限是多少'],
+        ['贷款', '银行、信用合作社和专门的贷款机构提供个人贷款和房屋净值贷款。Yunda Surrogacy 不代办贷款', '年化利率、手续费、期限和总还款额；房屋净值贷款以房屋作抵押'],
+      ],
+      footnote:
+        '各资助项目的条件按各机构 2026 年 12 月 24 日公布的内容整理，之后可能调整。Yunda Surrogacy 不推荐具体贷款、金融机构、grant、金融产品或合作方，也不参与任何资助或放贷决定。',
+      sourcesLabel: '来源：',
+      sources: [
+        { label: 'Baby Quest Foundation：代孕资助', href: 'https://babyquestfoundation.org/surrogacy/' },
+        { label: 'Cade Foundation：成家资助', href: 'https://cadefoundation.org/familygrant' },
+        { label: 'Gift of Parenthood：资助项目', href: 'https://give.giftofparenthood.org/grant-program/' },
+        { label: 'Men Having Babies：援助项目', href: 'https://menhavingbabies.org/assistance/' },
+        { label: 'RESOLVE：奖助清单', href: 'https://resolve.org/learn/financial-resources/fertility-treatment-scholarships-and-grants/' },
+      ],
       items: [
         {
           title: '比较完整的资金组合',
@@ -960,6 +1009,17 @@ const faqItems = computed(() =>
           answer:
             '可以比较储蓄、雇主家庭建设福利、grant 或奖学金、众筹、个人分期贷款和抵押借款。比较时应看资格、资金到账时间、流动性、总成本、还款风险和未使用资金结算，不应把尚未确认的福利或补助直接从预算中扣除。',
         },
+        // 2026-12-24（提示词 EN-CO-04）：点名资助项目和金额；“能不能分期”单独一问。条件核对于 2026-12-24。
+        {
+          question: '有专门给代孕的资助或贷款吗？',
+          answer:
+            '有。写明可用于妊娠代孕的资助包括：Baby Quest Foundation，代孕资助一般不超过 $20,000；Cade Foundation 成家资助，每个家庭最多 $10,000；Gift of Parenthood，最多 $20,000，按季度评审。Baby Quest 和 Cade Foundation 要求申请人住在美国或具有美国身份，Gift of Parenthood 接受美国、加拿大和英国的居民，住在其他国家的家庭通常不符合条件。以上条件核对于 2026 年 12 月 24 日。贷款由银行、信用合作社和专门的贷款机构提供，Yunda Surrogacy 不放贷，也不推荐贷款机构。资助或贷款确认到手之前，不要计入预算。',
+        },
+        {
+          question: '代孕可以分期付款吗？Yunda Surrogacy 提供贷款吗？',
+          answer:
+            '可以分期。项目费用按里程碑分三笔存入：医疗记录预审通过后 $42,400，法律文件生效后 $66,850，确认胎心后 $33,500，合计就是 $142,750 的规划估算。付款跟着里程碑走，不按日历日期。Yunda Surrogacy 不放贷，不代办贷款，也不推荐贷款机构。IVF 诊所费用由诊所另外收取。',
+        },
         {
           question: '选择代孕贷款需要看什么？',
           answer:
@@ -1047,10 +1107,16 @@ const faqItems = computed(() =>
           answer:
             'Surrogacy cost with insurance varies because insurance plans differ in eligibility, exclusions, deductibles, waiting periods, and out-of-pocket maximums. Having insurance does not remove all costs; early review helps determine whether extra coverage or budget reserves may be needed.',
         },
+        // 2026-12-24 (prompt EN-CO-04): names the grant programs and amounts; payment plans get their own question. Terms checked 2026-12-24.
         {
           question: 'Are there specific loans or grants available for surrogacy?',
           answer:
-            'Some lenders offer personal or secured borrowing, and some nonprofits publish fertility or surrogacy grants. Eligibility, deadlines, award limits, required documents, fees, and funding timing vary. Verify current terms directly and compare each option with the dated cash-flow plan before counting it as available funding.',
+            'Yes. Grants that list gestational surrogacy include Baby Quest Foundation, where surrogacy grants generally do not exceed $20,000; the Cade Foundation Family Building Grant, up to $10,000 per funded family; and Gift of Parenthood, up to $20,000 and awarded quarterly. Baby Quest and the Cade Foundation require U.S. residence or status, and Gift of Parenthood accepts residents of the United States, Canada and the United Kingdom, so families living elsewhere usually do not qualify. These terms were checked on December 24, 2026. Banks, credit unions and specialist lenders offer loans; Yunda Surrogacy does not lend money or recommend a lender. Count a grant or loan in your budget only once it is confirmed.',
+        },
+        {
+          question: 'Does Yunda Surrogacy offer payment plans or financing?',
+          answer:
+            'The program is paid in three milestone deposits: $42,400 after medical-record pre-review approval, $66,850 once the legal documents are effective, and $33,500 after heartbeat confirmation. Together they make up the $142,750 planning estimate, and they follow milestones rather than calendar dates. Yunda Surrogacy does not lend money, arrange loans or recommend a lender. IVF clinic fees are billed separately by your clinic.',
         },
         {
           question: 'What are the best options for financing surrogacy costs?',
@@ -1731,26 +1797,34 @@ onUnmounted(() => {
           </div>
         </section>
 
-        <!-- 06 融资与预算：两列细线 + 小号提示 -->
-        <section id="financing" class="ipg-band ipg-band--cream">
-          <div class="ipg-wrap">
-            <div class="ipg-head">
-              <div>
-                <p class="ipg-eyebrow">
-                  <span class="cost-eyebrow__num" aria-hidden="true">
-                    {{ anchorMeta.financing?.num }}
-                  </span>
-                  {{ anchorMeta.financing?.label }}
-                </p>
-                <h2 class="ipg-h2 cost-h2">
-                  {{ t.financing.title }}
-                </h2>
-              </div>
-              <p class="ipg-lead cost-finance__intro">
-                {{ t.financing.intro }}
-              </p>
-            </div>
+        <!-- 06 融资与预算（2026-12-24，提示词 EN-CO-04）：标题文字不变，改用共用的直接答案版块，
+             先给结论和“几种办法”的表；原来的导语作为补充段落。锚点 #financing 留在这个版块上 -->
+        <IpgAnswerBlock
+          id="financing"
+          tone="cream"
+          :title="t.financing.title"
+          :answer="t.financing.answer"
+          :details="[t.financing.intro]"
+          :columns="t.financing.columns"
+          :rows="t.financing.rows"
+          wide-middle
+          :footnote="t.financing.footnote"
+          :sources-label="t.financing.sourcesLabel"
+          :sources="t.financing.sources"
+        >
+          <template #eyebrow>
+            <p class="ipg-eyebrow">
+              <span class="cost-eyebrow__num" aria-hidden="true">
+                {{ anchorMeta.financing?.num }}
+              </span>
+              {{ anchorMeta.financing?.label }}
+            </p>
+          </template>
+        </IpgAnswerBlock>
 
+        <!-- 融资与预算（续）：原来的四条说明和提示，文字不变；两列细线 + 小号提示 -->
+        <section class="ipg-band ipg-band--cream ipg-band--tight">
+          <div class="ipg-wrap">
             <ul class="cost-finance">
               <li v-for="item in t.financing.items" :key="item.title" class="cost-finance__item">
                 <h3 class="ipg-h3">
