@@ -14,6 +14,7 @@ import FormRadio from '@/components/form/FormRadio.vue'
 import FormSelect from '@/components/form/FormSelect.vue'
 import AssociationSection from '@/components/home/AssociationSection.vue'
 import GcInformationSection from '@/components/home/GcInformationSection.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import { useApi } from '~/composables/useApi'
 import {
   applyFormFromStorage,
@@ -129,6 +130,78 @@ const v2ProtectionPillars = computed(() => [
   },
 ])
 
+/**
+ * 2026-12-24：按 GEO 提示词结果新增的“第一次做代孕妈妈能得到哪些支持”（EN-SU-04）。
+ * 九行都是本页、补偿页和代孕妈妈流程页已有的事实；机构名字见品牌事实底稿 F28；律师一行按加州家庭法第 7962 条 (b) 款原文写。
+ * 不写“最好”“最适合”这类自评。
+ * 2026-12-24 第二步：律师一行补了“律师审阅费列在准父母预算里”，款项一行补了“周期取消 $500”，都取自线上的费用页。
+ */
+const firstTimeAnswer = computed(() => ({
+  eyebrow: tt('First-time surrogates', '第一次做代孕妈妈'),
+  title: tt('What support does a first-time surrogate get at Yunda Surrogacy?', '第一次做代孕妈妈，在 Yunda Surrogacy 能得到哪些支持？'),
+  answer: tt(
+    'A first-time surrogate at Yunda Surrogacy starts with a private eligibility review that is not a commitment, then works with a coordinator who explains each step. Her own independent attorney reviews the agreement, an independent escrow provider holds and pays the funds, and the IVF clinic makes the medical decisions. Prior surrogacy experience is not one of Yunda Surrogacy’s baseline requirements.',
+    '第一次做代孕妈妈，在 Yunda Surrogacy（孕达代孕）先从一次私密的资格评估开始，提交不代表承诺；之后由协调员说明每一步。协议由你自己的独立律师审阅，资金由独立托管机构保管和发放，医疗决定由 IVF 诊所作出。有没有代孕经历不在孕达代孕的基础条件里。',
+  ),
+  columns: [
+    tt('What you may ask', '你可能想问'),
+    tt('What happens at Yunda Surrogacy', '在 Yunda Surrogacy 怎么做'),
+    tt('Who is responsible', '由谁负责'),
+  ],
+  rows: [
+    [
+      tt('Is applying a commitment?', '提交申请就算承诺了吗？'),
+      tt('No. Applying starts a private eligibility review and does not create a contract or obligation.', '不算。提交只是开始一次私密的资格评估，不形成合同或义务。'),
+      tt('You decide whether to continue', '你自己决定是否继续'),
+    ],
+    [
+      tt('Who explains each step?', '谁来讲清楚每一步？'),
+      tt('A coordinator contacts you, answers questions, and explains compensation, records review, screening, legal coordination, insurance review, escrow and matching before you make a commitment.', '协调员会联系你、解答问题，并在你作出承诺之前说明补偿、病历审核、筛查、法律协调、保险审查、托管和匹配。'),
+      tt('The Yunda Surrogacy team', 'Yunda Surrogacy 团队'),
+    ],
+    [
+      tt('Who decides whether I qualify?', '谁决定我能不能通过？'),
+      tt('The IVF clinic decides medical clearance after reviewing your records and screening results. A licensed mental health professional does the psychological evaluation.', '医学上是否通过，由 IVF 诊所在审核病历和筛查结果之后决定。心理评估由持证心理健康专业人士完成。'),
+      tt('The clinic and licensed professionals', '诊所和持证专业人士'),
+    ],
+    [
+      tt('Do I get my own attorney?', '我有自己的律师吗？'),
+      tt('Yes. In California, Family Code §7962(b) requires the surrogate and the intended parents to be represented by separate independent licensed attorneys of their choosing before signing. In Yunda Surrogacy’s 2026 intended-parent cost estimate, the surrogate’s attorney contract review is a legal line in the intended parents’ budget.', '有。在加州，家庭法第 7962 条 (b) 款要求代孕妈妈和准父母在签署之前分别由各自选定的独立执业律师代理。在 Yunda Surrogacy 2026 年的准父母费用估算里，代孕妈妈律师的合同审阅费列在准父母的法律费用里。'),
+      tt('Your independent attorney', '你的独立律师'),
+    ],
+    [
+      tt('Who holds the money?', '钱由谁保管？'),
+      tt('An independent escrow provider, such as SeedTrust or Clarity Trust, administers funds and payments under the agreement. Yunda Surrogacy is not an escrow company.', '由 SeedTrust、Clarity Trust 这类独立托管机构依据协议管理资金和付款。Yunda Surrogacy 不是托管公司。'),
+      tt('The independent escrow provider', '独立托管机构'),
+    ],
+    [
+      tt('Who checks my insurance?', '保险谁来看？'),
+      tt('Independent insurance professionals, such as ART Risk, review coverage, exclusions and responsibilities.', '由 ART Risk 这类独立保险专业人士审查保险范围、除外责任和各方责任。'),
+      tt('Independent insurance professionals', '独立保险专业人士'),
+    ],
+    [
+      tt('What is paid before a confirmed pregnancy?', '确认怀孕之前会发什么？'),
+      tt('The 2026 estimate lists a $1,000 signing bonus upon contract signing, a $2,000 embryo transfer stipend per transfer and a $1,200 injection medication stipend per cycle. The intended-parent cost estimate also lists $500 for a cancelled cycle. Payment timing follows the written agreement.', '2026 年的预估列出：合同签署后的签约奖金 $1,000、每次移植 $2,000 的胚胎移植津贴、每个周期 $1,200 的注射用药津贴。准父母的费用估算另列周期取消 $500。发放时间以书面协议为准。'),
+      tt('The escrow provider, under the agreement', '托管机构按协议发放'),
+    ],
+    [
+      tt('Can I talk with other surrogates?', '能和其他代孕妈妈交流吗？'),
+      tt('Yes. The Facebook community includes current and former surrogates who share real experiences.', '可以。Facebook 社群里有现任和往届代孕妈妈分享真实经历。'),
+      tt('Your choice to join', '是否加入由你决定'),
+    ],
+    [
+      tt('How long does it take?', '大概要多久？'),
+      tt('Most journeys run about 16–18 months from application to postpartum check-ins.', '从申请到产后回访通常约 16–18 个月。'),
+      tt('Timing depends on screening, matching and the clinic schedule', '具体时间取决于筛查、匹配和诊所排期'),
+    ],
+  ],
+  footnote: tt(
+    'Yunda Surrogacy provides education, coordination and case-management support. It is not a law firm, medical provider, IVF clinic, insurance company or escrow company. Final eligibility depends on medical records, screening, legal review, and program requirements.',
+    'Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持，不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。最终资格取决于病历、筛查、法律审核与项目要求。',
+  ),
+  linkLabel: tt('See the full compensation and benefits guide', '查看完整的补偿与福利说明'),
+}))
+
 const v2AfterApplySteps = computed(() => [
   tt('We privately review your eligibility and application details.', '我们会私密审核你的资格和申请信息。'),
   tt('A coordinator contacts you to answer questions and confirm next steps.', '协调员会联系你解答问题并确认下一步。'),
@@ -157,6 +230,11 @@ const v2FaqItems = computed(() => [
     q: tt('What happens after I apply?', '提交后会发生什么？'),
     a: tt('After you apply, Yunda Surrogacy privately reviews your eligibility details and contacts you for follow-up. If you may qualify, the team explains compensation, records review, screening, legal coordination, insurance review, escrow payment protection, and matching before you make a commitment.', '提交后，Yunda Surrogacy 会私密审核你的资格信息并联系你跟进。如果你可能符合条件，团队会在你做出承诺前说明补偿、病历审核、筛查、法律协调、保险审查、托管付款保障和匹配流程。'),
   },
+  // 2026-12-24：新增（EN-SU-04）。条件与 /surrogate-requirements 一致；“首次与重复可能适用不同条款”取自补偿页
+  {
+    q: tt('Can I apply if I have never been a surrogate before?', '我从没做过代孕妈妈，可以申请吗？'),
+    a: tt('Yes. Prior surrogacy experience is not one of Yunda Surrogacy’s baseline requirements, which are age 21–38, a BMI under 32, at least one full-term pregnancy with no major complications, and U.S. citizenship or permanent residency. First-time and repeat surrogates may have different program terms. The IVF clinic decides medical clearance.', '可以。有没有代孕经历不在 Yunda Surrogacy 的基础条件里。基础条件是：年龄 21–38 岁，BMI 低于 32，至少一次无重大并发症的足月妊娠，美国公民或永久居民。首次和重复代孕妈妈可能适用不同的项目条款。医学上是否通过由 IVF 诊所决定。'),
+  },
 ])
 
 const surrogateCoreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
@@ -168,7 +246,7 @@ const surrogateCoreServicePageSchemas = computed(() => buildCoreServicePageSchem
     '私密代孕妈妈申请页，说明补偿、资格、法律保护、保险审查、托管、筛查和匹配支持。',
   ),
   about: tt('Surrogate application, compensation, eligibility, and support', '代孕妈妈申请、补偿、资格与支持'),
-  dateModified: '2026-06-29',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   audience: [
     tt('Surrogate candidates', '代孕妈妈候选人'),
@@ -1748,7 +1826,7 @@ function focusApplication() {
         <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
         <div class="ipg-trust ipg-wrap">
           <SeoTrustNote
-            :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
+            :updated="tt('Last updated: December 24, 2026', '最后更新：2026年12月24日')"
             :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
             :note="tt('This page explains Yunda Surrogacy’s surrogate application support, compensation education, eligibility review, escrow coordination, insurance review, and matching support. Final eligibility depends on medical records, screening, legal review, and program requirements.', '本页说明 Yunda Surrogacy 为代孕妈妈申请者提供的申请支持、补偿说明、资格评估、托管协调、保险审查与匹配支持。最终资格取决于病历、筛查、法律审核与项目要求。')"
             :sources="[
@@ -1830,6 +1908,20 @@ function focusApplication() {
             </ul>
           </div>
         </section>
+
+        <!-- 第一次做代孕妈妈能得到哪些支持（2026-12-24，EN-SU-04）：直接答案 + 九行表（怎么做、由谁负责），都是站内已有的事实 -->
+        <IpgAnswerBlock
+          id="first-time-surrogates"
+          tone="cream"
+          :eyebrow="firstTimeAnswer.eyebrow"
+          :title="firstTimeAnswer.title"
+          :answer="firstTimeAnswer.answer"
+          :columns="firstTimeAnswer.columns"
+          :rows="firstTimeAnswer.rows"
+          :footnote="firstTimeAnswer.footnote"
+          :link="{ label: firstTimeAnswer.linkLabel, to: localePath('/surrogate-compensation') }"
+          wide-middle
+        />
 
         <!-- 三个短视频：沙色带。iframe 的 src、title、loading 不变；手机上文字在左、竖版视频在右，桌面三列 -->
         <section class="ipg-band ipg-band--sand gca-videos">

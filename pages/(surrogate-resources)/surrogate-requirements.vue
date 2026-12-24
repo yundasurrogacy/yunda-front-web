@@ -6,6 +6,7 @@ import AppFooter from '@/components/base/AppFooter.vue'
 import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import { useScrollAnimation } from '~/composables/useScrollAnimation'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
@@ -216,6 +217,88 @@ const basicRequirementsOutro = computed(() => tt(
   '这些代孕妈妈要求从一开始就用于保护你、宝宝以及准父母。',
 ))
 
+/**
+ * 2026-12-24：按 GEO 提示词结果新增的两段直接答案（EN-SU-03“需要什么条件”、EN-SU-07“剖宫产或 BMI 超过 30”）。
+ * 只用本页已经写着的条件，并写明由谁确认；没有新增医学表述。
+ * 剖宫产和分娩次数上限、间隔、用药等要等医学审核后再加，见
+ * seo-project/05-content/briefs/2026-12-24-surrogate-medical-framework-for-review.md。
+ */
+const requirementsAnswer = computed(() => ({
+  eyebrow: tt('Direct answer', '直接答案'),
+  title: tt('What are the requirements to be a surrogate?', '成为代孕妈妈需要什么条件？'),
+  answer: tt(
+    'Yunda Surrogacy’s baseline requirements are age 21–38, a BMI under 32, at least one full-term pregnancy with no major complications, U.S. citizenship or permanent residency, and no smoking, vaping or drug use. Age and BMI are subject to clinic review. These are baseline requirements, not a final approval: the IVF clinic decides medical clearance after reviewing your OB records and screening results.',
+    'Yunda Surrogacy（孕达代孕）的基础条件是：年龄 21–38 岁，BMI 低于 32，至少一次无重大并发症的足月妊娠，美国公民或永久居民，不吸烟、不用电子烟、不使用毒品。年龄和 BMI 以诊所审核为准。这些是基础条件，不是最终批准：医学上是否通过，由 IVF 诊所在审核产科病历和筛查结果之后决定。',
+  ),
+  columns: [
+    tt('Requirement', '条件'),
+    tt('Yunda Surrogacy baseline', '孕达代孕的基础标准'),
+    tt('Who confirms it', '由谁确认'),
+  ],
+  rows: [
+    [tt('Age', '年龄'), tt('21–38', '21–38 岁'), tt('The IVF clinic', 'IVF 诊所')],
+    [tt('BMI', 'BMI'), tt('Under 32. A BMI of 32 or higher is listed as a temporary delay', '低于 32；达到或超过 32 列为临时延后'), tt('The IVF clinic, at medical screening', 'IVF 诊所在医学筛查时审核')],
+    [tt('Pregnancy history', '妊娠史'), tt('At least one full-term pregnancy with no major complications', '至少一次足月妊娠，无重大并发症'), tt('The IVF clinic, from your OB records', 'IVF 诊所审核产科病历')],
+    [tt('Status', '身份'), tt('U.S. citizen or permanent resident', '美国公民或永久居民'), tt('Yunda Surrogacy, at the first review', '孕达代孕初审')],
+    [tt('Lifestyle', '生活方式'), tt('No smoking, vaping or drug use', '不吸烟、不用电子烟、不使用毒品'), tt('The clinic, at screening', '诊所筛查')],
+    [tt('Transportation and schedule', '交通和时间'), tt('Reliable transportation and a stable schedule; able to travel for screening and embryo transfer when needed', '交通可靠、日程稳定，需要时可以出行完成筛查和胚胎移植'), tt('Yunda Surrogacy, at the first review', '孕达代孕初审')],
+    [tt('Support at home', '家庭支持'), tt('A stable home with reliable support', '稳定的家庭环境和可靠的支持'), tt('Reviewed in the psychological evaluation', '心理评估时了解')],
+    [tt('Screening', '筛查'), tt('Willing to complete OB records review, medical screening, a psychological evaluation, a background check, and legal and insurance review', '愿意完成产科病历审核、医学筛查、心理评估、背景调查，以及法律和保险审核'), tt('The clinic, a licensed mental health professional, independent attorneys and insurance professionals', '诊所、持证心理健康专业人士、独立律师和保险专业人士')],
+  ],
+  footnote: tt(
+    'These are Yunda Surrogacy’s baseline requirements as listed on this page on December 24, 2026. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.',
+    '以上是本页 2026 年 12 月 24 日列出的孕达代孕基础条件。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。',
+  ),
+}))
+
+const csectionBmiAnswer = computed(() => ({
+  eyebrow: tt('C-section and BMI', '剖宫产与 BMI'),
+  title: tt('Can you be a surrogate after a C-section or with a BMI over 30?', '有剖宫产史，或者 BMI 超过 30，还能做代孕妈妈吗？'),
+  answer: tt(
+    'Sometimes, yes. A prior C-section does not rule you out as a surrogate by itself, and Yunda Surrogacy’s BMI baseline is under 32, not 30. The IVF clinic makes the final decision after reviewing your OB and delivery records.',
+    '有些情况下可以。有剖宫产史不等于不能申请做代孕妈妈；Yunda Surrogacy（孕达代孕）的 BMI 基础条件是低于 32，不是 30。最终由 IVF 诊所在审核你的产科和分娩记录之后决定。',
+  ),
+  columns: [
+    tt('Your situation', '你的情况'),
+    tt('What is reviewed', '看什么'),
+    tt('Who decides', '由谁决定'),
+  ],
+  rows: [
+    [tt('A prior C-section', '有过剖宫产'), tt('How many C-sections you have had, how you healed, and whether your prior pregnancies were otherwise uncomplicated', '剖宫产的次数、恢复情况，以及既往妊娠是否总体平稳'), tt('The IVF clinic, after reviewing your OB and delivery records', 'IVF 诊所审核产科和分娩记录后决定')],
+    [tt('A BMI of 30 or 31', 'BMI 是 30 或 31'), tt('Your BMI against the baseline of under 32; 30 and 31 are within it', '对照“低于 32”的基础条件；30 和 31 在范围之内'), tt('The IVF clinic, at medical screening', 'IVF 诊所在医学筛查时审核')],
+    [tt('A BMI of 32 or higher', 'BMI 达到或超过 32'), tt('Listed as a temporary delay, not a permanent disqualification', '列为临时延后，不是永久不符合'), tt('The IVF clinic', 'IVF 诊所')],
+  ],
+  // 2026-12-24 第二步：用户当晚说明医学框架已确认后加的四条说明（框架 A1、A3、B1、B2）。
+  // ASRM 的两处表述 2026-12-24 对照原文核对过；项目自己的剖宫产和分娩次数上限没有拿到数字，没有写。
+  notes: [
+    tt(
+      'The 2022 recommendations of the American Society for Reproductive Medicine (ASRM) say a gestational carrier should ideally have had at least one term, uncomplicated pregnancy, and ideally no more than five previous deliveries or three cesarean deliveries. These are a professional society’s recommendations, not Yunda Surrogacy’s or any one clinic’s cutoff. A clinic may set a stricter limit, and the IVF clinic decides.',
+      '美国生殖医学学会（ASRM）2022 年的建议是：妊娠载体（即代孕妈妈）最好有过至少一次足月、无并发症的妊娠，既往分娩总数最好不超过 5 次，剖宫产最好不超过 3 次。这是学会的建议，不是孕达代孕或某一家诊所的标准；诊所的上限可能更严，最终由 IVF 诊所判定。',
+    ),
+    tt(
+      'With a prior C-section, the clinic reviews the operative report: how many you have had, the type of uterine incision, how you healed, and how long ago your last delivery was.',
+      '有剖宫产史时，诊所会看手术记录：做过几次、子宫切口的类型、恢复情况，以及距离上次分娩多久。',
+    ),
+    tt(
+      'ASRM’s 2022 committee opinion does not set a BMI number; each IVF clinic sets its own limit. Yunda Surrogacy’s baseline is a BMI under 32, subject to clinic review.',
+      'ASRM 2022 年的这份建议没有给出 BMI 数字，BMI 上限由各家 IVF 诊所自己定。孕达代孕的基础条件是 BMI 低于 32，以诊所审核为准。',
+    ),
+    tt(
+      'If your BMI is 32 or higher, you can apply again once it is under 32. The height and weight measured at the clinic’s screening are the ones that count.',
+      'BMI 达到或超过 32 的申请人，降到 32 以下后可以重新申请；以诊所筛查时测量的身高体重为准。',
+    ),
+  ],
+  footnote: tt(
+    'Based on the requirements listed on this page and on ASRM’s 2022 committee opinion, both read December 24, 2026. Yunda Surrogacy is not a medical provider; the IVF clinic decides medical clearance.',
+    '依据本页列出的条件和 ASRM 2022 年的委员会意见，均为 2026 年 12 月 24 日查阅。孕达代孕不是医疗机构，医学上是否通过由 IVF 诊所决定。',
+  ),
+  linkLabel: tt('See what screening involves', '了解筛查包括什么'),
+  sourcesLabel: tt('Source:', '来源：'),
+  sources: [
+    { label: tt('ASRM, Recommendations for practices using gestational carriers (2022)', 'ASRM 妊娠载体指南（2022 年委员会意见，英文）'), href: ASRM_URL },
+  ],
+}))
+
 // 首屏清单里的年龄和 BMI 数字单独放大显示；只拆分渲染，文字和顺序不变
 const FIGURE_PATTERN = /(21 to 38|under 32|21–38|32)/
 
@@ -361,7 +444,8 @@ const beforeApplyItems = computed(() => [
 const faqItems = computed(() => [
   {
     question: tt('What are the basic requirements to be a surrogate?', '成为代孕妈妈的基本要求是什么？'),
-    answer: tt('Basic surrogate requirements usually include age, prior pregnancy history, BMI, health background, lifestyle, state or residency factors, reliable transportation, home support, and readiness for medical, psychological, legal, and insurance screening.', '基本要求通常包括年龄、既往孕产史、BMI、健康背景、生活方式、所在州或居住身份、可靠交通、家庭支持，以及为医学、心理、法律和保险筛查做好准备。'),
+    // 2026-12-24：改成带数字的回答（原来只列类别）。数字与首屏清单、下一条问答一致
+    answer: tt('Yunda Surrogacy’s baseline requirements are age 21–38, a BMI under 32, at least one full-term pregnancy with no major complications, U.S. citizenship or permanent residency, and no smoking, vaping or drug use. Candidates also need reliable transportation, support at home, and readiness for medical, psychological, legal, and insurance screening. Age and BMI are subject to clinic review, and the IVF clinic decides medical clearance.', '孕达代孕的基础条件是：年龄 21–38 岁，BMI 低于 32，至少一次无重大并发症的足月妊娠，美国公民或永久居民，不吸烟、不用电子烟、不使用毒品。另外需要交通可靠、有家庭支持，并为医学、心理、法律和保险筛查做好准备。年龄和 BMI 以诊所审核为准，医学上是否通过由 IVF 诊所决定。'),
   },
   {
     question: tt('What are the surrogate qualifications for age, BMI, and birth history?', '年龄、BMI 和分娩史的资格标准是什么？'),
@@ -397,11 +481,18 @@ const mergedEligibilityFaqItems = computed(() => [
   },
   {
     question: tt('How many times can you be a surrogate?', '一个人最多可以做几次代孕妈妈？'),
-    answer: tt('There’s no single universal number. It depends on your overall pregnancy history, recovery, and the clinic’s medical assessment for another journey.', '没有统一的固定次数。需要根据你的整体妊娠史、恢复情况以及诊所对再次旅程的医学评估来判断。'),
+    // 2026-12-24 第二步：末尾补 ASRM 的参考（框架 A1）
+    answer: tt('There’s no single universal number. It depends on your overall pregnancy history, recovery, and the clinic’s medical assessment for another journey. For reference, the American Society for Reproductive Medicine (ASRM) recommends that a gestational carrier ideally have had no more than five previous deliveries or three cesarean deliveries.', '没有统一的固定次数。需要根据你的整体妊娠史、恢复情况以及诊所对再次旅程的医学评估来判断。作为参考，美国生殖医学学会（ASRM）建议妊娠载体（即代孕妈妈）的既往分娩总数最好不超过 5 次，剖宫产最好不超过 3 次。'),
   },
   {
     question: tt('If I’ve had a C-section, can I still be a surrogate?', '如果我有剖宫产经历，还能做代孕妈妈吗？'),
-    answer: tt('Sometimes yes. Clinics look at how many C-sections you’ve had, how you healed, and whether your prior pregnancies were otherwise uncomplicated.', '有些情况下可以。诊所会重点评估剖宫产次数、恢复情况，以及既往妊娠是否总体平稳。'),
+    // 2026-12-24 第二步：末尾补 ASRM 的参考（框架 A1）
+    answer: tt('Sometimes yes. Clinics look at how many C-sections you’ve had, how you healed, and whether your prior pregnancies were otherwise uncomplicated. For reference, the American Society for Reproductive Medicine (ASRM) recommends ideally no more than three cesarean deliveries, and a clinic may set a stricter limit.', '有些情况下可以。诊所会重点评估剖宫产次数、恢复情况，以及既往妊娠是否总体平稳。作为参考，美国生殖医学学会（ASRM）建议剖宫产最好不超过 3 次，诊所的上限可能更严。'),
+  },
+  // 2026-12-24：新增（EN-SU-07）。只用本页已有的 BMI 条件和“临时延后”的说法
+  {
+    question: tt('Can I be a surrogate if my BMI is over 30?', 'BMI 超过 30 可以做代孕妈妈吗？'),
+    answer: tt('Yunda Surrogacy’s baseline is a BMI under 32, subject to clinic review, so a BMI of 30 or 31 is within the baseline. A BMI of 32 or higher is listed as a temporary delay, not a permanent disqualification. The IVF clinic reviews BMI at medical screening and makes the final decision. The American Society for Reproductive Medicine (ASRM) does not set a BMI number in its 2022 committee opinion on gestational carriers, and each IVF clinic sets its own limit. If your BMI is 32 or higher, you can apply again once it is under 32.', '孕达代孕的基础条件是 BMI 低于 32，以诊所审核为准，所以 BMI 30 或 31 在基础条件之内。BMI 达到或超过 32 列为临时延后，不是永久不符合。BMI 由 IVF 诊所在医学筛查时审核，最终由诊所决定。美国生殖医学学会（ASRM）2022 年关于妊娠载体的委员会意见没有给出 BMI 数字，上限由各家 IVF 诊所自己定。BMI 达到或超过 32 的，降到 32 以下后可以重新申请。'),
   },
   {
     question: tt('What if I had complications in a past pregnancy?', '如果过去妊娠有并发症怎么办？'),
@@ -433,7 +524,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   path: '/surrogate-requirements',
   name: 'Surrogate Requirements & Qualifications: See If You May Qualify Before You Apply',
   description: pageDescription.value,
-  dateModified: '2026-12-10',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   about: 'Gestational carrier requirements and surrogate qualifications',
   audience: 'Potential gestational carriers / surrogate applicants',
@@ -569,7 +660,7 @@ useHead(() => ({
       <!-- 审阅说明细带：组件和参数不变，样式见 ip-guide.css 的 .ipg-trust -->
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
-          :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
+          :updated="tt('Last updated: December 24, 2026', '最后更新：2026年12月24日')"
           :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           :note="tt('This page explains the surrogate requirements and qualifications Yunda Surrogacy reviews first. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页说明 Yunda Surrogacy（孕达代孕）最先审核的代孕妈妈要求与资格。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。')"
           :sources="[
@@ -621,6 +712,19 @@ useHead(() => ({
             </p>
           </div>
         </section>
+
+        <!-- 直接答案（2026-12-24，EN-SU-03）：一句带数字的回答 + 条件表（标准、由谁确认）。不进吸顶目录，编号不变 -->
+        <IpgAnswerBlock
+          id="requirements-answer"
+          tone="sand"
+          :eyebrow="requirementsAnswer.eyebrow"
+          :title="requirementsAnswer.title"
+          :answer="requirementsAnswer.answer"
+          :columns="requirementsAnswer.columns"
+          :rows="requirementsAnswer.rows"
+          :footnote="requirementsAnswer.footnote"
+          wide-middle
+        />
 
         <!-- 02 快速资格：四组要求排成 2 × 2 编号网格，细线分隔 -->
         <section id="quick-eligibility" class="ipg-band ipg-band--cream">
@@ -739,6 +843,23 @@ useHead(() => ({
             </div>
           </div>
         </section>
+
+        <!-- 剖宫产与 BMI（2026-12-24，EN-SU-07）：只用本页已有的说法回答；次数上限等医学细项等医学审核后再加 -->
+        <IpgAnswerBlock
+          id="c-section-bmi"
+          tone="sky"
+          :eyebrow="csectionBmiAnswer.eyebrow"
+          :title="csectionBmiAnswer.title"
+          :answer="csectionBmiAnswer.answer"
+          :columns="csectionBmiAnswer.columns"
+          :rows="csectionBmiAnswer.rows"
+          :notes="csectionBmiAnswer.notes"
+          :footnote="csectionBmiAnswer.footnote"
+          :link="{ label: csectionBmiAnswer.linkLabel, to: localePath('/screening') }"
+          :sources-label="csectionBmiAnswer.sourcesLabel"
+          :sources="csectionBmiAnswer.sources"
+          wide-middle
+        />
 
         <!-- 05 筛查步骤：左边标题吸附，右边六步竖向时间线 -->
         <section id="process" class="ipg-band ipg-band--cream">
@@ -874,8 +995,9 @@ useHead(() => ({
             </div>
             <div class="ipg-panel rq-comp__panel">
               <!-- 金额这一句只拆成几个 span 做排版，文字和顺序不变；span 之间的空格要留着，所以写在同一行 -->
+              <!-- 2026-12-24：三处单位原来写死英文，中文页也显示英文；改成按语言显示，中文用词与下面一段正文一致（基础补偿、预估、福利支持）。英文不变 -->
               <p class="rq-comp__sum">
-                <span class="rq-comp__line"><span class="ipg-figure ipg-figure--xl rq-comp__break">$50,000</span> <span class="rq-comp__unit">base compensation</span></span> <span class="rq-comp__line rq-comp__line--plus"><span class="rq-comp__break"><span class="rq-comp__plus">+</span> <span class="rq-comp__unit">estimated</span></span> <span class="ipg-figure ipg-figure--lg">$11,000</span> <span class="rq-comp__unit">support</span></span>
+                <span class="rq-comp__line"><span class="ipg-figure ipg-figure--xl rq-comp__break">$50,000</span> <span class="rq-comp__unit">{{ tt('base compensation', '基础补偿') }}</span></span> <span class="rq-comp__line rq-comp__line--plus"><span class="rq-comp__break"><span class="rq-comp__plus">+</span> <span class="rq-comp__unit">{{ tt('estimated', '预估') }}</span></span> <span class="ipg-figure ipg-figure--lg">$11,000</span> <span class="rq-comp__unit">{{ tt('support', '福利支持') }}</span></span>
               </p>
               <p class="ipg-label rq-comp__label">
                 {{ tt('Total Compensation Package', '总补偿方案') }}

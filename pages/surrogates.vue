@@ -5,7 +5,12 @@ import AppHeader from '@/components/base/AppHeader.vue'
 import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import { buildBreadcrumbListSchema, buildItemListSchema, buildWebPageSchema } from '~/utils/schema'
+
+// 加州家庭法第 12 编第 7 部分（第 7960–7962 条）在立法机关官网的地址，和 /become-surrogate-california 用的是同一个
+const CA_FAMILY_CODE_URL = 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=FAM&division=12.&title=&part=7.&chapter=&article='
+const ASRM_URL = 'https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -24,7 +29,7 @@ const pageDescription = computed(() => tt(
   '了解 Yunda Surrogacy 为代孕妈妈准备的资格、补偿、筛查、流程、保障与申请指南。',
 ))
 
-const dateModified = '2026-12-11'
+const dateModified = '2026-12-24'
 const reviewerId = computed(() => `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo`)
 
 const directAnswer = computed(() => tt(
@@ -52,6 +57,93 @@ function splitBefore(text: string, word: string) {
   const at = text.indexOf(word)
   return at > 0 ? [text.slice(0, at), text.slice(at)] : [text]
 }
+
+/**
+ * 2026-12-24：按 GEO 提示词结果新增的“法律和资金保护”一节（EN-SU-06）。
+ * 表格六行按加州家庭法第 7961、7962 条原文概括，每行注明条款（2026-12-24 查阅）；这些法律段落另列给律师看，
+ * 见 seo-project/05-content/briefs/2026-12-24-geo-prompts-surrogate-pages-brief.md 第 6 节。
+ * 机构名字见品牌事实底稿 F28。
+ * 2026-12-24 第二步：用户当晚说明医学框架已确认后，加了安全性三段（框架 D1、D3、D4），标题改成提示词的原问法。
+ * 研究数字（框架 D2）没有写：三种写法没有人选定，论文原文也没有核对到。ASRM 的表述 2026-12-24 对照原文核对过；
+ * 筛查项目照原文表 3 的列法写（病史、体格检查、化验、传染病筛查和检测、心理社会评估和咨询），没有写“移植前”。
+ * 说明里“准父母分三笔存入信托账户”“律师审阅费列在准父母预算里”“人寿和健康保险保费”三处取自线上的费用页和比较文章，没有写金额。
+ */
+const protectionAnswer = computed(() => ({
+  eyebrow: tt('Safety and protection', '安全与保护'),
+  title: tt('Is it safe to be a surrogate, and how are surrogates protected legally and financially?', '做代孕妈妈安全吗？法律和资金怎么保护？'),
+  answer: tt(
+    'Being a surrogate means going through a pregnancy, so it carries the risks of pregnancy and birth, plus those of the hormone medication and embryo transfer used in IVF. The IVF clinic decides after screening whether it is appropriate for you.',
+    '代孕就是一次怀孕，所以有怀孕和分娩本身的风险，另外还有试管周期里激素用药和胚胎移植带来的风险。是否适合，由 IVF 诊所在筛查之后判断。',
+  ),
+  details: [
+    tt(
+      'Screening exists to lower these risks. The American Society for Reproductive Medicine (ASRM) recommends that a gestational carrier ideally has had at least one term, uncomplicated pregnancy. The screening it recommends includes a medical history, a physical examination, laboratory testing, infectious disease screening and testing, and psychosocial evaluation and counseling. ASRM also strongly recommends single embryo transfer in all gestational carrier cycles, because a multiple pregnancy raises the health risks for the carrier.',
+      '筛查就是为了降低这些风险。美国生殖医学学会（ASRM）建议，妊娠载体（即代孕妈妈）最好有过至少一次足月、无并发症的妊娠。它建议的筛查包括病史、体格检查、化验、传染病筛查和检测，以及心理社会评估和咨询。ASRM 还强烈建议所有妊娠载体周期都只移植一个胚胎，因为多胎妊娠会增加妊娠载体的健康风险。',
+    ),
+    tt(
+      'Medical decisions are made by the IVF clinic and your OB. Yunda Surrogacy provides education, coordination and case-management support and is not a medical provider.',
+      '医疗决定由 IVF 诊所和你的产科医生作出。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理，不是医疗机构。',
+    ),
+    tt(
+      'On the legal and financial side in California, a gestational surrogate has her own independent attorney before signing, and state law requires the agreement to be fully signed before any embryo transfer or injectable medication for it. When a non-attorney agency arranges the journey, client funds must be held by an independent, bonded escrow company or in an attorney’s trust account. When the agreement meets the statute, a court judgment confirms that the intended parents, not the surrogate, are the child’s legal parents.',
+      '法律和资金方面，在加州，妊娠代孕妈妈在签署协议之前就有自己的独立律师；州法律要求协议全部签好之后，才能进行胚胎移植或为移植开始注射用药。由非律师的代孕机构安排时，客户资金必须放在独立、有保证金的托管公司，或者律师的信托账户里。协议符合法条要求时，法院的判决会确认，孩子法律上的父母是准父母，不是代孕妈妈。',
+    ),
+  ],
+  columns: [
+    tt('Protection', '保护'),
+    tt('What it means for you', '对你意味着什么'),
+    tt('Where it comes from', '依据'),
+  ],
+  rows: [
+    [
+      tt('Your own attorney', '自己的律师'),
+      tt('Before signing, you and the intended parents must each be represented by separate, independent licensed attorneys of your choosing.', '签署协议之前，你和准父母必须分别由各自选定的独立执业律师代理。'),
+      tt('California Family Code §7962(b)', '加州家庭法第 7962 条 (b) 款'),
+    ],
+    [
+      tt('Signing before treatment', '先签约，再治疗'),
+      tt('Signatures are notarized or witnessed by an equivalent method. No embryo transfer, and no injectable medication to prepare for it, may begin until the agreement is fully signed.', '签名经过公证或以同等方式见证。协议全部签好之前，不能进行胚胎移植，也不能为移植开始注射用药。'),
+      tt('§7962(c), (d)', '第 7962 条 (c)(d) 款'),
+    ],
+    [
+      tt('Medical costs in writing', '医疗费用写进协议'),
+      tt('The agreement must disclose how the intended parents will cover your medical expenses and the newborn’s. If health coverage is used, the disclosure must include a review of the policy’s provisions on surrogate pregnancy, including any possible liability for you.', '协议必须写明准父母怎样承担你和新生儿的医疗费用。如果使用医疗保险，还要附上对保单里代孕妊娠相关条款的审查，包括你可能承担的责任。'),
+      tt('§7962(a)(4)', '第 7962 条 (a)(4) 款'),
+    ],
+    [
+      tt('Not the legal parent', '不是法律上的父母'),
+      tt('When the agreement meets the statute, the court’s judgment establishes the intended parents as the child’s parents and establishes that the surrogate, and her spouse or partner, is not a parent and has no parental rights or duties. It can be issued before or after the birth.', '协议符合法条要求时，法院的判决确认准父母是孩子的父母，并确认代孕妈妈及其配偶或伴侣不是孩子的父母，对孩子没有父母的权利和义务。判决可以在出生前或出生后作出。'),
+      tt('§7962(f)(2)', '第 7962 条 (f)(2) 款'),
+    ],
+    [
+      tt('Money held by a third party', '资金由第三方保管'),
+      tt('A non-attorney surrogacy facilitator, such as an agency, must direct clients to deposit all client funds either in an independent, bonded escrow depository maintained by a licensed, independent, bonded escrow company or in a trust account maintained by an attorney. The facilitator may not have a financial interest in the escrow company, and only the attorney or the escrow agent may pay the funds out, as the agreements provide.', '不是律师的代孕中介（例如代孕机构）必须让客户把全部客户资金存入由持牌、独立、有保证金的托管公司开设的独立托管账户，或者存入律师管理的信托账户。中介不得在这家托管公司拥有经济利益；资金只能由律师或托管人按协议约定支付。'),
+      tt('§7961(a)–(c)', '第 7961 条 (a)(b)(c) 款'),
+    ],
+    [
+      tt('Private court records', '法院记录不公开'),
+      tt('Court filings in the parentage case are not open to public inspection. Apart from the parties, their attorneys and the State Department of Social Services, access needs a judge’s written authority.', '亲权案件的法院文件不对外公开。除当事人、其律师和州社会服务部以外，查阅须经法官书面批准。'),
+      tt('§7962(g)', '第 7962 条 (g) 款'),
+    ],
+  ],
+  notes: [
+    tt('Funds at Yunda Surrogacy: intended parents fund a trust account in three deposits, and independent escrow providers such as SeedTrust and Clarity Trust hold the funds and release payments under the agreement. Yunda Surrogacy is not an escrow company.', '孕达代孕的资金安排：准父母分三笔把资金存入信托账户，由 SeedTrust、Clarity Trust 这类独立托管机构保管，并依据协议发放。孕达代孕不是托管公司。'),
+    tt('Your attorney’s fee: in Yunda Surrogacy’s 2026 intended-parent cost estimate, the surrogate’s attorney contract review is a legal line in the intended parents’ budget.', '你的律师费：在孕达代孕 2026 年的准父母费用估算里，代孕妈妈律师的合同审阅费列在准父母的法律费用里。'),
+    tt('Insurance: independent insurance professionals such as ART Risk review coverage and exclusions. The same estimate lists a surrogate life insurance premium and a surrogate medical insurance premium allocation as pay-as-incurred items. Yunda Surrogacy is not an insurance company.', '保险：由 ART Risk 这类独立保险专业人士审查保障范围和除外责任。同一份估算把代孕妈妈的人寿保险保费和医疗保险保费列为按发生支付的项目。孕达代孕不是保险公司。'),
+    tt('Compensation: Yunda Surrogacy’s 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support. The written agreement sets the final terms.', '补偿：孕达代孕 2026 年列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持，最终条款以书面协议为准。'),
+    tt('Other states: surrogacy rules differ by state, and your own attorney explains the law that applies to you.', '其他州：各州的代孕规定不同，适用于你的法律由你自己的律师解释。'),
+  ],
+  footnote: tt(
+    'Sources: California Family Code §§7960–7962 and ASRM’s 2022 committee opinion on gestational carriers, both read December 24, 2026. This section is general information, not medical or legal advice. Yunda Surrogacy provides education, coordination and case-management support and is not a law firm, medical provider, IVF clinic, insurance company or escrow company.',
+    '来源：加州家庭法第 7960 至 7962 条，以及 ASRM 2022 年关于妊娠载体的委员会意见，均为 2026 年 12 月 24 日查阅。本节是一般性说明，不构成医疗或法律意见。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持，不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。',
+  ),
+  linkLabel: tt('See the legal, insurance and escrow guide', '查看法律、保险和托管说明'),
+  sourcesLabel: tt('Sources:', '来源：'),
+  sources: [
+    { label: tt('California Family Code, Division 12, Part 7 (§§7960–7962)', '加州家庭法第 12 编第 7 部分（第 7960–7962 条）'), href: CA_FAMILY_CODE_URL },
+    { label: tt('ASRM, Recommendations for practices using gestational carriers (2022)', 'ASRM 妊娠载体指南（2022 年委员会意见，英文）'), href: ASRM_URL },
+  ],
+}))
 
 const decisionSteps = computed(() => [
   {
@@ -118,6 +210,13 @@ const guideLinks = computed(() => [
     description: tt('After you apply, the team first reviews your pregnancy history, general health background, lifestyle and basic surrogate criteria. Next steps may include medical screening, a psychological evaluation with a licensed mental health professional and a background check; a fertility clinic then reviews your medical information and decides. Screening is a careful review to make sure surrogacy is safe and appropriate for you.', '提交申请后，团队先查看你的孕产史、基本健康情况、生活方式和基础条件。接下来可能包括医学筛查、由持证心理健康专业人士进行的心理评估和背景调查，之后由生殖诊所审核你的医疗资料并作出决定。筛查是一次细致的审核，为的是确认代孕对你安全、合适。'),
     to: '/screening',
     tag: tt('Screening', '筛查'),
+  },
+  // 2026-12-24：新增一条，指向法律、保险和托管说明页（EN-SU-06）。摘要里的法条内容与该页线上的写法一致
+  {
+    title: tt('Legal, Insurance and Escrow Protection', '法律、保险与托管保障'),
+    description: tt('California-focused guidance on the surrogacy agreement, insurance review and escrow. California Family Code §7962 requires separate independent attorneys for the surrogate and the intended parents, and a fully signed agreement before any embryo transfer. Insurance professionals review policy exclusions, and an escrow or trust account pays compensation and approved expenses under the written agreement. The page is educational and is not legal advice.', '面向加州的代孕协议、保险审查和托管说明。加州家庭法第 7962 条要求代孕妈妈和准父母各有独立律师，并且协议全部签好之后才能进行胚胎移植。保险专业人士审查保单的除外责任；托管或信托账户依据书面协议支付补偿和获批费用。该页属于教育内容，不构成法律意见。'),
+    to: '/surrogacy-protection-california',
+    tag: tt('Protection', '保障'),
   },
   {
     title: tt('Surrogate Referral Program', '代孕妈妈推荐计划'),
@@ -264,7 +363,7 @@ useHead(() => ({
       <!-- 审阅说明细带：样式见 ip-guide.css 的 .ipg-trust，组件参数不变 -->
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
-          :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
+          :updated="tt('Last updated: December 24, 2026', '最后更新：2026年12月24日')"
           :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           :note="tt('This hub explains surrogate eligibility, pay, screening, and support in plain language. Final approval depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页用清晰语言说明代孕妈妈资格、补偿、筛查和支持。最终批准取决于产科病历、诊所医学清关、心理筛查、法律审核、保险审核和项目要求。')"
           :sources="[
@@ -297,6 +396,24 @@ useHead(() => ({
           </p>
         </div>
       </section>
+
+      <!-- 安全与保护（2026-12-24，EN-SU-06）：先答安全性（三段，框架 D1、D3、D4），再是六行保护表（逐行注明法条）和孕达代孕的做法。锚点仍是 #protection -->
+      <IpgAnswerBlock
+        id="protection"
+        tone="sand"
+        :eyebrow="protectionAnswer.eyebrow"
+        :title="protectionAnswer.title"
+        :answer="protectionAnswer.answer"
+        :details="protectionAnswer.details"
+        :columns="protectionAnswer.columns"
+        :rows="protectionAnswer.rows"
+        :notes="protectionAnswer.notes"
+        :footnote="protectionAnswer.footnote"
+        :link="{ label: protectionAnswer.linkLabel, to: localePath('/surrogacy-protection-california') }"
+        :sources-label="protectionAnswer.sourcesLabel"
+        :sources="protectionAnswer.sources"
+        wide-middle
+      />
 
       <!-- 指南目录：一篇一行，编号 + 标签 + 标题 + 完整摘要 + 箭头；第一行（申请）做成白色面板，是主入口 -->
       <!-- 每行的链接去向和链接里的文字（标签、标题、摘要）都和改版前一样；编号和箭头是装饰，放在链接外面 -->

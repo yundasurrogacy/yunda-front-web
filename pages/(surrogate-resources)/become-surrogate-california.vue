@@ -74,23 +74,34 @@ const faqs = computed(() => [
   },
   {
     question: tt('Is surrogacy legal in California?', '在加州代孕合法吗？'),
+    // 2026-12-24：改成先答结论，按加州家庭法第 7960–7962 条原文写（EN-SU-01）
     answer: tt(
-      'California has a legal framework that recognizes gestational surrogacy, but the legal path, agreement, and parentage steps depend on current law and individual facts. An independent attorney should explain the applicable process and your rights before you proceed.',
-      '加州有承认妊娠代孕的法律框架，但具体法律路径、协议和亲权步骤取决于现行法律与个案情况。开始前应由独立律师解释适用流程和你的权利。',
+      'Yes. Gestational surrogacy is legal in California under Family Code §§7960–7962. The law requires a written agreement, separate independent attorneys for the surrogate and the intended parents, signatures that are notarized or witnessed by an equivalent method, and that no embryo transfer or injectable medication for it starts until the agreement is fully signed. When the agreement complies, a court can issue a judgment before or after the birth confirming that the intended parents are the child’s parents and the surrogate is not. Your own attorney explains how this applies to you.',
+      '合法。妊娠代孕在加州是合法的，依据是加州家庭法第 7960 至 7962 条。法律要求有书面协议，代孕妈妈和准父母各有独立律师，签名经过公证或以同等方式见证，并且在协议全部签好之前不进行胚胎移植，也不为移植开始注射用药。协议符合规定时，法院可以在孩子出生前或出生后作出判决，确认准父母是孩子的父母，代孕妈妈不是。具体到你的情况，由你的独立律师解释。',
     ),
   },
   {
     question: tt('How much do surrogates get paid in California?', '加州代孕妈妈能获得多少补偿？'),
+    // 2026-12-24：先给本机构的数字和几项分项（EN-SU-02）；数字与补偿页一致
     answer: tt(
-      'The 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 benefits/support package. Surrogate compensation, reimbursements, and benefits vary with current program terms, experience, location, personal circumstances, and the written agreement. Review the payment schedule and related terms with your independent attorney before signing.',
-      '2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案。代孕妈妈的补偿、报销和福利会因当前项目条款、经验、地区、个人情况和书面协议而不同。签署前应与独立律师审核付款安排及相关条款。',
+      'Yunda Surrogacy’s 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support for qualified surrogates. The listed support items include a $300 monthly allowance, a $2,000 stipend per embryo transfer and a $1,000 signing bonus. Compensation, reimbursements and benefits vary with program terms, experience, location, personal circumstances and the written agreement, so review the payment schedule with your independent attorney before signing.',
+      'Yunda Surrogacy（孕达代孕）2026 年为符合条件的代孕妈妈列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持。列出的支持项目包括每月 $300 的津贴、每次胚胎移植 $2,000 的津贴和 $1,000 的签约奖金。补偿、报销和福利会因项目条款、经验、地区、个人情况和书面协议而不同，签署前应与独立律师审核付款安排。',
     ),
   },
   {
     question: tt('How do I apply to be a surrogate in California?', '如何在加州申请成为代孕妈妈？'),
+    // 2026-12-24：改成按步骤回答，步骤与“如何申请”一节的五步一致（EN-SU-01）
     answer: tt(
-      'To apply to become a surrogate in California with Yunda Surrogacy, start with the online application form. The team can review the information and discuss an initial call. If the initial information fits the program criteria, the next stages may include medical and psychological screening, independent legal review, and intended-parent matching. Eligibility, screening, matching, and timing remain case-specific.',
-      '在 Yunda Surrogacy 申请成为加州代孕妈妈，可以先填写线上申请表。团队会审核资料并沟通初步电话安排。如果初步资料符合项目条件，后续可能包括医疗与心理筛查、独立法律审阅和意向父母匹配。资格、筛查、匹配和时间安排都取决于个案。',
+      'To apply to become a surrogate in California with Yunda Surrogacy: first, fill in the online application; second, the team reviews it and schedules a short call; third, you complete medical and psychological screening; fourth, you match with intended parents and sign the agreement with your own attorney; fifth, the IVF cycle begins. Applying is not a commitment. Eligibility, screening, matching, and timing remain case-specific, and most journeys run about 16–18 months from application to postpartum check-ins.',
+      '在 Yunda Surrogacy 申请成为加州代孕妈妈分五步：第一步，填写线上申请表；第二步，团队审核资料并安排一次简短的电话沟通；第三步，完成医疗与心理筛查；第四步，与意向父母匹配，并在自己的律师陪同下签署协议；第五步，开始 IVF 周期。提交申请不代表承诺。资格、筛查、匹配和时间安排都取决于个案，从申请到产后回访通常约 16–18 个月。',
+    ),
+  },
+  // 2026-12-24：新增（EN-SU-01“去哪里申请”）
+  {
+    question: tt('Where should I apply to be a surrogate in California?', '在加州应该去哪里申请做代孕妈妈？'),
+    answer: tt(
+      'You can apply to a surrogacy agency or to a fertility clinic that runs its own surrogate program. To apply with Yunda Surrogacy, a California surrogacy agency headquartered in Los Angeles, use the online application; it starts a private eligibility review and is not a commitment. Before you apply anywhere, check who holds the money, whether you get your own attorney, and whether the compensation is itemized in writing.',
+      '可以向代孕机构申请，也可以向自己设有代孕项目的生殖诊所申请。向 Yunda Surrogacy（孕达代孕）申请，填写线上申请表即可；孕达代孕是总部在洛杉矶的加州代孕机构，提交只是开始一次私密的资格评估，不代表承诺。无论向哪一家申请，都先确认钱由谁保管、你有没有自己的律师、补偿有没有逐项写明。',
     ),
   },
   {
@@ -148,6 +159,109 @@ const applicationSteps = computed(() => [
   },
 ])
 
+/**
+ * 2026-12-24：按 GEO 提示词结果新增（EN-SU-01“怎样在加州成为代孕妈妈、去哪里申请”，EN-SU-02“2026 年加州代孕妈妈拿多少”）。
+ * - quickAnswer + stepFacts：审阅说明下面的“直接答案”一节。五步的标题沿用 applicationSteps，另加“做什么”和“谁来决定”；
+ * - applyChecks：申请任何一家机构之前先确认的五件事，法条部分按加州家庭法第 7961、7962 条原文写（2026-12-24 查阅）；
+ * - payItems：补偿一节的分项短表，数字与 /surrogate-compensation 逐项相同。
+ * 条件、金额和时长都是本站已有的事实（品牌事实底稿 F06、F21–F23、F26）。法律段落另列给律师看，见
+ * seo-project/05-content/briefs/2026-12-24-geo-prompts-surrogate-pages-brief.md 第 6 节。
+ */
+const quickAnswer = computed(() => ({
+  eyebrow: tt('Direct answer', '直接答案'),
+  title: tt('How do you become a surrogate in California, and where do you apply?', '在加州怎样成为代孕妈妈？去哪里申请？'),
+  answer: tt(
+    'Becoming a surrogate in California with Yunda Surrogacy takes five steps: an online application, an eligibility review, medical and psychological screening, matching with intended parents and signing the agreement with your own attorney, and then the IVF cycle and pregnancy. Most journeys run about 16–18 months from application to postpartum check-ins.',
+    '在加州通过 Yunda Surrogacy（孕达代孕）成为代孕妈妈分五步：线上申请、资格审核、医疗与心理筛查、与准父母匹配并在自己的律师陪同下签署协议，然后开始 IVF 周期与妊娠。从申请到产后回访通常约 16–18 个月。',
+  ),
+  detail: tt(
+    'Yunda Surrogacy’s baseline is age 21–38, a BMI under 32, at least one full-term pregnancy with no major complications, U.S. citizenship or permanent residency, and no smoking. Age and BMI are subject to clinic review, and the IVF clinic decides medical clearance.',
+    '孕达代孕的基础条件是年龄 21–38 岁、BMI 低于 32、至少一次无重大并发症的足月妊娠、美国公民或永久居民、不吸烟。年龄和 BMI 以诊所审核为准，医学上是否通过由 IVF 诊所决定。',
+  ),
+  columns: [tt('Step', '步骤'), tt('What happens', '做什么'), tt('Who decides', '谁来决定')],
+  whereTitle: tt('Where to apply', '去哪里申请'),
+  whereBody: tt(
+    'You can apply to a surrogacy agency or to a fertility clinic that runs its own surrogate program. To apply with Yunda Surrogacy, a California surrogacy agency headquartered in Los Angeles, fill in the online application. It starts a private eligibility review and is not a commitment. Yunda Surrogacy works with surrogates across Southern and Northern California, including Los Angeles, Orange County, the Inland Empire, San Diego, Sacramento, San Jose and the Bay Area.',
+    '可以向代孕机构申请，也可以向自己设有代孕项目的生殖诊所申请。向 Yunda Surrogacy（孕达代孕）申请，直接填写线上申请表；提交只是开始一次私密的资格评估，不代表承诺。孕达代孕是总部在洛杉矶的加州代孕机构，在南加州和北加州都招募代孕妈妈，包括洛杉矶、橙县、内陆帝国、圣迭戈、萨克拉门托、圣何塞和湾区。',
+  ),
+  applyCta: tt('Start the online application', '开始线上申请'),
+  detailsLink: tt('See each step in detail', '查看每一步的详细说明'),
+}))
+
+// 与 applicationSteps 按顺序一一对应
+const stepFacts = computed(() => [
+  {
+    what: tt('Share basic health and pregnancy history in the online application. Applying starts a private eligibility review and is not a commitment.', '在线上申请表里填写基本健康情况和妊娠史。提交只是开始一次私密的资格评估，不代表承诺。'),
+    decides: tt('You decide whether to continue.', '由你决定是否继续。'),
+  },
+  {
+    what: tt('The Yunda Surrogacy team reviews your answers against the baseline requirements and schedules a short call if the basics fit.', '孕达代孕团队对照基础条件审核你的资料，基本符合就安排一次简短的电话沟通。'),
+    decides: tt('Yunda Surrogacy does the first review. It is not a final approval.', '孕达代孕做初步审核，这不是最终批准。'),
+  },
+  {
+    what: tt('OB/GYN records review, medical screening and a psychological evaluation.', '产科病历审核、医学筛查和心理评估。'),
+    decides: tt('The IVF clinic decides medical clearance. A licensed mental health professional does the psychological evaluation.', '医学上是否通过由 IVF 诊所决定。心理评估由持证心理健康专业人士完成。'),
+  },
+  {
+    what: tt('You meet a family who fits your preferences. You and the intended parents each have your own independent attorney, signatures are notarized or witnessed by an equivalent method, and no embryo transfer or injectable medication for it starts until the agreement is fully signed.', '你与符合偏好的家庭见面。你和准父母各有自己的独立律师；签名经过公证或以同等方式见证；协议全部签好之前，不进行胚胎移植，也不为移植开始注射用药。'),
+    decides: tt('You and the intended parents, each with your own attorney (California Family Code §7962(b)–(d)).', '你和准父母，各自在自己的律师协助下决定（加州家庭法第 7962 条 (b)(c)(d) 款）。'),
+  },
+  {
+    what: tt('The clinic directs medication, embryo transfer and prenatal care. Compensation is paid under the written agreement through an independent escrow or trust provider.', '诊所指导用药、胚胎移植和孕期照护。补偿按书面协议，通过独立托管或信托机构发放。'),
+    decides: tt('The clinic and your OB make the medical decisions. The escrow provider releases payments under the agreement.', '医疗决定由诊所和产科医生作出。托管机构按协议付款。'),
+  },
+])
+
+const applyChecks = computed(() => [
+  {
+    title: tt('Who holds the money', '钱由谁保管'),
+    body: tt(
+      'California Family Code §7961 requires a non-attorney surrogacy facilitator, such as an agency, to direct clients to deposit all client funds either in an independent, bonded escrow depository maintained by a licensed, independent, bonded escrow company or in a trust account maintained by an attorney. The facilitator may not have a financial interest in the escrow company.',
+      '加州家庭法第 7961 条要求，不是律师的代孕中介（例如代孕机构）必须让客户把全部客户资金存入由持牌、独立、有保证金的托管公司开设的独立托管账户，或者存入律师管理的信托账户。中介不得在这家托管公司拥有经济利益。',
+    ),
+  },
+  {
+    title: tt('Whether you get your own attorney', '你有没有自己的律师'),
+    body: tt(
+      // 2026-12-24 第二步：后一句取自线上的费用页（代孕妈妈律师的合同审阅费列在准父母的法律费用里），没有写金额
+      'California Family Code §7962(b) requires the surrogate and the intended parents to be represented by separate independent licensed attorneys of their choosing before signing. In Yunda Surrogacy’s 2026 intended-parent cost estimate, the surrogate’s attorney contract review is a legal line in the intended parents’ budget.',
+      '加州家庭法第 7962 条 (b) 款要求，签署之前代孕妈妈和准父母分别由各自选定的独立执业律师代理。在孕达代孕 2026 年的准父母费用估算里，代孕妈妈律师的合同审阅费列在准父母的法律费用里。',
+    ),
+  },
+  {
+    title: tt('Whether treatment waits for the signed agreement', '是不是签好协议才开始治疗'),
+    body: tt(
+      'California Family Code §7962(d) bars any embryo transfer, or injectable medication to prepare for one, until the agreement is fully signed.',
+      '加州家庭法第 7962 条 (d) 款规定，协议全部签好之前，不能进行胚胎移植，也不能为移植开始注射用药。',
+    ),
+  },
+  {
+    title: tt('Whether pay is itemized in writing', '补偿有没有逐项写明'),
+    body: tt(
+      'Look at base compensation, benefits and support, event-dependent items and reimbursements separately. Yunda Surrogacy’s 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support, itemized on the compensation page.',
+      '把基础补偿、福利支持、视情况发生的项目和报销分开看。孕达代孕 2026 年列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持，分项见补偿页。',
+    ),
+  },
+  {
+    title: tt('Who decides medical clearance', '医学上谁说了算'),
+    body: tt(
+      'The IVF clinic decides medical clearance, not the agency.',
+      '医学上是否通过由 IVF 诊所决定，不由机构决定。',
+    ),
+  },
+])
+
+const payItems = computed(() => [
+  { label: tt('Monthly allowance', '月度津贴'), amount: tt('$300 per month', '每月 $300') },
+  { label: tt('Embryo transfer stipend', '胚胎移植津贴'), amount: tt('$2,000 per transfer', '每次移植 $2,000') },
+  { label: tt('Signing bonus', '签约奖金'), amount: '$1,000' },
+  { label: tt('Injection medication stipend', '注射用药津贴'), amount: tt('$1,200 per cycle', '每个周期 $1,200') },
+  { label: tt('Maternity clothing stipend', '孕期服装津贴'), amount: tt('$1,000, plus $200 for multiples', '$1,000，多胎增加 $200') },
+  { label: tt('Surrogate health support', '代孕健康支持'), amount: '$1,000' },
+  { label: tt('Housekeeping or cleaning stipend', '家政/清洁津贴'), amount: tt('$1,200, from week 28 of pregnancy', '$1,200，孕期第 28 周起') },
+  { label: tt('Breast milk pumping, where the agreement provides for it', '泵奶（协议适用时）'), amount: tt('$300 per week', '每周 $300') },
+])
+
 const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   baseUrl: siteUrl.value || undefined,
   path: '/become-surrogate-california',
@@ -156,7 +270,7 @@ const coreServicePageSchemas = computed(() => buildCoreServicePageSchemas({
   about: 'Become a gestational carrier in California',
   audience: 'Potential gestational carriers / surrogate applicants',
   inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en-US',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-24',
   reviewedBy: { '@id': `${siteUrl.value || 'https://www.yundasurrogacy.com'}/about#kayla-luo` },
   service: {
     name: 'California Gestational Carrier Application Support',
@@ -361,7 +475,7 @@ onUnmounted(() => {
       </div>
 
       <SeoTrustNote
-        :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
+        :updated="tt('Last updated: December 24, 2026', '最后更新：2026年12月24日')"
         :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
         :note="tt('This page explains California surrogate requirements, program steps, compensation questions, and coordination support. Eligibility and professional decisions are reviewed case by case. Yunda Surrogacy provides education, coordination, and case-management support and is not a law firm or medical provider.', '本页说明加州代孕妈妈要求、项目步骤、补偿问题与协调支持。资格及专业决定需要结合个案审核。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持，不是律师事务所或医疗机构。')"
         :sources="[
@@ -372,6 +486,76 @@ onUnmounted(() => {
           { label: tt('California Family Code', '加州家庭法'), href: CA_FAMILY_CODE_URL },
         ]"
       />
+
+      <!-- 直接答案（2026-12-24，EN-SU-01）：标题就是问题；先给结论，再给五步表（做什么、谁来决定）和去哪里申请。不进吸顶目录，下面各节的编号不变 -->
+      <section id="quick-answer" class="sl-band sl-band--paper">
+        <div class="sl-wrap">
+          <div class="grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <div>
+              <p class="sl-eyebrow">
+                {{ quickAnswer.eyebrow }}
+              </p>
+              <h2 class="sl-h2 mt-5">
+                {{ quickAnswer.title }}
+              </h2>
+            </div>
+            <div class="space-y-4">
+              <p class="sl-lead text-[#3c2415]/90">
+                {{ quickAnswer.answer }}
+              </p>
+              <p class="sl-body">
+                {{ quickAnswer.detail }}
+              </p>
+            </div>
+          </div>
+
+          <div class="sl-panel ca-panel mt-10 lg:mt-14">
+            <table class="ca-table">
+              <thead>
+                <tr>
+                  <th v-for="column in quickAnswer.columns" :key="column" scope="col">
+                    {{ column }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(step, index) in applicationSteps" :key="`answer-step-${index}`">
+                  <th scope="row">
+                    <span class="ca-table__num">{{ index + 1 }}.</span> {{ step.title }}
+                  </th>
+                  <td :data-label="quickAnswer.columns[1]">
+                    {{ stepFacts[index]?.what }}
+                  </td>
+                  <td :data-label="quickAnswer.columns[2]">
+                    {{ stepFacts[index]?.decides }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sl-rule grid mt-10 items-start gap-5 pt-8 lg:grid-cols-[0.82fr_1.18fr] lg:mt-14 lg:gap-20 lg:pt-10">
+            <h3 class="sl-h3">
+              {{ quickAnswer.whereTitle }}
+            </h3>
+            <div>
+              <p class="sl-body">
+                {{ quickAnswer.whereBody }}
+              </p>
+              <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <NuxtLink :to="localePath('/be-surrogate')" class="sl-btn sl-btn--primary">
+                  {{ quickAnswer.applyCta }}
+                  <Icon name="radix-icons:arrow-right" class="h-4 w-4" />
+                </NuxtLink>
+                <a href="#apply" class="sl-link" @click.prevent="scrollToSection('apply')">
+                  {{ quickAnswer.detailsLink }}
+                  <Icon name="radix-icons:arrow-down" class="h-4 w-4 shrink-0" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- 导语：深色引言带 -->
       <section class="sl-band sl-band--dark">
@@ -627,17 +811,33 @@ onUnmounted(() => {
                 </h2>
               </div>
               <div class="space-y-3.5">
+                <!-- 2026-12-10：按映射方案决定 10 补上报酬数字，数字以 /surrogacy-cost 为准。2026-12-24：金额提到本节第一句，并写明是谁的数字（EN-SU-02） -->
+                <p class="sl-lead text-[#3c2415]/90">
+                  {{ tt('Yunda Surrogacy’s 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support for qualified surrogates. Final amounts depend on eligibility, approved items, actual costs, and the written agreement.', 'Yunda Surrogacy（孕达代孕）2026 年为符合条件的代孕妈妈列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持。最终金额取决于资格、获批项目、实际费用和书面协议。') }}
+                </p>
                 <p class="sl-body">
                   {{ tt('Surrogate compensation in California should be reviewed as a written package of base compensation, allowances, reimbursements, and case-dependent items. Payment timing and conditions depend on the agreement and the escrow arrangements used for the case.', '加州代孕妈妈补偿应作为由基础补偿、补贴、报销和个案项目组成的书面方案审核。付款时间和条件取决于协议及个案采用的托管安排。') }}
-                </p>
-                <!-- 2026-12-10：按映射方案决定 10 补上报酬数字，措辞与 /become-a-surrogate 一致，数字以 /surrogacy-cost 为准 -->
-                <p class="sl-body">
-                  {{ tt('The 2026 customer estimate lists $50,000 in base compensation plus an estimated $11,000 benefits/support package. Final amounts depend on eligibility, approved items, actual costs, and the written agreement.', '2026 年客户费用说明列出 $50,000 基础补偿与预估 $11,000 福利支持方案。最终金额取决于资格、获批项目、实际费用和书面协议。') }}
                 </p>
                 <p class="sl-body">
                   {{ tt('At Yunda Surrogacy, we make sure every woman understands what her dedication and care are truly worth. California’s legal and medical environment allows us to offer compensation packages that recognize your time, effort, and heart. You can feel confident knowing your work is honored with fairness and respect from the very start.', '在 Yunda Surrogacy，我们确保每位女性都清楚自己的付出与关怀真正价值。加州完善的法律与医疗环境让我们能够提供认可你时间、努力与爱心的补偿方案，让你从一开始就感到公平与尊重。') }}
                 </p>
               </div>
+            </div>
+
+            <!-- 分项短表（2026-12-24，EN-SU-02）：数字与 /surrogate-compensation 逐项相同；按决定 10 本页只保留一小节，完整说明在补偿页 -->
+            <div class="sl-panel mt-12 p-7 lg:mt-16 lg:p-10">
+              <h3 class="sl-label">
+                {{ tt('Support items listed in the 2026 estimate', '2026 年预估列出的支持项目') }}
+              </h3>
+              <dl class="ca-pay mt-5">
+                <div v-for="item in payItems" :key="item.label" class="ca-pay__item">
+                  <dt>{{ item.label }}</dt>
+                  <dd>{{ item.amount }}</dd>
+                </div>
+              </dl>
+              <p class="mt-6 text-[13px] text-[#3c2415]/70 leading-[1.7]">
+                {{ tt('These are estimates for review, not a universal rate or a guaranteed offer. The written agreement sets the final items and amounts.', '以上是供审核参考的预估，不是普遍标准，也不是保证报价。最终项目和金额以书面协议为准。') }}
+              </p>
             </div>
 
             <div class="sl-rule grid mt-14 items-start gap-12 pt-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-20 lg:pt-16">
@@ -1077,7 +1277,7 @@ onUnmounted(() => {
                 </h2>
               </div>
               <p class="sl-body">
-                {{ tt('These five steps outline a typical path from application to embryo transfer. Requirements, approvals, timing, and available coordination vary by case.', '以下五步概述从申请到胚胎移植的常见路径。要求、审核、时间和协调内容会因个案而不同。') }}
+                {{ tt('These five steps outline a typical path from application to embryo transfer. Requirements, approvals, timing, and available coordination vary by case. Most journeys run about 16–18 months from application to postpartum check-ins.', '以下五步概述从申请到胚胎移植的常见路径。要求、审核、时间和协调内容会因个案而不同。从申请到产后回访通常约 16–18 个月。') }}
               </p>
             </div>
             <ol class="grid mt-14 list-none gap-y-10 p-0 lg:grid-cols-5">
@@ -1101,6 +1301,29 @@ onUnmounted(() => {
                 </div>
               </li>
             </ol>
+
+            <!-- 申请前先确认的五件事（2026-12-24，EN-SU-01）：法条部分按加州家庭法第 7961、7962 条原文写 -->
+            <div class="sl-panel mt-14 p-7 lg:mt-20 lg:p-12">
+              <h3 class="sl-h3">
+                {{ tt('Before you apply to any agency, check five things', '申请任何一家机构之前，先确认五件事') }}
+              </h3>
+              <ol class="ca-checks">
+                <li v-for="(check, index) in applyChecks" :key="check.title" class="ca-checks__item">
+                  <span class="ca-checks__num" aria-hidden="true">{{ index + 1 }}</span>
+                  <div>
+                    <h4 class="ca-checks__title">
+                      {{ check.title }}
+                    </h4>
+                    <p class="sl-body mt-1.5">
+                      {{ check.body }}
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <p class="mt-7 text-[13px] text-[#3c2415]/70 leading-[1.7]">
+                {{ tt('Statute references are to California Family Code §§7961–7962, read December 24, 2026. This is general information, not legal advice; your own attorney explains how the law applies to you.', '法条指加州家庭法第 7961、7962 条，2026 年 12 月 24 日查阅。以上是一般性说明，不构成法律意见；适用于你的法律由你自己的律师解释。') }}
+              </p>
+            </div>
           </div>
         </section>
       </div>
@@ -1138,6 +1361,228 @@ onUnmounted(() => {
 <style src="@/assets/css/surrogate-landing.css"></style>
 
 <style scoped>
+/*
+ * 2026-12-24 新增的三处版块（直接答案的五步表、补偿分项、申请前五件事）。
+ * 本页用 surrogate-landing.css（sl-），没有引 ip-guide.css，所以表格样式写在这里；写法参照 IpgAnswerBlock：
+ * 桌面三列；手机上每一步变成一张卡片，表头只对读屏保留，每格前面用 data-label 显示对应的表头。
+ */
+.ca-panel {
+  padding: 6px 28px 10px;
+}
+
+.ca-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ca-table thead th {
+  padding: 18px 24px 14px 0;
+  border-bottom: 1px solid rgba(60, 36, 21, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  color: #a8652f;
+}
+
+:lang(zh) .ca-table thead th {
+  letter-spacing: 0.08em;
+}
+
+.ca-table tbody th,
+.ca-table tbody td {
+  padding: 20px 24px 20px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ca-table tbody tr + tr > * {
+  border-top: 1px solid rgba(60, 36, 21, 0.16);
+}
+
+.ca-table tbody th {
+  width: 27%;
+  font-family: 'Cormorant', serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3c2415;
+}
+
+:lang(zh) .ca-table tbody th {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.ca-table tbody td {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: rgba(60, 36, 21, 0.86);
+}
+
+.ca-table tbody td:last-child,
+.ca-table thead th:last-child {
+  padding-right: 0;
+}
+
+.ca-table__num {
+  color: #a8652f;
+  font-variant-numeric: lining-nums;
+}
+
+@media (min-width: 768px) {
+  .ca-table tbody td:not(:last-child) {
+    width: 41%;
+  }
+}
+
+@media (max-width: 767px) {
+  .ca-panel {
+    padding: 4px 20px;
+  }
+
+  .ca-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ca-table,
+  .ca-table tbody,
+  .ca-table tr,
+  .ca-table tbody th,
+  .ca-table tbody td {
+    display: block;
+    width: auto;
+  }
+
+  .ca-table tbody tr {
+    padding: 18px 0;
+  }
+
+  .ca-table tbody tr + tr {
+    border-top: 1px solid rgba(60, 36, 21, 0.16);
+  }
+
+  .ca-table tbody tr + tr > * {
+    border-top: 0;
+  }
+
+  .ca-table tbody th,
+  .ca-table tbody td {
+    padding: 0;
+  }
+
+  .ca-table tbody td {
+    margin-top: 10px;
+  }
+
+  .ca-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #a8652f;
+  }
+}
+
+/* 补偿分项：名称在上、金额在下；手机一列，平板两列，桌面四列，细线分隔 */
+.ca-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+}
+
+.ca-pay__item {
+  padding: 14px 0;
+  border-top: 1px solid rgba(60, 36, 21, 0.16);
+}
+
+.ca-pay dt {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(60, 36, 21, 0.75);
+}
+
+.ca-pay dd {
+  margin: 4px 0 0;
+  font-family: 'Cormorant', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3c2415;
+  font-variant-numeric: lining-nums;
+}
+
+:lang(zh) .ca-pay dd {
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .ca-pay {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ca-pay {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 申请前五件事：编号 + 标题 + 说明，桌面两列 */
+.ca-checks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px 48px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-checks__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.ca-checks__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #c17c45;
+  border-radius: 50%;
+  font-family: 'Cormorant', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: #a8652f;
+  font-variant-numeric: lining-nums;
+}
+
+.ca-checks__title {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #3c2415;
+}
+
+@media (min-width: 1024px) {
+  .ca-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* 覆盖地图：沿用原有交互，样式改为深色版块用色 */
 .coverage-chip {
   border: 1px solid rgba(250, 241, 224, 0.35);

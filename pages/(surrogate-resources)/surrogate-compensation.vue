@@ -7,6 +7,7 @@ import BreadcrumbNav from '@/components/base/BreadcrumbNav.vue'
 import OptimizedPicture from '@/components/base/OptimizedPicture.vue'
 import RelatedGuides from '@/components/base/RelatedGuides.vue'
 import SeoTrustNote from '@/components/base/SeoTrustNote.vue'
+import IpgAnswerBlock from '@/components/ip-guide/IpgAnswerBlock.vue'
 import { buildCoreServicePageSchemas } from '~/utils/schema'
 
 /**
@@ -100,7 +101,7 @@ const translations = {
       { title: 'Housekeeping / Cleaning Stipend', subtitle: 'From Week 28 of Pregnancy', amount: '$1,200' },
     ],
     addonsTitle: 'Bonuses and medical add-ons',
-    addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
+    addonsBody: 'Your plan may include medical-event items or approved support based on the written agreement. Multiples, a C-section, bed rest, household help, childcare, lactation choices, wage loss, or other medically confirmed events may be handled as separate compensation or reimbursement items. The intended-parent cost estimate lists $10,000 for twins and $5,000 for a C-section as case-dependent items, plus $500 for a mock cycle and $500 for a cancelled cycle. Where the agreement provides for it, breast milk pumping is listed at $300 per week. The agreement should identify the trigger, documentation, approval path, and payment timing for each item.',
     factorsTitle: 'What Affects Your Surrogate Pay? Surrogate Compensation Factors',
     factorsIntro: 'Surrogate pay changes by case. Your total surrogate compensation reflects experience, location, and medical needs. The full package also includes support for approved surrogacy expenses and a clear surrogate payment schedule. In short, paid surrogacy rewards time, health, and responsibility—not just miles traveled.',
     regionLeadCa: 'Looking at pay in California? See',
@@ -114,6 +115,21 @@ const translations = {
       { title: 'Pregnancy details and medical factors', text: 'Pregnancy details and medical events can change which support or reimbursement items are relevant. Extra monitoring, procedures, surgical delivery, bed rest, approved travel, childcare, or lactation choices should be tied to the agreement and documented when required. Ask which items are compensation, which are reimbursements, and what approval or receipt rules apply.' },
       { title: 'Agency support vs. going independent', text: 'An agency can coordinate matching, scheduling, communication, and documentation. An independent escrow or trust provider may release installments and approved reimbursements according to the written agreement. Compare the complete package, professional roles, payment controls, support scope, and review process rather than choosing a program from a highest-paying headline.' },
     ],
+    // 2026-12-24：按 GEO 提示词结果新增的直接答案（EN-SU-05）。金额都是本页已有的数字，只按“怎么发”重新归类；不列同行数字
+    compareEyebrow: 'Direct answer',
+    compareTitle: 'Which surrogacy agencies pay surrogates the most?',
+    compareAnswer: 'No independent source ranks surrogacy agencies by pay. Agencies publish figures on different bases: some quote base pay, some a total that includes allowances, and some an “up to” number that assumes prior surrogacy experience or events such as twins or a C-section. Yunda Surrogacy does not rank other agencies and does not claim to pay the most. Its 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support.',
+    compareDetail: 'Compare the complete written packages line by line instead of one headline number. The table below sorts the items on this page by how they are paid.',
+    compareColumns: ['How it is paid', 'Yunda Surrogacy, 2026 estimate'],
+    compareRows: [
+      ['Listed with a set amount', 'Base compensation $50,000; monthly allowance $300; signing bonus $1,000; maternity clothing stipend $1,000; surrogate health support $1,000; housekeeping or cleaning stipend $1,200, from week 28 of pregnancy'],
+      ['Paid each time it happens', 'Embryo transfer stipend $2,000 per transfer; injection medication stipend $1,200 per cycle'],
+      // 2026-12-24 第二步：双胎、剖宫产、模拟周期、周期取消的金额取自线上的费用页（品牌事实底稿 F20），写法与已上线的福利说明文档一致
+      ['Depends on an event', 'The intended-parent cost estimate lists $10,000 for twins, $5,000 for a C-section, $500 for a mock cycle and $500 for a cancelled cycle as case-dependent items. Bed rest and wage loss follow the written agreement. The maternity clothing stipend adds $200 for multiples, and breast milk pumping is listed at $300 per week where the agreement provides for it'],
+      ['Repaid against documentation', 'Approved travel, childcare and medical items, case-specific'],
+    ],
+    compareFootnote: 'Figures are Yunda Surrogacy’s 2026 estimate as listed on this page on December 24, 2026. They are estimates for review, not a universal rate or a guaranteed offer; the written agreement sets the final terms.',
+    compareLinkLabel: 'How to compare two compensation offers line by line',
     scheduleTitle: 'Surrogate Payment Schedule: When Are Funds Available?',
     scheduleIntro: 'Paid surrogacy should follow a written payment schedule. Intended parents may fund an independent third-party trust, which can release approved installments and reimbursements under the agreement. The provider’s release process and the case documents determine timing.',
     scheduleNote: 'This page does not publish a family funding schedule or treat a family-side budget as surrogate income.',
@@ -131,8 +147,14 @@ const translations = {
       { title: 'Escrow: scheduled releases under the agreement', paragraphs: [
         'A third-party escrow or trust provider may hold funds and release installments and approved reimbursements at the milestones stated in the agreement. Ask who holds the funds, who provides statements, which releases require approval, receipts, or other documents, how changes or delays are handled, and when final accounting is provided.',
         'The provider, release controls, statements, and accounting process depend on the escrow provider’s scope and the written agreement. Independent counsel handles legal advice, and insurance professionals handle coverage questions. Yunda Surrogacy coordinates communication and case documentation within its support role.',
+        // 2026-12-24：按加州家庭法第 7961 条原文写（EN-SU-06）；托管机构的名字见品牌事实底稿 F28
+        'California Family Code §7961 requires a non-attorney surrogacy facilitator, such as an agency, to direct clients to deposit all client funds either in an independent, bonded escrow depository maintained by a licensed, independent, bonded escrow company or in a trust account maintained by an attorney. The facilitator may not have a financial interest in the escrow company. Yunda Surrogacy is not an escrow company; independent providers such as SeedTrust and Clarity Trust hold the funds and release payments under the agreement.',
       ] },
-      { title: 'Legal: independent counsel and parentage orders', paragraphs: ['Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.'] },
+      { title: 'Legal: independent counsel and parentage orders', paragraphs: [
+        'Each party should have independent legal counsel. Attorneys explain and draft the agreement, address state-specific parentage questions, and identify the documents needed for the case. Yunda Surrogacy coordinates information and scheduling around legal work, while counsel gives the legal advice and confirms the legal steps.',
+        // 2026-12-24：按加州家庭法第 7962 条 (b)(d) 款原文写（EN-SU-06）
+        'In California, Family Code §7962 requires the surrogate and the intended parents to be represented by separate independent licensed attorneys of their choosing before signing, and it bars any embryo transfer, or injectable medication to prepare for one, until the agreement is fully signed. In Yunda Surrogacy’s 2026 intended-parent cost estimate, the surrogate’s attorney contract review is a legal line in the intended parents’ budget.',
+      ] },
       { title: 'Why this structure builds trust', paragraphs: ['A clear protection process identifies the roles of the escrow provider, independent counsel, insurance professional, clinic, and agency. Each role has its own scope. Written payment and reimbursement rules make the journey easier to track without turning coordination into a guarantee of coverage or payment.'] },
     ],
     timelineTitle: 'Payment Timeline: Do Surrogates Get Paid Monthly and When Does Pay Start?',
@@ -149,9 +171,13 @@ const translations = {
     faqItems: [
       { q: 'Do surrogates get paid?', a: 'Yes. In most U.S. journeys, surrogates receive structured surrogate compensation and reimbursements. The terms are written into a legal agreement and paid on a set timeline.' },
       { q: 'Do surrogates get paid, or is it a "salary"?', a: 'Surrogates are typically paid as compensation, not a traditional salary. That means payments follow milestones and agreed support items, rather than hourly wages.' },
-      { q: 'Can surrogates get paid monthly?', a: 'Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps.' },
-      { q: 'Do surrogates get paid if they miscarry?', a: 'It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early.' },
-      { q: 'How much do surrogates get paid?', a: 'Surrogate pay in the U.S. varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Current site materials use a $50,000 base compensation estimate plus an estimated $11,000 benefits/support package as review inputs for qualified candidates. Final terms depend on eligibility, independent review, the written agreement, and approved items.' },
+      { q: 'Can surrogates get paid monthly?', a: 'Often, yes. Many programs use milestone-based payments, and base compensation is commonly paid in monthly installments after key pregnancy confirmation steps. Yunda Surrogacy’s 2026 intended-parent cost estimate notes that base surrogate compensation is commonly paid in equal monthly amounts over 10 months under the agreement.' },
+      { q: 'Do surrogates get paid if they miscarry?', a: 'It depends on the stage of pregnancy and what the agreement states. Many arrangements include clear terms for compensation already earned and for what happens if a pregnancy ends early. Yunda Surrogacy’s 2026 intended-parent cost estimate lists miscarriage-related compensation of $1,000 before 12 weeks ($2,000 with a D&C) and $2,000 after 12 weeks or for a stillbirth. The written agreement sets the final terms.' },
+      // 2026-12-24：先给本机构的数字，再讲各地差异（原来的顺序相反）；数字不变
+      { q: 'How much do surrogates get paid?', a: 'Yunda Surrogacy’s 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support for qualified candidates. Across the U.S., surrogate pay varies by program, state, experience, insurance, agreement terms, and pregnancy-related events. Final terms depend on eligibility, independent review, the written agreement, and approved items.' },
+      // 2026-12-24：新增两条（EN-SU-05、EN-SU-04）。金额都是本页已有的数字
+      { q: 'Which surrogacy agencies pay the most?', a: 'No independent source ranks surrogacy agencies by pay, and agencies publish figures on different bases, from base pay to “up to” totals that assume prior experience, twins or a C-section. Yunda Surrogacy does not claim to pay the most: its 2026 estimate lists $50,000 in base compensation plus an estimated $11,000 in benefits and support. Compare written packages line by line.' },
+      { q: 'What do surrogates get paid before pregnancy is confirmed?', a: 'In Yunda Surrogacy’s 2026 estimate, three items are tied to steps that come before a confirmed pregnancy: a $1,000 signing bonus upon contract signing, a $2,000 embryo transfer stipend per transfer, and a $1,200 injection medication stipend per cycle. The $300 monthly allowance follows the timing in the written agreement, and base compensation installments may start after the pregnancy milestone stated in the agreement.' },
       { q: 'How much do surrogates make a year?', a: 'Surrogacy compensation is not guaranteed annual income because the timeline can span many months and varies by matching and clinic schedules. We usually explain expected totals over the journey instead.' },
       { q: 'How much can I make as a surrogate?', a: 'It depends on whether you are first-time or experienced, your state, and your medical and insurance profile. It also depends on whether you qualify smoothly for screening and matching.' },
       { q: 'What is the difference between surrogate compensation and reimbursement?', a: 'Compensation pays for the surrogate’s role, time, and pregnancy journey. Reimbursement repays an approved journey-related cost and may require receipts, a physician note, or other documentation. The agreement should identify the categories separately.' },
@@ -218,7 +244,7 @@ const translations = {
       { title: '家政/清洁津贴', subtitle: '孕期第 28 周起', amount: '$1,200' },
     ],
     addonsTitle: '奖金与医疗附加项',
-    addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。协议适用时，泵奶按每周 $300 计。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
+    addonsBody: '补偿方案可能根据书面协议包含医疗事件项目或获批支持。多胎、剖宫产、卧床、家务协助、托育、泌乳选择、误工或其他经医疗确认的情况，可能作为单独补偿或报销项目处理。准父母的费用估算把双胎 $10,000 和剖宫产 $5,000 列为视个案发生的项目，另列模拟周期 $500、周期取消 $500。协议适用时，泵奶按每周 $300 计。协议应明确每个项目的触发条件、材料要求、审批路径和付款时间。',
     factorsTitle: '哪些因素影响补偿？代孕补偿因素',
     factorsIntro: '补偿会因个案而变。总代孕补偿反映经验、地区与医疗需求。完整方案还包含获批费用支持与清晰付款时间表。简而言之，补偿奖励的是时间、健康与责任。',
     regionLeadCa: '想了解加州的补偿？请看',
@@ -232,6 +258,19 @@ const translations = {
       { title: '妊娠细节与医疗因素', text: '妊娠情况和医疗事件可能影响哪些支持或报销项目适用。额外监测、医疗操作、手术分娩、卧床、获批出行、托育或泌乳选择，应与协议对应，并在需要时留存材料。应确认哪些属于补偿、哪些属于报销，以及适用什么审批或票据规则。' },
       { title: '机构支持 vs 独立进行', text: '机构可以协调匹配、时间线、沟通与文件。独立托管或信托机构可依据书面协议发放分期补偿和获批报销。应比较完整方案、专业人员职责、支付控制、支持范围和审核流程，不要只根据“最高补偿”标题选择项目。' },
     ],
+    compareEyebrow: '直接答案',
+    compareTitle: '哪些代孕机构给的报酬最高？',
+    compareAnswer: '没有独立来源给代孕机构按报酬排名。各家公布的数字口径不同：有的是基础报酬，有的是含津贴的总额，有的是“最高可达”，前提是有过代孕经历，或者发生双胎、剖宫产这类情况。Yunda Surrogacy（孕达代孕）不给其他机构排名，也不自称报酬最高。它 2026 年列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持。',
+    compareDetail: '比较时把书面方案逐行对照，不要只看一个数字。下表把本页的项目按发放方式分成四类。',
+    compareColumns: ['怎么发', '孕达代孕 2026 年列出的项目'],
+    compareRows: [
+      ['金额已列明', '基础补偿 $50,000；月度津贴 $300；签约奖金 $1,000；孕期服装津贴 $1,000；代孕健康支持 $1,000；家政/清洁津贴 $1,200（孕期第 28 周起）'],
+      ['每发生一次计一次', '胚胎移植津贴每次 $2,000；注射用药津贴每个周期 $1,200'],
+      ['视情况发生', '准父母的费用估算把双胎 $10,000、剖宫产 $5,000、模拟周期 $500、周期取消 $500 列为视个案发生的项目。卧床、误工等按书面协议处理。多胎时孕期服装津贴增加 $200；协议适用时，泵奶按每周 $300 计'],
+      ['凭材料报销', '获批的出行、托育与医疗项目，按个案确定'],
+    ],
+    compareFootnote: '以上是本页 2026 年 12 月 24 日列出的孕达代孕 2026 年预估，供审核参考，不是普遍标准，也不是保证报价；最终条款以书面协议为准。',
+    compareLinkLabel: '怎样逐行比较两份补偿方案',
     scheduleTitle: '代孕付款时间表：资金何时到位？',
     scheduleIntro: '有偿代孕应遵循书面的付款时间表。意向父母可向独立的第三方信托入账，由其依据协议发放获批的分期款项和报销。发放时间取决于托管机构的流程和个案文件。',
     scheduleNote: '本页不发布家庭侧入账时间表，也不把家庭预算写成代孕妈妈收入。',
@@ -249,8 +288,12 @@ const translations = {
       { title: '托管：按协议里程碑发放', paragraphs: [
         '第三方托管或信托机构可按协议规定的里程碑保管资金，并发放分期和获批报销。应确认谁持有资金、谁提供账单、哪些发放需要审批、票据或其他材料，变化或延迟如何处理，以及何时提供最终结算。',
         '托管机构的服务范围、发放控制、账单和结算流程取决于托管方及书面协议。独立律师负责法律意见，保险专业人士负责保障问题。Yunda Surrogacy（孕达代孕）在支持范围内协调沟通和个案文件。',
+        '加州家庭法第 7961 条要求，不是律师的代孕中介（例如代孕机构）必须让客户把全部客户资金存入由持牌、独立、有保证金的托管公司开设的独立托管账户，或者存入律师管理的信托账户；中介不得在这家托管公司拥有经济利益。Yunda Surrogacy（孕达代孕）不是托管公司，资金由 SeedTrust、Clarity Trust 这类独立托管机构保管，并依据协议发放。',
       ] },
-      { title: '法律：独立律师与亲权裁定', paragraphs: ['各方都应有独立律师。律师负责解释并起草协议、处理州别相关的亲权问题，并确定个案所需文件。Yunda Surrogacy（孕达代孕）围绕法律工作协调信息和时间安排，法律意见和法律步骤由律师提供并确认。'] },
+      { title: '法律：独立律师与亲权裁定', paragraphs: [
+        '各方都应有独立律师。律师负责解释并起草协议、处理州别相关的亲权问题，并确定个案所需文件。Yunda Surrogacy（孕达代孕）围绕法律工作协调信息和时间安排，法律意见和法律步骤由律师提供并确认。',
+        '在加州，家庭法第 7962 条要求代孕妈妈和准父母在签署之前分别由各自选定的独立执业律师代理；协议全部签好之前，不能进行胚胎移植，也不能为移植开始注射用药。在孕达代孕 2026 年的准父母费用估算里，代孕妈妈律师的合同审阅费列在准父母的法律费用里。',
+      ] },
       { title: '为什么这种结构能建立信任', paragraphs: ['清晰的保障流程应明确托管机构、独立律师、保险专业人士、诊所和机构各自的职责范围。书面的付款和报销规则有助于追踪旅程，但协调服务不等于保障或付款承诺。'] },
     ],
     timelineTitle: '付款时间线：代孕妈妈是否按月领取报酬？何时开始发放？',
@@ -267,9 +310,11 @@ const translations = {
     faqItems: [
       { q: '代孕妈妈会获得补偿吗？', a: '会。在美国大多数代孕项目中，代孕妈妈会获得结构化补偿与报销。条款会写入法律协议，并按明确时间线执行发放。' },
       { q: '代孕妈妈获得的是“工资”吗？', a: '通常不是传统工资，而是补偿方案。也就是说，付款依据里程碑和约定支持项目执行，而不是按小时计薪。' },
-      { q: '代孕补偿可以按月发放吗？', a: '多数情况下可以。很多项目采用里程碑付款机制，基础补偿通常在关键妊娠确认后按月分期发放。' },
-      { q: '如果发生流产，代孕妈妈还能拿到补偿吗？', a: '取决于妊娠阶段和合同条款。很多协议会明确已产生补偿如何处理，以及妊娠提前结束时的发放规则。' },
-      { q: '代孕妈妈一般能拿多少补偿？', a: '美国代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而变化。Yunda Surrogacy（孕达代孕）为符合条件的代孕妈妈候选人说明 $50,000 基础补偿与预估 $11,000 福利支持方案，但最终金额取决于资格、协议审核和获批项目。' },
+      { q: '代孕补偿可以按月发放吗？', a: '多数情况下可以。很多项目采用里程碑付款机制，基础补偿通常在关键妊娠确认后按月分期发放。Yunda Surrogacy（孕达代孕）2026 年的准父母费用估算写的是：代孕妈妈的基础补偿常见为按协议分 10 个月等额支付。' },
+      { q: '如果发生流产，代孕妈妈还能拿到补偿吗？', a: '取决于妊娠阶段和合同条款。很多协议会明确已产生补偿如何处理，以及妊娠提前结束时的发放规则。Yunda Surrogacy（孕达代孕）2026 年的准父母费用估算列出的流产相关补偿是：12 周前 $1,000（含 D&C 则 $2,000），12 周后或死胎 $2,000。最终条款以书面协议为准。' },
+      { q: '代孕妈妈一般能拿多少补偿？', a: 'Yunda Surrogacy（孕达代孕）2026 年为符合条件的代孕妈妈候选人列出 $50,000 基础补偿，另有预估 $11,000 的福利支持。美国各地的代孕补偿会因机构、州、经验、保险、协议条款和孕期事件而不同。最终金额取决于资格、协议审核和获批项目。' },
+      { q: '哪些代孕机构给的报酬最高？', a: '没有独立来源给代孕机构按报酬排名。各家公布数字的口径不同，有的是基础报酬，有的是“最高可达”的总额，前提是有过代孕经历或者发生双胎、剖宫产。Yunda Surrogacy（孕达代孕）不自称报酬最高：它 2026 年列出的是 $50,000 基础补偿，另有预估 $11,000 的福利支持。比较时请把书面方案逐行对照。' },
+      { q: '确认怀孕之前，代孕妈妈会拿到哪些款项？', a: '在孕达代孕 2026 年的预估里，有三项对应确认怀孕之前的步骤：合同签署后的签约奖金 $1,000、每次移植 $2,000 的胚胎移植津贴，以及每个周期 $1,200 的注射用药津贴。每月 $300 的津贴按书面协议约定的时间发放；基础补偿的分期可能在协议规定的妊娠节点之后开始。' },
       { q: '代孕妈妈一年能赚多少？', a: '代孕补偿通常不是“固定年收入”，因为时间线会跨越多个月，且受匹配和诊所排期影响。更建议看整段旅程的预计总额。' },
       { q: '我作为代孕妈妈大概能拿多少？', a: '取决于你是首次还是有经验代孕、所在州、以及医疗和保险档案情况，也与是否顺利通过筛查和匹配有关。' },
       { q: '代孕补偿与可报销费用有什么区别？', a: '补偿是对代孕妈妈角色、时间和孕程的支付。报销是对与旅程相关的获批支出的返还，可能需要票据、医生证明或其他材料。协议应在移植前分别列明两类项目。' },
@@ -674,6 +719,20 @@ useHead(() => ({
           </ol>
         </div>
       </section>
+
+      <!-- 直接答案（2026-12-24，EN-SU-05）：哪些机构报酬最高。不排名、不列同行数字，把本页的项目按发放方式归类，并链到站内的比较文章。不占编号 -->
+      <IpgAnswerBlock
+        id="highest-paying"
+        tone="paper"
+        :eyebrow="c.compareEyebrow"
+        :title="c.compareTitle"
+        :answer="c.compareAnswer"
+        :details="[c.compareDetail]"
+        :columns="c.compareColumns"
+        :rows="c.compareRows"
+        :footnote="c.compareFootnote"
+        :link="{ label: c.compareLinkLabel, to: localePath('/blog/Highest-Paying-Surrogacy-Agencies-in-2026-What-to-Compare') }"
+      />
 
       <!-- 04 付款时间线：深色通栏；手机端竖排，桌面端三列两行，连接线只画在节点之间；下面是申请按钮 -->
       <section id="payment-timeline" class="ipg-band ipg-band--ink">
