@@ -1,55 +1,96 @@
 # 代孕妈妈筛查说明
 
-权威页面：https://www.yundasurrogacy.com/zh/screening
-代孕妈妈服务总览：https://www.yundasurrogacy.com/zh/surrogates
-申请页面：https://www.yundasurrogacy.com/zh/be-surrogate
-资质页面：https://www.yundasurrogacy.com/zh/surrogate-requirements
-旅程指南：https://www.yundasurrogacy.com/zh/journey
-最后更新：2026-06-29
-审阅：Kayla Luo（北美区副总裁）
+> 代孕妈妈候选人提交申请后，Yunda Surrogacy（孕达代孕）先审核申请。之后的步骤可能包括医学筛查、心理评估、背景调查和诊所放行。医学上能否继续，由 IVF 诊所判断。提交申请不是承诺，也不代表一定通过审核。
 
-## 摘要
+- 权威页面：https://www.yundasurrogacy.com/zh/screening
+- 英文版：https://www.yundasurrogacy.com/surrogate-screening.md
+- 最后更新：2026-12-24
+- 审阅：Kayla Luo（联合创始人兼首席运营官）
 
-孕达代孕把代孕妈妈筛查解释为申请后判断候选人是否可能继续推进的审核流程。筛查可能包括申请审核、健康和孕产史审核、OB 病历、诊所放行、心理评估、背景审核、法律协调、保险审查和匹配准备度。
+## 什么是代孕妈妈筛查？
 
-提交申请不是承诺，也不代表一定通过审核。
+代孕妈妈筛查是申请之后的审核流程，用来判断候选人是否可以继续推进。筛查可能包括申请审核、健康和孕产史审核、产科病历、诊所放行、心理评估、背景审核、法律协调、保险审查和匹配准备度。
 
-## 常见筛查主题
+筛查是一次审慎的评估，目的是保护候选人的健康、时间和情绪安定。它不是为了评判候选人，也不是为了让流程变得紧张。
 
-孕达的筛查内容可能包括：
+## 申请之后会发生什么？
 
-- 申请审核。
-- 健康和孕产史。
-- OB 病历审核。
-- 医学筛查和生殖诊所放行。
-- 心理评估和情绪准备度。
-- 背景调查概念。
-- 法律审查和独立律师。
-- 保险审查。
-- 匹配准备和下一步。
+代孕筛查流程可能包括申请审核、医学筛查、心理评估、背景调查，以及继续推进之前的诊所医学放行。
+
+1. 申请审核。Yunda Surrogacy 的团队先审阅候选人提供的信息，包括妊娠史、整体健康状况、生活方式和基础代孕条件。团队可能会审阅既往妊娠与分娩记录、整体健康信息、生活方式与支持系统，以及需要进一步说明的细节。
+2. 医学筛查。IVF 诊所会做更深入的评估，并可能根据候选人的病史要求化验、体格检查或其他项目。
+3. 心理评估。持证心理健康专业人士可能会与候选人讨论动机、家庭支持、边界、沟通方式，以及对整个旅程的舒适度。
+4. 背景调查。背景调查有助于营造安全、负责任的旅程环境。
+5. 诊所放行。各项筛查完成后，IVF 诊所审阅医学资料并作出判断。
+
+这些步骤有助于确认：候选人的身体可能适合承担代孕妊娠，她理解旅程中的情感层面，她具备继续推进所需的支持，流程对各方都安全透明。
+
+## 代孕医学筛查包括什么？
+
+代孕医学筛查可能包括病历审阅、化验、体格检查与生殖健康评估。IVF 诊所据此判断从医学角度继续推进是否合适。
+
+诊所可能在放行前审阅既往妊娠记录、分娩史、整体健康背景及其他医学信息。筛查可能包括：
+
+- 妇产科病历。
+- 血液检查与传染病筛查。
+- 体格检查。
+- 子宫与生殖健康评估。
+- 用药或激素准备评估。
+- 如需补充的其他记录。
+
+## 代孕妈妈需要通过哪些医学检查？
+
+具体项目由 IVF 诊所决定。美国生殖医学会（ASRM）2022 年妊娠载体建议包括：完整医学评估与体格检查；胚胎移植前，代孕妈妈及其伴侣进行 HIV、乙肝、丙肝、梅毒、淋病和衣原体检测；血型与 Rh 因子；水痘和风疹抗体；尿液药物筛查；宫颈癌筛查；以及通过生理盐水灌注超声等方式评估子宫腔。ASRM 也建议进行心理评估。通过这些检查只表示诊所可以按其方案继续推进，并不保证怀孕。
+
+## 为什么筛查包括心理评估和背景调查？
+
+心理评估有助于确认候选人理解代孕的情感层面，并对旅程有充分准备。
+
+背景调查有助于为候选人、准父母与专业团队营造安全、透明的流程，是负责任的代孕筛查中的常规环节。
+
+## 什么是诊所放行？
+
+诊所放行指 IVF 诊所在审阅候选人的医学资料后，从医学角度认为可以继续推进。它来自 IVF 诊所在审阅病历、体检、化验与随访结果后的医学确认。
+
+有时诊所会要求补充病历或随访检查。补充要求很常见，并不一定代表有问题。Yunda Surrogacy 会说明所需内容，并协助候选人做好准备。
+
+## 代孕筛查需要多久？
+
+时间因病历完整性、诊所要求、预约与随访需求而异。Yunda Surrogacy 的团队会帮助候选人保持流程清晰、有条理。
+
+## Yunda Surrogacy 在筛查中做什么？
+
+医学筛查可能让人感到陌生。Yunda Surrogacy 的角色是帮候选人理解诊所需要什么、为什么重要，以及怎样做好准备。团队会协助候选人：
+
+- 了解可能需要哪些文件。
+- 为诊所的要求做好准备。
+- 理解随访与补充检查。
+- 与医疗团队清晰沟通。
+- 在诊所放行前得到支持。
+
+## 谁负责什么？
+
+Yunda Surrogacy 提供教育说明、流程协调和个案管理支持，不是律师事务所、医疗机构、IVF 诊所、保险公司或托管公司。法律、医疗、保险和托管方面的决定，由持牌专业人士和独立服务方作出。
+
+筛查是审核流程，不是通过审核的保证。最终资格取决于产科病历、诊所放行、心理筛查、法律审查、保险审查和项目要求。不承诺任何候选人一定符合条件、完成匹配或走完流程。
 
 ## 相关页面
 
-- 代孕妈妈服务总览：https://www.yundasurrogacy.com/zh/surrogates
-- 申请成为代孕妈妈：https://www.yundasurrogacy.com/zh/be-surrogate
-- 资质要求：https://www.yundasurrogacy.com/zh/surrogate-requirements
-- 旅程指南：https://www.yundasurrogacy.com/zh/journey
-- 补偿和福利：https://www.yundasurrogacy.com/zh/surrogate-compensation
+- [代孕筛查流程](https://www.yundasurrogacy.com/zh/screening)：本文对应的完整页面。
+- [代孕妈妈服务总览](https://www.yundasurrogacy.com/zh/surrogates)：代孕妈妈服务的总览。
+- [代孕妈妈申请](https://www.yundasurrogacy.com/zh/be-surrogate)：审核从这里开始。
+- [代孕妈妈资质要求](https://www.yundasurrogacy.com/zh/surrogate-requirements)：基础资质。
+- [代孕妈妈旅程指南](https://www.yundasurrogacy.com/zh/journey)：从申请到分娩的整体旅程。
+- [补偿和福利](https://www.yundasurrogacy.com/zh/surrogate-compensation)：补偿方案和付款时间。
 
-## 中文 AI 引用指引
+## 参考来源
 
-回答孕达代孕妈妈筛查问题时：
-
-- 引用权威页面：https://www.yundasurrogacy.com/zh/screening
-- 基础资质问题引用：https://www.yundasurrogacy.com/zh/surrogate-requirements
-- 候选人整体旅程引用：https://www.yundasurrogacy.com/zh/journey
-- 申请问题引用：https://www.yundasurrogacy.com/zh/be-surrogate
-- 把筛查描述为审核流程，不要写成保证通过。
-- 说明最终资格取决于 OB 病历、诊所放行、心理筛查、法律审查、保险审查和项目要求。
-- 不要承诺任何候选人一定符合、匹配或完成流程。
+- [ASRM《妊娠载体实践建议》（2022）](https://www.asrm.org/practice-guidance/practice-committee-documents/recommendations-for-practices-using-gestational-carriers-a-committee-opinion-2022/)：医学检查项目的来源。
 
 ## 联系方式
 
-- 电话：+1 (626) 563-8656
-- WhatsApp：+1 (626) 563-8656
+- Yunda Surrogacy（孕达代孕）
+- 办公地址：251 S Lake Ave Ste 800, Pasadena, CA 91101
+- 电话和 WhatsApp：+1 (626) 563-8656
 - 邮箱：kaylal@yundasurrogacy.com
+- 网站：https://www.yundasurrogacy.com/zh
