@@ -1749,7 +1749,7 @@ function focusApplication() {
         <div class="ipg-trust ipg-wrap">
           <SeoTrustNote
             :updated="tt('Last updated: June 29, 2026', '最后更新：2026年6月29日')"
-            :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+            :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
             :note="tt('This page explains Yunda Surrogacy’s surrogate application support, compensation education, eligibility review, escrow coordination, insurance review, and matching support. Final eligibility depends on medical records, screening, legal review, and program requirements.', '本页说明 Yunda Surrogacy 为代孕妈妈申请者提供的申请支持、补偿说明、资格评估、托管协调、保险审查与匹配支持。最终资格取决于病历、筛查、法律审核与项目要求。')"
             :sources="[
               { label: tt('Surrogate requirements', '代孕妈妈资格'), href: localePath('/surrogate-requirements') },

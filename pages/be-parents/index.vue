@@ -866,7 +866,7 @@ async function handleSubmit() {
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
           :updated="tt('Last updated: December 13, 2026', '最后更新：2026年12月13日')"
-          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           reviewer-image="/images/pages/about/kayla-luo-avatar-96.jpg"
           reviewer-image-srcset="/images/pages/about/kayla-luo-avatar-96.jpg 1x, /images/pages/about/kayla-luo-avatar-192.jpg 2x"
           :reviewer-href="`${localePath('/about')}#kayla-luo`"

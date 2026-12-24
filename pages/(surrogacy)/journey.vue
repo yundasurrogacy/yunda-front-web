@@ -886,7 +886,7 @@ useHead(() => ({
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
           :updated="locale === 'zh' ? '最后更新：2026年12月10日' : 'Last updated: December 10, 2026'"
-          :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+          :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
           :note="locale === 'zh' ? '本页说明代孕妈妈从申请到分娩及产后跟进的流程。实际步骤和时间会因诊所安排、筛查结果、独立法律审阅、保险和个案因素而变化。提交申请或完成初步审核不代表一定获得通过。' : 'This page explains the surrogate process from application to birth and postpartum follow-up. Actual steps and timing vary with clinic scheduling, screening results, independent legal review, insurance, and case-specific factors. An application or initial review does not guarantee acceptance.'"
           :sources="[
             { label: locale === 'zh' ? '代孕妈妈资格要求' : 'Surrogate requirements', href: localePath('/surrogate-requirements') },

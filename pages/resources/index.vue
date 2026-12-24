@@ -424,7 +424,7 @@ useHead(() => ({
 
       <SeoTrustNote
         :updated="locale === 'zh' ? '最后更新：2026年6月30日' : 'Last updated: June 30, 2026'"
-        :reviewed-by="locale === 'zh' ? 'Kayla Luo（北美区副总裁）审阅' : 'Reviewed by Kayla Luo, Vice President, North America'"
+        :reviewed-by="locale === 'zh' ? 'Kayla Luo（联合创始人兼首席运营官）审阅' : 'Reviewed by Kayla Luo, Co-Founder & COO'"
         :note="locale === 'zh' ? '本页汇总代孕教育、媒体与社交动态，用于帮助用户找到下一篇指南。涉及法律、医疗、保险、托管或 IVF 决定时，请以对应专题页和持证专业人士确认为准。' : 'This page collects surrogacy education, media, and social updates to help visitors find the next guide. Legal, medical, insurance, escrow, or IVF decisions should be confirmed through the relevant topic page and qualified professionals.'"
         :sources="[
           { label: locale === 'zh' ? '代孕博客' : 'Surrogacy blog', href: localePath('/blog') },

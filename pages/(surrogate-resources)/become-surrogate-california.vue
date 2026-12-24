@@ -362,7 +362,7 @@ onUnmounted(() => {
 
       <SeoTrustNote
         :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
-        :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+        :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
         :note="tt('This page explains California surrogate requirements, program steps, compensation questions, and coordination support. Eligibility and professional decisions are reviewed case by case. Yunda Surrogacy provides education, coordination, and case-management support and is not a law firm or medical provider.', '本页说明加州代孕妈妈要求、项目步骤、补偿问题与协调支持。资格及专业决定需要结合个案审核。Yunda Surrogacy（孕达代孕）提供教育、协调和个案管理支持，不是律师事务所或医疗机构。')"
         :sources="[
           { label: tt('Surrogate requirements', '代孕妈妈资格要求'), href: localePath('/surrogate-requirements') },

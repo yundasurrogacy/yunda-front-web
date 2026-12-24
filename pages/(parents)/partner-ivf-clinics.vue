@@ -206,7 +206,7 @@ const translations = {
       { label: 'Surrogacy cost categories', to: '/surrogacy-cost' },
     ],
     trustUpdated: 'Last updated: December 12, 2026',
-    trustReviewed: 'Reviewed by Kayla Luo, Vice President, North America',
+    trustReviewed: 'Reviewed by Kayla Luo, Co-Founder & COO',
     trustNote:
       'Yunda Surrogacy provides education, coordination, and case-management support. Yunda Surrogacy is not an IVF clinic, medical provider, law firm, insurance company, or escrow company. Clinics and licensed professionals make their own medical, legal, insurance, and financial determinations.',
     sourceAsrm: 'ASRM gestational-carrier guidance',
@@ -389,7 +389,7 @@ const translations = {
       { label: '代孕费用类别', to: '/surrogacy-cost' },
     ],
     trustUpdated: '最后更新：2026年12月12日',
-    trustReviewed: 'Kayla Luo（北美区副总裁）审阅',
+    trustReviewed: 'Kayla Luo（联合创始人兼首席运营官）审阅',
     trustNote: 'Yunda Surrogacy 提供教育说明、协调与个案管理支持。Yunda Surrogacy 不是 IVF 诊所、医疗机构、律师事务所、保险公司或托管机构。医疗、法律、保险与财务决定由相应诊所和持牌专业人士作出。',
     sourceAsrm: 'ASRM 妊娠代孕指南',
     sourceCdc: 'CDC ART 成功率',

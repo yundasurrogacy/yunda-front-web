@@ -699,7 +699,7 @@ useHead(() => {
       <div class="mt-8 lg:mt-10">
         <SeoTrustNote
           :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
-          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           :note="tt('This page explains the process, requirements, and pay for becoming a surrogate in Southern California. Age, BMI, and health criteria are subject to clinic review, and final amounts depend on eligibility, approved items, actual costs, and the written agreement.', '本页说明在南加州成为代孕妈妈的流程、要求与补偿。年龄、BMI 和健康条件以诊所审核为准；最终金额取决于资格、获批项目、实际费用和书面协议。')"
           :sources="[
             { label: tt('Surrogate requirements', '代孕妈妈资格要求'), href: localePath('/surrogate-requirements') },

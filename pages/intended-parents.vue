@@ -219,7 +219,7 @@ useHead(() => ({
 
       <SeoTrustNote
         :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
-        :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+        :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
         :note="tt('This hub provides education and planning context for intended parents. Yunda Surrogacy coordinates surrogacy services, but legal, medical, insurance, escrow, and IVF treatment decisions should be confirmed by the relevant qualified professionals.', '本页为准父母提供教育与规划说明。Yunda Surrogacy 负责代孕服务协调，但法律、医疗、保险、托管和 IVF 治疗决定应由对应专业人士确认。')"
         :sources="[
           { label: tt('Surrogacy process', '代孕流程'), href: localePath('/surrogacy-process') },

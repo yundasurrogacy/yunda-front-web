@@ -220,7 +220,7 @@ const translations = {
     checklistCta:
       'We can help you organize the next questions and connect the donor-egg plan to the broader surrogacy journey.',
     trustUpdated: 'Last updated: December 12, 2026',
-    trustReviewed: 'Reviewed by Kayla Luo, Vice President, North America',
+    trustReviewed: 'Reviewed by Kayla Luo, Co-Founder & COO',
     trustNote:
       'Reviewed for Yunda Surrogacy’s coordination scope. Yunda Surrogacy provides education and coordination; it does not provide IVF treatment, donor medical approval, genetic counseling, legal advice, insurance advice, or escrow services.',
     sourceFdaOverview: 'U.S. FDA: Reproductive tissue donation',
@@ -406,7 +406,7 @@ const translations = {
     ],
     checklistCta: '我们可以帮你整理下一步问题，并把供卵计划接入更完整的代孕旅程。',
     trustUpdated: '最后更新：2026年12月12日',
-    trustReviewed: 'Kayla Luo（北美区副总裁）审阅',
+    trustReviewed: 'Kayla Luo（联合创始人兼首席运营官）审阅',
     trustNote:
       '本页按 Yunda Surrogacy 协调服务范围审阅。Yunda Surrogacy 提供教育与协调，不提供 IVF 治疗、供体医疗批准、遗传咨询、法律建议、保险建议或托管服务。',
     sourceFdaOverview: '美国 FDA：生殖组织捐赠',

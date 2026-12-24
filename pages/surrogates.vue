@@ -265,7 +265,7 @@ useHead(() => ({
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
           :updated="tt('Last updated: December 11, 2026', '最后更新：2026年12月11日')"
-          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           :note="tt('This hub explains surrogate eligibility, pay, screening, and support in plain language. Final approval depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页用清晰语言说明代孕妈妈资格、补偿、筛查和支持。最终批准取决于产科病历、诊所医学清关、心理筛查、法律审核、保险审核和项目要求。')"
           :sources="[
             { label: tt('Requirements', '资格要求'), href: localePath('/surrogate-requirements') },

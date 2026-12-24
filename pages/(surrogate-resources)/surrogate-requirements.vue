@@ -570,7 +570,7 @@ useHead(() => ({
       <div class="ipg-trust ipg-wrap">
         <SeoTrustNote
           :updated="tt('Last updated: December 10, 2026', '最后更新：2026年12月10日')"
-          :reviewed-by="tt('Reviewed by Kayla Luo, Vice President, North America', 'Kayla Luo（北美区副总裁）审阅')"
+          :reviewed-by="tt('Reviewed by Kayla Luo, Co-Founder & COO', 'Kayla Luo（联合创始人兼首席运营官）审阅')"
           :note="tt('This page explains the surrogate requirements and qualifications Yunda Surrogacy reviews first. Final eligibility depends on OB records, clinic medical clearance, psychological screening, legal review, insurance review, and program requirements.', '本页说明 Yunda Surrogacy（孕达代孕）最先审核的代孕妈妈要求与资格。最终资格取决于产科病历、诊所医疗清关、心理筛查、法律审核、保险审查和项目要求。')"
           :sources="[
             { label: tt('Surrogate process', '代孕妈妈流程'), href: localePath('/journey') },

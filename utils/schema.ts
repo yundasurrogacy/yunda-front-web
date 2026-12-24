@@ -185,6 +185,7 @@ export function buildOrganizationSchema(options: OrganizationSchemaOptions = {})
       '@type': 'Person',
       '@id': `${baseUrl}/about#kayla-luo`,
       'name': 'Kayla Luo',
+      'jobTitle': 'Co-Founder & COO',
       'url': `${baseUrl}/about`,
     },
     'foundingLocation': options.foundingLocation || {
