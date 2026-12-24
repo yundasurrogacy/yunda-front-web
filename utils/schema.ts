@@ -13,9 +13,20 @@ const DEFAULT_SOCIAL_LINKS = [
   'https://www.linkedin.com/company/yunda-surrogacy',
 ]
 
+// 办公地址由客户 2026-12-24 确认（品牌事实底稿 F06a）。全站各处的写法要和这里一字不差。
 const DEFAULT_ADDRESS = {
   '@type': 'PostalAddress',
-  'addressLocality': 'Los Angeles Metropolitan Area',
+  'streetAddress': '251 S Lake Ave Ste 800',
+  'addressLocality': 'Pasadena',
+  'addressRegion': 'CA',
+  'postalCode': '91101',
+  'addressCountry': 'US',
+}
+
+// 创立地只到城市（F06）。它不是上面的办公地址，不要合并成一个。
+const FOUNDING_ADDRESS = {
+  '@type': 'PostalAddress',
+  'addressLocality': 'Los Angeles',
   'addressRegion': 'CA',
   'addressCountry': 'US',
 }
@@ -178,8 +189,8 @@ export function buildOrganizationSchema(options: OrganizationSchemaOptions = {})
     },
     'foundingLocation': options.foundingLocation || {
       '@type': 'Place',
-      'name': 'Los Angeles Metropolitan Area, California',
-      'address': DEFAULT_ADDRESS,
+      'name': 'Los Angeles, California',
+      'address': FOUNDING_ADDRESS,
     },
   }
 
