@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:51:56.013Z",
+  "generatedAt": "2026-12-24T07:32:30.060Z",
   "sections": {
     "en": [
       {
@@ -161,6 +161,102 @@
           {
             "href": "/blog",
             "label": "Blog Index"
+          },
+          {
+            "href": "/blog/sperm-donation-center-faq",
+            "label": "Sperm Donation Center FAQs: Common Questions About Banks, Clinics, and Donor Programs"
+          },
+          {
+            "href": "/blog/donating-to-a-sperm-bank",
+            "label": "Donating to a Sperm Bank: What to Prepare Before Your First Visit"
+          },
+          {
+            "href": "/blog/what-is-sperm-donation",
+            "label": "What Is Sperm Donation? What Donors Do and Questions to Ask Before Starting"
+          },
+          {
+            "href": "/blog/donate-sperm-for-money-in-florida",
+            "label": "Donating Sperm for Money in Florida: Questions to Ask Before You Start"
+          },
+          {
+            "href": "/blog/highest-paying-sperm-banks",
+            "label": "How Much Do Sperm Donors Get Paid? Highest-Paying Sperm Banks & What Affects Compensation"
+          },
+          {
+            "href": "/blog/sperm-banks-for-money",
+            "label": "Sperm Banks for Money: How Donor Compensation and Expenses Work"
+          },
+          {
+            "href": "/blog/sperm-donation-timeline",
+            "label": "Sperm Donation Steps: What to Expect at Each Visit"
+          },
+          {
+            "href": "/blog/how-to-prepare-for-sperm-donor-screening",
+            "label": "How to Prepare for Sperm Donor Screening: Records, FDA Rules, and Appointment Tips"
+          },
+          {
+            "href": "/blog/sperm-donation-process-guide",
+            "label": "How Does Sperm Donation Work? Screening, Visits, and Sample Collection"
+          },
+          {
+            "href": "/blog/where-can-i-donate-sperm",
+            "label": "Where Can I Donate Sperm? Comparing Sperm Banks, Clinics, and Donor Programs"
+          },
+          {
+            "href": "/blog/can-i-be-a-sperm-donor",
+            "label": "Can I Be a Sperm Donor? Eligibility Questions to Check First"
+          },
+          {
+            "href": "/blog/how-to-be-a-sperm-donor",
+            "label": "How to Become a Sperm Donor: A Complete Guide"
+          },
+          {
+            "href": "/blog/how-to-prepare-for-egg-donor-screening",
+            "label": "How to Prepare for Egg Donor Screening: What You Need to Know"
+          },
+          {
+            "href": "/blog/is-donating-eggs-worth-it",
+            "label": "Is Donating Eggs Worth It? Benefits, Tradeoffs, and Questions"
+          },
+          {
+            "href": "/blog/what-is-an-egg-donor-questions-to-ask",
+            "label": "Questions to Ask Before Becoming an Egg Donor"
+          },
+          {
+            "href": "/blog/donating-eggs-for-money",
+            "label": "Donating Eggs for Money: Questions to Ask Before You Start"
+          },
+          {
+            "href": "/blog/how-much-do-egg-donors-get-paid",
+            "label": "How Much Do Egg Donors Get Paid? What Affects Compensation"
+          },
+          {
+            "href": "/blog/donor-compensation-and-expenses",
+            "label": "Egg Donor Compensation: How Payment and Expenses Work"
+          },
+          {
+            "href": "/blog/what-happens-when-you-donate-eggs",
+            "label": "What Happens When You Donate Eggs? Preparation, Retrieval, and Recovery"
+          },
+          {
+            "href": "/blog/egg-donation-timeline",
+            "label": "Egg Donation Timeline: How Long Does It Take?"
+          },
+          {
+            "href": "/blog/egg-donation-process-guide",
+            "label": "How Does Egg Donation Work? From Screening to Retrieval"
+          },
+          {
+            "href": "/blog/where-to-donate-eggs",
+            "label": "Where Can I Donate My Eggs? How to Compare a Donor Program"
+          },
+          {
+            "href": "/blog/egg-donor-requirements",
+            "label": "Can I Donate My Eggs? Questions to Check Before You Start"
+          },
+          {
+            "href": "/blog/how-to-become-an-egg-donor",
+            "label": "How to Become an Egg Donor: A Complete Guide"
           },
           {
             "href": "/blog/working-while-being-a-surrogate",
@@ -666,6 +762,102 @@
           {
             "href": "/zh/blog",
             "label": "博客列表"
+          },
+          {
+            "href": "/zh/blog/sperm-donation-center-faq",
+            "label": "精子捐赠中心常见问题：关于精子库、诊所和捐赠者项目的常见问题"
+          },
+          {
+            "href": "/zh/blog/donating-to-a-sperm-bank",
+            "label": "向精子库捐赠：首次到访前需要准备什么"
+          },
+          {
+            "href": "/zh/blog/what-is-sperm-donation",
+            "label": "什么是精子捐赠？捐赠者会做什么，以及开始之前需要问的问题"
+          },
+          {
+            "href": "/zh/blog/donate-sperm-for-money-in-florida",
+            "label": "在佛罗里达州有偿捐精：开始之前需要问的问题"
+          },
+          {
+            "href": "/zh/blog/highest-paying-sperm-banks",
+            "label": "精子捐赠者能赚多少钱？报酬最高的精子银行及影响报酬的因素"
+          },
+          {
+            "href": "/zh/blog/sperm-banks-for-money",
+            "label": "精子库报酬：捐赠者报酬与费用如何运作"
+          },
+          {
+            "href": "/zh/blog/sperm-donation-timeline",
+            "label": "精子捐赠流程：每次就诊会经历什么"
+          },
+          {
+            "href": "/zh/blog/how-to-prepare-for-sperm-donor-screening",
+            "label": "如何准备精子捐赠者筛查：记录、FDA 规定和预约提示"
+          },
+          {
+            "href": "/zh/blog/sperm-donation-process-guide",
+            "label": "精子捐赠是如何进行的？筛查、就诊与样本采集"
+          },
+          {
+            "href": "/zh/blog/where-can-i-donate-sperm",
+            "label": "我可以在哪里捐精？精子库、诊所与捐赠项目的比较"
+          },
+          {
+            "href": "/zh/blog/can-i-be-a-sperm-donor",
+            "label": "我可以成为精子捐赠者吗？先了解这些资格问题"
+          },
+          {
+            "href": "/zh/blog/how-to-be-a-sperm-donor",
+            "label": "如何成为精子捐赠者：完整指南"
+          },
+          {
+            "href": "/zh/blog/how-to-prepare-for-egg-donor-screening",
+            "label": "如何为捐卵者筛查做准备：你需要了解的内容"
+          },
+          {
+            "href": "/zh/blog/is-donating-eggs-worth-it",
+            "label": "捐卵值得吗？益处、权衡与疑问"
+          },
+          {
+            "href": "/zh/blog/what-is-an-egg-donor-questions-to-ask",
+            "label": "成为捐卵者前需要问的问题"
+          },
+          {
+            "href": "/zh/blog/donating-eggs-for-money",
+            "label": "捐卵赚钱：开始之前需要问的问题"
+          },
+          {
+            "href": "/zh/blog/how-much-do-egg-donors-get-paid",
+            "label": "卵子捐赠者能赚多少钱？哪些因素会影响报酬"
+          },
+          {
+            "href": "/zh/blog/donor-compensation-and-expenses",
+            "label": "捐卵者报酬：报酬与费用的运作方式"
+          },
+          {
+            "href": "/zh/blog/what-happens-when-you-donate-eggs",
+            "label": "捐卵后会发生什么？准备、取卵与恢复"
+          },
+          {
+            "href": "/zh/blog/egg-donation-timeline",
+            "label": "捐卵时间表：需要多长时间？"
+          },
+          {
+            "href": "/zh/blog/egg-donation-process-guide",
+            "label": "捐卵是如何进行的？从筛查到取卵"
+          },
+          {
+            "href": "/zh/blog/where-to-donate-eggs",
+            "label": "我可以在哪里捐卵？如何比较捐赠项目"
+          },
+          {
+            "href": "/zh/blog/egg-donor-requirements",
+            "label": "我可以捐卵吗？开始之前需要确认的问题"
+          },
+          {
+            "href": "/zh/blog/how-to-become-an-egg-donor",
+            "label": "如何成为卵子捐赠者：完整指南"
           },
           {
             "href": "/zh/blog/postpartum-support-after-surrogacy",
